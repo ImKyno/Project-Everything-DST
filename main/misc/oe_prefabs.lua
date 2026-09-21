@@ -1,0 +1,24 @@
+local _G = GLOBAL
+
+PrefabFiles =
+{
+    "oe_debuff_chilled",
+    "oe_debuff_sunder",
+    "oe_firestaff_projectile",
+    "oe_firestaff_projectile_meteor",
+    "oe_icestaff_projectile",
+    "oe_icestaff_projectile_geyser",
+    "oe_staff_upgraded",
+    "oe_staff_upgraded_fx",
+}
+
+if TUNING.OE_BLOWPIPE.ENABLED then
+    table.insert(PrefabFiles, "oe_blowpipe")
+    table.insert(PrefabFiles, "oe_blowpipeammo")
+    table.insert(PrefabFiles, "oe_blowpipeammo_extras")
+    table.insert(PrefabFiles, "oe_blowpipe_ruins_projectile")
+end
+
+if TUNING.OE_HOWLITZER.ENABLED then
+    table.insert(PrefabFiles, "oe_houndstooth_blowpipe_projectile")
+end

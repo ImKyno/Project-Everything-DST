@@ -1,0 +1,405 @@
+local _G       = GLOBAL
+local require  = _G.require
+
+-- Mod Tunings.
+TUNING.OE_DEBUG_MODE = true -- Turn off on releases.
+
+TUNING.OE_RECIPES_TO_REMOVE =
+{
+    ["blowdart_pipe"]   = true,
+    ["blowdart_fire"]   = true,
+    ["blowdart_sleep"]  = true,
+    ["blowdart_yellow"] = true,
+}
+
+
+TUNING.OE_BLOWPIPE =
+{
+    ENABLED = GetModConfigData("BLOWPIPE_CHANGES"),
+
+    RANGE =
+    {
+        MIN = 8,
+        MAX = 10,
+    },
+}
+
+TUNING.OE_BLOWPIPE_RUINS =
+{
+    RANGE =
+    {
+        MIN = 10,
+        MAX = 14,
+    },
+
+    ULT =
+    {
+        CAN_ULT = true,
+        DAMAGE = 17,
+        RANGE = 16,
+        SPEED = 25,
+        RETICULE = 6.5,
+        COOLDOWN = 15,
+        DELAY = 2 * _G.FRAMES,
+        PROJ_COUNT = 5,
+        PROJ_DELAY = 0.08,
+    },
+}
+
+TUNING.OE_BLOWPIPEAMMO =
+{
+    CLEAN_UP = true,
+
+    COMMON =
+    {
+        DAMAGE = 25.5,
+        RANGE = 30,
+        SPEED = 50,
+        AMOUNT = 10,
+    },
+
+    HEAVY =
+    {
+        DAMAGE = 51,
+        RANGE = 30,
+        SPEED = 50,
+        AMOUNT = 2,
+    },
+
+    SUNDERING =
+    {
+        DAMAGE = 0,
+        RANGE = 30,
+        SPEED = 50,
+        CHANCE = 1.00,
+
+        STACKSIZE = 
+        {
+            MIN = 3,
+            MAX = 5,
+        },
+
+        DEBUFF =
+        {
+            MODIFIER = -0.10,
+            DURATION = 10,
+            MAX_STACKS = 3,
+        },
+    },
+
+    FIRE =
+    {
+        DAMAGE = 0,
+        RANGE = 30,
+        SPEED = 50,
+        AMOUNT = 2,
+        BURN_TYPE = false,
+    },
+
+    SLEEP =
+    {
+        DAMAGE = 0,
+        SLEEPINESS = 1,
+        SLEEP_TIME = 15,
+        RANGE = 30,
+        SPEED = 50,
+        AMOUNT = 2,
+    },
+
+    ELECTRIC =
+    {
+        DAMAGE = 60,
+        DRY_MULT = 1.5,
+        WET_MULT = 2.5,
+        RANGE = 30,
+        SPEED = 50,
+        AMOUNT = 2,
+    },
+
+    MOOSE =
+    {
+        DAMAGE = 34,
+        RANGE = 30,
+        SPEED = 50,
+        AMOUNT = 3,
+
+        TORNADO =
+        {
+            DAMAGE = 5,
+            CHANCE = 0.30,
+            DURATION = 5,
+            WALKSPEED = 25 * 0.33,
+            RUNSPEED = 25,
+        },
+    },
+
+    MALBATROSS =
+    {
+        DAMAGE = 51,
+        RANGE = 30,
+        SPEED = 50,
+        AMOUNT = 3,
+
+        AOE =
+        {
+            DAMAGE = 17,
+            RADIUS = 2,
+        },
+    },
+}
+
+TUNING.OE_BOOMERANG =
+{
+    ENABLED = GetModConfigData("BOOMERANG_CHANGES"),
+
+    USES = 10,
+    DAMAGE = 27.2,
+    CAN_AUTO_CATCH = true,
+
+    RANGE =
+    {
+        MIN = 12,
+        MAX = 16,
+    },
+
+    RICOCHET =
+    {
+        CAN_RICOCHET = true,
+        MAX_TARGETS = 3,
+        DAMAGE_LOSS = 0.10,
+        DAMAGE_MIN = 10,
+        DISTANCE = 10,
+    },
+}
+
+TUNING.OE_FIRESTAFF =
+{
+    ENABLED = GetModConfigData("FIRESTAFF_CHANGES"),
+
+    USES = 100,
+    DAMAGE = 0, -- The actual staff deals no damage, projectile handles it instead.
+    SANITY = -2,
+    BURN_TYPE = true,
+    SHADOWLEVEL = 1,
+
+    RANGE =
+    {
+        MIN = 10, 
+        MAX = 15,
+    },
+
+    PROJECTILE =
+    {
+        DELAY = 4 * _G.FRAMES,
+        SPEED = 30,
+        DAMAGE = 34,
+    },
+}
+
+TUNING.OE_FIRESTAFF_UPGRADED =
+{
+    ENABLED = true,
+
+    USES = 200,
+    DAMAGE = 0,
+    SANITY = -3,
+    BURN_TYPE = true,
+    SHADOWLEVEL = 2,
+    CAN_REPAIR = true,
+
+    RANGE =
+    {
+        MIN = 10, 
+        MAX = 20,
+    },
+
+    PROJECTILE =
+    {
+        DELAY = 4 * _G.FRAMES,
+        SPEED = 30,
+        DAMAGE = 68,
+    },
+
+    ULT =
+    {
+        CAN_ULT = true,
+        RANGE = 12,
+        RETICULE = 7,
+        USES = 15,
+        COOLDOWN = 25,
+        DAMAGE = 250,
+        RADIUS = 4.1, -- Tied to the reticule, don't change.
+        SANITY = -100,
+
+        COMBAT_IGNORE_PREFABS =
+        {
+
+        },
+
+        COMBAT_IGNORE_TAGS =
+        {
+            "meteor_immune",
+        },
+
+        WORKABLE_IGNORE_PREFABS =
+        {
+            "punchingbag", -- Ignore dummy targets because of DPS testing, yay.
+            "punchingbag_lunar",
+            "punchingbag_shadow",
+        },
+
+        WORKABLE_IGNORE_TAGS =
+        {
+            "meteor_immune",
+        },
+    },
+}
+
+TUNING.OE_ICESTAFF =
+{
+    ENABLED = true,
+
+    USES = 20,
+    DAMAGE = 0,
+    SANITY = -1,
+    SHADOWLEVEL = 1,
+
+    RANGE =
+    {
+        MIN = 10, 
+        MAX = 15,
+    },
+
+    PROJECTILE =
+    {
+        DELAY = 4 * _G.FRAMES,
+        SPEED = 15,
+        DAMAGE = 0,
+    },
+}
+
+TUNING.OE_ICESTAFF_UPGRADED =
+{
+    ENABLED = true,
+
+    USES = 200,
+    DAMAGE = 0,
+    SANITY = -3,
+    SHADOWLEVEL = 2,
+    CAN_REPAIR = true,
+
+    RANGE =
+    {
+        MIN = 10, 
+        MAX = 20,
+    },
+
+    PROJECTILE =
+    {
+        DELAY = 4 * _G.FRAMES,
+        SPEED = 30,
+        DAMAGE = 51,
+    },
+
+    ULT =
+    {
+        CAN_ULT = true,
+        RANGE = 12,
+        RETICULE = 7,
+        USES = 15,
+        COOLDOWN = 25,
+        RADIUS = 4.1, -- Tied to the reticule, don't change.
+        SANITY = -100,
+
+        ICE_TILE =
+        {
+            DURATION = 30,
+        },
+
+        PREFABS_TO_CONVERT = -- Any prefab inserted in here will be converted by the ice geyser.
+        {
+            rock1 =
+            {
+                prefab = "rock_ice_temperature",
+                chance = 1.00,
+            },
+
+            rock2 =
+            {
+                prefab = "rock_ice_temperature",
+                chance = 1.00,
+            },
+
+            rock_flintless =
+            {
+                prefab = "rock_ice_temperature",
+                chance = 1.00,
+            },
+
+            rock_moon =
+            {
+                prefab = "rock_ice_temperature",
+                chance = 1.00,
+            },
+
+            rocks =
+            {
+                prefab = "ice",
+                chance = 1.00,
+            },
+        },
+    },
+
+    DEBUFF =
+    {
+        MODIFIER =
+        {
+            SPEED = 0.9,
+            DAMAGE = 0.9,
+        },
+
+        DURATION = 10,
+        MAX_STACKS = 3,
+    },
+}
+
+TUNING.OE_HOWLITZER =
+{
+    ENABLED = GetModConfigData("HOWLITZER_CHANGES"),
+
+    STACKSIZE = true,
+    CAN_USE_DARTS = true,
+
+    RANGE =
+    {
+        MIN = 12,
+        MAX = 16,
+    },
+
+    ULT =
+    {
+        CAN_ULT = true,
+        MULT = 1,
+        RANGE = 16,
+        SPEED = 25,
+        RETICULE = 6.5,
+        EXPLOSION_RADIUS = 3,
+        COOLDOWN = 15,
+        DELAY = 4 * _G.FRAMES,
+    },
+}
+
+TUNING.OE_MISC =
+{
+    ULT_ANNOUNCEMENT_COOLDOWN = 10,
+
+    BLUEGEM =
+    {
+        REPAIR_VALUE = 20, -- 20 Uses.
+    },
+
+    REDGEM =
+    {
+        REPAIR_VALUE = 20,
+    },
+}
