@@ -209,7 +209,7 @@ local function OnCastUlt(inst, caster, targetpos)
             return false
         end
 
-        local projectile = _G.SpawnPrefab("oe_houndstooth_proj_ult")
+        local projectile = _G.SpawnPrefab("houndstooth_proj_ult")
 
         if projectile ~= nil then
             projectile.ammo_def = inst.components.weapon._ult_ammo_def -- Copy ammo effects.
@@ -278,19 +278,33 @@ local function OnProjectileLaunched(inst, attacker, target, projectile)
         projectile.components.planardamage:SetBaseDamage(PLANAR_DAMAGE)
     end
 
+    local ammo_prefab = nil
+
     if inst.components.container ~= nil then
         local ammo_stack = inst.components.container:GetItemInSlot(1)
-        local item = inst.components.container:RemoveItem(ammo_stack, false)
 
-        if item ~= nil then
-            item:Remove()
+        if ammo_stack ~= nil then
+            ammo_prefab = ammo_stack.prefab
+
+            local item = inst.components.container:RemoveItem(ammo_stack, false)
+
+            if item ~= nil then
+                item:Remove()
+            end
         end
+    end
+
+    -- Suffer damage if allergic to bees when shooting them.
+    if attacker ~= nil and attacker:HasTag("allergictobees") and (ammo_prefab == "bee" or ammo_prefab == "killerbee")
+    and attacker.components.health ~= nil and not attacker.components.health:IsDead() then
+        attacker.components.health:DoDelta(-TUNING.OE_BLOWPIPEAMMO.BEE.DAMAGE)
     end
 end
 
 local function OnAmmoLoaded(inst, data)
     if inst.components.weapon ~= nil and data ~= nil and data.item ~= nil and data.slot == 1 then
-        local proj = data.item.prefab == "houndstooth" and "houndstooth_proj" or data.item.prefab.."_proj"
+        local item_prefab = data.item.prefab
+        local proj = TUNING.OE_BLOWPIPEAMMO.OVERRIDES[item_prefab] or item_prefab.."_proj"
 
         inst.components.weapon:SetProjectile(proj)
         inst.components.weapon:SetRange(TUNING.OE_HOWLITZER.RANGE.MIN, TUNING.OE_HOWLITZER.RANGE.MAX)
@@ -422,7 +436,7 @@ local function HoundsToothBlowPipePostInit(inst)
         inst.components.aoetargeting.reticule.mouseenabled = true
     end
 
-    inst._ammo_loaded = _G.net_bool(inst.GUID, "oe_houndstooth_blowpipe.ammo_loaded", "ammoloadeddirty")
+    inst._ammo_loaded = _G.net_bool(inst.GUID, "houndstooth_blowpipe.ammo_loaded", "ammoloadeddirty")
     inst._ammo_loaded:set(false)
 
     if not _G.TheWorld.ismastersim then

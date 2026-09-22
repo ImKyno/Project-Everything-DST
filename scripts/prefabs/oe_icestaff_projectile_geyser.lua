@@ -619,4 +619,4 @@ local function fn()
     return inst
 end
 
-return Prefab("oe_icestaff_projectile_geyser", fn, assets, prefabs)
+return Prefab("icestaff_projectile_geyser", fn, assets, prefabs)

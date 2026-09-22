@@ -11,7 +11,7 @@ local function WalrusPostInit(inst)
         if data ~= nil and data.loot ~= nil then
             local loot = data.loot
 
-            if loot.prefab == "oe_blowpipeammo_sundering" and loot.components.stackable ~= nil then
+            if loot.prefab == "blowpipeammo_sundering" and loot.components.stackable ~= nil then
                 loot.components.stackable:SetStackSize(math.random(MIN, MAX))
             end
         end

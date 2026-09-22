@@ -12,6 +12,20 @@ TUNING.OE_RECIPES_TO_REMOVE =
     ["blowdart_yellow"] = true,
 }
 
+TUNING.OE_MISC =
+{
+    ULT_ANNOUNCEMENT_COOLDOWN = 10,
+
+    BLUEGEM =
+    {
+        REPAIR_VALUE = 20, -- 20 Uses.
+    },
+
+    REDGEM =
+    {
+        REPAIR_VALUE = 20,
+    },
+}
 
 TUNING.OE_BLOWPIPE =
 {
@@ -49,6 +63,14 @@ TUNING.OE_BLOWPIPE_RUINS =
 TUNING.OE_BLOWPIPEAMMO =
 {
     CLEAN_UP = true,
+
+    OVERRIDES =
+    {
+        bee         = "blowpipeammo_bee_proj",
+        killerbee   = "blowpipeammo_killerbee_proj",
+        mosquito    = "blowpipeammo_mosquito_proj",
+        houndstooth = "houndstooth_proj",
+    },
 
     COMMON =
     {
@@ -145,6 +167,22 @@ TUNING.OE_BLOWPIPEAMMO =
             DAMAGE = 17,
             RADIUS = 2,
         },
+    },
+
+    BEE =
+    {
+        DAMAGE = 10,
+        RANGE = 30,
+        SPEED = 50,
+        AGGRO_RADIUS = 10,
+    },
+
+    MOSQUITO =
+    {
+        DAMAGE = 3,
+        RANGE = 30,
+        SPEED = 50,
+        AGGRO_RADIUS = 10,
     },
 }
 
@@ -273,7 +311,7 @@ TUNING.OE_ICESTAFF =
     PROJECTILE =
     {
         DELAY = 4 * _G.FRAMES,
-        SPEED = 15,
+        SPEED = 30,
         DAMAGE = 0,
     },
 }
@@ -389,17 +427,77 @@ TUNING.OE_HOWLITZER =
     },
 }
 
-TUNING.OE_MISC =
+TUNING.OE_FROZENSWORD =
 {
-    ULT_ANNOUNCEMENT_COOLDOWN = 10,
+    USES = 120,
+    HEAT = -10,
+    COOLDOWN = 6,
 
-    BLUEGEM =
+    DAMAGE =
     {
-        REPAIR_VALUE = 20, -- 20 Uses.
+        NORMAL = 51,
+        WINTER = 75,
     },
 
-    REDGEM =
+    COLDNESS =
     {
-        REPAIR_VALUE = 20,
+        MIN = 1,
+        MAX = 100,
+    },
+}
+
+TUNING.OE_ABACUS =
+{
+    USES = 50,
+    EXPONENT = 6,
+
+    DAMAGE =
+    {
+        MIN = 13.6,
+        MAX = 115.3,
+    },
+
+    SMART_CHARACTERS = -- Characters in here deals extra damage.
+    {
+        "wilson",
+        "wickerbottom",
+        "wanda",
+    },
+
+    DUMB_CHARACTERS = -- Characters in here deals less damage.
+    {
+        "willow",
+        "wolfgang",
+        "wathgrithr",
+        "webber",
+        "wortox",
+        "wormwood",
+        "wurt",
+        "wonkey",
+    },
+}
+
+TUNING.OE_ROCKYGAUNTLET =
+{
+    DAMAGE = 90,
+    USES = 120,
+    ROCK_TRIBUTE = 20,
+    SLOW = 0.8,
+
+    EFFICIENCY =
+    {
+        HAMMER = 5,
+    },
+}
+
+TUNING.OE_DIVINGHAT =
+{
+    CONDITION = 850,
+    ABSORPTION = 0.90,
+    SLOW = 0.9,
+
+    DROWNING =
+    {
+        DAMAGE = 100,
     },
 }

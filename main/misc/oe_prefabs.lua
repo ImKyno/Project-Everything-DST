@@ -2,12 +2,18 @@ local _G = GLOBAL
 
 PrefabFiles =
 {
+    "oe_abacus",
+    "oe_armor_flowers",
     "oe_debuff_chilled",
     "oe_debuff_sunder",
     "oe_firestaff_projectile",
     "oe_firestaff_projectile_meteor",
+    "oe_frozensword",
+    "oe_hats",
     "oe_icestaff_projectile",
     "oe_icestaff_projectile_geyser",
+    "oe_rockyclaw",
+    "oe_rockygauntlet",
     "oe_staff_upgraded",
     "oe_staff_upgraded_fx",
 }

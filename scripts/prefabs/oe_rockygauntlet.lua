@@ -1,0 +1,109 @@
+local BRWDebuffsUtil = require("prefabs/oe_debuffs_util")
+
+local assets =
+{
+    Asset("ANIM", "anim/rockygauntlet.zip"),
+    Asset("ANIM", "anim/swap_rockygauntlet.zip"),
+
+    Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
+    Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
+    Asset("ATLAS_BUILD", "images/inventoryimages/oe_inventoryimages.xml", 256),
+}
+
+local prefabs =
+{
+    "rockyclaw",
+    "rope",
+}
+
+local function OnAttack(inst, owner, target)
+    if target ~= nil and target:IsValid() then
+        inst.SoundEmitter:PlaySound("dontstarve/creatures/rocklobster/clawsnap", "clawsnap", 0.6)
+
+        BRWDebuffsUtil.Sunder_Apply(target)
+    end
+end
+
+local function OnEquip(inst, owner)
+    if owner ~= nil then
+        local skin_build = inst:GetSkinBuild()
+
+        if skin_build ~= nil then
+            owner:PushEvent("equipskinneditem", inst:GetSkinName())
+            owner.AnimState:OverrideItemSkinSymbol("hand", skin_build, "hand", inst.GUID, "swap_rockygauntlet")
+        else
+            owner.AnimState:OverrideSymbol("hand", "swap_rockygauntlet", "hand")
+        end
+    end
+end
+
+local function OnUnequip(inst, owner)
+    if owner ~= nil then
+        local skin_build = inst:GetSkinBuild()
+
+        if skin_build ~= nil then
+            owner:PushEvent("unequipskinneditem", inst:GetSkinName())
+        end
+
+        owner.AnimState:ClearOverrideSymbol("hand")
+    end
+end
+
+local function fn()
+    local inst = CreateEntity()
+
+    inst.entity:AddTransform()
+    inst.entity:AddAnimState()
+    inst.entity:AddSoundEmitter()
+    inst.entity:AddNetwork()
+
+    MakeInventoryPhysics(inst)
+
+    inst.AnimState:SetBank("rockygauntlet")
+    inst.AnimState:SetBuild("rockygauntlet")
+    inst.AnimState:PlayAnimation("idle")
+
+    inst:AddTag("tool")
+    inst:AddTag("punch")
+    inst:AddTag("weapon")
+
+    inst.pickupsound = "rock"
+    inst.foleysound = "dontstarve/movement/foley/marblearmour"
+
+    inst.entity:SetPristine()
+
+    if not TheWorld.ismastersim then
+        return inst
+    end
+
+    inst:AddComponent("inspectable")
+
+    inst:AddComponent("inventoryitem")
+    inst.components.inventoryitem:SetSinks(true)
+
+    inst:AddComponent("weapon")
+    inst.components.weapon:SetDamage(TUNING.OE_ROCKYGAUNTLET.DAMAGE)
+    inst.components.weapon:SetOnAttack(OnAttack)
+
+    inst:AddComponent("equippable")
+    inst.components.equippable:SetOnEquip(OnEquip)
+    inst.components.equippable:SetOnUnequip(OnUnequip)
+    inst.components.equippable.walkspeedmult = TUNING.OE_ROCKYGAUNTLET.SLOW
+
+    inst:AddComponent("tool")
+    inst.components.tool:SetAction(ACTIONS.HAMMER, TUNING.OE_ROCKYGAUNTLET.EFFICIENCY.HAMMER)
+    inst.components.tool:EnableToughWork(true)
+
+    inst:AddComponent("finiteuses")
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_ROCKYGAUNTLET.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_ROCKYGAUNTLET.USES)
+    inst.components.finiteuses:SetConsumption(ACTIONS.ATTACK, 1)
+    inst.components.finiteuses:SetConsumption(ACTIONS.HAMMER, 3)
+    inst.components.finiteuses:SetOnFinished(inst.Remove)
+
+    MakeHauntableLaunch(inst)
+
+    return inst
+end
+
+return Prefab("rockygauntlet", fn, assets, prefabs)

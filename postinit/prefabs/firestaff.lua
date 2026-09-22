@@ -1,9 +1,7 @@
 local _G = GLOBAL
 
 local function OnAttack(inst, attacker, target, skipsanity)
-    if TUNING.OE_DEBUG_MODE then
-        print("This function does nothing!")
-    end
+
 end
 
 local function OnProjectLaunched(inst, attacker, target, proj)
@@ -16,7 +14,7 @@ local function OnProjectLaunched(inst, attacker, target, proj)
     end
 
     local direction = (target:GetPosition() - attacker:GetPosition()):GetNormalized() * 1.2
-    local fx = _G.SpawnPrefab("oe_firestaff_projectile_fx")
+    local fx = _G.SpawnPrefab("firestaff_projectile_fx")
 
     if fx ~= nil then
         fx.Transform:SetPosition((attacker:GetPosition() + direction):Get())
@@ -48,7 +46,7 @@ local function FireStaffPostInit(inst)
         inst.components.weapon:SetDamage(TUNING.OE_FIRESTAFF.DAMAGE) -- This is actually 0 damage.
         inst.components.weapon:SetRange(TUNING.OE_FIRESTAFF.RANGE.MIN, TUNING.OE_FIRESTAFF.RANGE.MAX)
         inst.components.weapon:SetOnAttack(OnAttack)
-        inst.components.weapon:SetProjectile("oe_firestaff_projectile")
+        inst.components.weapon:SetProjectile("firestaff_projectile")
         inst.components.weapon:SetOnProjectileLaunched(OnProjectLaunched)
     end
 end

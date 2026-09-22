@@ -33,7 +33,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         _G.AllBuilderTaggedRecipes[recipe] = nil
     end
 
-    AddRecipe2("oe_blowpipe",
+    AddRecipe2("blowpipe",
         {
             Ingredient("log", 3),
             Ingredient("papyrus", 2),
@@ -43,9 +43,9 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         TECH.SCIENCE_TWO, {}, { "WEAPONS" }
     )
 
-    AddRecipe2("oe_blowpipe_ruins",
+    AddRecipe2("blowpipe_ruins",
         {
-            Ingredient("oe_blowpipe", 1),
+            Ingredient("blowpipe", 1),
             Ingredient("minotaurhorn", 1),
             Ingredient("thulecite", 4),
         },
@@ -53,7 +53,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         TECH.ANCIENT_FOUR, { nounlock = true }, { "CRAFTING_STATION" }
     )
 
-    AddRecipe2("oe_blowpipeammo_common",
+    AddRecipe2("blowpipeammo_common",
         {
             Ingredient("cutreeds", 2),
             Ingredient("houndstooth", 1),
@@ -62,7 +62,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.COMMON.AMOUNT, description = "blowdart_pipe" }, { "WEAPONS" }
     )
 
-    AddRecipe2("oe_blowpipeammo_heavy",
+    AddRecipe2("blowpipeammo_heavy",
         {
             Ingredient("cutreeds", 2),
             Ingredient("houndstooth", 1),
@@ -72,7 +72,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.HEAVY.AMOUNT }, { "WEAPONS" }
     )
 
-    AddRecipe2("oe_blowpipeammo_fire",
+    AddRecipe2("blowpipeammo_fire",
         {
             Ingredient("cutreeds", 2),
             Ingredient("charcoal", 1),
@@ -82,7 +82,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.FIRE.AMOUNT, description = "blowdart_fire" }, { "WEAPONS" }
     )
 
-    AddRecipe2("oe_blowpipeammo_sleep",
+    AddRecipe2("blowpipeammo_sleep",
         {
             Ingredient("cutreeds", 2),
             Ingredient("stinger", 1),
@@ -92,7 +92,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.SLEEP.AMOUNT, description = "blowdart_sleep" }, { "WEAPONS" }
     )
 
-    AddRecipe2("oe_blowpipeammo_electric",
+    AddRecipe2("blowpipeammo_electric",
         {
             Ingredient("cutreeds", 2),
             Ingredient("goldnugget", 1),
@@ -102,7 +102,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.ELECTRIC.AMOUNT, description = "blowdart_yellow" }, { "WEAPONS" }
     )
 
-    AddRecipe2("oe_blowpipeammo_moose",
+    AddRecipe2("blowpipeammo_moose",
         {
             Ingredient("cutreeds", 2),
             Ingredient("goatmilk", 1),
@@ -112,7 +112,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.MOOSE.AMOUNT }, { "WEAPONS" }
     )
 
-    AddRecipe2("oe_blowpipeammo_malbatross",
+    AddRecipe2("blowpipeammo_malbatross",
         {
             Ingredient("cutreeds", 2),
             Ingredient("cookiecuttershell", 1),
@@ -123,13 +123,42 @@ if TUNING.OE_BLOWPIPE.ENABLED then
     )
 end
 
-AddDeconstructRecipe("oe_firestaff_upgraded",
+AddRecipe2("armor_flowers",
+    {
+        Ingredient("armorgrass", 1),
+        Ingredient("petals", 12),
+    },
+
+    TECH.NONE, {}, { "ARMOUR" }
+)
+
+AddRecipe2("abacus",
+    {
+        Ingredient("boards", 1),
+        Ingredient("twigs", 3),
+        Ingredient("goldnugget", 4),
+    },
+
+    TECH.SCIENCE_TWO, {}, { "WEAPONS" }
+)
+
+AddRecipe2("rockygauntlet",
+    {
+        Ingredient("rockyclaw", 2),
+        Ingredient("rope", 2),
+    },
+
+    TECH.SCIENCE_TWO, {}, { "WEAPONS" }
+)
+
+-- Deconstruction Recipes.
+AddDeconstructRecipe("firestaff_upgraded",
 {
     Ingredient("livinglog", 4),
     Ingredient("nightmarefuel", 6),
 })
 
-AddDeconstructRecipe("oe_icestaff_upgraded",
+AddDeconstructRecipe("icestaff_upgraded",
 {
     Ingredient("livinglog", 4),
     Ingredient("nightmarefuel", 6),

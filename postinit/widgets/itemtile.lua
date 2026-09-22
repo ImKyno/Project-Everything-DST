@@ -7,15 +7,15 @@ local inventory_fx =
     firestaff_upgraded =
     {
         tag   = "firestaff_upgraded",
-        bank  = "oe_inventory_fx_firestaff_upgraded",
-        build = "oe_inventory_fx_firestaff_upgraded",
+        bank  = "inventory_fx_firestaff_upgraded",
+        build = "inventory_fx_firestaff_upgraded",
     },
 
     icestaff_upgraded =
     {
         tag   = "icestaff_upgraded",
-        bank  = "oe_inventory_fx_icestaff_upgraded",
-        build = "oe_inventory_fx_icestaff_upgraded",
+        bank  = "inventory_fx_icestaff_upgraded",
+        build = "inventory_fx_icestaff_upgraded",
     },
 }
 

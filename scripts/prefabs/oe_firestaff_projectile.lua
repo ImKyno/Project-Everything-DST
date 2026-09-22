@@ -7,7 +7,7 @@ local assets =
 local prefabs =
 {
     "boards",
-    "oe_firestaff_projectile_hit_fx",
+    "firestaff_projectile_hit_fx",
 }
 
 local function CreateTrail(bank, build, lightoverride, addcolour, multcolour)
@@ -290,7 +290,7 @@ end
 local projectiles =
 {
     {
-        name            = "oe_firestaff_projectile",
+        name            = "firestaff_projectile",
         bank            = "fireball_fx",
         build           = "fireball_2_fx",
         anim            = "idle_loop",
@@ -305,11 +305,11 @@ local projectiles =
         addcolour       = { 0.15, 0.05, 0, 0 },
         multcolour      = nil,
 
-        fx_prefab       = "oe_firestaff_projectile_fx",
+        fx_prefab       = "firestaff_projectile_fx",
         prefab_name     = "firestaff",
     },
     {
-        name            = "oe_firestaff_projectile_upgraded",
+        name            = "firestaff_projectile_upgraded",
         bank            = "fireball_fx",
         build           = "fireball_2_fx",
         anim            = "idle_loop",
@@ -324,8 +324,8 @@ local projectiles =
         addcolour       = { 0.15, 0.05, 0, 0 },
         multcolour      = nil,
 
-        fx_prefab       = "oe_firestaff_projectile_fx",
-        prefab_name     = "oe_firestaff_upgraded",
+        fx_prefab       = "firestaff_projectile_fx",
+        prefab_name     = "firestaff_upgraded",
     },
 }
 

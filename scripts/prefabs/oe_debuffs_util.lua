@@ -10,7 +10,7 @@ end
 -- Sundered Debuff --
 --------------------------------------------------------------------------
 local SUNDER_BIG_TAGS = { "epic", "largecreature" }
-local SUNDER_DEBUFF_KEY = "oe_debuff_sunder"
+local SUNDER_DEBUFF_KEY = "debuff_sunder"
 
 local SUNDER_MODIFIER = TUNING.OE_BLOWPIPEAMMO.SUNDERING.DEBUFF.MODIFIER
 local SUNDER_DURATION = TUNING.OE_BLOWPIPEAMMO.SUNDERING.DEBUFF.DURATION
@@ -45,7 +45,7 @@ local function Sunder_UpdateFX(target, data)
 end
 
 local function Sunder_CreateFX(target, data)
-    data.marker = SpawnPrefab("oe_debuff_sunder_fx_marker")
+    data.marker = SpawnPrefab("debuff_sunder_fx_marker")
 
     if data.marker == nil then
         return
@@ -54,7 +54,7 @@ local function Sunder_CreateFX(target, data)
     data.marker.entity:SetParent(target.entity)
     data.marker.Transform:SetPosition(0, 0, 0)
 
-    data.fx = SpawnPrefab("oe_debuff_sunder_fx")
+    data.fx = SpawnPrefab("debuff_sunder_fx")
 
     if data.fx == nil then
         return
@@ -211,7 +211,7 @@ end
 -- Chilled Debuff
 --------------------------------------------------------------------------
 local CHILLED_COLOUR = { 45 / 255, 85 / 255, 105 / 255, 0 }
-local CHILLED_DEBUFF_KEY = "oe_debuff_chilled"
+local CHILLED_DEBUFF_KEY = "debuff_chilled"
 
 local CHILLED_SPEED_MODIFIER = TUNING.OE_ICESTAFF_UPGRADED.DEBUFF.MODIFIER.SPEED
 local CHILLED_DAMAGE_MODIFIER = TUNING.OE_ICESTAFF_UPGRADED.DEBUFF.MODIFIER.DAMAGE
@@ -260,7 +260,7 @@ local function Chilled_UpdateFX(target, data)
 end
 
 local function Chilled_CreateFX(target, data)
-    data.marker = SpawnPrefab("oe_debuff_chilled_fx_marker")
+    data.marker = SpawnPrefab("debuff_chilled_fx_marker")
 
     if data.marker == nil then
         return
@@ -269,7 +269,7 @@ local function Chilled_CreateFX(target, data)
     data.marker.entity:SetParent(target.entity)
     data.marker.Transform:SetPosition(0, 0, 0)
 
-    data.fx = SpawnPrefab("oe_debuff_chilled_fx")
+    data.fx = SpawnPrefab("debuff_chilled_fx")
 
     if data.fx == nil then
         return

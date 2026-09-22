@@ -2,7 +2,7 @@ local BRWDebuffsUtil = require("prefabs/oe_debuffs_util")
 
 local assets =
 {
-    Asset("ANIM", "anim/oe_iceball_2_fx.zip"),
+    Asset("ANIM", "anim/iceball_2_fx.zip"),
     Asset("ANIM", "anim/deer_ice_charge.zip"),
 
     Asset("SOUNDPACKAGE", "sound/oe_sounds.fev"),
@@ -11,7 +11,7 @@ local assets =
 
 local prefabs =
 {
-    "oe_icestaff_projectile_hit_fx",
+    "icestaff_projectile_hit_fx",
 }
 
 local function CreateTrail(bank, build, lightoverride, addcolour, multcolour)
@@ -209,7 +209,6 @@ local function MakeProjectile(data)
         inst:AddTag("NOBLOCK")
         inst:AddTag("NOCLICK")
         inst:AddTag("projectile")
-        inst:AddTag("rangedlighter")
 
         if not TheNet:IsDedicated() then
             inst:AddComponent("updatelooper")
@@ -303,9 +302,9 @@ end
 local projectiles =
 {
     {
-        name             = "oe_icestaff_projectile",
-        bank             = "oe_iceball_fx",
-        build            = "oe_iceball_2_fx",
+        name             = "icestaff_projectile",
+        bank             = "iceball_fx",
+        build            = "iceball_2_fx",
         anim             = "idle_loop",
 
         speed            = TUNING.OE_ICESTAFF.PROJECTILE.SPEED,
@@ -327,9 +326,9 @@ local projectiles =
         prefab_name      = "icestaff",
     },
     {
-        name             = "oe_icestaff_projectile_2",
-        bank             = "oe_iceball_fx",
-        build            = "oe_iceball_2_fx",
+        name             = "icestaff_projectile_2",
+        bank             = "iceball_fx",
+        build            = "iceball_2_fx",
         anim             = "idle_loop",
 
         speed            = TUNING.OE_ICESTAFF.PROJECTILE.SPEED,
@@ -345,7 +344,7 @@ local projectiles =
         addcolour        = nil,
         multcolour       = nil,
 
-        fx_prefab        = "oe_icestaff_projectile_fx",
+        fx_prefab        = "icestaff_projectile_fx",
         fx_lightoverride = 1,
         fx_addcolour     = nil,
         fx_multcolour    = nil,
@@ -353,9 +352,9 @@ local projectiles =
         prefab_name      = "icestaff",
     },
     {
-        name             = "oe_icestaff_projectile_3",
-        bank             = "oe_iceball_fx",
-        build            = "oe_iceball_2_fx",
+        name             = "icestaff_projectile_3",
+        bank             = "iceball_fx",
+        build            = "iceball_2_fx",
         anim             = "idle_loop",
 
         speed            = TUNING.OE_ICESTAFF.PROJECTILE.SPEED,
@@ -371,7 +370,7 @@ local projectiles =
         addcolour        = nil,
         multcolour       = nil,
 
-        fx_prefab        = "oe_icestaff_projectile_fx",
+        fx_prefab        = "icestaff_projectile_fx",
         fx_lightoverride = 1,
         fx_addcolour     = nil,
         fx_multcolour    = nil,
@@ -379,10 +378,10 @@ local projectiles =
         prefab_name      = "icestaff",
     },
     {
-        name             = "oe_icestaff_projectile_upgraded",
+        name             = "icestaff_projectile_upgraded",
 
-        bank             = "oe_iceball_fx",
-        build            = "oe_iceball_2_fx",
+        bank             = "iceball_fx",
+        build            = "iceball_2_fx",
         anim             = "idle_loop",
 
         speed            = TUNING.OE_ICESTAFF_UPGRADED.PROJECTILE.SPEED,
@@ -398,12 +397,12 @@ local projectiles =
         addcolour        = nil,
         multcolour       = nil,
 
-        fx_prefab        = "oe_icestaff_projectile_fx",
+        fx_prefab        = "icestaff_projectile_fx",
         fx_lightoverride = 1,
         fx_addcolour     = nil,
         fx_multcolour    = nil,
 
-        prefab_name      = "oe_icestaff_upgraded",
+        prefab_name      = "icestaff_upgraded",
     },
 }
 

@@ -2,14 +2,14 @@ local _G = GLOBAL
 
 local STAVES =
 {
-    ["oe_firestaff_upgraded"] = "redstaff",
-    ["oe_icestaff_upgraded"]  = "bluestaff",
+    ["firestaff_upgraded"] = "redstaff",
+    ["icestaff_upgraded"]  = "bluestaff",
 }
 
 local STAFF_FX =
 {
-    ["oe_firestaff_upgraded"] = "oe_firestaff_upgraded_fx",
-    ["oe_icestaff_upgraded"]  = "oe_icestaff_upgraded_fx",
+    ["firestaff_upgraded"] = "firestaff_upgraded_fx",
+    ["icestaff_upgraded"]  = "icestaff_upgraded_fx",
 }
 
 local function GetStaffSymbol(staffname)
@@ -64,9 +64,9 @@ local function ApplyStaffSymbol(inst, item)
     end
 
     if skin_build ~= nil and type(item) == "table" then
-        inst.AnimState:OverrideItemSkinSymbol("swap_staffs", skin_build, custom_symbol, item.GUID, "oe_staffs_upgraded")
+        inst.AnimState:OverrideItemSkinSymbol("swap_staffs", skin_build, custom_symbol, item.GUID, "staffs_upgraded")
     else
-        inst.AnimState:OverrideSymbol("swap_staffs", "oe_staffs_upgraded", custom_symbol)
+        inst.AnimState:OverrideSymbol("swap_staffs", "staffs_upgraded", custom_symbol)
     end
 
     ShowStaffFX(inst, staffname)

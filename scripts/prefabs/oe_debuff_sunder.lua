@@ -2,13 +2,13 @@
 -- Kept in case someone wants to use this for something else.
 local assets =
 {
-    Asset("ANIM", "anim/oe_armor_sunder_fx.zip"),
+    Asset("ANIM", "anim/armor_sunder_fx.zip"),
 }
 
 local prefabs =
 {
-    "oe_debuff_sunder_fx",
-    "oe_debuff_sunder_fx_marker",
+    "debuff_sunder_fx",
+    "debuff_sunder_fx_marker",
 }
 
 local BIG_TAGS = { "epic", "largecreature" }
@@ -28,16 +28,16 @@ local function OnAttached(inst, target)
     inst.Transform:SetPosition(0, 0, 0)
 
     if target.components.health ~= nil then
-        target.components.health.externalabsorbmodifiers:SetModifier(target, MODIFIER, "oe_debuff_sunder")
+        target.components.health.externalabsorbmodifiers:SetModifier(target, MODIFIER, "debuff_sunder")
     end
 
-    inst._sunder_marker = SpawnPrefab("oe_debuff_sunder_fx_marker")
+    inst._sunder_marker = SpawnPrefab("debuff_sunder_fx_marker")
 
     if inst._sunder_marker ~= nil then
         inst._sunder_marker.entity:SetParent(target.entity)
         inst._sunder_marker.Transform:SetPosition(0, 0, 0)
 
-        inst._sunder_fx = SpawnPrefab("oe_debuff_sunder_fx")
+        inst._sunder_fx = SpawnPrefab("debuff_sunder_fx")
 
         if inst._sunder_fx ~= nil then
             local _, height = GetTargetBBSize(target)
@@ -66,7 +66,7 @@ end
 
 local function OnDetached(inst, target)
     if target.components.health ~= nil then
-        target.components.health.externalabsorbmodifiers:RemoveModifier(target, "oe_debuff_sunder")
+        target.components.health.externalabsorbmodifiers:RemoveModifier(target, "debuff_sunder")
     end
 
     if inst._sunder_fx ~= nil and inst._sunder_fx:IsValid() then
@@ -77,7 +77,7 @@ local function OnDetached(inst, target)
 end
 
 local function OnTimerDone(inst, data)
-    if data.name == "oe_debuff_sunder" then
+    if data.name == "debuff_sunder" then
         inst.components.debuff:Stop()
     end
 end
@@ -102,7 +102,7 @@ local function fn()
     inst.components.debuff.keepondespawn = true
 
     inst:AddComponent("timer")
-    inst.components.timer:StartTimer("oe_debuff_sunder", DURATION)
+    inst.components.timer:StartTimer("debuff_sunder", DURATION)
     
     inst:ListenForEvent("timerdone", OnTimerDone)
     
@@ -148,8 +148,8 @@ local function fxfn()
     inst.entity:AddFollower()
     inst.entity:AddNetwork()
 
-    inst.AnimState:SetBank("oe_armor_sunder_fx")
-    inst.AnimState:SetBuild("oe_armor_sunder_fx")
+    inst.AnimState:SetBank("armor_sunder_fx")
+    inst.AnimState:SetBuild("armor_sunder_fx")
 
     inst:AddTag("FX")
     inst:AddTag("NOBLOCK")
@@ -177,8 +177,8 @@ local function markerfn()
     inst.entity:AddFollower()
     inst.entity:AddNetwork()
 
-    inst.AnimState:SetBank("oe_armor_sunder_fx")
-    inst.AnimState:SetBuild("oe_armor_sunder_fx")
+    inst.AnimState:SetBank("armor_sunder_fx")
+    inst.AnimState:SetBuild("armor_sunder_fx")
     inst.AnimState:PlayAnimation("marker", false)
 
     inst:AddTag("FX")
@@ -196,6 +196,6 @@ local function markerfn()
     return inst
 end
 
-return Prefab("oe_debuff_sunder", fn, nil, prefabs),
-Prefab("oe_debuff_sunder_fx", fxfn, assets, prefabs),
-Prefab("oe_debuff_sunder_fx_marker", markerfn, assets, prefabs)
+return Prefab("debuff_sunder", fn, nil, prefabs),
+Prefab("debuff_sunder_fx", fxfn, assets, prefabs),
+Prefab("debuff_sunder_fx_marker", markerfn, assets, prefabs)

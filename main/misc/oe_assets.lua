@@ -3,7 +3,7 @@ local resolvefilepath = _G.resolvefilepath
 
 Assets =
 {
-    Asset("ANIM", "anim/ui_oe_houndstooth_blowpipe_upgraded_1x2.zip"),
+    Asset("ANIM", "anim/ui_houndstooth_blowpipe_upgraded_1x2.zip"),
 
     Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
     Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
@@ -19,23 +19,29 @@ Assets =
 -- Mod Icons.
 local OE_ICONS =
 {
-    "oe_blowpipe",
-    "oe_blowpipe_pierce",
-    "oe_blowpipe_ruins",
-    "oe_blowpipeammo_common",
-    "oe_blowpipeammo_electric",
-    "oe_blowpipeammo_fire",
-    "oe_blowpipeammo_heavy",
-    "oe_blowpipeammo_malbatross",
-    "oe_blowpipeammo_moose",
-    "oe_blowpipeammo_sleep",
-    "oe_blowpipeammo_sundering",
-    "oe_firestaff_upgraded",
-    "oe_icestaff_upgraded",
+    "abacus",
+    "armor_flowers",
+    "blowpipe",
+    "blowpipe_pierce",
+    "blowpipe_ruins",
+    "blowpipeammo_common",
+    "blowpipeammo_electric",
+    "blowpipeammo_fire",
+    "blowpipeammo_heavy",
+    "blowpipeammo_malbatross",
+    "blowpipeammo_moose",
+    "blowpipeammo_sleep",
+    "blowpipeammo_sundering",
+    "divinghat",
+    "firestaff_upgraded",
+    "frozensword",
+    "icestaff_upgraded",
+    "rockyclaw",
+    "rockygauntlet",
 
     -- Modded Skins.
-    "ms_oe_blowpipe_nature",
-    "ms_oe_blowpipe_ruins_lavaarena",
+    "ms_blowpipe_nature",
+    "ms_blowpipe_ruins_lavaarena",
 }
 
 for k, v in pairs(OE_ICONS) do

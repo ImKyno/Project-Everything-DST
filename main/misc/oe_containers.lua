@@ -21,7 +21,7 @@ end
 
 local BLOWPIPEAMMO_SLOT = { image = "oe_blowpipeammo_slot.tex", atlas = "images/oe_blowpipeammo_slot.xml" }
 
-params.oe_blowpipe =
+params.blowpipe =
 {
     widget =
     {
@@ -38,13 +38,13 @@ params.oe_blowpipe =
     excludefromcrafting = true,
 }
 
-function params.oe_blowpipe.itemtestfn(container, item, slot)
+function params.blowpipe.itemtestfn(container, item, slot)
     return item:HasTag("dartsammo") -- Not using blowpipeammo because houndstooth is one too.
 end
 
 if containers.params and containers.params.houndstooth_blowpipe then
-    containers.params.houndstooth_blowpipe.widget.animbank_upgraded = "ui_oe_houndstooth_blowpipe_upgraded_1x2"
-    containers.params.houndstooth_blowpipe.widget.animbuild_upgraded = "ui_oe_houndstooth_blowpipe_upgraded_1x2"
+    containers.params.houndstooth_blowpipe.widget.animbank_upgraded = "ui_houndstooth_blowpipe_upgraded_1x2"
+    containers.params.houndstooth_blowpipe.widget.animbuild_upgraded = "ui_houndstooth_blowpipe_upgraded_1x2"
 
     if TUNING.OE_BLOWPIPE.ENABLED then
         containers.params.houndstooth_blowpipe.widget.slotbg = { BLOWPIPEAMMO_SLOT }

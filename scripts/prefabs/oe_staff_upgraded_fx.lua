@@ -1,10 +1,10 @@
 local assets =
 {
-    Asset("ANIM", "anim/oe_firestaff_upgraded_fx.zip"),
-    Asset("ANIM", "anim/oe_inventory_fx_firestaff_upgraded.zip"),
+    Asset("ANIM", "anim/firestaff_upgraded_fx.zip"),
+    Asset("ANIM", "anim/inventory_fx_firestaff_upgraded.zip"),
 
-    Asset("ANIM", "anim/oe_icestaff_upgraded_fx.zip"),
-    Asset("ANIM", "anim/oe_inventory_fx_icestaff_upgraded.zip"),
+    Asset("ANIM", "anim/icestaff_upgraded_fx.zip"),
+    Asset("ANIM", "anim/inventory_fx_icestaff_upgraded.zip"),
 }
 
 local function OnAnimOver(inst)
@@ -194,27 +194,21 @@ local function MakeStaffFX(data)
     return Prefab(data.name, fn, assets)
 end
 
-local staff_fxs = {}
-
-if TUNING.OE_FIRESTAFF_UPGRADED.ENABLED then
-    table.insert(staff_fxs,
+local staff_fxs =
+{
     {
-        name  = "oe_firestaff_upgraded_fx",
-        bank  = "oe_firestaff_upgraded_fx",
-        build = "oe_firestaff_upgraded_fx",
+        name  = "firestaff_upgraded_fx",
+        bank  = "firestaff_upgraded_fx",
+        build = "firestaff_upgraded_fx",
         anim  = "objectfx",
-    })
-end
-
-if TUNING.OE_ICESTAFF_UPGRADED.ENABLED then
-    table.insert(staff_fxs,
+    },
     {
-        name  = "oe_icestaff_upgraded_fx",
-        bank  = "oe_icestaff_upgraded_fx",
-        build = "oe_icestaff_upgraded_fx",
+        name  = "icestaff_upgraded_fx",
+        bank  = "icestaff_upgraded_fx",
+        build = "icestaff_upgraded_fx",
         anim  = "objectfx",
-    })
-end
+    },
+}
 
 local staff_fxs_prefabs = {}
 

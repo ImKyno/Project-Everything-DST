@@ -3,7 +3,7 @@ local brain = require("brains/tornadobrain")
 local assets =
 {
     Asset("ANIM", "anim/tornado.zip"),
-    Asset("ANIM", "anim/oe_malbatross_feathers_fx.zip"),
+    Asset("ANIM", "anim/malbatross_feathers_fx.zip"),
 }
 
 local function OnDespawn(inst)
@@ -58,7 +58,7 @@ local function tornadofn()
     inst.components.locomotor.walkspeed = TUNING.OE_BLOWPIPEAMMO.MOOSE.TORNADO.WALKSPEED
     inst.components.locomotor.runspeed = TUNING.OE_BLOWPIPEAMMO.MOOSE.TORNADO.RUNSPEED
 
-    inst:SetStateGraph("SGoe_blowpipeammo_moose_tornado")
+    inst:SetStateGraph("SGblowpipeammo_moose_tornado")
     inst:SetBrain(brain)
 
     return inst
@@ -71,8 +71,8 @@ local function malbatrossfxfn()
     inst.entity:AddAnimState()
     inst.entity:AddNetwork()
 
-    inst.AnimState:SetBank("oe_malbatross_feathers_fx")
-    inst.AnimState:SetBuild("oe_malbatross_feathers_fx")
+    inst.AnimState:SetBank("malbatross_feathers_fx")
+    inst.AnimState:SetBuild("malbatross_feathers_fx")
     inst.AnimState:PlayAnimation("trail"..tostring(math.random(2, 4)))
 
     inst:AddTag("FX")
@@ -94,5 +94,5 @@ local function malbatrossfxfn()
     return inst
 end
 
-return Prefab("oe_blowpipeammo_moose_tornado", tornadofn, assets),
-Prefab("oe_blowpipeammo_malbatross_fx", malbatrossfxfn, assets)
+return Prefab("blowpipeammo_moose_tornado", tornadofn, assets),
+Prefab("blowpipeammo_malbatross_fx", malbatrossfxfn, assets)

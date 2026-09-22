@@ -6,7 +6,7 @@ local assets =
 
 local prefabs =
 {
-    "oe_houndstooth_proj_ult_fx",
+    "houndstooth_proj_ult_fx",
 }
 
 local SUPER_TAIL_ANIMS = { ["tail_5_8"] = 1, ["tail_5_9"] = 0.5 }
@@ -91,7 +91,7 @@ local function OnHit(projectile, owner, attacker, target, hit_targets)
 
     local x, y, z = projectile.Transform:GetWorldPosition()
 
-    local fx = SpawnPrefab("oe_houndstooth_proj_ult_fx")
+    local fx = SpawnPrefab("houndstooth_proj_ult_fx")
 
     if fx ~= nil then
         fx.Transform:SetPosition(x, y, z)
@@ -149,7 +149,7 @@ local function fn()
         inst.components.updatelooper:AddOnUpdateFn(OnUpdateTrail)
     end
 
-    inst._fade = net_tinybyte(inst.GUID, "oe_houndstooth_proj_ult._fade")
+    inst._fade = net_tinybyte(inst.GUID, "houndstooth_proj_ult._fade")
 
     inst.entity:SetPristine()
 
@@ -227,5 +227,5 @@ local function fxfn()
     return inst
 end
 
-return Prefab("oe_houndstooth_proj_ult", fn, assets, prefabs),
-Prefab("oe_houndstooth_proj_ult_fx", fxfn, assets, prefabs)
+return Prefab("houndstooth_proj_ult", fn, assets, prefabs),
+Prefab("houndstooth_proj_ult_fx", fxfn, assets, prefabs)

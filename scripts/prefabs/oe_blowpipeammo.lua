@@ -3,8 +3,8 @@ local BRWDebuffsUtil = require("prefabs/oe_debuffs_util")
 
 local assets =
 {
-    Asset("ANIM", "anim/oe_blowpipe.zip"),
-    Asset("ANIM", "anim/oe_blowpipeammo.zip"),
+    Asset("ANIM", "anim/blowpipe.zip"),
+    Asset("ANIM", "anim/blowpipeammo.zip"),
 
     Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
     Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
@@ -15,6 +15,17 @@ local AOE_RADIUS_PADDING       = 3
 local AOE_TARGET_MUST_TAGS     = { "_combat", "_health" }
 local AOE_TARGET_CANT_TAGS     = { "INLIMBO", "notarget", "noattack", "flight", "invisible", "playerghost", "companion", "player", "wall" }
 local AOE_TARGET_CANT_TAGS_PVP = { "INLIMBO", "notarget", "noattack", "flight", "invisible", "playerghost" }
+
+local function HasValidCombatTarget(ent)
+    if ent == nil or not ent:IsValid() or ent.components.combat == nil then
+        return false
+    end
+
+    local current_target = ent.components.combat.target
+
+    return current_target ~= nil and current_target:IsValid()
+    and current_target.components.health ~= nil and not current_target.components.health:IsDead()
+end
 
 local function DoAOECallback(inst, x, z, radius, cb, attacker, target)
     local combat = attacker and attacker.components.combat or nil
@@ -264,7 +275,7 @@ end
 
 -- Twister Darts
 local function DoHitDartsMoose(inst, attacker, target)
-    local tornado = SpawnPrefab("oe_blowpipeammo_moose_tornado")
+    local tornado = SpawnPrefab("blowpipeammo_moose_tornado")
 
     tornado.WINDSTAFF_CASTER = attacker
     tornado.WINDSTAFF_CASTER_ISPLAYER = attacker ~= nil and attacker:HasTag("player")
@@ -315,8 +326,37 @@ local function OnHitDartsMalbatross(inst, attacker, target)
     if target ~= nil then
         local x, y, z = target.Transform:GetWorldPosition()
 
-        local feathers = SpawnPrefab("oe_blowpipeammo_malbatross_fx")
+        local feathers = SpawnPrefab("blowpipeammo_malbatross_fx")
         feathers.Transform:SetPosition(x, y, z)
+    end
+end
+
+-- Creature Darts
+local function OnHitDartsCreature(inst, attacker, target)
+    if target ~= nil then
+        local x, y, z = target.Transform:GetWorldPosition()
+
+        local creature = SpawnPrefab(inst.ammo_def.creature_name)
+
+        if creature ~= nil then
+            creature.Transform:SetPosition(x, y, z)
+
+            if creature.components.combat ~= nil then
+                creature.components.combat:SuggestTarget(target)
+            end
+        end
+
+        local MUST_TAGS = inst.ammo_def.creature_tags
+        local CANT_TAGS = { "INLIMBO", "notarget", "noattack" }
+
+        local nearby_creatures = TheSim:FindEntities(x, 0, z, inst.ammo_def.creature_aggro, MUST_TAGS, CANT_TAGS)
+
+        for _, othercreatures in ipairs(nearby_creatures) do
+            if othercreatures ~= creature and othercreatures ~= target and othercreatures:IsValid()
+            and creature.components.combat ~= nil and not HasValidCombatTarget(othercreatures) then
+                othercreatures.components.combat:SuggestTarget(target)
+            end
+        end
     end
 end
 
@@ -330,8 +370,8 @@ local function projfn(ammo_def)
 
     MakeProjectilePhysics(inst)
 
-    inst.AnimState:SetBank("oe_blowpipe")
-    inst.AnimState:SetBuild("oe_blowpipe")
+    inst.AnimState:SetBank("blowpipe")
+    inst.AnimState:SetBuild("blowpipe")
     inst.AnimState:PlayAnimation(ammo_def.anim)
     inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
 
@@ -405,12 +445,12 @@ local function invfn(ammo_def)
 
     MakeInventoryPhysics(inst)
 
-    inst.AnimState:SetBank("oe_blowpipeammo")
-    inst.AnimState:SetBuild("oe_blowpipeammo")
+    inst.AnimState:SetBank("blowpipeammo")
+    inst.AnimState:SetBuild("blowpipeammo")
     inst.AnimState:PlayAnimation("idle", true)
     inst.AnimState:SetRayTestOnBB(true)
 
-    inst.AnimState:OverrideSymbol("common", "oe_blowpipeammo", ammo_def.symbol)
+    inst.AnimState:OverrideSymbol("common", "blowpipeammo", ammo_def.symbol)
 
     inst:AddTag("dartsammo")
     inst:AddTag("reloaditem_ammo")
@@ -509,7 +549,7 @@ local darts =
         range                = TUNING.OE_BLOWPIPEAMMO.SUNDERING.RANGE,
         speed                = TUNING.OE_BLOWPIPEAMMO.SUNDERING.SPEED,
 
-        prefabs              = { "oe_debuff_sunder" },
+        prefabs              = { "debuff_sunder" },
     },
     {
         name                 = "fire",
@@ -568,7 +608,7 @@ local darts =
         range                = TUNING.OE_BLOWPIPEAMMO.MOOSE.RANGE,
         speed                = TUNING.OE_BLOWPIPEAMMO.MOOSE.SPEED,
 
-        prefabs              = { "oe_blowpipeammo_moose_tornado" },
+        prefabs              = { "blowpipeammo_moose_tornado" },
     },
     {
         name                 = "malbatross",
@@ -582,7 +622,58 @@ local darts =
         range                = TUNING.OE_BLOWPIPEAMMO.MALBATROSS.RANGE,
         speed                = TUNING.OE_BLOWPIPEAMMO.MALBATROSS.SPEED,
 
-        prefabs              = { "oe_blowpipeammo_malbatross_fx" },
+        prefabs              = { "blowpipeammo_malbatross_fx" },
+    },
+    {
+        name                 = "bee",
+        projectile           = "blowpipeammo_bee",
+        anim                 = "dart_bee",
+        tags                 = { "sharp" },
+        no_inv_item          = true,
+
+        onhit                = OnHitDartsCreature,
+
+        creature_name        = "bee",
+        creature_tags        = { "bee" },
+        creature_aggro       = TUNING.OE_BLOWPIPEAMMO.BEE.AGGRO_RADIUS,
+
+        damage               = TUNING.OE_BLOWPIPEAMMO.BEE.DAMAGE,
+        range                = TUNING.OE_BLOWPIPEAMMO.BEE.RANGE,
+        speed                = TUNING.OE_BLOWPIPEAMMO.BEE.SPEED,
+    },
+    {
+        name                 = "killerbee",
+        projectile           = "blowpipeammo_killerbee",
+        anim                 = "dart_killerbee",
+        tags                 = { "sharp" },
+        no_inv_item          = true,
+
+        onhit                = OnHitDartsCreature,
+
+        creature_name        = "killerbee",
+        creature_tags        = { "bee", "killerbee" },
+        creature_aggro       = TUNING.OE_BLOWPIPEAMMO.BEE.AGGRO_RADIUS,
+
+        damage               = TUNING.OE_BLOWPIPEAMMO.BEE.DAMAGE,
+        range                = TUNING.OE_BLOWPIPEAMMO.BEE.RANGE,
+        speed                = TUNING.OE_BLOWPIPEAMMO.BEE.SPEED,
+    },
+    {
+        name                 = "mosquito",
+        projectile           = "blowpipeammo_mosquito",
+        anim                 = "dart_mosquito",
+        tags                 = { "sharp" },
+        no_inv_item          = true,
+
+        onhit                = OnHitDartsCreature,
+
+        creature_name        = "mosquito",
+        creature_tags        = { "mosquito" },
+        creature_aggro       = TUNING.OE_BLOWPIPEAMMO.MOSQUITO.AGGRO_RADIUS,
+
+        damage               = TUNING.OE_BLOWPIPEAMMO.MOSQUITO.DAMAGE,
+        range                = TUNING.OE_BLOWPIPEAMMO.MOSQUITO.RANGE,
+        speed                = TUNING.OE_BLOWPIPEAMMO.MOSQUITO.SPEED,
     },
 }
 
@@ -596,7 +687,7 @@ for _, data in ipairs(darts) do
     data.impactfx = data.impactfx or "impact"
 
     if not data.no_inv_item then
-        AddDartsAmmoPrefab("oe_blowpipeammo_"..data.name, data, invfn, { "oe_blowpipeammo_"..data.name.."_proj" })
+        AddDartsAmmoPrefab("blowpipeammo_"..data.name, data, invfn, { "blowpipeammo_"..data.name.."_proj" })
     end
 
     local prefabs = { data.impactfx }
@@ -605,7 +696,7 @@ for _, data in ipairs(darts) do
         ConcatArrays(prefabs, data.prefabs)
     end
 
-    AddDartsAmmoPrefab("oe_blowpipeammo_"..data.name.."_proj", data, projfn, prefabs)
+    AddDartsAmmoPrefab("blowpipeammo_"..data.name.."_proj", data, projfn, prefabs)
 end
 
 return unpack(darts_prefabs)

@@ -1,41 +1,49 @@
 local WARLY = STRINGS.CHARACTERS.WARLY
 
-local OE_HOUNDSTOOTH_BLOWPIPE_UPGRADED =
+local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WARLY = "A generous serving of dents, non?",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = OE_HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-WARLY.ANNOUNCE_OE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
+WARLY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Bon appétit!",
     "Revenge is a dish best served cold.",
 }
 
-WARLY.DESCRIBE.OE_BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
-WARLY.ANNOUNCE_OE_BLOWPIPE_RUINS_ULTIMATE =
+WARLY.DESCRIBE.BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
+WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
     "Allow me to serve you something special!",
     "A deadly course, coming right up!",
 }
 
-WARLY.DESCRIBE.OE_BLOWPIPEAMMO_COMMON = "Plain darts, ready to be fired."
-WARLY.DESCRIBE.OE_BLOWPIPEAMMO_HEAVY = "They certainly won't know what hit them."
-WARLY.DESCRIBE.OE_BLOWPIPEAMMO_SUNDERING = "A rather potent ingredient for destruction."
-WARLY.DESCRIBE.OE_BLOWPIPEAMMO_MOOSE = "A violent little vortex."
-WARLY.DESCRIBE.OE_BLOWPIPEAMMO_MALBATROSS = "Such magnificent feathers..."
+WARLY.DESCRIBE.BLOWPIPEAMMO_COMMON = "Plain darts, ready to be fired."
+WARLY.DESCRIBE.BLOWPIPEAMMO_HEAVY = "They certainly won't know what hit them."
+WARLY.DESCRIBE.BLOWPIPEAMMO_SUNDERING = "A rather potent ingredient for destruction."
+WARLY.DESCRIBE.BLOWPIPEAMMO_MOOSE = "A violent little vortex."
+WARLY.DESCRIBE.BLOWPIPEAMMO_MALBATROSS = "Such magnificent feathers..."
 
-WARLY.DESCRIBE.OE_FIRESTAFF_UPGRADED = "Such magnificent destructive potential!"
-WARLY.ANNOUNCE_OE_FIRESTAFF_UPGRADED_ULTIMATE =
+WARLY.DESCRIBE.FIRESTAFF_UPGRADED = "Such magnificent destructive potential!"
+WARLY.ANNOUNCE_FIRESTAFF_UPGRADED_ULTIMATE =
 {
     "Your grand finale!",
     "A sight to behold.",
 }
 
-WARLY.DESCRIBE.OE_ICESTAFF_UPGRADED = "This has potential to preserve ingredients."
-WARLY.ANNOUNCE_OE_ICESTAFF_UPGRADED_ULTIMATE =
+WARLY.DESCRIBE.ICESTAFF_UPGRADED = "This has potential to preserve ingredients."
+WARLY.ANNOUNCE_ICESTAFF_UPGRADED_ULTIMATE =
 {
     "Let me weave you a cold verse!",
     "A taste of winter!",
 }
+
+WARLY.DESCRIBE.FROZENSWORD = "Sharp as ice."
+
+WARLY.DESCRIBE.ABACUS = "I could use it to do some simple calculations."
+
+WARLY.DESCRIBE.ROCKYGAUNTLET = "A little smash and grab."
+
+WARLY.DESCRIBE.DIVINGHAT = "A little cumbersome, but excellent for keeping one's head dry."

@@ -1,8 +1,8 @@
 local function MakeBlowPipe(data)
     local assets =
     {
-        Asset("ANIM", "anim/oe_blowpipe.zip"),
-        Asset("ANIM", "anim/swap_oe_blowpipe_ruins.zip"),
+        Asset("ANIM", "anim/blowpipe.zip"),
+        Asset("ANIM", "anim/swap_blowpipe_ruins.zip"),
 
         Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
         Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
@@ -221,19 +221,35 @@ local function MakeBlowPipe(data)
     end
 
     local function OnProjectileLaunched(inst, attacker, target, projectile)
+        local ammo_prefab = nil
+
         if inst.components.container ~= nil then
             local ammo_stack = inst.components.container:GetItemInSlot(1)
-            local item = inst.components.container:RemoveItem(ammo_stack, false)
 
-            if item ~= nil then
-                item:Remove()
+            if ammo_stack ~= nil then
+                ammo_prefab = ammo_stack.prefab
+
+                local item = inst.components.container:RemoveItem(ammo_stack, false)
+
+                if item ~= nil then
+                    item:Remove()
+                end
             end
+        end
+
+        -- Suffer damage if allergic to bees when shooting them.
+        if attacker ~= nil and attacker:HasTag("allergictobees") and (ammo_prefab == "bee" or ammo_prefab == "killerbee")
+        and attacker.components.health ~= nil and not attacker.components.health:IsDead() then
+            attacker.components.health:DoDelta(-TUNING.OE_BLOWPIPEAMMO.BEE.DAMAGE)
         end
     end
 
     local function OnAmmoLoaded(inst, ammo_data)
         if inst.components.weapon ~= nil and ammo_data ~= nil and ammo_data.item ~= nil and ammo_data.slot == 1 then
-            inst.components.weapon:SetProjectile(ammo_data.item.prefab.."_proj")
+            local item_prefab = ammo_data.item.prefab
+            local proj = TUNING.OE_BLOWPIPEAMMO.OVERRIDES[item_prefab] or item_prefab.."_proj"
+
+            inst.components.weapon:SetProjectile(proj)
             inst.components.weapon:SetRange(data.range_min, data.range_max)
 
             inst:AddTag("blowpipe")
@@ -294,8 +310,8 @@ local function MakeBlowPipe(data)
         MakeInventoryPhysics(inst)
         MakeInventoryFloatable(inst, "small", 0.05, { 0.75, 0.5, 0.75 })
 
-        inst.AnimState:SetBank("oe_blowpipe")
-        inst.AnimState:SetBuild("oe_blowpipe")
+        inst.AnimState:SetBank("blowpipe")
+        inst.AnimState:SetBuild("blowpipe")
         inst.AnimState:PlayAnimation(data.anim)
 
         inst:AddTag("weapon")
@@ -319,7 +335,7 @@ local function MakeBlowPipe(data)
             inst.components.aoetargeting.reticule.ease = true
             inst.components.aoetargeting.reticule.mouseenabled = true
 
-            inst._ammo_loaded = net_bool(inst.GUID, "oe_blowpipe_ruins.ammo_loaded", "ammoloadeddirty")
+            inst._ammo_loaded = net_bool(inst.GUID, "blowpipe_ruins.ammo_loaded", "ammoloadeddirty")
             inst._ammo_loaded:set(false)
         end
 
@@ -327,7 +343,7 @@ local function MakeBlowPipe(data)
 
         if not TheWorld.ismastersim then
             inst.OnEntityReplicated = function(inst)
-                inst.replica.container:WidgetSetup("oe_blowpipe")
+                inst.replica.container:WidgetSetup("blowpipe")
             end
 
             if data.has_ult then
@@ -362,7 +378,7 @@ local function MakeBlowPipe(data)
         inst.components.weapon:SetOnProjectileLaunched(OnProjectileLaunched)
 
         inst:AddComponent("container")
-        inst.components.container:WidgetSetup("oe_blowpipe")
+        inst.components.container:WidgetSetup("blowpipe")
 
         if data.has_ult then
             inst.components.weapon:SetUltAttack(data.ult_damage or nil, data.ult_mult or 1, { data.ult_range_min, data.ult_range_max }, nil, nil, OnCanCastUlt)
@@ -402,7 +418,7 @@ end
 local blowpipes =
 {
     {
-        name           = "oe_blowpipe",
+        name           = "blowpipe",
         anim           = "idle_pipe",
         swap           = "swap_blowdart_pipe",
         nameoverride   = "blowdart_pipe",
@@ -420,11 +436,11 @@ local blowpipes =
 if TUNING.OE_BLOWPIPE_RUINS.ENABLED then
     table.insert(blowpipes,
     {
-        name           = "oe_blowpipe_ruins",
+        name           = "blowpipe_ruins",
         anim           = "idle_ruins",
-        swap           = "swap_oe_blowpipe_ruins",
+        swap           = "swap_blowpipe_ruins",
 
-        impactfx       = "oe_blowpipe_ruins_proj_ult_fx",
+        impactfx       = "blowpipe_ruins_proj_ult_fx",
         range_min      = TUNING.OE_BLOWPIPE_RUINS.RANGE.MIN,
         range_max      = TUNING.OE_BLOWPIPE_RUINS.RANGE.MAX,
 
@@ -461,7 +477,7 @@ if TUNING.OE_BLOWPIPE_RUINS.ENABLED then
                     local spread = (math.random() * 2 - 1) * 0.75 * caster_scale
                     local offset = side * spread
 
-                    local projectile = SpawnPrefab("oe_blowpipe_ruins_proj_ult")
+                    local projectile = SpawnPrefab("blowpipe_ruins_proj_ult")
 
                     if projectile ~= nil then
                         projectile.fired_weapon = inst
@@ -486,8 +502,8 @@ if TUNING.OE_BLOWPIPE_RUINS.ENABLED then
 
         prefabs        =
         {
-            "oe_blowpipe_ruins_proj_ult",
-            "oe_blowpipe_ruins_proj_ult_fx",
+            "blowpipe_ruins_proj_ult",
+            "blowpipe_ruins_proj_ult_fx",
 
             "reticulelongmulti",
             "reticulelongmultiping"
@@ -503,37 +519,37 @@ end
 
 -- Modded Skins.
 -- Woodland Blowpipe Skin for the Blowpipe.
-table.insert(blowpipe_prefabs, CreatePrefabSkin("ms_oe_blowpipe_nature",
+table.insert(blowpipe_prefabs, CreatePrefabSkin("ms_blowpipe_nature",
 {
     assets =
     {
-        Asset("ANIM", "anim/dynamic/ms_oe_blowpipe_nature.zip"), -- Not actual DYN file! just for organization.
+        Asset("ANIM", "anim/dynamic/ms_blowpipe_nature.zip"), -- Not actual DYN file! just for organization.
     },
 
-    base_prefab = "oe_blowpipe",
-    build_name_override = "ms_oe_blowpipe_nature",
+    base_prefab = "blowpipe",
+    build_name_override = "ms_blowpipe_nature",
 
     type = "item",
     rarity = "ModMade",
 
-    skin_tags = { "OE_BLOWPIPE" },
+    skin_tags = { "BLOWPIPE" },
 }))
 
 -- Molten Splitter Skin for the Thulecite Splitter.
-table.insert(blowpipe_prefabs, CreatePrefabSkin("ms_oe_blowpipe_ruins_lavaarena",
+table.insert(blowpipe_prefabs, CreatePrefabSkin("ms_blowpipe_ruins_lavaarena",
 {
     assets =
     {
-        Asset("ANIM", "anim/dynamic/ms_oe_blowpipe_ruins_lavaarena.zip"),
+        Asset("ANIM", "anim/dynamic/ms_blowpipe_ruins_lavaarena.zip"),
     },
 
-    base_prefab = "oe_blowpipe_ruins",
-    build_name_override = "ms_oe_blowpipe_ruins_lavaarena",
+    base_prefab = "blowpipe_ruins",
+    build_name_override = "ms_blowpipe_ruins_lavaarena",
 
     type = "item",
     rarity = "ModMade",
 
-    skin_tags = { "OE_BLOWPIPE_RUINS" },
+    skin_tags = { "BLOWPIPE_RUINS" },
 }))
 
 return unpack(blowpipe_prefabs)

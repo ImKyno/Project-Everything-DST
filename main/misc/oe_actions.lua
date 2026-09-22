@@ -54,18 +54,18 @@ end
 
 ACTIONS.CASTAOE.stroverridefn = function(act)
     if act.invobject.prefab == "houndstooth_blowpipe" then
-        return _G.STRINGS.NAMES.OE_HOUNDSOOTH_BLOWPIPE_ULTIMATE
+        return _G.STRINGS.NAMES.HOUNDSOOTH_BLOWPIPE_ULTIMATE
     end
 
-    if act.invobject.prefab == "oe_blowpipe_ruins" then
-        return _G.STRINGS.NAMES.OE_BLOWPIPE_THULECITE_ULTIMATE
+    if act.invobject.prefab == "blowpipe_ruins" then
+        return _G.STRINGS.NAMES.BLOWPIPE_THULECITE_ULTIMATE
     end
 
-    if act.invobject.prefab == "oe_firestaff_upgraded" then
-        return _G.STRINGS.NAMES.OE_CAST_ULTIMATE .." ".._G.STRINGS.NAMES.OE_FIRESTAFF_UPGRADED_ULTIMATE
+    if act.invobject.prefab == "firestaff_upgraded" then
+        return _G.STRINGS.NAMES.CAST_ULTIMATE .." ".._G.STRINGS.NAMES.FIRESTAFF_UPGRADED_ULTIMATE
     end
 
-    if act.invobject.prefab == "oe_icestaff_upgraded" then
-        return _G.STRINGS.NAMES.OE_CAST_ULTIMATE .." ".._G.STRINGS.NAMES.OE_ICESTAFF_UPGRADED_ULTIMATE
+    if act.invobject.prefab == "icestaff_upgraded" then
+        return _G.STRINGS.NAMES.CAST_ULTIMATE .." ".._G.STRINGS.NAMES.ICESTAFF_UPGRADED_ULTIMATE
     end
 end

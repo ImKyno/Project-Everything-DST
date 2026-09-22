@@ -7,11 +7,11 @@ local assets =
 
 local prefabs =
 {
-    "oe_firestaff_projectile_meteor_impact",
-    "oe_firestaff_projectile_meteor_shadow",
-    "oe_firestaff_projectile_meteor_splash",
-    "oe_firestaff_projectile_meteor_crater",
-    "oe_firestaff_projectile_meteor_light",
+    "firestaff_projectile_meteor_impact",
+    "firestaff_projectile_meteor_shadow",
+    "firestaff_projectile_meteor_splash",
+    "firestaff_projectile_meteor_crater",
+    "firestaff_projectile_meteor_light",
 
     "deer_fire_circle",
     "meteorwarning",
@@ -36,6 +36,9 @@ local METEOR_LIGHT_START_RADIUS = 0.5
 local MAGMA_POOL_RADIUS = 3.6
 local MAGMA_POOL_DURATION = 5
 local MAGMA_POOL_INTERVAL = 1
+
+local HEAT_HEATROCK_WARMUP_RATE = 8
+local HEAT_HEATROCK_WARMUP_INTERVAL = 0.1
 
 local SMASHABLE_WORK_ACTIONS =
 {
@@ -124,6 +127,144 @@ local function SpawnMeteorWaves(inst)
 
             if wave.Physics ~= nil then
                 wave.Physics:SetMotorVel(waveSpeed, 0, 0)
+            end
+        end
+    end
+end
+
+local function GetHeatRockMaximumTemperature(target)
+    return GetLocalTemperature(target) + 60
+end
+
+local function WarmupHeatRock(target)
+    if target == nil or not target:IsValid() or target.prefab ~= "heatrock" or target.components.temperature == nil then
+        return true
+    end
+
+    local current_temperature = target.components.temperature:GetCurrent()
+    local maximum_temperature = GetHeatRockMaximumTemperature(target)
+
+    if current_temperature >= maximum_temperature then
+        target.components.temperature:SetTemperature(maximum_temperature)
+
+        return true
+    end
+
+    local temperature_delta = HEAT_HEATROCK_WARMUP_RATE * HEAT_HEATROCK_WARMUP_INTERVAL
+
+    target.components.temperature:SetTemperature(math.min(maximum_temperature, current_temperature + temperature_delta))
+
+    return false
+end
+
+local function StartHeatRockWarmup(target)
+    if target == nil or not target:IsValid() or target.prefab ~= "heatrock" or target.components.temperature == nil then
+        return
+    end
+
+    if target._firestaff_heating_task ~= nil then
+        return
+    end
+
+    target._firestaff_heating_task = target:DoPeriodicTask(HEAT_HEATROCK_WARMUP_INTERVAL, function(rock)
+        if not rock:IsValid() then
+            if rock._firestaff_heating_task ~= nil then
+                rock._firestaff_heating_task:Cancel()
+                rock._firestaff_heating_task = nil
+            end
+
+            return
+        end
+
+        if WarmupHeatRock(rock) then
+            if rock._firestaff_heating_task ~= nil then
+                rock._firestaff_heating_task:Cancel()
+                rock._firestaff_heating_task = nil
+            end
+        end
+    end)
+end
+
+local function WarmupHeatRockInsideInventory(item, checked)
+    if item == nil or not item:IsValid() or checked[item] then
+        return
+    end
+
+    checked[item] = true
+
+    if item.prefab == "heatrock" then
+        StartHeatRockWarmup(item)
+        return
+    end
+
+    if item.components.inventory ~= nil then
+        local inventory = item.components.inventory
+
+        if inventory.itemslots ~= nil then
+            for _, slotitem in pairs(inventory.itemslots) do
+                if slotitem ~= nil then
+                    WarmupHeatRockInsideInventory(slotitem, checked)
+                end
+            end
+        end
+
+        if inventory.equipslots ~= nil then
+            for _, equipitem in pairs(inventory.equipslots) do
+                if equipitem ~= nil then
+                    WarmupHeatRockInsideInventory(equipitem, checked)
+                end
+            end
+        end
+    end
+
+    if item.components.container ~= nil then
+        local container = item.components.container
+
+        if container.slots ~= nil then
+            for _, slotitem in pairs(container.slots) do
+                if slotitem ~= nil then
+                    WarmupHeatRockInsideInventory(slotitem, checked)
+                end
+            end
+        end
+    end
+end
+
+local function WarmupInventoryHeatRocks(target)
+    if target == nil or not target:IsValid() then
+        return
+    end
+
+    local checked = {}
+
+    if target.components.inventory ~= nil then
+        local inventory = target.components.inventory
+
+        if inventory.itemslots ~= nil then
+            for _, item in pairs(inventory.itemslots) do
+                if item ~= nil then
+                    WarmupHeatRockInsideInventory(item, checked)
+                end
+            end
+        end
+
+        if inventory.equipslots ~= nil then
+            for _, item in pairs(inventory.equipslots) do
+                if item ~= nil then
+                    WarmupHeatRockInsideInventory(item, checked)
+                end
+            end
+        end
+    end
+
+    if target.components.container ~= nil then
+        local container = target.components.container
+
+        if container.slots ~= nil then
+            for _, item in pairs(container.slots) do
+                if item ~= nil then
+                    WarmupHeatRockInsideInventory(item, checked)
+                end
             end
         end
     end
@@ -394,7 +535,7 @@ local function OnImpact(inst)
         inst.SoundEmitter:PlaySound("dontstarve/impacts/lava_arena/meteor_strike")
     end
 
-    local fx = SpawnPrefab("oe_firestaff_projectile_meteor_impact")
+    local fx = SpawnPrefab("firestaff_projectile_meteor_impact")
 
     if fx ~= nil then
         fx.Transform:SetPosition(x, y, z)
@@ -409,7 +550,7 @@ local function OnImpact(inst)
     SpawnMagmaPool(inst)
 
     if not HasNearbyMeteorCrater(x, 0, z) then
-        local sinkhole = SpawnPrefab("oe_firestaff_projectile_meteor_crater")
+        local sinkhole = SpawnPrefab("firestaff_projectile_meteor_crater")
 
         if sinkhole ~= nil then
             sinkhole.Transform:SetPosition(x, 0, z)
@@ -435,7 +576,7 @@ local function OnImpact(inst)
             if ent.components.combat ~= nil and CanDamageTarget(inst, ent) then
                 ent.components.combat:GetAttacked(inst, DAMAGE, nil)
 
-                local hitfx = SpawnPrefab("oe_firestaff_projectile_meteor_splash")
+                local hitfx = SpawnPrefab("firestaff_projectile_meteor_splash")
 
                 if hitfx ~= nil then
                     hitfx:SetTarget(ent)
@@ -444,6 +585,12 @@ local function OnImpact(inst)
 
             if ent.components.inventoryitem ~= nil then
                 CanAffectItem(inst, ent)
+
+                if ent.prefab == "heatrock" then
+                    StartHeatRockWarmup(ent)
+                end
+
+                WarmupInventoryHeatRocks(ent)
             end
         end
     end
@@ -469,7 +616,7 @@ local function meteorfn()
     inst:AddTag("NOCLICK")
     inst:AddTag("notarget")
 
-    inst:SetPrefabNameOverride("oe_firestaff_projectile_meteor")
+    inst:SetPrefabNameOverride("firestaff_projectile_meteor")
 
     inst.entity:SetPristine()
 
@@ -484,7 +631,7 @@ local function meteorfn()
     inst.meteorwarning.entity:SetParent(inst.entity)
     inst.meteorwarning.Transform:SetPosition(0, 0, 0)
 
-    inst.meteorlight = SpawnPrefab("oe_firestaff_projectile_meteor_light")
+    inst.meteorlight = SpawnPrefab("firestaff_projectile_meteor_light")
     inst.meteorlight.entity:SetParent(inst.entity)
     inst.meteorlight.Transform:SetPosition(0, 0, 0)
 
@@ -535,7 +682,7 @@ local function impactfn()
     inst:AddTag("NOCLICK")
     inst:AddTag("notarget")
 
-    inst:SetPrefabNameOverride("oe_firestaff_projectile_meteor")
+    inst:SetPrefabNameOverride("firestaff_projectile_meteor")
 
     inst.entity:SetPristine()
 
@@ -547,7 +694,7 @@ local function impactfn()
 
     local x, y, z = inst.Transform:GetWorldPosition()
 
-    local base = SpawnPrefab("oe_firestaff_projectile_meteor_shadow")
+    local base = SpawnPrefab("firestaff_projectile_meteor_shadow")
     base.Transform:SetPosition(x, y, z)
 
     inst:ListenForEvent("animover", inst.Remove)
@@ -577,7 +724,7 @@ local function shadowfn()
     inst:AddTag("NOBLOCK")
     inst:AddTag("NOCLICK")
 
-    inst:SetPrefabNameOverride("oe_firestaff_projectile_meteor")
+    inst:SetPrefabNameOverride("firestaff_projectile_meteor")
 
     inst.entity:SetPristine()
 
@@ -611,7 +758,7 @@ local function splashfn()
     inst:AddTag("NOCLICK")
     inst:AddTag("notarget")
 
-    inst:SetPrefabNameOverride("oe_firestaff_projectile_meteor")
+    inst:SetPrefabNameOverride("firestaff_projectile_meteor")
 
     inst.entity:SetPristine()
 
@@ -652,9 +799,9 @@ local function craterfn()
     inst:AddTag("meteor_crater")
     inst:AddTag("antlion_sinkhole_blocker")
 
-    inst:SetPrefabNameOverride("oe_firestaff_projectile_meteor")
+    inst:SetPrefabNameOverride("firestaff_projectile_meteor")
 
-    inst._fade = net_smallbyte(inst.GUID, "oe_firestaff_projectile_meteor_crater._fade", "fadedirty")
+    inst._fade = net_smallbyte(inst.GUID, "firestaff_projectile_meteor_crater._fade", "fadedirty")
 
     inst.entity:SetPristine()
 
@@ -727,7 +874,7 @@ local function lightfn()
     inst:AddTag("NOCLICK")
     inst:AddTag("notarget")
 
-    inst:SetPrefabNameOverride("oe_firestaff_projectile_meteor")
+    inst:SetPrefabNameOverride("firestaff_projectile_meteor")
 
     inst.entity:SetPristine()
 
@@ -793,10 +940,10 @@ local function lightfn()
     return inst
 end
 
-return Prefab("oe_firestaff_projectile_meteor", meteorfn, assets, prefabs),
-Prefab("oe_firestaff_projectile_meteor_impact", impactfn, assets, prefabs),
-Prefab("oe_firestaff_projectile_meteor_shadow", shadowfn, assets, prefabs),
-Prefab("oe_firestaff_projectile_meteor_splash", splashfn, assets, prefabs),
-Prefab("oe_firestaff_projectile_meteor_crater", craterfn, assets, prefabs),
-Prefab("oe_firestaff_projectile_meteor_pool",   poolfn,   assets, prefabs),
-Prefab("oe_firestaff_projectile_meteor_light",  lightfn,  assets, prefabs)
+return Prefab("firestaff_projectile_meteor", meteorfn, assets, prefabs),
+Prefab("firestaff_projectile_meteor_impact", impactfn, assets, prefabs),
+Prefab("firestaff_projectile_meteor_shadow", shadowfn, assets, prefabs),
+Prefab("firestaff_projectile_meteor_splash", splashfn, assets, prefabs),
+Prefab("firestaff_projectile_meteor_crater", craterfn, assets, prefabs),
+Prefab("firestaff_projectile_meteor_pool",   poolfn,   assets, prefabs),
+Prefab("firestaff_projectile_meteor_light",  lightfn,  assets, prefabs)

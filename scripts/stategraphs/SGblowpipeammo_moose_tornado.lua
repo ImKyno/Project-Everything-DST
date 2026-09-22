@@ -235,4 +235,4 @@ local states =
     },
 }
 
-return StateGraph("oe_blowpipeammo_moose_tornado", states, events, "empty")
+return StateGraph("blowpipeammo_moose_tornado", states, events, "empty")

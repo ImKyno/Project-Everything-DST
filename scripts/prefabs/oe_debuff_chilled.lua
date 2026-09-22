@@ -1,12 +1,12 @@
 local assets =
 {
     Asset("ANIM", "anim/deer_ice_flakes.zip"),
-    Asset("ANIM", "anim/oe_armor_sunder_fx.zip"),
+    Asset("ANIM", "anim/armor_sunder_fx.zip"),
 }
 
 local prefabs =
 {
-    "oe_debuff_chilled_fx_marker",
+    "debuff_chilled_fx_marker",
 }
 
 local function GetScaleFromSize(size)
@@ -120,8 +120,8 @@ local function markerfn()
     inst.entity:AddFollower()
     inst.entity:AddNetwork()
 
-    inst.AnimState:SetBank("oe_armor_sunder_fx")
-    inst.AnimState:SetBuild("oe_armor_sunder_fx")
+    inst.AnimState:SetBank("armor_sunder_fx")
+    inst.AnimState:SetBuild("armor_sunder_fx")
     inst.AnimState:PlayAnimation("marker", false)
 
     inst:AddTag("FX")
@@ -139,5 +139,5 @@ local function markerfn()
     return inst
 end
 
-return Prefab("oe_debuff_chilled_fx", fn, assets, prefabs),
-Prefab("oe_debuff_chilled_fx_marker", markerfn, assets, prefabs)
+return Prefab("debuff_chilled_fx", fn, assets, prefabs),
+Prefab("debuff_chilled_fx_marker", markerfn, assets, prefabs)

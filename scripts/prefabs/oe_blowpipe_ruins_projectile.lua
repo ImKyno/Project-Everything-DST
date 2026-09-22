@@ -6,7 +6,7 @@ local assets =
 
 local prefabs =
 {
-    "oe_blowpipe_ruins_proj_ult_fx",
+    "blowpipe_ruins_proj_ult_fx",
 }
 
 local function PlayImpactAnim(proxy)
@@ -89,7 +89,7 @@ end
 local function OnHit(projectile, owner, attacker, target, hit_targets)
     local x, y, z = projectile.Transform:GetWorldPosition()
 
-    local fx = SpawnPrefab("oe_blowpipe_ruins_proj_ult_fx")
+    local fx = SpawnPrefab("blowpipe_ruins_proj_ult_fx")
 
     if fx ~= nil then
         fx.Transform:SetPosition(x, y, z)
@@ -188,5 +188,5 @@ local function fxfn()
     return inst
 end
 
-return Prefab("oe_blowpipe_ruins_proj_ult", fn, assets, prefabs),
-Prefab("oe_blowpipe_ruins_proj_ult_fx", fxfn, assets, prefabs)
+return Prefab("blowpipe_ruins_proj_ult", fn, assets, prefabs),
+Prefab("blowpipe_ruins_proj_ult_fx", fxfn, assets, prefabs)

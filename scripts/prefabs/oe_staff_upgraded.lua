@@ -37,8 +37,8 @@ end
 local function MakeStaff(data)
     local assets =
     {
-        Asset("ANIM", "anim/oe_staffs_upgraded.zip"),
-        Asset("ANIM", "anim/swap_oe_staffs_upgraded.zip"),
+        Asset("ANIM", "anim/staffs_upgraded.zip"),
+        Asset("ANIM", "anim/swap_staffs_upgraded.zip"),
 
         Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
         Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
@@ -157,7 +157,7 @@ local function MakeStaff(data)
         OnUpdateUltTargeting(inst)
     end
 
-    local function OnFinshed(inst)
+    local function OnFinished(inst)
         inst.SoundEmitter:PlaySound("dontstarve/common/gem_shatter")
         inst:Remove()
     end
@@ -201,7 +201,7 @@ local function MakeStaff(data)
                 owner:PushEvent("equipskinneditem", inst:GetSkinName())
                 owner.AnimState:OverrideItemSkinSymbol("swap_object", skin_build, data.swap, inst.GUID, "swap_staffs")
             else
-                owner.AnimState:OverrideSymbol("swap_object", "swap_oe_staffs_upgraded", data.swap)
+                owner.AnimState:OverrideSymbol("swap_object", "swap_staffs_upgraded", data.swap)
             end
 
             owner.AnimState:Show("ARM_carry")
@@ -265,11 +265,11 @@ local function MakeStaff(data)
     end
 
     local function GetBankBuild(inst)
-        return inst:GetSkinBuild() and "staffs" or "oe_staffs_upgraded"
+        return inst:GetSkinBuild() and "staffs" or "staffs_upgraded"
     end
 
     local function GetSwapBuild(inst)
-        return inst:GetSkinBuild() and "swap_staffs" or "swap_oe_staffs_upgraded"
+        return inst:GetSkinBuild() and "swap_staffs" or "swap_staffs_upgraded"
     end
 
     local function fn()
@@ -283,8 +283,8 @@ local function MakeStaff(data)
         MakeInventoryPhysics(inst)
         MakeInventoryFloatable(inst)
 
-        inst.AnimState:SetBank("oe_staffs_upgraded")
-        inst.AnimState:SetBuild("oe_staffs_upgraded")
+        inst.AnimState:SetBank("staffs_upgraded")
+        inst.AnimState:SetBuild("staffs_upgraded")
         inst.AnimState:PlayAnimation(data.anim)
 
         inst:AddTag("weapon")
@@ -366,7 +366,7 @@ local function MakeStaff(data)
         inst:AddComponent("finiteuses")
         inst.components.finiteuses:SetMaxUses(data.maxuses)
         inst.components.finiteuses:SetUses(data.maxuses)
-        inst.components.finiteuses:SetOnFinished(OnFinshed)
+        inst.components.finiteuses:SetOnFinished(OnFinished)
 
         if data.can_repair then
             inst:AddComponent("repairable")
@@ -414,7 +414,7 @@ end
 local staves =
 {
     {
-        name            = "oe_firestaff_upgraded",
+        name            = "firestaff_upgraded",
         anim            = "redstaff",
         swap            = "swap_redstaff",
         tags            = { "firestaff", "firestaff_upgraded", "rangedlighter", "weaponreticulespawner" },
@@ -422,8 +422,8 @@ local staves =
         fxcolour        = { 220/255, 100/255, 0/255 },
         castsound       = "dontstarve/common/lava_arena/spell/meteor",
 
-        projectile      = "oe_firestaff_projectile_upgraded",
-        projectilefx    = "oe_firestaff_projectile_fx",
+        projectile      = "firestaff_projectile_upgraded",
+        projectilefx    = "firestaff_projectile_fx",
         projectiledelay = TUNING.OE_FIRESTAFF_UPGRADED.PROJECTILE.DELAY,
         range_min       = TUNING.OE_FIRESTAFF_UPGRADED.RANGE.MIN,
         range_max       = TUNING.OE_FIRESTAFF_UPGRADED.RANGE.MAX,
@@ -442,7 +442,7 @@ local staves =
         end,
 
         has_fx          = true,
-        fx_prefab       = "oe_firestaff_upgraded_fx",
+        fx_prefab       = "firestaff_upgraded_fx",
 
         has_ult         = true,
         can_ult         = TUNING.OE_FIRESTAFF_UPGRADED.ULT.CAN_ULT,
@@ -466,7 +466,7 @@ local staves =
                     return false
                 end
 
-                local pool = SpawnPrefab("oe_firestaff_projectile_meteor_pool")
+                local pool = SpawnPrefab("firestaff_projectile_meteor_pool")
 
                 pool.Transform:SetPosition(x, 0, z)
                 pool:SpawnMagmaPool(caster, inst)
@@ -475,7 +475,7 @@ local staves =
                 return true
             end
 
-            local meteor = SpawnPrefab("oe_firestaff_projectile_meteor")
+            local meteor = SpawnPrefab("firestaff_projectile_meteor")
 
             if meteor == nil then
                 return false
@@ -490,11 +490,11 @@ local staves =
 
         prefabs         =
         {
-            "oe_firestaff_upgraded_fx",
-            "oe_firestaff_projectile_upgraded",
-            "oe_firestaff_projectile_fx",
-            "oe_firestaff_projectile_meteor",
-            "oe_firestaff_projectile_meteor_pool",
+            "firestaff_upgraded_fx",
+            "firestaff_projectile_upgraded",
+            "firestaff_projectile_fx",
+            "firestaff_projectile_meteor",
+            "firestaff_projectile_meteor_pool",
 
             "reticuleaoe",
             "reticuleaoeping",
@@ -502,7 +502,7 @@ local staves =
         },
     },
     {
-        name            = "oe_icestaff_upgraded",
+        name            = "icestaff_upgraded",
         anim            = "bluestaff",
         swap            = "swap_bluestaff",
         tags            = { "icestaff", "icestaff_upgraded", "extinguisher", "weaponreticulespawner" },
@@ -510,8 +510,8 @@ local staves =
         fxcolour        = { 60/255, 120/255, 255/255 },
         castsound       = "dontstarve/common/lava_arena/spell/meteor",
 
-        projectile      = "oe_icestaff_projectile_upgraded",
-        projectilefx    = "oe_icestaff_projectile_fx",
+        projectile      = "icestaff_projectile_upgraded",
+        projectilefx    = "icestaff_projectile_fx",
         projectiledelay = TUNING.OE_ICESTAFF_UPGRADED.PROJECTILE.DELAY,
         range_min       = TUNING.OE_ICESTAFF_UPGRADED.RANGE.MIN,
         range_max       = TUNING.OE_ICESTAFF_UPGRADED.RANGE.MAX,
@@ -529,7 +529,7 @@ local staves =
         end,
 
         has_fx          = true,
-        fx_prefab       = "oe_icestaff_upgraded_fx",
+        fx_prefab       = "icestaff_upgraded_fx",
 
         has_ult         = true,
         can_ult         = TUNING.OE_ICESTAFF_UPGRADED.ULT.CAN_ULT,
@@ -546,7 +546,7 @@ local staves =
 
             local x, y, z = targetpos:Get()
 
-            local ice = SpawnPrefab("oe_icestaff_projectile_geyser")
+            local ice = SpawnPrefab("icestaff_projectile_geyser")
 
             if ice == nil then
                 return false
@@ -579,10 +579,10 @@ local staves =
 
         prefabs         =
         {
-            "oe_icestaff_upgraded_fx",
-            "oe_icestaff_projectile_upgraded",
-            "oe_icestaff_projectile_fx",
-            "oe_icestaff_projectile_geyser",
+            "icestaff_upgraded_fx",
+            "icestaff_projectile_upgraded",
+            "icestaff_projectile_fx",
+            "icestaff_projectile_geyser",
 
             "reticuleaoe",
             "reticuleaoeping",
