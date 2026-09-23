@@ -47,3 +47,9 @@ WORTOX.DESCRIBE.ABACUS = "I don't know how and why mortals use this."
 WORTOX.DESCRIBE.ROCKYGAUNTLET = "Here comes the punchline! Hyuyu!"
 
 WORTOX.DESCRIBE.DIVINGHAT = "A helmet for going underwater? Fishy!"
+
+WORTOX.DESCRIBE.BLACKGEM = "A wicked gem for wicked deeds!"
+
+WORTOX.DESCRIBE.BLACKMOONEYE = "A little eye to show me where to go!"
+
+WORTOX.DESCRIBE.BLACKAMULET = "The closer to death, the stronger the bite!"

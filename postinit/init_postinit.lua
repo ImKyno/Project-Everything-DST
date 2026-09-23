@@ -3,7 +3,6 @@ local _G = GLOBAL
 local INIT_POSTINIT_MISC =
 {
     "messagebottletreasures",
-    "sim",
 }
 
 local INIT_POSTINIT_BRAINS =
@@ -27,9 +26,13 @@ local INIT_POSTINIT_COMPONENTS =
 
 local INIT_POSTINIT_PREFABS =
 {
+    "altar_prototyper",
+    "ancienttree_fruits",
     "bee",
     "blowdart",
     "boomerang",
+    "cave_hole",
+    "chessjunk",
     "dragonfly",
     "firestaff",
     "gems",
@@ -38,10 +41,22 @@ local INIT_POSTINIT_PREFABS =
     "icestaff",
     "inventoryitem_classified",
     "klaus",
+    "minotaurchestspawner",
     "moonbase",
     "mosquito",
+    "player",
     "rocky",
+    "rubble",
+    "tree_rock_data",
+    "tumbleweed",
     "walrus",
+    "winona_battery_high",
+    "winter_tree",
+}
+
+local INIT_POSTINIT_SCENARIOS =
+{
+    "chestfunctions",
 }
 
 local INIT_POSTINIT_STATEGRAPHS =
@@ -51,6 +66,7 @@ local INIT_POSTINIT_STATEGRAPHS =
 
 local INIT_POSTINIT_WIDGETS =
 {
+    "healthbadge",
     "itemtile",
 }
 
@@ -68,6 +84,10 @@ end
 
 for _, v in pairs(INIT_POSTINIT_PREFABS) do
     modimport("postinit/prefabs/"..v)
+end
+
+for _, v in pairs(INIT_POSTINIT_SCENARIOS) do
+    modimport("postinit/scenarios/"..v)
 end
 
 for _, v in pairs(INIT_POSTINIT_STATEGRAPHS) do

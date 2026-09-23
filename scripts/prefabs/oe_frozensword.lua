@@ -46,8 +46,12 @@ end
 
 local function OnRepaired(inst, doer)
     if doer ~= nil then
-        doer:PushEvent("repairtrueice")
+        doer:PushEvent("repair")
     end
+end
+
+local function OnCheckMaterial(inst, repair_item)
+    return repair_item ~= nil and repair_item.prefab == "bluegem"
 end
 
 local function OnEquip(inst, owner)
@@ -136,12 +140,12 @@ local function fn()
     inst.components.finiteuses:SetUses(TUNING.OE_FROZENSWORD.USES)
     inst.components.finiteuses:SetOnFinished(OnFinished)
 
-    -- Needs to be added after finiteuses component.
-    -- inst:AddComponent("repairable")
-    -- inst.components.repairable.repairmaterial = MATERIALS.TRUE_ICE
-    -- inst.components.repairable.noannounce = true
-    -- inst.components.repairable.finiteusesrepairable = true
-    -- inst.components.repairable.onrepaired = OnRepaired
+    inst:AddComponent("repairable")
+    inst.components.repairable.repairmaterial = MATERIALS.GEM
+    inst.components.repairable.noannounce = true
+    inst.components.repairable.finiteusesrepairable = true
+    inst.components.repairable.onrepaired = OnRepaired
+    inst.components.repairable.checkmaterialfn = OnCheckMaterial
 
     MakeHauntableLaunch(inst)
 

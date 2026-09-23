@@ -47,3 +47,9 @@ WILLOW.DESCRIBE.ABACUS = "UGH. I hate mathematics."
 WILLOW.DESCRIBE.ROCKYGAUNTLET = "I'm doing this MY way."
 
 WILLOW.DESCRIBE.DIVINGHAT = "Finally, a helmet that won't drown me."
+
+WILLOW.DESCRIBE.BLACKGEM = "Now that's a gem with some bite."
+
+WILLOW.DESCRIBE.BLACKMOONEYE = "Creepy little landmark."
+
+WILLOW.DESCRIBE.BLACKAMULET = "The more it hurts, the harder I hit."

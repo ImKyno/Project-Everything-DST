@@ -48,3 +48,6 @@ SortAfter("abacus",                  "glasscutter",           "WEAPONS")
 SortAfter("rockygauntlet",           "abacus",                "WEAPONS")
 
 SortAfter("blowpipe_ruins",          "ruins_bat",             "CRAFTING_STATION")
+SortAfter("blackamulet",             "greenamulet",           "CRAFTING_STATION")
+
+SortAfter("transmute_blackgem",      "transmute_greengem",    "CHARACTER")

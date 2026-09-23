@@ -47,3 +47,9 @@ WILSON.DESCRIBE.ABACUS = "I was really in need of one of these!"
 WILSON.DESCRIBE.ROCKYGAUNTLET = "Here I come to save the day... or wreck it."
 
 WILSON.DESCRIBE.DIVINGHAT = "A helmet for exploring beneath the waves."
+
+WILSON.DESCRIBE.BLACKGEM = "A gemstone with a rather violent resonance."
+
+WILSON.DESCRIBE.BLACKMOONEYE = "A marker to help me find my way."
+
+WILSON.DESCRIBE.BLACKAMULET = "It's hungry for blood!"

@@ -47,3 +47,9 @@ WOODIE.DESCRIBE.ABACUS = "Suppose it's handy if you're good with numbers."
 WOODIE.DESCRIBE.ROCKYGAUNTLET = "Let's get crackin'."
 
 WOODIE.DESCRIBE.DIVINGHAT = "Hope it keeps the water out. And the fish in."
+
+WOODIE.DESCRIBE.BLACKGEM = "That's one mean-looking rock."
+
+WOODIE.DESCRIBE.BLACKMOONEYE = "Handy thing to mark where I've been."
+
+WOODIE.DESCRIBE.BLACKAMULET = "Don't much like what this thing does to me."

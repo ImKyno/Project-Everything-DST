@@ -9,6 +9,9 @@ Assets =
     Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
     Asset("ATLAS_BUILD", "images/inventoryimages/oe_inventoryimages.xml", 256),
 
+    Asset("IMAGE", "images/minimapimages/oe_minimapimages.tex"),
+    Asset("ATLAS", "images/minimapimages/oe_minimapimages.xml"),
+
     Asset("IMAGE", "images/oe_blowpipeammo_slot.tex"),
     Asset("ATLAS", "images/oe_blowpipeammo_slot.xml"),
 
@@ -16,11 +19,16 @@ Assets =
     Asset("SOUND", "sound/oe_sfx.fsb"),
 }
 
+AddMinimapAtlas("images/minimapimages/oe_minimapimages.xml")
+
 -- Mod Icons.
 local OE_ICONS =
 {
     "abacus",
     "armor_flowers",
+    "blackamulet",
+    "blackgem",
+    "blackmooneye",
     "blowpipe",
     "blowpipe_pierce",
     "blowpipe_ruins",

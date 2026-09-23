@@ -12,6 +12,18 @@ TUNING.OE_RECIPES_TO_REMOVE =
     ["blowdart_yellow"] = true,
 }
 
+TUNING.OE_GEMS_LIST =
+{
+    ["blackgem"] = true,
+}
+
+TUNING.OE_GREENGEM_TIER =
+{
+    ["yellowgem"] = true,
+    ["orangegem"] = true,
+    ["greengem"]  = true,
+}
+
 TUNING.OE_MISC =
 {
     ULT_ANNOUNCEMENT_COOLDOWN = 10,
@@ -24,6 +36,13 @@ TUNING.OE_MISC =
     REDGEM =
     {
         REPAIR_VALUE = 20,
+    },
+
+    GEMS =
+    {
+        HEALTH = 10,
+        HUNGER = 5,
+        SANITY = 0,
     },
 }
 
@@ -499,5 +518,21 @@ TUNING.OE_DIVINGHAT =
     DROWNING =
     {
         DAMAGE = 100,
+    },
+}
+
+TUNING.OE_AMULETS =
+{
+    BLACK =
+    {
+        FUEL = 480,
+        
+        DEBUFF =
+        {
+            MULT = 0.05,
+            HEALTH = -5,
+            PERIOD = 10,
+            MODIFIER = -0.20,
+        },
     },
 }

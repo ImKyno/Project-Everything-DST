@@ -30,6 +30,12 @@ function OESetItemsDescribeMultiStrings(item, data)
     end
 end
 
+function OEClearTable(tbl)
+    for k, v in pairs(tbl) do
+        tbl[k] = nil
+    end
+end
+
 function OEIsEntityAlly(target, attacker)
     if not (target and attacker and target:IsValid() and attacker:IsValid()) then
         return false
@@ -44,6 +50,22 @@ function OEIsEntityAlly(target, attacker)
     end
 
     return target.components.follower ~= nil and target.components.follower:GetLeader() == attacker
+end
+
+function OEAddGemsToWeightedTable(tbl, weight)
+    for gem, _ in pairs(TUNING.OE_GEMS_LIST) do
+        if tbl[gem] == nil then
+            tbl[gem] = weight or 0.1
+        end
+    end
+end
+
+function OEAddGemsToArray(arr)
+    for gem, _ in pairs(TUNING.OE_GEMS_LIST) do
+        if not table.contains(arr, gem) then
+            table.insert(arr, gem)
+        end
+    end
 end
 
 local function CommonChanceLuckAdditive(mult)

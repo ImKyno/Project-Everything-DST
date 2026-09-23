@@ -47,3 +47,9 @@ WAXWELL.DESCRIBE.ABACUS = "A rather primitive calculating device."
 WAXWELL.DESCRIBE.ROCKYGAUNTLET = "I let my hands do the talking."
 
 WAXWELL.DESCRIBE.DIVINGHAT = "An appropriate accessory for an aquatic excursion."
+
+WAXWELL.DESCRIBE.BLACKGEM = "This must be her work... It has a little malice on it."
+
+WAXWELL.DESCRIBE.BLACKMOONEYE = "Even darkness can serve as a guide."
+
+WAXWELL.DESCRIBE.BLACKAMULET = "Power at the price of one's own flesh."

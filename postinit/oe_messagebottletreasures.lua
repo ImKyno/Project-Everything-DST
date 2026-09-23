@@ -33,3 +33,59 @@ local OE_PRESETS =
 for k, preset in pairs(OE_PRESETS) do
     weighted_treasure_contents.sunkenchest[preset] = preset.preset_weight
 end
+
+-- GEMS DROP SOURCE - For finding this file easily.
+-- From Beneath the World Below: https://steamcommunity.com/sharedfiles/filedetails/?id=3360553731
+local function MessageBottleTreasuresSimPostInit()
+    if messagebottletreasures and messagebottletreasures.treasure_templates then
+        local templates = messagebottletreasures.treasure_templates
+        local sunken = templates.sunkenchest and templates.sunkenchest.presets
+
+        if sunken then
+            local miner = sunken.miner and sunken.miner.randomly_selected_loot
+            local splunker = sunken.splunker and sunken.splunker.randomly_selected_loot
+
+            if miner then
+                for _, loot in ipairs(miner) do
+                    if loot["greengem"] and loot["blackgem"] == nil then
+                        loot["blackgem"] = 0.2
+                    end
+                end
+            end
+
+            if splunker then
+                for _, loot in ipairs(splunker) do
+                    if loot["greengem"] and loot["blackgem"] == nil then
+                        loot["blackgem"] = 0.8
+                    end
+                end
+            end
+        end
+
+        local GenerateTreasure = messagebottletreasures.GenerateTreasure
+
+        if GenerateTreasure then
+            local weighted_treasure_prefabs = UpvalueHacker.GetUpvalue(GenerateTreasure, "weighted_treasure_prefabs")
+            local weighted_treasure_contents = UpvalueHacker.GetUpvalue(GenerateTreasure, "weighted_treasure_contents")
+
+            if weighted_treasure_prefabs and weighted_treasure_contents then
+                _G.OEClearTable(weighted_treasure_prefabs)
+                _G.OEClearTable(weighted_treasure_contents)
+
+                for prefabname, data in pairs(templates) do
+                    weighted_treasure_prefabs[prefabname] = data.treasure_type_weight
+
+                    if data.presets ~= nil then
+                        weighted_treasure_contents[prefabname] = {}
+
+                        for _, loottable in pairs(data.presets) do
+                            weighted_treasure_contents[prefabname][loottable] = loottable.preset_weight
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+AddSimPostInit(MessageBottleTreasuresSimPostInit)

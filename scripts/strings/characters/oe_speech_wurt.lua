@@ -47,3 +47,9 @@ WURT.DESCRIBE.ABACUS = "Glurgh... me not know how bead thing works!"
 WURT.DESCRIBE.ROCKYGAUNTLET = "Is big hands of hurt, florp."
 
 WURT.DESCRIBE.DIVINGHAT = "Water head thing, florp."
+
+WURT.DESCRIBE.BLACKGEM = "It scary but also pretty."
+
+WURT.DESCRIBE.BLACKMOONEYE = "Eye shows the way, florp."
+
+WURT.DESCRIBE.BLACKAMULET = "It hurts! GLORP!!"

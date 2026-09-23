@@ -47,3 +47,9 @@ WICKERBOTTOM.DESCRIBE.ABACUS = "Its positional bead system allows for surprising
 WICKERBOTTOM.DESCRIBE.ROCKYGAUNTLET = "A gauntlet made from the sturdy claws of a mighty underground crustacean."
 
 WICKERBOTTOM.DESCRIBE.DIVINGHAT = "A rudimentary apparatus for prolonged underwater exploration."
+
+WICKERBOTTOM.DESCRIBE.BLACKGEM = "Its composition suggests considerable destructive potential."
+
+WICKERBOTTOM.DESCRIBE.BLACKMOONEYE = "A marker for navigation and orientation."
+
+WICKERBOTTOM.DESCRIBE.BLACKAMULET = "An artifact that converts vitality into destructive force."

@@ -47,3 +47,9 @@ WATHGRITHR.DESCRIBE.ABACUS = "'Tis not a weapon fit for a warrior!"
 WATHGRITHR.DESCRIBE.ROCKYGAUNTLET = "They'll never know what hit them!"
 
 WATHGRITHR.DESCRIBE.DIVINGHAT = "A helm fit for battle beneath the waves!"
+
+WATHGRITHR.DESCRIBE.BLACKGEM = "The Ragnarok's gem!"
+
+WATHGRITHR.DESCRIBE.BLACKMOONEYE = "A dark eye to guide my journey!"
+
+WATHGRITHR.DESCRIBE.BLACKAMULET = "It draws strength from the pain!"

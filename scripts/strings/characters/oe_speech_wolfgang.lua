@@ -47,3 +47,9 @@ WOLFGANG.DESCRIBE.ABACUS = "Wolfgang does not need puny weapon!"
 WOLFGANG.DESCRIBE.ROCKYGAUNTLET = "Wolfgang will SMASH!"
 
 WOLFGANG.DESCRIBE.DIVINGHAT = "Makes Wolfgang look like handsome underwater man!"
+
+WOLFGANG.DESCRIBE.BLACKGEM = "Mighty gem!"
+
+WOLFGANG.DESCRIBE.BLACKMOONEYE = "Little eye helps Wolfgang find way!"
+
+WOLFGANG.DESCRIBE.BLACKAMULET = "Wolfgang must endure the pain!"

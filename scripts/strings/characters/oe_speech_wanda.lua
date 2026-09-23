@@ -47,3 +47,9 @@ WANDA.DESCRIBE.ABACUS = "Simple arithmetic made tangible."
 WANDA.DESCRIBE.ROCKYGAUNTLET = "Sometimes you gotta make a door."
 
 WANDA.DESCRIBE.DIVINGHAT = "The deeper we go, the less time matters."
+
+WANDA.DESCRIBE.BLACKGEM = "It carries the weight of many battles."
+
+WANDA.DESCRIBE.BLACKMOONEYE = "A point of reference. One can never have too many."
+
+WANDA.DESCRIBE.BLACKAMULET = "It rewards those who have little time left."

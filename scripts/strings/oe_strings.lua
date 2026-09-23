@@ -53,3 +53,11 @@ STRINGS.NAMES.ROCKYGAUNTLET = "Rocky Gauntlet"
 STRINGS.RECIPE_DESC.ROCKYGAUNTLET = "Punch first. Ask questions while punching."
 
 STRINGS.NAMES.DIVINGHAT = "Diving Helmet"
+
+STRINGS.NAMES.BLACKGEM = "Black Gem"
+STRINGS.RECIPE_DESC.TRANSMUTE_BLACKGEM = "Transmute Green Gems into Black Gems."
+
+STRINGS.NAMES.BLACKMOONEYE = "Black Moonlens"
+
+STRINGS.NAMES.BLACKAMULET = "The Usurper"
+STRINGS.RECIPE_DESC.BLACKAMULET = "Grows stronger as its wearer weakens."

@@ -6,6 +6,9 @@ local RecipeFilter = require("recipes_filter")
 
 local BOOMERANG_RECIPE  = _G.AllRecipes["boomerang"]
 local FIRESTAFF_RECIPE  = _G.AllRecipes["firestaff"]
+local OPALGEM_RECIPE    = _G.AllRecipes["transmute_opalpreciousgem"]
+
+table.insert(OPALGEM_RECIPE.ingredients, Ingredient("blackgem", 1))
 
 if TUNING.OE_BOOMERANG.ENABLED and BOOMERANG_RECIPE then
     AddRecipePostInit("boomerang", function(recipe)
@@ -149,6 +152,22 @@ AddRecipe2("rockygauntlet",
     },
 
     TECH.SCIENCE_TWO, {}, { "WEAPONS" }
+)
+
+AddRecipe2("blackamulet", {Ingredient("thulecite", 2), Ingredient("nightmarefuel", 3), Ingredient("blackgem", 1)}, TECH.ANCIENT_TWO,
+    {
+        nounlock      = true,
+    },
+    { "CRAFTING_STATION" }
+)
+
+-- Character Recipes.
+AddCharacterRecipe("transmute_blackgem", {Ingredient("greengem", 3)}, TECH.NONE,
+    {
+        product       = "blackgem",
+        description   = "transmute_blackgem",
+        builder_skill = "wilson_alchemy_6",
+    }
 )
 
 -- Deconstruction Recipes.

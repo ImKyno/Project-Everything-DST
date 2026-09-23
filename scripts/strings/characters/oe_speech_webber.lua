@@ -47,3 +47,9 @@ WEBBER.DESCRIBE.ABACUS = "We were never good at math..."
 WEBBER.DESCRIBE.ROCKYGAUNTLET = "They are heavy!"
 
 WEBBER.DESCRIBE.DIVINGHAT = "We can go underwater with this!"
+
+WEBBER.DESCRIBE.BLACKGEM = "It's a little scary, but kinda cool!"
+
+WEBBER.DESCRIBE.BLACKMOONEYE = "Now we can find our way back!"
+
+WEBBER.DESCRIBE.BLACKAMULET = "It gets scarier when we're hurt!"

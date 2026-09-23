@@ -47,3 +47,9 @@ WARLY.DESCRIBE.ABACUS = "I could use it to do some simple calculations."
 WARLY.DESCRIBE.ROCKYGAUNTLET = "A little smash and grab."
 
 WARLY.DESCRIBE.DIVINGHAT = "A little cumbersome, but excellent for keeping one's head dry."
+
+WARLY.DESCRIBE.BLACKGEM = "A garnish with a rather aggressive aftertaste."
+
+WARLY.DESCRIBE.BLACKMOONEYE = "A charming landmark for my travels."
+
+WARLY.DESCRIBE.BLACKAMULET = "A dangerous recipe!"

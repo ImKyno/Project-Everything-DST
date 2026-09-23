@@ -47,3 +47,9 @@ WINONA.DESCRIBE.ABACUS = "Tool for clever people."
 WINONA.DESCRIBE.ROCKYGAUNTLET = "One girl wrecking crew!"
 
 WINONA.DESCRIBE.DIVINGHAT = "Now that's some proper safety equipment."
+
+WINONA.DESCRIBE.BLACKGEM = "A power core!"
+
+WINONA.DESCRIBE.BLACKMOONEYE = "Better mark the way before getting lost."
+
+WINONA.DESCRIBE.BLACKAMULET = "Looks like pain is its power source."

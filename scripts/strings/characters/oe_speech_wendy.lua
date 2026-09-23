@@ -47,3 +47,9 @@ WENDY.DESCRIBE.ABACUS = "A quaint tool for quiet calculations."
 WENDY.DESCRIBE.ROCKYGAUNTLET = "It's so heavy..."
 
 WENDY.DESCRIBE.DIVINGHAT = "A veil between the living and the drowned."
+
+WENDY.DESCRIBE.BLACKGEM = "There is something angry trapped inside."
+
+WENDY.DESCRIBE.BLACKMOONEYE = "A mark to guide my way home."
+
+WENDY.DESCRIBE.BLACKAMULET = "It seems to thrive on suffering."

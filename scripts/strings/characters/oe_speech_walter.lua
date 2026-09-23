@@ -47,3 +47,9 @@ WALTER.DESCRIBE.ABACUS = "I'll stay with paper and pencil..."
 WALTER.DESCRIBE.ROCKYGAUNTLET = "If you hit a wall, hit it hard!"
 
 WALTER.DESCRIBE.DIVINGHAT = "I bet there are all kinds of things hiding down there!"
+
+WALTER.DESCRIBE.BLACKGEM = "Looks like this one is made for fighting!"
+
+WALTER.DESCRIBE.BLACKMOONEYE = "A good scout always marks the trail!"
+
+WALTER.DESCRIBE.BLACKAMULET = "The worse you're doing, the better it works!"
