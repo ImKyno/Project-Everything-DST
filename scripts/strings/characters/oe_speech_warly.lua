@@ -13,6 +13,14 @@ WARLY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Revenge is a dish best served cold.",
 }
 
+WARLY.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Not exactly culinary."
+
+WARLY.DESCRIBE.ACCESSORY_CATCUBE = "This caramel cube has an unusual shape."
+
+WARLY.DESCRIBE.ACCESSORY_LUCK_DICE = "A risky ingredient."
+
+WARLY.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A garnish of fortune."
+
 WARLY.DESCRIBE.BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
 WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

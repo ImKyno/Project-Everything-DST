@@ -13,6 +13,14 @@ WICKERBOTTOM.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Observe the apex of my arsenal.",
 }
 
+WICKERBOTTOM.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "A durable footwear for rain."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_CATCUBE = "You're a cute little one!"
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_LUCK_DICE = "A study in probability."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A symbol of fortune."
+
 WICKERBOTTOM.DESCRIBE.BLOWPIPE_RUINS = "An unusual blowpipe fashioned from an ancient beast's horn."
 WICKERBOTTOM.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

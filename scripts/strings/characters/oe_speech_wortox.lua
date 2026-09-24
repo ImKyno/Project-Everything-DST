@@ -13,6 +13,14 @@ WORTOX.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Dance beneath the moon! Hyuyu!",
 }
 
+WORTOX.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Stomp, stomp! Hyuyu!"
+
+WORTOX.DESCRIBE.ACCESSORY_CATCUBE = "You and me! We got this!"
+
+WORTOX.DESCRIBE.ACCESSORY_LUCK_DICE = "Shall we tempt fate?"
+
+WORTOX.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Fortune favors mischief!"
+
 WORTOX.DESCRIBE.BLOWPIPE_RUINS = "A little toot, and then a rather nasty surprise!"
 WORTOX.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

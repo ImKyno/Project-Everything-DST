@@ -13,6 +13,14 @@ WANDA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Your time has come!",
 }
 
+WANDA.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Sturdy, but time will wear them down."
+
+WANDA.DESCRIBE.ACCESSORY_CATCUBE = "Ohhh! You're so cute!"
+
+WANDA.DESCRIBE.ACCESSORY_LUCK_DICE = "Chance is just poorly understood timing."
+
+WANDA.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A fleeting bit of luck."
+
 WANDA.DESCRIBE.BLOWPIPE_RUINS = "An ancient weapon with a surprisingly simple mechanism."
 WANDA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

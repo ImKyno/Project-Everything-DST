@@ -12,8 +12,8 @@ Assets =
     Asset("IMAGE", "images/minimapimages/oe_minimapimages.tex"),
     Asset("ATLAS", "images/minimapimages/oe_minimapimages.xml"),
 
-    Asset("IMAGE", "images/oe_blowpipeammo_slot.tex"),
-    Asset("ATLAS", "images/oe_blowpipeammo_slot.xml"),
+    Asset("IMAGE", "images/hudimages/oe_hudimages.tex"),
+    Asset("ATLAS", "images/hudimages/oe_hudimages.xml"),
 
     Asset("SOUNDPACKAGE", "sound/oe_sounds.fev"),
     Asset("SOUND", "sound/oe_sfx.fsb"),
@@ -25,6 +25,9 @@ AddMinimapAtlas("images/minimapimages/oe_minimapimages.xml")
 local OE_ICONS =
 {
     "abacus",
+    "accessory_boots_moose",
+    "accessory_catcube",
+    "accessory_luck_dice",
     "armor_flowers",
     "blackamulet",
     "blackgem",

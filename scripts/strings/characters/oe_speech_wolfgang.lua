@@ -13,6 +13,14 @@ WOLFGANG.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "You will fall!",
 }
 
+WOLFGANG.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Boots make Wolfgang feel mighty!"
+
+WOLFGANG.DESCRIBE.ACCESSORY_CATCUBE = "Is cute little cat of caramel."
+
+WOLFGANG.DESCRIBE.ACCESSORY_LUCK_DICE = "Wolfgang prefers strength over luck."
+
+WOLFGANG.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Tiny leaf bring big luck?"
+
 WOLFGANG.DESCRIBE.BLOWPIPE_RUINS = "A tiny pipe for throwing very big pain!"
 WOLFGANG.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

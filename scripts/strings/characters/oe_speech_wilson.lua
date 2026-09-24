@@ -13,6 +13,14 @@ WILSON.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Let the moonlight pass judgment!",
 }
 
+WILSON.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "It gives me Moosebumps."
+
+WILSON.DESCRIBE.ACCESSORY_CATCUBE = "Meow. Meow, meow, meow."
+
+WILSON.DESCRIBE.ACCESSORY_LUCK_DICE = "It's my lucky day, I can feel it!"
+
+WILSON.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A sign of good luck!"
+
 WILSON.DESCRIBE.BLOWPIPE_RUINS = "Forged from the beast's horn!"
 WILSON.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

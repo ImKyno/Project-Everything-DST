@@ -13,6 +13,14 @@ WATHGRITHR.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "By the light of the moon, you shall perish!",
 }
 
+WATHGRITHR.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Boots worthy of a mighty hunt!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_CATCUBE = "A noble cat!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_LUCK_DICE = "Fate is decided in combat, not chance!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_LUCK_CLOVER = "I trust steel, not leaves!"
+
 WATHGRITHR.DESCRIBE.BLOWPIPE_RUINS = "A weapon forged from the horn of an ancient foe!"
 WATHGRITHR.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

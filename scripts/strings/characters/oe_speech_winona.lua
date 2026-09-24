@@ -13,6 +13,14 @@ WINONA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Light up the sky!",
 }
 
+WINONA.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Boots for when it's raining."
+
+WINONA.DESCRIBE.ACCESSORY_CATCUBE = "Cute lil' fella."
+
+WINONA.DESCRIBE.ACCESSORY_LUCK_DICE = "I prefer reliable odds."
+
+WINONA.DESCRIBE.ACCESSORY_LUCK_CLOVER = "I'll take skill over luck."
+
 WINONA.DESCRIBE.BLOWPIPE_RUINS = "Now that's what I call repurposing old parts."
 WINONA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

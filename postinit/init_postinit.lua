@@ -31,8 +31,10 @@ local INIT_POSTINIT_PREFABS =
     "bee",
     "blowdart",
     "boomerang",
+    "catcoon",
     "cave_hole",
     "chessjunk",
+    "crabking",
     "dragonfly",
     "firestaff",
     "gems",
@@ -67,6 +69,7 @@ local INIT_POSTINIT_STATEGRAPHS =
 local INIT_POSTINIT_WIDGETS =
 {
     "healthbadge",
+    "inventorybar",
     "itemtile",
 }
 

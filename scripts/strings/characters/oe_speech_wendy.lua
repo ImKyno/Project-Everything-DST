@@ -13,6 +13,14 @@ WENDY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Decided by destiny.",
 }
 
+WENDY.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Wetness will make these shiny, unlike my soul."
+
+WENDY.DESCRIBE.ACCESSORY_CATCUBE = "I admit... it is a bit cute."
+
+WENDY.DESCRIBE.ACCESSORY_LUCK_DICE = "Luck is just delayed tragedy."
+
+WENDY.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Hope in fragile form."
+
 WENDY.DESCRIBE.BLOWPIPE_RUINS = "It carries the breath of something long dead."
 WENDY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

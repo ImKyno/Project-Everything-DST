@@ -13,6 +13,14 @@ WOODIE.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "The moon is rising!",
 }
 
+WOODIE.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Now those are proper boots, eh?"
+
+WOODIE.DESCRIBE.ACCESSORY_CATCUBE = "Look Lucy! It's a cat made of caramel."
+
+WOODIE.DESCRIBE.ACCESSORY_LUCK_DICE = "Roll the dice, eh?"
+
+WOODIE.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Could use a bit of luck."
+
 WOODIE.DESCRIBE.BLOWPIPE_RUINS = "Made from a horn. That's one way to put it to good use."
 WOODIE.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

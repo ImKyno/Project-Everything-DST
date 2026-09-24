@@ -3,6 +3,9 @@ local _G = GLOBAL
 PrefabFiles =
 {
     "oe_abacus",
+    "oe_accessory_boots_moose",
+    "oe_accessory_catcube",
+    "oe_accessory_luck_dice",
     "oe_amulet",
     "oe_armor_flowers",
     "oe_debuff_chilled",

@@ -285,7 +285,7 @@ version                      = "1.0-A (Alpha)"
 
 description                  = ChooseTranslationTable(STRINGS.DESCRIPTION)
 
-author                       = "Kyno and Glooms 󰀃"
+author                       = "Odd Team 󰀃"
 api_version                  = 10
 priority                     = -50 -- Above 0 = Override other mods. | Below 0 = Overriden by other mods.
 
@@ -293,7 +293,7 @@ dst_compatible               = true
 all_clients_require_mod      = true
 client_only_mod              = false
 
-server_filter_tags           = {"Odds and Ends", "OE", "Entertainment", "Kyno", "Glooms"}
+server_filter_tags           = {"Odds and Ends", "OE", "Entertainment", "Odd Team"}
 
 icon                         = "ModiconOE.tex"
 icon_atlas                   = "ModiconOE.xml"

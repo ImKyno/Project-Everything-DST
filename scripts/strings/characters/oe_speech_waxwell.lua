@@ -13,6 +13,14 @@ WAXWELL.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Kneel beneath the lunar light.",
 }
 
+WAXWELL.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "At least it has some dignity."
+
+WAXWELL.DESCRIBE.ACCESSORY_CATCUBE = "I prefer black cats."
+
+WAXWELL.DESCRIBE.ACCESSORY_LUCK_DICE = "Luck favors the prepared mind."
+
+WAXWELL.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Superstition has its uses."
+
 WAXWELL.DESCRIBE.BLOWPIPE_RUINS = "A crude weapon made from an ancient creature's remains."
 WAXWELL.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

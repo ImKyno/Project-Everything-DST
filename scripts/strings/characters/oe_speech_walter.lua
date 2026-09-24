@@ -13,6 +13,14 @@ WALTER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Let's see if you can dodge this!",
 }
 
+WALTER.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Perfect for a rugged adventure!"
+
+WALTER.DESCRIBE.ACCESSORY_CATCUBE = "Don't worry, Woby! You're still the best!"
+
+WALTER.DESCRIBE.ACCESSORY_LUCK_DICE = "Every scout needs a bit of luck!"
+
+WALTER.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A good luck charm!"
+
 WALTER.DESCRIBE.BLOWPIPE_RUINS = "Hey, my slingshot can do that too!"
 WALTER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

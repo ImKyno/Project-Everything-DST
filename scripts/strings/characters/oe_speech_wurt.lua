@@ -13,6 +13,14 @@ WURT.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Boooom!",
 }
 
+WURT.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Boot for rain, yay!"
+
+WURT.DESCRIBE.ACCESSORY_CATCUBE = "Looks tasty, but won't eat it, florp."
+
+WURT.DESCRIBE.ACCESSORY_LUCK_DICE = "Roll, roll!"
+
+WURT.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Lucky plant, flort."
+
 WURT.DESCRIBE.BLOWPIPE_RUINS = "Shoots many pokey things at once, florp!"
 WURT.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

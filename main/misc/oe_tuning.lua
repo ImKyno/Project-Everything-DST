@@ -3,6 +3,8 @@ local require  = _G.require
 
 -- Mod Tunings.
 TUNING.OE_DEBUG_MODE = true -- Turn off on releases.
+TUNING.OE_DEFAULT_FLOATER = { "med", nil, 0.65 }
+TUNING.OE_EQUIPSLOTS_RESCALE = 0.06
 
 TUNING.OE_RECIPES_TO_REMOVE =
 {
@@ -38,11 +40,66 @@ TUNING.OE_MISC =
         REPAIR_VALUE = 20,
     },
 
+    BLACKGEM =
+    {
+        REPAIR_VALUE = 20,
+
+        CRABKING =
+        {
+            DEFENSE = 0.067,
+            MAX_DEFENSE = 0.75,
+        },
+    },
+
     GEMS =
     {
         HEALTH = 10,
         HUNGER = 5,
         SANITY = 0,
+    },
+}
+
+TUNING.OE_ACCESSORIES =
+{
+    BOOTS_MOOSE =
+    {
+        ANNOYANCE = true, -- Make a config later.
+        PERISHTIME = 480 * 10,
+        SPEEDMULT = 1.25,
+        MOISTURE_THRESHOLD = 50,
+    },
+
+    CATCUBE =
+    {
+        CONVERSION =
+        {
+            TIME = 15,
+            AMOUNT = 5,
+            HEALTH_THRESHOLD = 0.75,
+            SANITY_THRESHOLD = 0.75,
+        }
+    },
+
+    LUCK_DICE =
+    {
+        MIN = 0,
+        MAX = 5,
+    },
+}
+
+TUNING.OE_AMULETS =
+{
+    BLACK =
+    {
+        FUEL = 480,
+        
+        DEBUFF =
+        {
+            MULT = 0.05,
+            HEALTH = -5,
+            PERIOD = 10,
+            MODIFIER = -0.20,
+        },
     },
 }
 
@@ -518,21 +575,5 @@ TUNING.OE_DIVINGHAT =
     DROWNING =
     {
         DAMAGE = 100,
-    },
-}
-
-TUNING.OE_AMULETS =
-{
-    BLACK =
-    {
-        FUEL = 480,
-        
-        DEBUFF =
-        {
-            MULT = 0.05,
-            HEALTH = -5,
-            PERIOD = 10,
-            MODIFIER = -0.20,
-        },
     },
 }
