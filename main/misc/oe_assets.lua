@@ -29,6 +29,7 @@ local OE_ICONS =
     "accessory_boots_moose",
     "accessory_catcube",
     "accessory_luck_dice",
+    "accessory_magic_candle",
     "armor_flowers",
     "blackamulet",
     "blackgem",

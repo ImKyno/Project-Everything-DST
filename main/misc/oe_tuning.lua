@@ -64,8 +64,8 @@ TUNING.OE_ACCESSORIES =
     BLACK_ROSE =
     {
         PERISHTIME = 480 * 20,
-        DAMAGE_REFLECT = 0.25,
-        CHANCE = 0.50, -- This is not chance to reflect, it's chance to spawn a black rose.
+        DAMAGE_REFLECT = 0.50,
+        CHANCE = 0.01, -- This is not chance to reflect, it's chance to spawn a black rose.
     },
 
     BOOTS_MOOSE =
@@ -95,6 +95,19 @@ TUNING.OE_ACCESSORIES =
         MIN = 0,
         MAX = 5,
         SCORE = 1400,
+    },
+
+    MAGIC_CANDLE =
+    {
+        FUEL = 480,
+        SHADOWLEVEL = 1,
+        SANITY_RATE = 0.05,
+
+        FOLLOWER =
+        {
+            WALKSPEED = 4,
+            RUNSPEED = 6,
+        },
     },
 }
 
