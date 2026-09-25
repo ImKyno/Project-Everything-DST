@@ -53,6 +53,7 @@ local INIT_POSTINIT_PREFABS =
     "player",
     "rocky",
     "rubble",
+    "statueruins",
     "tree_rock_data",
     "tumbleweed",
     "walrus",

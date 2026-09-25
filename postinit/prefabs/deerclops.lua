@@ -6,7 +6,7 @@ local function DeerclopsPostInit(inst)
     end
 
     if inst.components.lootdropper ~= nil then
-        inst.components.lootdropper:AddChanceLoot("frozensword", 0.30)
+        inst.components.lootdropper:AddChanceLoot("frozensword", 1.00)
     end
 end
 

@@ -101,12 +101,12 @@ TUNING.OE_ACCESSORIES =
     {
         FUEL = 480,
         SHADOWLEVEL = 1,
-        SANITY_RATE = 0.05,
+        SANITY_RADIUS = 200,
 
         FOLLOWER =
         {
-            WALKSPEED = 4,
-            RUNSPEED = 6,
+            WALKSPEED = 7,
+            RUNSPEED = 7,
         },
     },
 }

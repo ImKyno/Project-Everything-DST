@@ -23,6 +23,8 @@ WINONA.DESCRIBE.ACCESSORY_LUCK_CLOVER = "I'll take skill over luck."
 
 WINONA.DESCRIBE.ACCESSORY_BLACK_ROSE = "Okay, that's a bit scary."
 
+WINONA.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Messing with this kind of thing doesn't end well, usually."
+
 WINONA.DESCRIBE.BLOWPIPE_RUINS = "Now that's what I call repurposing old parts."
 WINONA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WINONA.DESCRIBE.BLACKGEM = "A power core!"
 WINONA.DESCRIBE.BLACKMOONEYE = "Better mark the way before getting lost."
 
 WINONA.DESCRIBE.BLACKAMULET = "Looks like pain is its power source."
+
+WINONA.DESCRIBE.MAGIC_CANDLE = "Who needs a grip when you can just float?"

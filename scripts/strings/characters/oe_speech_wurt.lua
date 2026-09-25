@@ -23,6 +23,8 @@ WURT.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Lucky plant, flort."
 
 WURT.DESCRIBE.ACCESSORY_BLACK_ROSE = "Scary, florp."
 
+WURT.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Is scary little lamp, florp."
+
 WURT.DESCRIBE.BLOWPIPE_RUINS = "Shoots many pokey things at once, florp!"
 WURT.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WURT.DESCRIBE.BLACKGEM = "It scary but also pretty."
 WURT.DESCRIBE.BLACKMOONEYE = "Eye shows the way, florp."
 
 WURT.DESCRIBE.BLACKAMULET = "It hurts! GLORP!!"
+
+WURT.DESCRIBE.MAGIC_CANDLE = "GLORP! It flying!!!"

@@ -6,7 +6,7 @@ local function MoosePostInit(inst)
     end
 
     if inst.components.lootdropper ~= nil then
-        inst.components.lootdropper:AddChanceLoot("accessory_boots_moose", 0.30)
+        inst.components.lootdropper:AddChanceLoot("accessory_boots_moose", 0.25)
     end
 end
 

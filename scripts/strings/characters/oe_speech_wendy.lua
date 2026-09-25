@@ -23,6 +23,8 @@ WENDY.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Hope in fragile form."
 
 WENDY.DESCRIBE.ACCESSORY_BLACK_ROSE = "This is such a nice flower."
 
+WENDY.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "It carries a little piece of darkness with it."
+
 WENDY.DESCRIBE.BLOWPIPE_RUINS = "It carries the breath of something long dead."
 WENDY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WENDY.DESCRIBE.BLACKGEM = "There is something angry trapped inside."
 WENDY.DESCRIBE.BLACKMOONEYE = "A mark to guide my way home."
 
 WENDY.DESCRIBE.BLACKAMULET = "It seems to thrive on suffering."
+
+WENDY.DESCRIBE.MAGIC_CANDLE = "Even the dead don't float so quietly."

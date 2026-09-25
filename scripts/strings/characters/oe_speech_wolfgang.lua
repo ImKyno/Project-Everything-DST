@@ -23,6 +23,8 @@ WOLFGANG.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Tiny leaf bring big luck?"
 
 WOLFGANG.DESCRIBE.ACCESSORY_BLACK_ROSE = "Scary flower!"
 
+WOLFGANG.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Spooky little candle."
+
 WOLFGANG.DESCRIBE.BLOWPIPE_RUINS = "A tiny pipe for throwing very big pain!"
 WOLFGANG.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WOLFGANG.DESCRIBE.BLACKGEM = "Mighty gem!"
 WOLFGANG.DESCRIBE.BLACKMOONEYE = "Little eye helps Wolfgang find way!"
 
 WOLFGANG.DESCRIBE.BLACKAMULET = "Wolfgang must endure the pain!"
+
+WOLFGANG.DESCRIBE.MAGIC_CANDLE = "Why is little candle floating?!"

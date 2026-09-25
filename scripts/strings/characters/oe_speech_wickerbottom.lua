@@ -23,6 +23,8 @@ WICKERBOTTOM.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A symbol of fortune."
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_BLACK_ROSE = "A symbol of misfortune."
 
+WICKERBOTTOM.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "An unusually sinister application of candle-making."
+
 WICKERBOTTOM.DESCRIBE.BLOWPIPE_RUINS = "An unusual blowpipe fashioned from an ancient beast's horn."
 WICKERBOTTOM.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WICKERBOTTOM.DESCRIBE.BLACKGEM = "Its composition suggests considerable destruct
 WICKERBOTTOM.DESCRIBE.BLACKMOONEYE = "A marker for navigation and orientation."
 
 WICKERBOTTOM.DESCRIBE.BLACKAMULET = "An artifact that converts vitality into destructive force."
+
+WICKERBOTTOM.DESCRIBE.MAGIC_CANDLE = "A levitating candle. It's defying gravity, I wonder how it works."

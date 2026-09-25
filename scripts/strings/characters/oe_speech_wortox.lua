@@ -23,6 +23,8 @@ WORTOX.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Fortune favors mischief!"
 
 WORTOX.DESCRIBE.ACCESSORY_BLACK_ROSE = "As dark as the night."
 
+WORTOX.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "A wee flame from the shadowy side!"
+
 WORTOX.DESCRIBE.BLOWPIPE_RUINS = "A little toot, and then a rather nasty surprise!"
 WORTOX.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WORTOX.DESCRIBE.BLACKGEM = "A wicked gem for wicked deeds!"
 WORTOX.DESCRIBE.BLACKMOONEYE = "A little eye to show me where to go!"
 
 WORTOX.DESCRIBE.BLACKAMULET = "The closer to death, the stronger the bite!"
+
+WORTOX.DESCRIBE.MAGIC_CANDLE = "A flame with a wicked game!"

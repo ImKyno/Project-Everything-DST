@@ -24,6 +24,9 @@ STRINGS.NAMES.ACCESSORY_LUCK_CLOVER = "Four-Leaf Clover"
 
 STRINGS.NAMES.ACCESSORY_BLACK_ROSE = "Black Rose"
 
+STRINGS.NAMES.ACCESSORY_MAGIC_CANDLE = "Nightmare Candle"
+STRINGS.RECIPE_DESC.ACCESSORY_MAGIC_CANDLE = "Light up your way with a magical flame of darkness."
+
 STRINGS.NAMES.BLOWPIPE = "Blowpipe"
 STRINGS.RECIPE_DESC.BLOWPIPE = "Spit darts from a distance."
 
@@ -73,3 +76,5 @@ STRINGS.NAMES.BLACKMOONEYE = "Black Moonlens"
 
 STRINGS.NAMES.BLACKAMULET = "The Usurper"
 STRINGS.RECIPE_DESC.BLACKAMULET = "Grows stronger as its wearer weakens."
+
+STRINGS.NAMES.MAGIC_CANDLE = "Nightmare Candle"

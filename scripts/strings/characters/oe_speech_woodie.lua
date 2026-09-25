@@ -23,6 +23,8 @@ WOODIE.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Could use a bit of luck."
 
 WOODIE.DESCRIBE.ACCESSORY_BLACK_ROSE = "Not the kind of flower I would give to Lucile."
 
+WOODIE.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "That candle is sinister."
+
 WOODIE.DESCRIBE.BLOWPIPE_RUINS = "Made from a horn. That's one way to put it to good use."
 WOODIE.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WOODIE.DESCRIBE.BLACKGEM = "That's one mean-looking rock."
 WOODIE.DESCRIBE.BLACKMOONEYE = "Handy thing to mark where I've been."
 
 WOODIE.DESCRIBE.BLACKAMULET = "Don't much like what this thing does to me."
+
+WOODIE.DESCRIBE.MAGIC_CANDLE = "How does it floats?"

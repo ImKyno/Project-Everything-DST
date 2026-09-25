@@ -23,6 +23,8 @@ WILLOW.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Luck is boring. Fire isn't."
 
 WILLOW.DESCRIBE.ACCESSORY_BLACK_ROSE = "I want to burn it!"
 
+WILLOW.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Now that's a candle I can get behind."
+
 WILLOW.DESCRIBE.BLOWPIPE_RUINS = "A blowpipe that spits something much hotter than fire."
 WILLOW.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WILLOW.DESCRIBE.BLACKGEM = "Now that's a gem with some bite."
 WILLOW.DESCRIBE.BLACKMOONEYE = "Creepy little landmark."
 
 WILLOW.DESCRIBE.BLACKAMULET = "The more it hurts, the harder I hit."
+
+WILLOW.DESCRIBE.MAGIC_CANDLE = "It's floating! That's so cool and menacing!"

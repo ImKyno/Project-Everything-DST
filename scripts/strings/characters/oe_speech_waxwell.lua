@@ -23,6 +23,8 @@ WAXWELL.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Superstition has its uses."
 
 WAXWELL.DESCRIBE.ACCESSORY_BLACK_ROSE = "She's always watching over me."
 
+WAXWELL.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "An ominous fleeting light."
+
 WAXWELL.DESCRIBE.BLOWPIPE_RUINS = "A crude weapon made from an ancient creature's remains."
 WAXWELL.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WAXWELL.DESCRIBE.BLACKGEM = "This must be her work... It has a little malice on 
 WAXWELL.DESCRIBE.BLACKMOONEYE = "Even darkness can serve as a guide."
 
 WAXWELL.DESCRIBE.BLACKAMULET = "Power at the price of one's own flesh."
+
+WAXWELL.DESCRIBE.MAGIC_CANDLE = "I don't recall teaching candles on how to fly."

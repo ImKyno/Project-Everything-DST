@@ -2,6 +2,8 @@ local assets =
 {
     Asset("ANIM", "anim/gems_upgraded.zip"),
     Asset("ANIM", "anim/gems_upgraded_crab_king.zip"),
+    Asset("ANIM", "anim/gems_upgraded_ruins.zip"),
+    Asset("ANIM", "anim/gems_upgraded_ruins_small.zip"),
 
     Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
     Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),

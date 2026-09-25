@@ -36,6 +36,10 @@ end
 
 SortAfter("armor_flowers",           "armorgrass",            "ARMOUR")
 
+SortAfter("accessory_magic_candle",  "nightstick",            "LIGHT")
+
+SortAfter("accessory_magic_candle",  "onemanband",            "MAGIC")
+
 SortAfter("blowpipe",                "sleepbomb",             "WEAPONS")
 SortAfter("blowpipeammo_common",     "blowpipe",              "WEAPONS")
 SortAfter("blowpipeammo_heavy",      "blowpipeammo_common",   "WEAPONS")

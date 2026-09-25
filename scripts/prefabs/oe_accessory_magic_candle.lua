@@ -10,102 +10,192 @@ local assets =
 local prefabs =
 {
     "magic_candle",
+    "shadow_puff",
 }
 
-local function OnUpdateMagicCandleLight(inst)
-    if inst.magic_candle == nil or not inst.magic_candle:IsValid() then
-        return
+local function OnLanded(inst)
+    local x, y, z = inst.Transform:GetWorldPosition()
+	
+    if TheWorld.Map:IsOceanAtPoint(x, y, z, false) then
+        inst.AnimState:PlayAnimation("float")
+    else
+        inst.AnimState:PlayAnimation("idle")
     end
-
-    local candle = inst.magic_candle
-    local fueled = inst.components.fueled
-    local burnable = candle.components.burnable
-
-    if burnable == nil then
-        return
-    end
-
-    if fueled:IsEmpty() then
-        if burnable:IsBurning() then
-            burnable:Extinguish()
-        end
-
-        return
-    end
-
-    if not burnable:IsBurning() then
-        burnable:Ignite()
-    end
-
-    burnable:SetFXLevel(fueled:GetCurrentSection(), fueled:GetSectionPercent())
-end
-
-local function OnCreateMagicCandle(inst, owner)
-    if owner == nil then
-        return
-    end
-
-    if inst.magic_candle_marker == nil then
-        inst.magic_candle_marker = SpawnPrefab("magic_candle_marker")
-
-        if inst.magic_candle_marker then
-            inst.magic_candle_marker.entity:SetParent(owner.entity)
-            inst.magic_candle_marker.Transform:SetPosition(0, 0, 0)
-        end
-    end
-
-    if inst.magic_candle == nil then
-        inst.magic_candle = SpawnPrefab("magic_candle")
-
-        if inst.magic_candle then
-            inst.magic_candle.Follower:FollowSymbol(inst.magic_candle_marker.GUID, "marker", 2200, -100, 0)
-        end
-    end
-
-    if inst.magic_candle ~= nil then
-        OnUpdateMagicCandleLight(inst)
-    end
-
-    inst.magic_candle_marker:ListenForEvent("onremove", function()
-        if inst.magic_candle ~= nil and inst.magic_candle:IsValid() then
-            inst.magic_candle:Remove()
-            inst.magic_candle = nil
-        end
-    end)
 end
 
 local function OnSpawnFX(inst)
     local fx = SpawnPrefab("shadow_puff")
 
-    if fx.Follower == nil then
-        fx.entity:AddFollower()
+    if fx ~= nil and inst.magiccandle ~= nil then
+        if fx.Follower == nil then
+            fx.entity:AddFollower()
+        end
+
+        fx.Follower:FollowSymbol(inst.magiccandle.GUID, "candle", 0, 100, 0)
+    end
+end
+
+local function OnMagicCandleRemoved(inst)
+    if inst.magiccandle ~= nil then
+        inst:RemoveEventCallback("onremove", OnMagicCandleRemoved, inst.magiccandle)
+        inst.magiccandle = nil
+    end
+end
+
+local function OnTestMagicCandleSpawn(inst)
+    if not inst.magiccandle and inst.components.spawner ~= nil and not inst.components.spawner:IsSpawnPending() then
+        inst.components.spawner:ReleaseChild()
+    end
+end
+
+local function OnGoAway(inst)
+    if inst.magiccandletask ~= nil then
+        inst.magiccandletask:Cancel()
+        inst.magiccandletask = nil
     end
 
-    if fx ~= nil then
-        fx.Follower:FollowSymbol(inst.GUID, "candle", 0, 0, 0)
+    local candle = inst.magiccandle
+
+    if candle ~= nil then
+        OnSpawnFX(inst, candle)
+
+        inst:RemoveEventCallback("onremove", OnMagicCandleRemoved, candle)
+
+        inst.magiccandle = nil
+
+        if candle:IsValid() then
+            candle:Remove()
+        end
+    end
+end
+
+local function OnGetSpawnPoint(inst)
+    local owner = inst.components.inventoryitem ~= nil and inst.components.inventoryitem.owner or inst
+
+    local pos = Vector3(owner.Transform:GetWorldPosition())
+    local offset = nil
+    local count = 0
+
+    while offset == nil and count < 12 do
+        offset = FindWalkableOffset(pos, math.random() * TWOPI, math.random() * 5, 12, false, false, nil, false, true)
+        count = count + 1
+    end
+
+    if offset ~= nil then
+        pos.x = pos.x + offset.x
+        pos.z = pos.z + offset.z
+    end
+
+    return pos.x, 0, pos.z
+end
+
+local function OnOccupied(inst, child)
+    inst.magiccandle = nil
+
+    if child.components.follower ~= nil then
+        child.components.follower:StopFollowing()
+    end
+end
+
+local function OnVacate(inst, child)
+    if not inst.worn then
+        if inst.components.spawner ~= nil then
+            inst.components.spawner:GoHome(child)
+        end
+
+        return
+    end
+
+    local owner = inst.components.inventoryitem ~= nil and inst.components.inventoryitem.owner or nil
+
+    if owner ~= nil then
+        if child.components.follower ~= nil then
+            child.components.follower:SetLeader(owner)
+        end
+
+        child.Transform:SetRotation(math.random() * 180)
+
+        if child.components.locomotor ~= nil then
+            child.components.locomotor:StopMoving()
+        end
+
+        child.magiccandle = inst
+        inst.magiccandle = child
+
+        inst:ListenForEvent("onremove", OnMagicCandleRemoved, child)
+
+        if inst.components.fueled ~= nil and not inst.components.fueled:IsEmpty() and child.components.burnable ~= nil then
+            child.components.burnable:Ignite()
+        end
     end
 end
 
 local function OnEquip(inst, owner)
     if owner ~= nil then
-        OnCreateMagicCandle(inst, owner)
+        inst.magiccandletask = inst:DoTaskInTime(inst.magiccandlespawndelay or 0, function()
+            inst.magiccandletask = nil
+            inst.worn = true
+
+            OnTestMagicCandleSpawn(inst)
+
+            local candle = inst.components.spawner.child
+
+            if candle ~= nil then
+                inst.magiccandle = candle
+
+                if candle.components.follower ~= nil then
+                    candle.components.follower:SetLeader(owner)
+                end
+
+                OnSpawnFX(inst, candle)
+            end
+        end)
+
+        if inst.components.fueled ~= nil then
+            inst.components.fueled:StartConsuming()
+        end
     end
 end
 
 local function OnUnequip(inst, owner)
     if owner ~= nil then
+        inst.worn = nil
+
         OnSpawnFX(inst)
+        OnGoAway(inst)
 
-        if inst.magic_candle ~= nil then
-            inst.magic_candle:Remove()
-            inst.magic_candle = nil
-        end
-
-        if inst.magic_candle_marker ~= nil then
-            inst.magic_candle_marker:Remove()
-            inst.magic_candle_marker = nil
+        if inst.components.fueled ~= nil then
+            inst.components.fueled:StopConsuming()
         end
     end
+end
+
+local function OnDepleted(inst, owner)
+    if owner ~= nil and owner.SoundEmitter ~= nil then
+        owner.SoundEmitter:PlaySound("dontstarve/common/gem_shatter")
+    else
+        inst.SoundEmitter:PlaySound("dontstarve/common/gem_shatter")
+    end
+
+    OnSpawnFX(inst)
+    OnGoAway(inst)
+
+    inst:Remove()
+end
+
+local function OnMigration(inst)
+    local candle = inst.components.spawner ~= nil and inst.components.spawner.child
+    return candle or nil
+end
+
+local function OnPlayerDespawn(inst)
+    local candle = inst.components.spawner ~= nil and inst.components.spawner.child
+
+    if not candle then
+        return
+    end
+
+    candle:PushEvent("despawn")
 end
 
 local function CLIENT_PlayFuelSound(inst)
@@ -133,37 +223,12 @@ local function SERVER_PlayFuelSound(inst)
     end
 end
 
-local function OnTakeFuel(inst)
-    SERVER_PlayFuelSound(inst)
-end
-
-local function OnDepleted(inst, data)
-    inst.SoundEmitter:PlaySound("dontstarve/common/gem_shatter")
-
-    OnSpawnFX(inst)
-    
-    if inst.magic_candle ~= nil then
-        inst.magic_candle:Remove()
-        inst.magic_candle = nil
-    end
-
-    if inst.magic_candle_marker ~= nil then
-        inst.magic_candle_marker:Remove()
-        inst.magic_candle_marker = nil
-    end
-end
-
-local function OnFuelChange(newsection, oldsection, inst)
-    OnUpdateMagicCandleLight(inst)
-end
-
 local function fn()
     local inst = CreateEntity()
 
     inst.entity:AddTransform()
     inst.entity:AddAnimState()
     inst.entity:AddSoundEmitter()
-    inst.entity:AddFollower()
     inst.entity:AddNetwork()
 
     MakeInventoryPhysics(inst)
@@ -176,6 +241,7 @@ local function fn()
     inst:AddTag("playeraccessory")
     inst:AddTag("furnituredecor")
     inst:AddTag("shadowlevel")
+    inst:AddTag("shadow_item")
 
     inst.playfuelsound = net_event(inst.GUID, "accessory_magic_candle.playfuelsound")
 
@@ -188,26 +254,39 @@ local function fn()
     end
 
     inst:AddComponent("inspectable")
-
     inst:AddComponent("inventoryitem")
     inst:AddComponent("furnituredecor")
 
     inst:AddComponent("shadowlevel")
     inst.components.shadowlevel:SetDefaultLevel(TUNING.OE_ACCESSORIES.MAGIC_CANDLE.SHADOWLEVEL)
 
-    inst:AddComponent("fueled")
-    inst.components.fueled.fueltype = FUELTYPE.NIGHTMARE
-    inst.components.fueled:InitializeFuelLevel(TUNING.OE_ACCESSORIES.MAGIC_CANDLE.FUEL)
-    inst.components.fueled:SetTakeFuelFn(OnTakeFuel)
-    inst.components.fueled:SetDepletedFn(OnDepleted)
-    inst.components.fueled:SetSectionCallback(OnFuelChange)
-    inst.components.fueled:SetUpdateFn(OnUpdateMagicCandleLight)
-    inst.components.fueled.accepting = true
+    inst:AddComponent("migrationpetowner")
+    inst.components.migrationpetowner:SetPetFn(OnMigration)
 
     inst:AddComponent("equippable")
     inst.components.equippable.equipslot = EQUIPSLOTS.PLAYERACCESSORY
     inst.components.equippable:SetOnEquip(OnEquip)
     inst.components.equippable:SetOnUnequip(OnUnequip)
+    inst.components.equippable.dapperness = TUNING.CRAZINESS_MED
+    inst.components.equippable.is_magic_dapperness = true
+
+    inst:AddComponent("fueled")
+    inst.components.fueled.fueltype = FUELTYPE.NIGHTMARE
+    inst.components.fueled:InitializeFuelLevel(TUNING.OE_ACCESSORIES.MAGIC_CANDLE.FUEL)
+    inst.components.fueled:SetTakeFuelFn(SERVER_PlayFuelSound)
+    inst.components.fueled:SetDepletedFn(OnDepleted)
+    inst.components.fueled.accepting = true
+
+    inst:AddComponent("spawner")
+    inst.components.spawner:Configure("magic_candle", 0)
+    inst.components.spawner.onvacate = OnVacate
+    inst.components.spawner.onoccupied = OnOccupied
+    inst.components.spawner.overridespawnlocation = OnGetSpawnPoint
+    inst.components.spawner.savenonpersistingchildasoccupied = true
+    inst.components.spawner:CancelSpawning()
+    
+    inst:ListenForEvent("on_landed", OnLanded)
+    inst:ListenForEvent("player_despawn", OnPlayerDespawn)
 
     MakeHauntableLaunch(inst)
 

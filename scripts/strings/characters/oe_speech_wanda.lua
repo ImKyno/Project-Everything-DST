@@ -23,6 +23,8 @@ WANDA.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A fleeting bit of luck."
 
 WANDA.DESCRIBE.ACCESSORY_BLACK_ROSE = "A sign of the end of times."
 
+WANDA.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "It seems to have a taste for the dark."
+
 WANDA.DESCRIBE.BLOWPIPE_RUINS = "An ancient weapon with a surprisingly simple mechanism."
 WANDA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WANDA.DESCRIBE.BLACKGEM = "It carries the weight of many battles."
 WANDA.DESCRIBE.BLACKMOONEYE = "A point of reference. One can never have too many."
 
 WANDA.DESCRIBE.BLACKAMULET = "It rewards those who have little time left."
+
+WANDA.DESCRIBE.MAGIC_CANDLE = "I've seen stranger things. Not many, though."

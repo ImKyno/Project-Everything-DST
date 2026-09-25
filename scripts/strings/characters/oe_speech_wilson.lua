@@ -23,6 +23,8 @@ WILSON.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A sign of good luck!"
 
 WILSON.DESCRIBE.ACCESSORY_BLACK_ROSE = "There's something odd about that flower."
 
+WILSON.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "It seems to feed of darkness."
+
 WILSON.DESCRIBE.BLOWPIPE_RUINS = "Forged from the beast's horn!"
 WILSON.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WILSON.DESCRIBE.BLACKGEM = "A gemstone with a rather violent resonance."
 WILSON.DESCRIBE.BLACKMOONEYE = "A marker to help me find my way."
 
 WILSON.DESCRIBE.BLACKAMULET = "It's hungry for blood!"
+
+WILSON.DESCRIBE.MAGIC_CANDLE = "That's... not how candles are supposed to work."

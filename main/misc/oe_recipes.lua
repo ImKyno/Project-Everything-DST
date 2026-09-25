@@ -154,11 +154,25 @@ AddRecipe2("rockygauntlet",
     TECH.SCIENCE_TWO, {}, { "WEAPONS" }
 )
 
-AddRecipe2("blackamulet", {Ingredient("thulecite", 2), Ingredient("nightmarefuel", 3), Ingredient("blackgem", 1)}, TECH.ANCIENT_TWO,
+AddRecipe2("blackamulet",
     {
-        nounlock      = true,
+        Ingredient("thulecite", 2),
+        Ingredient("nightmarefuel", 3),
+        Ingredient("blackgem", 1)
     },
-    { "CRAFTING_STATION" }
+    
+    TECH.ANCIENT_TWO, { nounlock = true }, { "CRAFTING_STATION" }
+)
+
+AddRecipe2("accessory_magic_candle",
+    {
+        Ingredient("livinglog", 2),
+        Ingredient("nightmarefuel", 5),
+        Ingredient("purplegem", 1),
+        Ingredient("beeswax", 1)
+    },
+
+    TECH.MAGIC_THREE, {}, { "LIGHT", "MAGIC" }
 )
 
 -- Character Recipes.

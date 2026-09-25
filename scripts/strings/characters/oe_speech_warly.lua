@@ -23,6 +23,8 @@ WARLY.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A garnish of fortune."
 
 WARLY.DESCRIBE.ACCESSORY_BLACK_ROSE = "I wouldn't make any confections with that kind of rose."
 
+WARLY.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Something's wrong with that candle's illumination."
+
 WARLY.DESCRIBE.BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
 WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WARLY.DESCRIBE.BLACKGEM = "A garnish with a rather aggressive aftertaste."
 WARLY.DESCRIBE.BLACKMOONEYE = "A charming landmark for my travels."
 
 WARLY.DESCRIBE.BLACKAMULET = "A dangerous recipe!"
+
+WARLY.DESCRIBE.MAGIC_CANDLE = "This is mildly unsettling."

@@ -23,6 +23,8 @@ WEBBER.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Lucky leaf for us!"
 
 WEBBER.DESCRIBE.ACCESSORY_BLACK_ROSE = "Bad omen!"
 
+WEBBER.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Oooh! Spooky!"
+
 WEBBER.DESCRIBE.BLOWPIPE_RUINS = "A spooky old pipe that shoots darts!" 
 WEBBER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WEBBER.DESCRIBE.BLACKGEM = "It's a little scary, but kinda cool!"
 WEBBER.DESCRIBE.BLACKMOONEYE = "Now we can find our way back!"
 
 WEBBER.DESCRIBE.BLACKAMULET = "It gets scarier when we're hurt!"
+
+WEBBER.DESCRIBE.MAGIC_CANDLE = "Umm... candles are not supposed to fly, right?"

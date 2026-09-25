@@ -23,6 +23,8 @@ WATHGRITHR.DESCRIBE.ACCESSORY_LUCK_CLOVER = "I trust steel, not leaves!"
 
 WATHGRITHR.DESCRIBE.ACCESSORY_BLACK_ROSE = "Prickly and fury!"
 
+WATHGRITHR.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Forged in the fires of darkness!"
+
 WATHGRITHR.DESCRIBE.BLOWPIPE_RUINS = "A weapon forged from the horn of an ancient foe!"
 WATHGRITHR.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WATHGRITHR.DESCRIBE.BLACKGEM = "The Ragnarok's gem!"
 WATHGRITHR.DESCRIBE.BLACKMOONEYE = "A dark eye to guide my journey!"
 
 WATHGRITHR.DESCRIBE.BLACKAMULET = "It draws strength from the pain!"
+
+WATHGRITHR.DESCRIBE.MAGIC_CANDLE = "The flame of darkness takes to the skies!"

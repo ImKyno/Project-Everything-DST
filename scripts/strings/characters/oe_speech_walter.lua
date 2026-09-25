@@ -23,6 +23,8 @@ WALTER.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A good luck charm!"
 
 WALTER.DESCRIBE.ACCESSORY_BLACK_ROSE = "I've never seen that kind of rose before!"
 
+WALTER.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "This candle is definitely not normal."
+
 WALTER.DESCRIBE.BLOWPIPE_RUINS = "Hey, my slingshot can do that too!"
 WALTER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -63,3 +65,5 @@ WALTER.DESCRIBE.BLACKGEM = "Looks like this one is made for fighting!"
 WALTER.DESCRIBE.BLACKMOONEYE = "A good scout always marks the trail!"
 
 WALTER.DESCRIBE.BLACKAMULET = "The worse you're doing, the better it works!"
+
+WALTER.DESCRIBE.MAGIC_CANDLE = "A magic floating candle! The legends are true!"
