@@ -21,6 +21,8 @@ WOLFGANG.DESCRIBE.ACCESSORY_LUCK_DICE = "Wolfgang prefers strength over luck."
 
 WOLFGANG.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Tiny leaf bring big luck?"
 
+WOLFGANG.DESCRIBE.ACCESSORY_BLACK_ROSE = "Scary flower!"
+
 WOLFGANG.DESCRIBE.BLOWPIPE_RUINS = "A tiny pipe for throwing very big pain!"
 WOLFGANG.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

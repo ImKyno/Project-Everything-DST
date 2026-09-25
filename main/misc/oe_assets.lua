@@ -25,6 +25,7 @@ AddMinimapAtlas("images/minimapimages/oe_minimapimages.xml")
 local OE_ICONS =
 {
     "abacus",
+    "accessory_black_rose",
     "accessory_boots_moose",
     "accessory_catcube",
     "accessory_luck_dice",

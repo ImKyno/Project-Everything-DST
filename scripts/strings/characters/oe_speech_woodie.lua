@@ -21,6 +21,8 @@ WOODIE.DESCRIBE.ACCESSORY_LUCK_DICE = "Roll the dice, eh?"
 
 WOODIE.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Could use a bit of luck."
 
+WOODIE.DESCRIBE.ACCESSORY_BLACK_ROSE = "Not the kind of flower I would give to Lucile."
+
 WOODIE.DESCRIBE.BLOWPIPE_RUINS = "Made from a horn. That's one way to put it to good use."
 WOODIE.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

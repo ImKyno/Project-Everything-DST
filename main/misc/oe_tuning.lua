@@ -61,6 +61,13 @@ TUNING.OE_MISC =
 
 TUNING.OE_ACCESSORIES =
 {
+    BLACK_ROSE =
+    {
+        PERISHTIME = 480 * 20,
+        DAMAGE_REFLECT = 0.25,
+        CHANCE = 0.50, -- This is not chance to reflect, it's chance to spawn a black rose.
+    },
+
     BOOTS_MOOSE =
     {
         ANNOYANCE = true, -- Make a config later.
@@ -71,12 +78,15 @@ TUNING.OE_ACCESSORIES =
 
     CATCUBE =
     {
+        PERISHTIME = 480 * 20,
+
         CONVERSION =
         {
             TIME = 15,
             AMOUNT = 5,
             HEALTH_THRESHOLD = 0.75,
             SANITY_THRESHOLD = 0.75,
+            DAMAGE_MULT = 1.25,
         }
     },
 
@@ -84,6 +94,7 @@ TUNING.OE_ACCESSORIES =
     {
         MIN = 0,
         MAX = 5,
+        SCORE = 1400,
     },
 }
 

@@ -21,6 +21,8 @@ WAXWELL.DESCRIBE.ACCESSORY_LUCK_DICE = "Luck favors the prepared mind."
 
 WAXWELL.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Superstition has its uses."
 
+WAXWELL.DESCRIBE.ACCESSORY_BLACK_ROSE = "She's always watching over me."
+
 WAXWELL.DESCRIBE.BLOWPIPE_RUINS = "A crude weapon made from an ancient creature's remains."
 WAXWELL.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

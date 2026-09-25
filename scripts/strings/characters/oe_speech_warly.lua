@@ -21,6 +21,8 @@ WARLY.DESCRIBE.ACCESSORY_LUCK_DICE = "A risky ingredient."
 
 WARLY.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A garnish of fortune."
 
+WARLY.DESCRIBE.ACCESSORY_BLACK_ROSE = "I wouldn't make any confections with that kind of rose."
+
 WARLY.DESCRIBE.BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
 WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

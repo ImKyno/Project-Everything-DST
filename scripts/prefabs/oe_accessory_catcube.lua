@@ -11,6 +11,7 @@ local CONVERSION_TIME   = TUNING.OE_ACCESSORIES.CATCUBE.CONVERSION.TIME
 local CONVERSION_AMOUNT = TUNING.OE_ACCESSORIES.CATCUBE.CONVERSION.AMOUNT
 local HEALTH_THRESHOLD  = TUNING.OE_ACCESSORIES.CATCUBE.CONVERSION.HEALTH_THRESHOLD
 local SANITY_THRESHOLD  = TUNING.OE_ACCESSORIES.CATCUBE.CONVERSION.SANITY_THRESHOLD
+local DAMAGE_MULT       = TUNING.OE_ACCESSORIES.CATCUBE.CONVERSION.DAMAGE_MULT
 
 local function OnMeow(inst)
     inst.SoundEmitter:PlaySound("dontstarve_DLC001/creatures/catcoon/pickup")
@@ -48,9 +49,17 @@ local function OnHeal(inst, owner)
     end
 end
 
+local function OnGetBonusDamage(inst, target)
+    return (target:HasAnyTag("hound", "warg") and DAMAGE_MULT) or 1
+end
+
 local function OnEquip(inst, owner)
     if owner ~= nil then
         inst.task = inst:DoPeriodicTask(CONVERSION_TIME, OnHeal, nil, owner)
+
+        if owner.components.damagetypebonus ~= nil then
+            owner.components.damagetypebonus:AddBonusCallback(OnGetBonusDamage)
+        end
 
         OnMeow(inst)
     end
@@ -61,6 +70,10 @@ local function OnUnequip(inst, owner)
         if inst.task ~= nil then
             inst.task:Cancel()
             inst.task = nil
+        end
+
+        if owner.components.damagetypebonus ~= nil then
+            owner.components.damagetypebonus:RemoveBonusCallback(OnGetBonusDamage)
         end
 
         OnMeow(inst)
@@ -85,6 +98,7 @@ local function fn()
 
     inst:AddTag("playeraccessory")
     inst:AddTag("furnituredecor")
+    inst:AddTag("show_spoilage")
     inst:AddTag("_named")
 
     inst.entity:SetPristine()
@@ -105,6 +119,11 @@ local function fn()
     inst:AddComponent("named")
     inst.components.named.possiblenames = STRINGS.NAMES.ACCESSORY_CATCUBE_RANDOM
     inst.components.named:PickNewName()
+
+    inst:AddComponent("perishable")
+    inst.components.perishable:SetPerishTime(TUNING.OE_ACCESSORIES.CATCUBE.PERISHTIME)
+    inst.components.perishable:SetOnPerishFn(inst.Remove)
+    inst.components.perishable:StartPerishing()
 
     inst:AddComponent("equippable")
     inst.components.equippable.equipslot = EQUIPSLOTS.PLAYERACCESSORY

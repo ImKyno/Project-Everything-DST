@@ -21,6 +21,8 @@ WORTOX.DESCRIBE.ACCESSORY_LUCK_DICE = "Shall we tempt fate?"
 
 WORTOX.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Fortune favors mischief!"
 
+WORTOX.DESCRIBE.ACCESSORY_BLACK_ROSE = "As dark as the night."
+
 WORTOX.DESCRIBE.BLOWPIPE_RUINS = "A little toot, and then a rather nasty surprise!"
 WORTOX.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

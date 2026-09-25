@@ -21,6 +21,8 @@ WENDY.DESCRIBE.ACCESSORY_LUCK_DICE = "Luck is just delayed tragedy."
 
 WENDY.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Hope in fragile form."
 
+WENDY.DESCRIBE.ACCESSORY_BLACK_ROSE = "This is such a nice flower."
+
 WENDY.DESCRIBE.BLOWPIPE_RUINS = "It carries the breath of something long dead."
 WENDY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

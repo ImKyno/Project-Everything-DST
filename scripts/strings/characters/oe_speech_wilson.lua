@@ -21,6 +21,8 @@ WILSON.DESCRIBE.ACCESSORY_LUCK_DICE = "It's my lucky day, I can feel it!"
 
 WILSON.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A sign of good luck!"
 
+WILSON.DESCRIBE.ACCESSORY_BLACK_ROSE = "There's something odd about that flower."
+
 WILSON.DESCRIBE.BLOWPIPE_RUINS = "Forged from the beast's horn!"
 WILSON.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

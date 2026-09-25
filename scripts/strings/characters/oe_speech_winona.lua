@@ -21,6 +21,8 @@ WINONA.DESCRIBE.ACCESSORY_LUCK_DICE = "I prefer reliable odds."
 
 WINONA.DESCRIBE.ACCESSORY_LUCK_CLOVER = "I'll take skill over luck."
 
+WINONA.DESCRIBE.ACCESSORY_BLACK_ROSE = "Okay, that's a bit scary."
+
 WINONA.DESCRIBE.BLOWPIPE_RUINS = "Now that's what I call repurposing old parts."
 WINONA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

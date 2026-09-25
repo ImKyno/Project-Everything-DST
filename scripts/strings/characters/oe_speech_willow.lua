@@ -21,6 +21,8 @@ WILLOW.DESCRIBE.ACCESSORY_LUCK_DICE = "Hope it starts fires."
 
 WILLOW.DESCRIBE.ACCESSORY_LUCK_CLOVER = "Luck is boring. Fire isn't."
 
+WILLOW.DESCRIBE.ACCESSORY_BLACK_ROSE = "I want to burn it!"
+
 WILLOW.DESCRIBE.BLOWPIPE_RUINS = "A blowpipe that spits something much hotter than fire."
 WILLOW.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

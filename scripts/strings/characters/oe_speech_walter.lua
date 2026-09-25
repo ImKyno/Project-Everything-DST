@@ -21,6 +21,8 @@ WALTER.DESCRIBE.ACCESSORY_LUCK_DICE = "Every scout needs a bit of luck!"
 
 WALTER.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A good luck charm!"
 
+WALTER.DESCRIBE.ACCESSORY_BLACK_ROSE = "I've never seen that kind of rose before!"
+
 WALTER.DESCRIBE.BLOWPIPE_RUINS = "Hey, my slingshot can do that too!"
 WALTER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

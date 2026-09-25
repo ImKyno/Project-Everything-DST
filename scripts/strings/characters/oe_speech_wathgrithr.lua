@@ -21,6 +21,8 @@ WATHGRITHR.DESCRIBE.ACCESSORY_LUCK_DICE = "Fate is decided in combat, not chance
 
 WATHGRITHR.DESCRIBE.ACCESSORY_LUCK_CLOVER = "I trust steel, not leaves!"
 
+WATHGRITHR.DESCRIBE.ACCESSORY_BLACK_ROSE = "Prickly and fury!"
+
 WATHGRITHR.DESCRIBE.BLOWPIPE_RUINS = "A weapon forged from the horn of an ancient foe!"
 WATHGRITHR.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

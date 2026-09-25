@@ -21,6 +21,8 @@ WANDA.DESCRIBE.ACCESSORY_LUCK_DICE = "Chance is just poorly understood timing."
 
 WANDA.DESCRIBE.ACCESSORY_LUCK_CLOVER = "A fleeting bit of luck."
 
+WANDA.DESCRIBE.ACCESSORY_BLACK_ROSE = "A sign of the end of times."
+
 WANDA.DESCRIBE.BLOWPIPE_RUINS = "An ancient weapon with a surprisingly simple mechanism."
 WANDA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
