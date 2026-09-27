@@ -67,3 +67,5 @@ WINONA.DESCRIBE.BLACKMOONEYE = "Better mark the way before getting lost."
 WINONA.DESCRIBE.BLACKAMULET = "Looks like pain is its power source."
 
 WINONA.DESCRIBE.MAGIC_CANDLE = "Who needs a grip when you can just float?"
+
+WINONA.DESCRIBE.BOOK_BIRCHNUT = "That's a pretty solid security team."

@@ -67,3 +67,5 @@ WARLY.DESCRIBE.BLACKMOONEYE = "A charming landmark for my travels."
 WARLY.DESCRIBE.BLACKAMULET = "A dangerous recipe!"
 
 WARLY.DESCRIBE.MAGIC_CANDLE = "This is mildly unsettling."
+
+WARLY.DESCRIBE.BOOK_BIRCHNUT = "A rather woody approach to personal protection."

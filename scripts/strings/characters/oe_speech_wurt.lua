@@ -1,5 +1,11 @@
 local WURT = STRINGS.CHARACTERS.WURT
 
+-- Strings unique to this character.
+WURT.ANNOUNCE_READ_BOOK =
+{
+    BOOK_BIRCHNUT = "Glurgh... forest is boring, no adventures there!",
+}
+
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WURT = "So many teeth in there, florp!",
@@ -67,3 +73,5 @@ WURT.DESCRIBE.BLACKMOONEYE = "Eye shows the way, florp."
 WURT.DESCRIBE.BLACKAMULET = "It hurts! GLORP!!"
 
 WURT.DESCRIBE.MAGIC_CANDLE = "GLORP! It flying!!!"
+
+WURT.DESCRIBE.BOOK_BIRCHNUT = "Not very strong like Mermfolk, florp."

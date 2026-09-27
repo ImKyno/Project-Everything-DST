@@ -67,3 +67,5 @@ WILLOW.DESCRIBE.BLACKMOONEYE = "Creepy little landmark."
 WILLOW.DESCRIBE.BLACKAMULET = "The more it hurts, the harder I hit."
 
 WILLOW.DESCRIBE.MAGIC_CANDLE = "It's floating! That's so cool and menacing!"
+
+WILLOW.DESCRIBE.BOOK_BIRCHNUT = "A book about trees that fight for you? I'm listening."

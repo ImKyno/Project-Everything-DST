@@ -67,3 +67,5 @@ WILSON.DESCRIBE.BLACKMOONEYE = "A marker to help me find my way."
 WILSON.DESCRIBE.BLACKAMULET = "It's hungry for blood!"
 
 WILSON.DESCRIBE.MAGIC_CANDLE = "That's... not how candles are supposed to work."
+
+WILSON.DESCRIBE.BOOK_BIRCHNUT = "I didn't know they could be so protective."

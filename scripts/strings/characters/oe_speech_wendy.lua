@@ -67,3 +67,5 @@ WENDY.DESCRIBE.BLACKMOONEYE = "A mark to guide my way home."
 WENDY.DESCRIBE.BLACKAMULET = "It seems to thrive on suffering."
 
 WENDY.DESCRIBE.MAGIC_CANDLE = "Even the dead don't float so quietly."
+
+WENDY.DESCRIBE.BOOK_BIRCHNUT = "Even trees have something worth protecting."

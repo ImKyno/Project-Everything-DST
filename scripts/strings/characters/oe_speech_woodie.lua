@@ -67,3 +67,5 @@ WOODIE.DESCRIBE.BLACKMOONEYE = "Handy thing to mark where I've been."
 WOODIE.DESCRIBE.BLACKAMULET = "Don't much like what this thing does to me."
 
 WOODIE.DESCRIBE.MAGIC_CANDLE = "How does it floats?"
+
+WOODIE.DESCRIBE.BOOK_BIRCHNUT = "I reckon the trees are finally fighting back!"

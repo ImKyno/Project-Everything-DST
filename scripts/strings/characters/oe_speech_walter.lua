@@ -67,3 +67,5 @@ WALTER.DESCRIBE.BLACKMOONEYE = "A good scout always marks the trail!"
 WALTER.DESCRIBE.BLACKAMULET = "The worse you're doing, the better it works!"
 
 WALTER.DESCRIBE.MAGIC_CANDLE = "A magic floating candle! The legends are true!"
+
+WALTER.DESCRIBE.BOOK_BIRCHNUT = "The forest's patrol is on duty!"

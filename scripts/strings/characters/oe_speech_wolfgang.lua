@@ -67,3 +67,5 @@ WOLFGANG.DESCRIBE.BLACKMOONEYE = "Little eye helps Wolfgang find way!"
 WOLFGANG.DESCRIBE.BLACKAMULET = "Wolfgang must endure the pain!"
 
 WOLFGANG.DESCRIBE.MAGIC_CANDLE = "Why is little candle floating?!"
+
+WOLFGANG.DESCRIBE.BOOK_BIRCHNUT = "Don't need to protect Wolfgang tiny friends, I protect you instead!"

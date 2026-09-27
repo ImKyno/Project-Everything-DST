@@ -127,6 +127,21 @@ TUNING.OE_AMULETS =
     },
 }
 
+TUNING.OE_BOOKS =
+{
+    BIRCHNUT =
+    {
+        USES = 4,
+        EXIT_TIME = 5 * 60,
+
+        AMOUNT = -- Amount of birchnutters spawned.
+        {
+            MIN = 4,
+            MAX = 8,
+        },
+    },
+}
+
 TUNING.OE_BLOWPIPE =
 {
     ENABLED = GetModConfigData("BLOWPIPE_CHANGES"),
@@ -600,4 +615,21 @@ TUNING.OE_DIVINGHAT =
     {
         DAMAGE = 100,
     },
+}
+
+TUNING.OE_BIRCHNUTDRAKEALLY =
+{
+    HEALTH = 100,
+
+    DAMAGE = 10,
+    PERIOD = 2,
+
+    RANGE =
+    {
+        MIN = 2.5,
+        MAX = 3,
+    },
+
+    WALKSPEED = 4,
+    RUNSPEED = 4,
 }

@@ -67,3 +67,5 @@ WEBBER.DESCRIBE.BLACKMOONEYE = "Now we can find our way back!"
 WEBBER.DESCRIBE.BLACKAMULET = "It gets scarier when we're hurt!"
 
 WEBBER.DESCRIBE.MAGIC_CANDLE = "Umm... candles are not supposed to fly, right?"
+
+WEBBER.DESCRIBE.BOOK_BIRCHNUT = "We think the trees like having something to do!"

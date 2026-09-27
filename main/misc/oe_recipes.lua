@@ -176,12 +176,22 @@ AddRecipe2("accessory_magic_candle",
 )
 
 -- Character Recipes.
-AddCharacterRecipe("transmute_blackgem", {Ingredient("greengem", 3)}, TECH.NONE,
+AddCharacterRecipe("transmute_blackgem",
     {
-        product       = "blackgem",
-        description   = "transmute_blackgem",
-        builder_skill = "wilson_alchemy_6",
-    }
+        Ingredient("greengem", 3)
+    }, 
+    
+    TECH.NONE, { product = "blackgem", description = "transmute_blackgem", builder_skill = "wilson_alchemy_6" }
+)
+
+AddCharacterRecipe("book_birchnut",
+    {
+        Ingredient("papyrus", 2),
+        Ingredient("acorn", 4),
+        Ingredient("livinglog", 2),
+    },
+
+    TECH.BOOKCRAFT_ONE, { builder_tag = "bookbuilder" }
 )
 
 -- Deconstruction Recipes.

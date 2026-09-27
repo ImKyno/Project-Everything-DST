@@ -67,3 +67,5 @@ WORTOX.DESCRIBE.BLACKMOONEYE = "A little eye to show me where to go!"
 WORTOX.DESCRIBE.BLACKAMULET = "The closer to death, the stronger the bite!"
 
 WORTOX.DESCRIBE.MAGIC_CANDLE = "A flame with a wicked game!"
+
+WORTOX.DESCRIBE.BOOK_BIRCHNUT = "Barky bodyguards! Hyuyu!"

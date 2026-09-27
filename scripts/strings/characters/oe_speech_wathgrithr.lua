@@ -67,3 +67,5 @@ WATHGRITHR.DESCRIBE.BLACKMOONEYE = "A dark eye to guide my journey!"
 WATHGRITHR.DESCRIBE.BLACKAMULET = "It draws strength from the pain!"
 
 WATHGRITHR.DESCRIBE.MAGIC_CANDLE = "The flame of darkness takes to the skies!"
+
+WATHGRITHR.DESCRIBE.BOOK_BIRCHNUT = "A tome of mighty tree guardians!"

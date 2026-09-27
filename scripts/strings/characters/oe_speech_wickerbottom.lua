@@ -1,5 +1,8 @@
 local WICKERBOTTOM = STRINGS.CHARACTERS.WICKERBOTTOM
 
+-- Strings unique to this character.
+WICKERBOTTOM.ACTIONFAIL.READ.TOOMANYDRAKES = "That would be a rather excessive amount of birchnutters, dear."
+
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WICKERBOTTOM = "Its ammunition capacity has been considerably increased.",
@@ -67,3 +70,5 @@ WICKERBOTTOM.DESCRIBE.BLACKMOONEYE = "A marker for navigation and orientation."
 WICKERBOTTOM.DESCRIBE.BLACKAMULET = "An artifact that converts vitality into destructive force."
 
 WICKERBOTTOM.DESCRIBE.MAGIC_CANDLE = "A levitating candle. It's defying gravity, I wonder how it works."
+
+WICKERBOTTOM.DESCRIBE.BOOK_BIRCHNUT = "A practical application of nature's wrath."

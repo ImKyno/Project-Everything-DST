@@ -55,3 +55,4 @@ SortAfter("blowpipe_ruins",          "ruins_bat",             "CRAFTING_STATION"
 SortAfter("blackamulet",             "greenamulet",           "CRAFTING_STATION")
 
 SortAfter("transmute_blackgem",      "transmute_greengem",    "CHARACTER")
+SortAfter("book_birchnut",           "book_moon",             "CHARACTER")

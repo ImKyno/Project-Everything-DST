@@ -67,3 +67,5 @@ WANDA.DESCRIBE.BLACKMOONEYE = "A point of reference. One can never have too many
 WANDA.DESCRIBE.BLACKAMULET = "It rewards those who have little time left."
 
 WANDA.DESCRIBE.MAGIC_CANDLE = "I've seen stranger things. Not many, though."
+
+WANDA.DESCRIBE.BOOK_BIRCHNUT = "I'd rather have four guards than one, thank you."

@@ -67,3 +67,5 @@ WAXWELL.DESCRIBE.BLACKMOONEYE = "Even darkness can serve as a guide."
 WAXWELL.DESCRIBE.BLACKAMULET = "Power at the price of one's own flesh."
 
 WAXWELL.DESCRIBE.MAGIC_CANDLE = "I don't recall teaching candles on how to fly."
+
+WAXWELL.DESCRIBE.BOOK_BIRCHNUT = "I suppose even them can be useful minions."

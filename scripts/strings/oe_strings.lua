@@ -78,3 +78,6 @@ STRINGS.NAMES.BLACKAMULET = "The Usurper"
 STRINGS.RECIPE_DESC.BLACKAMULET = "Grows stronger as its wearer weakens."
 
 STRINGS.NAMES.MAGIC_CANDLE = "Nightmare Candle"
+
+STRINGS.NAMES.BOOK_BIRCHNUT = "Tales from the Woodland"
+STRINGS.RECIPE_DESC.BOOK_BIRCHNUT = "A collection of tales about the denizens of the woodland."
