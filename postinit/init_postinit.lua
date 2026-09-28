@@ -19,6 +19,7 @@ local INIT_POSTINIT_COMPONENTS =
     "drownable",
     "finiteuses",
     "inventoryitem_replica",
+    "lootdropper",
     "projectile",
     "weapon",
     "wisecracker",
@@ -26,6 +27,8 @@ local INIT_POSTINIT_COMPONENTS =
 
 local INIT_POSTINIT_PREFABS =
 {
+    "any", -- Applied to all prefabs.
+
     "altar_prototyper",
     "ancienttree_fruits",
     "balatro_machine",

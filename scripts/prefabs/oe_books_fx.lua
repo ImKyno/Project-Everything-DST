@@ -1,38 +1,39 @@
-local function MakeBookFX(name, bankandbuild, anim, failanim, tint, ismount)
+local function MakeBookFX(data)
     local assets =
     {
-        Asset("ANIM", "anim/"..bankandbuild..".zip"),
+        Asset("ANIM", "anim/"..data.build..".zip"),
     }
 
-    local OnFail = failanim ~= nil and function(inst, doer)
-        inst.AnimState:PlayAnimation(failanim)
+    local function OnFail(inst, doer)
+        inst.AnimState:PlayAnimation(data.failanim)
 
         if doer ~= nil and doer.SoundEmitter ~= nil then
             doer.SoundEmitter:PlaySound("wickerbottom_rework/book_spells/fail")
         end
-    end or nil
+    end
 
     local function fn()
         local inst = CreateEntity()
 
         inst.entity:AddTransform()
         inst.entity:AddAnimState()
+        inst.entity:AddSoundEmitter()
         inst.entity:AddNetwork()
 
-        if ismount then
+        if data.ismount then
             inst.Transform:SetSixFaced()
         else
             inst.Transform:SetFourFaced()
         end
 
-        inst.AnimState:SetBank(bankandbuild)
-        inst.AnimState:SetBuild(bankandbuild)
-        inst.AnimState:PlayAnimation(anim)
+        inst.AnimState:SetBank(data.bank)
+        inst.AnimState:SetBuild(data.build)
+        inst.AnimState:PlayAnimation(data.anim)
 
         inst.AnimState:SetFinalOffset(3)
 
-        if tint ~= nil then
-            inst.AnimState:SetMultColour(unpack(tint))
+        if data.tint ~= nil then
+            inst.AnimState:SetMultColour(unpack(data.tint))
         end
 
         inst:AddTag("FX")
@@ -45,7 +46,11 @@ local function MakeBookFX(name, bankandbuild, anim, failanim, tint, ismount)
 
         inst.persists = false
 
-        if failanim ~= nil then
+        if data.sound ~= nil then
+            inst.SoundEmitter:PlaySound(data.sound)
+        end
+
+        if data.failanim ~= nil then
             inst:ListenForEvent("fail_fx", OnFail)
         end
 
@@ -54,8 +59,73 @@ local function MakeBookFX(name, bankandbuild, anim, failanim, tint, ismount)
         return inst
     end
 
-    return Prefab(name, fn, assets)
+    return Prefab(data.name, fn, assets)
 end
 
-return MakeBookFX("fx_book_birchnut", "fx_book_birchnut", "play_fx", "book_fx_fail_wicker", nil, false),
-MakeBookFX("fx_book_birchnut_mount", "fx_book_birchnut", "play_fx_mount", "book_fx_fail_wicker_mount", nil, true)
+local fxs =
+{
+    {
+        name     = "fx_book_birchnut",
+        bank     = "fx_book_birchnut",
+        build    = "fx_book_birchnut",
+        anim     = "play_fx",
+        failanim = "book_fx_fail_wicker",
+        sound    = "wickerbottom_rework/book_spells/bees",
+        ismount  = false,
+    },
+    {
+        name     = "fx_book_birchnut_mount",
+        bank     = "fx_book_birchnut",
+        build    = "fx_book_birchnut",
+        anim     = "play_fx_mount",
+        failanim = "book_fx_fail_wicker_mount",
+        sound    = "wickerbottom_rework/book_spells/bees",
+        ismount  = true,
+    },
+
+    {
+        name     = "fx_book_looting",
+        bank     = "fx_book_looting",
+        build    = "fx_book_looting",
+        anim     = "play_fx",
+        failanim = "book_fx_fail_wicker",
+        sound    = "wickerbottom_rework/book_spells/researchstation",
+        ismount  = false,
+    },
+    {
+        name     = "fx_book_looting_mount",
+        bank     = "fx_book_looting",
+        build    = "fx_book_looting",
+        anim     = "play_fx_mount",
+        failanim = "book_fx_fail_wicker_mount",
+        sound    = "wickerbottom_rework/book_spells/researchstation",
+        ismount  = true,
+    },
+
+    {
+        name     = "fx_book_lunarstrike",
+        bank     = "fx_book_lunarstrike",
+        build    = "fx_book_lunarstrike",
+        anim     = "play_fx",
+        failanim = "book_fx_fail_wicker",
+        sound    = "wickerbottom_rework/book_spells/moon",
+        ismount  = false,
+    },
+    {
+        name     = "fx_book_lunarstrike_mount",
+        bank     = "fx_book_lunarstrike",
+        build    = "fx_book_lunarstrike",
+        anim     = "play_fx_mount",
+        failanim = "book_fx_fail_wicker_mount",
+        sound    = "wickerbottom_rework/book_spells/moon",
+        ismount  = true,
+    },
+}
+
+local fx_prefabs = {}
+
+for _, data in ipairs(fxs) do
+    table.insert(fx_prefabs, MakeBookFX(data))
+end
+
+return unpack(fx_prefabs)

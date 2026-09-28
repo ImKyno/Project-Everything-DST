@@ -194,6 +194,25 @@ AddCharacterRecipe("book_birchnut",
     TECH.BOOKCRAFT_ONE, { builder_tag = "bookbuilder" }
 )
 
+AddCharacterRecipe("book_looting",
+    {
+        Ingredient("papyrus", 2),
+        Ingredient("blackgem", 1),
+    },
+
+    TECH.BOOKCRAFT_ONE, { builder_tag = "bookbuilder" }
+)
+
+AddCharacterRecipe("book_lunarstrike",
+    {
+        Ingredient("papyrus", 2),
+        Ingredient("purebrilliance", 8),
+        Ingredient("lunar_seed", 1),
+    },
+
+    TECH.BOOKCRAFT_ONE, { builder_tag = "bookbuilder" }
+)
+
 -- Deconstruction Recipes.
 AddDeconstructRecipe("firestaff_upgraded",
 {

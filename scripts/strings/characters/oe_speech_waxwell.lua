@@ -56,6 +56,10 @@ WAXWELL.DESCRIBE.FROZENSWORD = "At least it has some flair."
 
 WAXWELL.DESCRIBE.ABACUS = "A rather primitive calculating device."
 
+WAXWELL.DESCRIBE.ARMOR_FLOWERS = "A way to avoid being stung."
+
+WAXWELL.DESCRIBE.ROCKYCLAW = "Quite the formidable souvenir."
+
 WAXWELL.DESCRIBE.ROCKYGAUNTLET = "I let my hands do the talking."
 
 WAXWELL.DESCRIBE.DIVINGHAT = "An appropriate accessory for an aquatic excursion."
@@ -69,3 +73,7 @@ WAXWELL.DESCRIBE.BLACKAMULET = "Power at the price of one's own flesh."
 WAXWELL.DESCRIBE.MAGIC_CANDLE = "I don't recall teaching candles on how to fly."
 
 WAXWELL.DESCRIBE.BOOK_BIRCHNUT = "I suppose even them can be useful minions."
+
+WAXWELL.DESCRIBE.BOOK_LOOTING = "One should always profit from a little conflict."
+
+WAXWELL.DESCRIBE.BOOK_LUNARSTRIKE = "Divine intervention."

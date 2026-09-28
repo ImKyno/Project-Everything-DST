@@ -1,3 +1,5 @@
+local BRWDebuffsUtil = require("prefabs/oe_debuffs_util")
+
 local assets =
 {
     Asset("ANIM", "anim/books_upgraded.zip"),
@@ -12,6 +14,10 @@ local assets_fx =
 {
     Asset("ANIM", "anim/fx_books.zip"),
 }
+
+local LUNARSTRIKE_CANT_TAGS = { "INLIMBO", "FX", "DECOR", "notarget", "noattack", "invisible", "flight", "wall", "companion", "player" }
+local LUNARSTRIKE_CANT_TAGS_PVP = { "INLIMBO", "FX", "DECOR", "notarget", "noattack", "invisible", "flight", "playerghost" }
+local LUNARSTRIKE_MUST_ONEOF_TAGS = { "_combat", "_health" }
 
 local book_defs =
 {
@@ -63,7 +69,101 @@ local book_defs =
             end
 
             if reader.components.talker ~= nil then
-                reader.components.talker:Say(GetString(reader, "ANNOUNCE_READ_BOOK","BOOK_BIRCHNUT"))
+                reader.components.talker:Say(GetString(reader, "ANNOUNCE_READ_BOOK", "BOOK_BIRCHNUT"))
+            end
+
+            return true
+        end,
+    },
+    {
+        name = "book_looting",
+        uses = TUNING.OE_BOOKS.LOOTING.USES,
+        read_sanity = -TUNING.SANITY_LARGE,
+        peruse_sanity = TUNING.SANITY_LARGE,
+        fx = "fx_book_looting",
+
+        fn = function(inst, reader)
+            local count, affected = BRWDebuffsUtil.Looting_ApplyToArea(reader)
+
+            if count == 0 then
+                return false, "LOOTINGNOTARGETS"
+            end
+
+            for i, pos in ipairs(affected) do
+                reader:DoTaskInTime(i * 0.075, function()
+                    local fx = SpawnPrefab("fx_book_looting")
+
+                    if fx ~= nil then
+                        fx.Transform:SetPosition(pos.x, pos.y, pos.z)
+                    end
+                end)
+            end
+
+            return true
+        end,
+
+        perusefn = function(inst, reader)
+            if reader.components.talker ~= nil then
+                reader.components.talker:Say(GetString(reader, "ANNOUNCE_READ_BOOK", "BOOK_LOOTING"))
+            end
+
+            return true
+        end,
+    },
+    {
+        name = "book_lunarstrike",
+        uses = TUNING.OE_BOOKS.LUNARSTRIKE.USES,
+        read_sanity = -TUNING.SANITY_LARGE * 2,
+        peruse_sanity = -TUNING.SANITY_LARGE * 2,
+        fx = "fx_book_lunarstrike",
+
+        fn = function(inst, reader)
+            local RADIUS = TUNING.OE_BOOKS.LUNARSTRIKE.RADIUS
+            local MAX_TARGETS = TUNING.OE_BOOKS.LUNARSTRIKE.MAX_TARGETS
+            local BEAM_INTERVAL = TUNING.OE_BOOKS.LUNARSTRIKE.INTERVAL
+
+            local CANT_TAGS = TheNet:GetPVPEnabled() and LUNARSTRIKE_CANT_TAGS_PVP or LUNARSTRIKE_CANT_TAGS
+            local MUST_ONEOF_TAGS = LUNARSTRIKE_MUST_ONEOF_TAGS
+
+            local x, y, z = reader.Transform:GetWorldPosition()
+
+            local ents = TheSim:FindEntities(x, y, z, RADIUS, nil, CANT_TAGS, MUST_ONEOF_TAGS)
+            local targets = {}
+
+            for _, ent in ipairs(ents) do
+                if ent ~= reader and ent.components.combat ~= nil
+                and ent.components.health ~= nil and not ent.components.health:IsDead() then
+                    table.insert(targets, ent)
+
+                    if #targets >= MAX_TARGETS then
+                        break
+                    end
+                end
+            end
+
+            if #targets == 0 then
+                return false, "LUNARSTRIKENOTARGETS"
+            end
+
+            for i, target in ipairs(targets) do
+                reader:DoTaskInTime((i - 1) * BEAM_INTERVAL, function()
+                    if target ~= nil and target.components.health ~= nil and not target.components.health:IsDead() then
+                        local tx, ty, tz = target.Transform:GetWorldPosition()
+                        local beam = SpawnPrefab("lunarbeam_fx")
+
+                        if beam ~= nil then
+                            beam.Transform:SetPosition(tx, ty, tz)
+                        end
+                    end
+                end)
+            end
+
+            return true
+        end,
+
+        perusefn = function(inst, reader)
+            if reader.components.talker ~= nil then
+                reader.components.talker:Say(GetString(reader, "ANNOUNCE_READ_BOOK", "BOOK_LUNARSTRIKE"))
             end
 
             return true

@@ -56,3 +56,4 @@ SortAfter("blackamulet",             "greenamulet",           "CRAFTING_STATION"
 
 SortAfter("transmute_blackgem",      "transmute_greengem",    "CHARACTER")
 SortAfter("book_birchnut",           "book_moon",             "CHARACTER")
+SortAfter("book_looting",            "book_fire",             "CHARACTER")

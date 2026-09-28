@@ -140,6 +140,38 @@ TUNING.OE_BOOKS =
             MAX = 8,
         },
     },
+
+    LOOTING =
+    {
+        USES = 3,
+
+        DEBUFF =
+        {
+            MODIFIER = 2.5,
+            DURATION = 60 * 5,
+            MAX_STACKS = 3,
+            RADIUS = 20,
+        },
+    },
+
+    LUNARSTRIKE =
+    {
+        USES = 3,
+        RADIUS = 20,
+
+        MAX_TARGETS = 10,
+        INTERVAL = 0.50,
+
+        BEAM =
+        {
+            DAMAGE = 150,
+            DAMAGE_TICK = 30,
+            PLANAR_DAMAGE = 150,
+            PLANAR_DAMAGE_TICK = 30,
+            DOT_INTERVAL = 12,
+            RADIUS = 6,
+        },
+    }
 }
 
 TUNING.OE_BLOWPIPE =

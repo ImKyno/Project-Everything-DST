@@ -56,6 +56,10 @@ WALTER.DESCRIBE.FROZENSWORD = "Its blade is covered in thin sharp ice spikes!"
 
 WALTER.DESCRIBE.ABACUS = "I'll stay with paper and pencil..."
 
+WALTER.DESCRIBE.ARMOR_FLOWERS = "Looks like the bees might mistake me for one of their own."
+
+WALTER.DESCRIBE.ROCKYCLAW = "That thing could really give you a pinch!"
+
 WALTER.DESCRIBE.ROCKYGAUNTLET = "If you hit a wall, hit it hard!"
 
 WALTER.DESCRIBE.DIVINGHAT = "I bet there are all kinds of things hiding down there!"
@@ -69,3 +73,7 @@ WALTER.DESCRIBE.BLACKAMULET = "The worse you're doing, the better it works!"
 WALTER.DESCRIBE.MAGIC_CANDLE = "A magic floating candle! The legends are true!"
 
 WALTER.DESCRIBE.BOOK_BIRCHNUT = "The forest's patrol is on duty!"
+
+WALTER.DESCRIBE.BOOK_LOOTING = "A good scout never leaves useful supplies behind!"
+
+WALTER.DESCRIBE.BOOK_LUNARSTRIKE = "A lunar laser!"

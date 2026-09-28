@@ -56,6 +56,10 @@ WOLFGANG.DESCRIBE.FROZENSWORD = "Mighty ice sword makes Wolfgang mightier!"
 
 WOLFGANG.DESCRIBE.ABACUS = "Wolfgang does not need puny weapon!"
 
+WOLFGANG.DESCRIBE.ARMOR_FLOWERS = "Pretty flowers protect Wolfgang from buzzy bugs!"
+
+WOLFGANG.DESCRIBE.ROCKYCLAW = "Big rocky claw! Very strong!"
+
 WOLFGANG.DESCRIBE.ROCKYGAUNTLET = "Wolfgang will SMASH!"
 
 WOLFGANG.DESCRIBE.DIVINGHAT = "Makes Wolfgang look like handsome underwater man!"
@@ -69,3 +73,7 @@ WOLFGANG.DESCRIBE.BLACKAMULET = "Wolfgang must endure the pain!"
 WOLFGANG.DESCRIBE.MAGIC_CANDLE = "Why is little candle floating?!"
 
 WOLFGANG.DESCRIBE.BOOK_BIRCHNUT = "Don't need to protect Wolfgang tiny friends, I protect you instead!"
+
+WOLFGANG.DESCRIBE.BOOK_LOOTING = "Book lady teaches Wolfgang how to get more stuff from bad guys!"
+
+WOLFGANG.DESCRIBE.BOOK_LUNARSTRIKE = "Mighty book calls down giant moon beam!"

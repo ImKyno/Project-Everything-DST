@@ -278,7 +278,7 @@ local function OnLostCommander(inst, data)
             inst.components.knownlocations:ForgetLocation("commander")
         end
 
-        StartFindingPlayerCommanderTasks()
+        inst:StartFindingPlayerCommanderTasks()
     end
 end
 
@@ -353,9 +353,9 @@ local function fn()
     inst.AnimState:SetBuild("treedrakeally_purple_build")
     inst.AnimState:PlayAnimation("enter")
 
+    inst:AddTag("companion")
     inst:AddTag("beaverchewable")
     inst:AddTag("birchnutdrakeally")
-    inst:AddTag("monster")
     inst:AddTag("scarytoprey")
 
     inst:AddTag("__follower")

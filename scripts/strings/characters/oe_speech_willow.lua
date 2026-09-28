@@ -56,6 +56,10 @@ WILLOW.DESCRIBE.FROZENSWORD = "Cold... but kinda cool."
 
 WILLOW.DESCRIBE.ABACUS = "UGH. I hate mathematics."
 
+WILLOW.DESCRIBE.ARMOR_FLOWERS = "Flowers won't stop a bee from stinging me, will they?"
+
+WILLOW.DESCRIBE.ROCKYCLAW = "I bet this could crack some things open."
+
 WILLOW.DESCRIBE.ROCKYGAUNTLET = "I'm doing this MY way."
 
 WILLOW.DESCRIBE.DIVINGHAT = "Finally, a helmet that won't drown me."
@@ -69,3 +73,7 @@ WILLOW.DESCRIBE.BLACKAMULET = "The more it hurts, the harder I hit."
 WILLOW.DESCRIBE.MAGIC_CANDLE = "It's floating! That's so cool and menacing!"
 
 WILLOW.DESCRIBE.BOOK_BIRCHNUT = "A book about trees that fight for you? I'm listening."
+
+WILLOW.DESCRIBE.BOOK_LOOTING = "More loot means more things to burn!"
+
+WILLOW.DESCRIBE.BOOK_LUNARSTRIKE = "Finally, a book that knows how to make things explode!"

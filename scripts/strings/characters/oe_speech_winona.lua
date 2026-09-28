@@ -56,6 +56,10 @@ WINONA.DESCRIBE.FROZENSWORD = "Efficient and intimidating."
 
 WINONA.DESCRIBE.ABACUS = "Tool for clever people."
 
+WINONA.DESCRIBE.ARMOR_FLOWERS = "A little floral engineering never hurts."
+
+WINONA.DESCRIBE.ROCKYCLAW = "Now that's a sturdy piece of hardware."
+
 WINONA.DESCRIBE.ROCKYGAUNTLET = "One girl wrecking crew!"
 
 WINONA.DESCRIBE.DIVINGHAT = "Now that's some proper safety equipment."
@@ -69,3 +73,7 @@ WINONA.DESCRIBE.BLACKAMULET = "Looks like pain is its power source."
 WINONA.DESCRIBE.MAGIC_CANDLE = "Who needs a grip when you can just float?"
 
 WINONA.DESCRIBE.BOOK_BIRCHNUT = "That's a pretty solid security team."
+
+WINONA.DESCRIBE.BOOK_LOOTING = "Now that's what I call making the most of a tough job."
+
+WINONA.DESCRIBE.BOOK_LUNARSTRIKE = "That old lady knows how to handle things."

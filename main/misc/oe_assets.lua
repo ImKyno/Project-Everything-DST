@@ -46,6 +46,8 @@ local OE_ICONS =
     "blowpipeammo_sleep",
     "blowpipeammo_sundering",
     "book_birchnut",
+    "book_looting",
+    "book_lunarstrike",
     "divinghat",
     "firestaff_upgraded",
     "frozensword",

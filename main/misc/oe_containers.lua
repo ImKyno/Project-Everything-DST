@@ -19,7 +19,7 @@ function containers.widgetsetup(container, prefab, data, ...)
     end
 end
 
-local BLOWPIPEAMMO_SLOT = { image = "oe_blowpipeammo_slot.tex", atlas = "images/oe_blowpipeammo_slot.xml" }
+local BLOWPIPEAMMO_SLOT = { image = "blowpipeammo_slot.tex", atlas = "images/hudimages/oe_hudimages.xml" }
 
 params.blowpipe =
 {

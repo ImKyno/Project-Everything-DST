@@ -56,6 +56,10 @@ WANDA.DESCRIBE.FROZENSWORD = "A blade caught in a frozen moment."
 
 WANDA.DESCRIBE.ABACUS = "Simple arithmetic made tangible."
 
+WANDA.DESCRIBE.ARMOR_FLOWERS = "A surprisingly effective disguise."
+
+WANDA.DESCRIBE.ROCKYCLAW = "A rather heavy reminder of a rocky encounter."
+
 WANDA.DESCRIBE.ROCKYGAUNTLET = "Sometimes you gotta make a door."
 
 WANDA.DESCRIBE.DIVINGHAT = "The deeper we go, the less time matters."
@@ -69,3 +73,7 @@ WANDA.DESCRIBE.BLACKAMULET = "It rewards those who have little time left."
 WANDA.DESCRIBE.MAGIC_CANDLE = "I've seen stranger things. Not many, though."
 
 WANDA.DESCRIBE.BOOK_BIRCHNUT = "I'd rather have four guards than one, thank you."
+
+WANDA.DESCRIBE.BOOK_LOOTING = "A little extra reward makes every battle worthwhile."
+
+WANDA.DESCRIBE.BOOK_LUNARSTRIKE = "Harnessing the moon's power? What could possibly go wrong?"

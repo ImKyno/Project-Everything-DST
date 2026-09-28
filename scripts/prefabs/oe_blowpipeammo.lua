@@ -197,6 +197,8 @@ local function OnHitDartsSundering(inst, attacker, target)
 
         if target:IsValid() then
             BRWDebuffsUtil.Sunder_Apply(target)
+
+            target:PushEvent("attacked", { attacker = attacker, damage = 0, weapon = inst })
         end
     end
 end
@@ -231,7 +233,7 @@ local function OnHitDartsFire(inst, attacker, target)
                 target.components.combat:SuggestTarget(attacker)
             end
 
-            target:PushEvent("attacked", { attacker = attacker, nil, weapon = inst })
+            target:PushEvent("attacked", { attacker = attacker, damage = 0, weapon = inst })
         end
     end
 end
@@ -253,7 +255,7 @@ local function OnHitDartsSleep(inst, attacker, target)
                 target.components.grogginess:AddGrogginess(SLEEPINESS, SLEEP_TIME)
             end
 
-            target:PushEvent("attacked", { attacker = attacker, nil, weapon = inst })
+            target:PushEvent("attacked", { attacker = attacker, damage = 0, weapon = inst })
         end
     end
 end

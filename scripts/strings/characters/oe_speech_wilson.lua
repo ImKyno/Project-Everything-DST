@@ -56,6 +56,10 @@ WILSON.DESCRIBE.FROZENSWORD = "A weapon tempered by true ice."
 
 WILSON.DESCRIBE.ABACUS = "I was really in need of one of these!"
 
+WILSON.DESCRIBE.ARMOR_FLOWERS = "A light layer of floral protection."
+
+WILSON.DESCRIBE.ROCKYCLAW = "It's very sturdy."
+
 WILSON.DESCRIBE.ROCKYGAUNTLET = "Here I come to save the day... or wreck it."
 
 WILSON.DESCRIBE.DIVINGHAT = "A helmet for exploring beneath the waves."
@@ -69,3 +73,7 @@ WILSON.DESCRIBE.BLACKAMULET = "It's hungry for blood!"
 WILSON.DESCRIBE.MAGIC_CANDLE = "That's... not how candles are supposed to work."
 
 WILSON.DESCRIBE.BOOK_BIRCHNUT = "I didn't know they could be so protective."
+
+WILSON.DESCRIBE.BOOK_LOOTING = "A study of post-combat acquisitions."
+
+WILSON.DESCRIBE.BOOK_LUNARSTRIKE = "Concentrated lunar energy!"

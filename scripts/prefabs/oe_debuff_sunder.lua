@@ -151,6 +151,8 @@ local function fxfn()
     inst.AnimState:SetBank("armor_sunder_fx")
     inst.AnimState:SetBuild("armor_sunder_fx")
 
+    inst.AnimState:SetFinalOffset(7)
+
     inst:AddTag("FX")
     inst:AddTag("NOBLOCK")
     inst:AddTag("NOCLICK")

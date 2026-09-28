@@ -56,6 +56,10 @@ WOODIE.DESCRIBE.FROZENSWORD = "Wouldn't mind using that in winter."
 
 WOODIE.DESCRIBE.ABACUS = "Suppose it's handy if you're good with numbers."
 
+WOODIE.DESCRIBE.ARMOR_FLOWERS = "I guess the bees don't mind the flowers."
+
+WOODIE.DESCRIBE.ROCKYCLAW = "That's one hefty claw."
+
 WOODIE.DESCRIBE.ROCKYGAUNTLET = "Let's get crackin'."
 
 WOODIE.DESCRIBE.DIVINGHAT = "Hope it keeps the water out. And the fish in."
@@ -69,3 +73,7 @@ WOODIE.DESCRIBE.BLACKAMULET = "Don't much like what this thing does to me."
 WOODIE.DESCRIBE.MAGIC_CANDLE = "How does it floats?"
 
 WOODIE.DESCRIBE.BOOK_BIRCHNUT = "I reckon the trees are finally fighting back!"
+
+WOODIE.DESCRIBE.BOOK_LOOTING = "There's more to a fight than just winnin'."
+
+WOODIE.DESCRIBE.BOOK_LUNARSTRIKE = "That's one way to bring down the moon."

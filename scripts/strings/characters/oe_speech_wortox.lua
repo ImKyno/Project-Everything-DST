@@ -56,6 +56,10 @@ WORTOX.DESCRIBE.FROZENSWORD = "What a cool sword! Hyuyu!"
 
 WORTOX.DESCRIBE.ABACUS = "I don't know how and why mortals use this."
 
+WORTOX.DESCRIBE.ARMOR_FLOWERS = "Flowers to fool the buzzing fools!"
+
+WORTOX.DESCRIBE.ROCKYCLAW = "A rocky claw from a rocky fellow!"
+
 WORTOX.DESCRIBE.ROCKYGAUNTLET = "Here comes the punchline! Hyuyu!"
 
 WORTOX.DESCRIBE.DIVINGHAT = "A helmet for going underwater? Fishy!"
@@ -69,3 +73,7 @@ WORTOX.DESCRIBE.BLACKAMULET = "The closer to death, the stronger the bite!"
 WORTOX.DESCRIBE.MAGIC_CANDLE = "A flame with a wicked game!"
 
 WORTOX.DESCRIBE.BOOK_BIRCHNUT = "Barky bodyguards! Hyuyu!"
+
+WORTOX.DESCRIBE.BOOK_LOOTING = "Take their treasures, leave them in tatters! Hyuyu!"
+
+WORTOX.DESCRIBE.BOOK_LUNARSTRIKE = "A beam from the moon to make shadows swoon!"

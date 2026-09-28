@@ -79,5 +79,13 @@ STRINGS.RECIPE_DESC.BLACKAMULET = "Grows stronger as its wearer weakens."
 
 STRINGS.NAMES.MAGIC_CANDLE = "Nightmare Candle"
 
+STRINGS.NAMES.LUNARBEAM_FX = "Lunar Beam"
+
 STRINGS.NAMES.BOOK_BIRCHNUT = "Tales from the Woodland"
-STRINGS.RECIPE_DESC.BOOK_BIRCHNUT = "A collection of tales about the denizens of the woodland."
+STRINGS.RECIPE_DESC.BOOK_BIRCHNUT = "A collection of tales about the denizens of the forest."
+
+STRINGS.NAMES.BOOK_LOOTING = "Spoils of the War"
+STRINGS.RECIPE_DESC.BOOK_LOOTING = "Learn how to exploit your enemies for extra rewards."
+
+STRINGS.NAMES.BOOK_LUNARSTRIKE = "Celestial Hex"
+STRINGS.RECIPE_DESC.BOOK_LUNARSTRIKE = "Atomize the shadows with a focused high-energy beam."

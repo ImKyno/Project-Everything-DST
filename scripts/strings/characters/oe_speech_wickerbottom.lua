@@ -2,6 +2,8 @@ local WICKERBOTTOM = STRINGS.CHARACTERS.WICKERBOTTOM
 
 -- Strings unique to this character.
 WICKERBOTTOM.ACTIONFAIL.READ.TOOMANYDRAKES = "That would be a rather excessive amount of birchnutters, dear."
+WICKERBOTTOM.ACTIONFAIL.READ.LOOTINGNOTARGETS = "There are no suitable creatures nearby to plunder, dear."
+WICKERBOTTOM.ACTIONFAIL.READ.LUNARSTRIKENOTARGETS = "There are no suitable targets for a lunar strike, dear."
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
@@ -59,6 +61,10 @@ WICKERBOTTOM.DESCRIBE.FROZENSWORD = "A blade preserved in frost."
 
 WICKERBOTTOM.DESCRIBE.ABACUS = "Its positional bead system allows for surprisingly complex calculations."
 
+WICKERBOTTOM.DESCRIBE.ARMOR_FLOWERS = "A lightweight garment designed to deter hostile bees."
+
+WICKERBOTTOM.DESCRIBE.ROCKYCLAW = "The remarkably durable chela of a lobster."
+
 WICKERBOTTOM.DESCRIBE.ROCKYGAUNTLET = "A gauntlet made from the sturdy claws of a mighty underground crustacean."
 
 WICKERBOTTOM.DESCRIBE.DIVINGHAT = "A rudimentary apparatus for prolonged underwater exploration."
@@ -72,3 +78,7 @@ WICKERBOTTOM.DESCRIBE.BLACKAMULET = "An artifact that converts vitality into des
 WICKERBOTTOM.DESCRIBE.MAGIC_CANDLE = "A levitating candle. It's defying gravity, I wonder how it works."
 
 WICKERBOTTOM.DESCRIBE.BOOK_BIRCHNUT = "A practical application of nature's wrath."
+
+WICKERBOTTOM.DESCRIBE.BOOK_LOOTING = "An informative treatise on the acquisition of spoils from one's adversaries."
+
+WICKERBOTTOM.DESCRIBE.BOOK_LUNARSTRIKE = "An extraordinary, concentrated lunar energy and its destructive applications."

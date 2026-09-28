@@ -56,6 +56,10 @@ WEBBER.DESCRIBE.FROZENSWORD = "A super cold sword!"
 
 WEBBER.DESCRIBE.ABACUS = "We were never good at math..."
 
+WEBBER.DESCRIBE.ARMOR_FLOWERS = "Maybe the bees will think we're flowers!"
+
+WEBBER.DESCRIBE.ROCKYCLAW = "It's really heavy!"
+
 WEBBER.DESCRIBE.ROCKYGAUNTLET = "They are heavy!"
 
 WEBBER.DESCRIBE.DIVINGHAT = "We can go underwater with this!"
@@ -69,3 +73,7 @@ WEBBER.DESCRIBE.BLACKAMULET = "It gets scarier when we're hurt!"
 WEBBER.DESCRIBE.MAGIC_CANDLE = "Umm... candles are not supposed to fly, right?"
 
 WEBBER.DESCRIBE.BOOK_BIRCHNUT = "We think the trees like having something to do!"
+
+WEBBER.DESCRIBE.BOOK_LOOTING = "We can get even more goodies from monsters!"
+
+WEBBER.DESCRIBE.BOOK_LUNARSTRIKE = "Wow! It can make the moon shoot lasers!"

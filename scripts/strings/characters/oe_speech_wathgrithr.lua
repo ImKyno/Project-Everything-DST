@@ -56,6 +56,10 @@ WATHGRITHR.DESCRIBE.FROZENSWORD = "A blade of glorious frost!"
 
 WATHGRITHR.DESCRIBE.ABACUS = "'Tis not a weapon fit for a warrior!"
 
+WATHGRITHR.DESCRIBE.ARMOR_FLOWERS = "Floral armor against the buzzing horde!"
+
+WATHGRITHR.DESCRIBE.ROCKYCLAW = "A claw from a powerful foe!"
+
 WATHGRITHR.DESCRIBE.ROCKYGAUNTLET = "They'll never know what hit them!"
 
 WATHGRITHR.DESCRIBE.DIVINGHAT = "A helm fit for battle beneath the waves!"
@@ -68,4 +72,8 @@ WATHGRITHR.DESCRIBE.BLACKAMULET = "It draws strength from the pain!"
 
 WATHGRITHR.DESCRIBE.MAGIC_CANDLE = "The flame of darkness takes to the skies!"
 
-WATHGRITHR.DESCRIBE.BOOK_BIRCHNUT = "A tome of mighty tree guardians!"
+WATHGRITHR.DESCRIBE.BOOK_BIRCHNUT = "A tome of powerful tree guardians!"
+
+WATHGRITHR.DESCRIBE.BOOK_LOOTING = "The spoils of battle shall be mine!"
+
+WATHGRITHR.DESCRIBE.BOOK_LUNARSTRIKE = "A divine beam to smite mine foes!"

@@ -4,6 +4,8 @@ local WURT = STRINGS.CHARACTERS.WURT
 WURT.ANNOUNCE_READ_BOOK =
 {
     BOOK_BIRCHNUT = "Glurgh... forest is boring, no adventures there!",
+    BOOK_LOOTING = "Ooo! Many treasures!",
+    BOOK_LUNARSTRIKE = "Flurrghh... no nice stories about moon!",
 }
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
@@ -62,6 +64,10 @@ WURT.DESCRIBE.FROZENSWORD = "Shiny cold stab, glorp."
 
 WURT.DESCRIBE.ABACUS = "Glurgh... me not know how bead thing works!"
 
+WURT.DESCRIBE.ARMOR_FLOWERS = "Pretty flowers keep bees away, florp."
+
+WURT.DESCRIBE.ROCKYCLAW = "Big claw!"
+
 WURT.DESCRIBE.ROCKYGAUNTLET = "Is big hands of hurt, florp."
 
 WURT.DESCRIBE.DIVINGHAT = "Water head thing, florp."
@@ -75,3 +81,7 @@ WURT.DESCRIBE.BLACKAMULET = "It hurts! GLORP!!"
 WURT.DESCRIBE.MAGIC_CANDLE = "GLORP! It flying!!!"
 
 WURT.DESCRIBE.BOOK_BIRCHNUT = "Not very strong like Mermfolk, florp."
+
+WURT.DESCRIBE.BOOK_LOOTING = "Take goodies from piggies? Gimme!"
+
+WURT.DESCRIBE.BOOK_LUNARSTRIKE = "Zap the bad things, florp!"

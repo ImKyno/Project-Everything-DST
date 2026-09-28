@@ -22,6 +22,7 @@ PrefabFiles =
     "oe_hats",
     "oe_icestaff_projectile",
     "oe_icestaff_projectile_geyser",
+    "oe_lunarbeam",
     "oe_magic_candle",
     "oe_magic_candle_flame",
     "oe_mooneye",

@@ -89,6 +89,7 @@ local function fn()
 
     inst.AnimState:SetBank("deer_ice_flakes")
     inst.AnimState:SetBuild("deer_ice_flakes")
+
     inst.AnimState:SetFinalOffset(7)
 
     inst:AddTag("FX")

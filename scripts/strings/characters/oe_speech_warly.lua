@@ -56,6 +56,10 @@ WARLY.DESCRIBE.FROZENSWORD = "Sharp as ice."
 
 WARLY.DESCRIBE.ABACUS = "I could use it to do some simple calculations."
 
+WARLY.DESCRIBE.ARMOR_FLOWERS = "A fashionable solution to an irritating problem."
+
+WARLY.DESCRIBE.ROCKYCLAW = "A rather intimidating crustacean accessory."
+
 WARLY.DESCRIBE.ROCKYGAUNTLET = "A little smash and grab."
 
 WARLY.DESCRIBE.DIVINGHAT = "A little cumbersome, but excellent for keeping one's head dry."
@@ -69,3 +73,7 @@ WARLY.DESCRIBE.BLACKAMULET = "A dangerous recipe!"
 WARLY.DESCRIBE.MAGIC_CANDLE = "This is mildly unsettling."
 
 WARLY.DESCRIBE.BOOK_BIRCHNUT = "A rather woody approach to personal protection."
+
+WARLY.DESCRIBE.BOOK_LOOTING = "A guide to extracting every last morsel of value."
+
+WARLY.DESCRIBE.BOOK_LUNARSTRIKE = "A rather explosive way to bring a little light to the table."
