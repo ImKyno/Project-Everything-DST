@@ -25,6 +25,24 @@ WILLOW.DESCRIBE.ACCESSORY_BLACK_ROSE = "I want to burn it!"
 
 WILLOW.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Now that's a candle I can get behind."
 
+WILLOW.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Drinking monster blood? Bleh."
+
+WILLOW.DESCRIBE.ACCESSORY_BISHOPHEAD = "A real headbanger!"
+
+WILLOW.DESCRIBE.ACCESSORY_MOON_PENDANT = "I wonder if it can make things burn brighter."
+
+WILLOW.DESCRIBE.ACCESSORY_REDRING = "Finally, something that keeps me warm and rewards me for burning things."
+
+WILLOW.DESCRIBE.ACCESSORY_BLUERING = "What a boring ring."
+
+WILLOW.DESCRIBE.ACCESSORY_PURPLERING = "The crazier I get, the harder I hit!"
+
+WILLOW.DESCRIBE.ACCESSORY_ORANGERING = "Faster work means more time for burning!"
+
+WILLOW.DESCRIBE.ACCESSORY_GREENRING = "Why settle for one when I can have two?"
+
+WILLOW.DESCRIBE.ACCESSORY_BLACKRING = "A ring with some destructive potential."
+
 WILLOW.DESCRIBE.BLOWPIPE_RUINS = "A blowpipe that spits something much hotter than fire."
 WILLOW.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WILLOW.DESCRIBE.BOOK_BIRCHNUT = "A book about trees that fight for you? I'm list
 WILLOW.DESCRIBE.BOOK_LOOTING = "More loot means more things to burn!"
 
 WILLOW.DESCRIBE.BOOK_LUNARSTRIKE = "Finally, a book that knows how to make things explode!"
+
+WILLOW.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like this one's been through a few explosions."

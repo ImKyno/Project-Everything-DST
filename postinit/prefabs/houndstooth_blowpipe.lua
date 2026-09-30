@@ -419,6 +419,8 @@ local function OnLoadPostPass(inst, newents, data)
 end
 
 local function HoundsToothBlowPipePostInit(inst)
+    inst:AddTag("rechargeable")
+
     if inst.components.aoetargeting == nil then
         inst:AddComponent("aoetargeting")
     end

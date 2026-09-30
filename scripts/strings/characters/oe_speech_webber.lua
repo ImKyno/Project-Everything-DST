@@ -25,6 +25,24 @@ WEBBER.DESCRIBE.ACCESSORY_BLACK_ROSE = "Bad omen!"
 
 WEBBER.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Oooh! Spooky!"
 
+WEBBER.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Ew! It's kinda scary."
+
+WEBBER.DESCRIBE.ACCESSORY_BISHOPHEAD = "It still works!"
+
+WEBBER.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon gives it different powers! That's so cool!"
+
+WEBBER.DESCRIBE.ACCESSORY_REDRING = "It gets warmer when we win!"
+
+WEBBER.DESCRIBE.ACCESSORY_BLUERING = "It takes the hot ouchies for us!"
+
+WEBBER.DESCRIBE.ACCESSORY_PURPLERING = "It gets stronger as we fall."
+
+WEBBER.DESCRIBE.ACCESSORY_ORANGERING = "We can finish our chores faster and go play!"
+
+WEBBER.DESCRIBE.ACCESSORY_GREENRING = "Sometimes we get extra stuff! That's lucky!"
+
+WEBBER.DESCRIBE.ACCESSORY_BLACKRING = "It's kinda scary... but very powerful!"
+
 WEBBER.DESCRIBE.BLOWPIPE_RUINS = "A spooky old pipe that shoots darts!" 
 WEBBER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WEBBER.DESCRIBE.BOOK_BIRCHNUT = "We think the trees like having something to do!
 WEBBER.DESCRIBE.BOOK_LOOTING = "We can get even more goodies from monsters!"
 
 WEBBER.DESCRIBE.BOOK_LUNARSTRIKE = "Wow! It can make the moon shoot lasers!"
+
+WEBBER.DESCRIBE.BISHOPHEAD_BROKEN = "Oh no! It's all busted up!"

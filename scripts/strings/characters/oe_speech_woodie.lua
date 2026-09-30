@@ -25,6 +25,24 @@ WOODIE.DESCRIBE.ACCESSORY_BLACK_ROSE = "Not the kind of flower I would give to L
 
 WOODIE.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "That candle is sinister."
 
+WOODIE.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "That's a lot of blood for such a little cup."
+
+WOODIE.DESCRIBE.ACCESSORY_BISHOPHEAD = "That's one shocking piece of scrap."
+
+WOODIE.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon's got a few tricks up its sleeve, eh?"
+
+WOODIE.DESCRIBE.ACCESSORY_REDRING = "A little warmth goes a long way out here."
+
+WOODIE.DESCRIBE.ACCESSORY_BLUERING = "Gets colder every time you take somethin' down."
+
+WOODIE.DESCRIBE.ACCESSORY_ORANGERING = "Now I can get more trees down before supper."
+
+WOODIE.DESCRIBE.ACCESSORY_GREENRING = "Can't say no to a little extra."
+
+WOODIE.DESCRIBE.ACCESSORY_PURPLERING = "Don't reckon this thing's good for your head."
+
+WOODIE.DESCRIBE.ACCESSORY_BLACKRING = "That's a pretty ominous piece of jewelry."
+
 WOODIE.DESCRIBE.BLOWPIPE_RUINS = "Made from a horn. That's one way to put it to good use."
 WOODIE.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WOODIE.DESCRIBE.BOOK_BIRCHNUT = "I reckon the trees are finally fighting back!"
 WOODIE.DESCRIBE.BOOK_LOOTING = "There's more to a fight than just winnin'."
 
 WOODIE.DESCRIBE.BOOK_LUNARSTRIKE = "That's one way to bring down the moon."
+
+WOODIE.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like it took one too many hits."

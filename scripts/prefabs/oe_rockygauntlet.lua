@@ -1,4 +1,4 @@
-local BRWDebuffsUtil = require("prefabs/oe_debuffs_util")
+local OEDebuffsDefs = require("prefabs/oe_debuffs_defs")
 
 local assets =
 {
@@ -20,7 +20,7 @@ local function OnAttack(inst, owner, target)
     if target ~= nil and target:IsValid() then
         inst.SoundEmitter:PlaySound("dontstarve/creatures/rocklobster/clawsnap", "clawsnap", 0.6)
 
-        BRWDebuffsUtil.Sunder_Apply(target)
+        OEDebuffsDefs.Sunder_Apply(target)
     end
 end
 

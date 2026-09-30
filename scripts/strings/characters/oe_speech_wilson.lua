@@ -25,6 +25,24 @@ WILSON.DESCRIBE.ACCESSORY_BLACK_ROSE = "There's something odd about that flower.
 
 WILSON.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "It seems to feed of darkness."
 
+WILSON.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Filled with the blood of that creature."
+
+WILSON.DESCRIBE.ACCESSORY_BISHOPHEAD = "A Bishop's head, repurposed into a shocking weapon!"
+
+WILSON.DESCRIBE.ACCESSORY_MOON_PENDANT = "A lunar trinket that seems to change with the moon."
+
+WILSON.DESCRIBE.ACCESSORY_REDRING = "It has a curious appetite for vitality."
+
+WILSON.DESCRIBE.ACCESSORY_BLUERING = "It takes the heat for me."
+
+WILSON.DESCRIBE.ACCESSORY_PURPLERING = "I feel like this ring wants me to lose my mind."
+
+WILSON.DESCRIBE.ACCESSORY_ORANGERING = "A little extra speed makes chores much easier."
+
+WILSON.DESCRIBE.ACCESSORY_GREENRING = "Maybe I'll get a little more than I paid for."
+
+WILSON.DESCRIBE.ACCESSORY_BLACKRING = "A ring that seems to promise victory over all."
+
 WILSON.DESCRIBE.BLOWPIPE_RUINS = "Forged from the beast's horn!"
 WILSON.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WILSON.DESCRIBE.BOOK_BIRCHNUT = "I didn't know they could be so protective."
 WILSON.DESCRIBE.BOOK_LOOTING = "A study of post-combat acquisitions."
 
 WILSON.DESCRIBE.BOOK_LUNARSTRIKE = "Concentrated lunar energy!"
+
+WILSON.DESCRIBE.BISHOPHEAD_BROKEN = "Its electrical components are badly damaged."

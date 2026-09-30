@@ -1,7 +1,7 @@
-local _G              = GLOBAL
-local require         = _G.require
-local ACTIONS         = _G.ACTIONS
-local ActionHandler   = _G.ActionHandler
+local _G            = GLOBAL
+local require       = _G.require
+local ACTIONS       = _G.ACTIONS
+local ActionHandler = _G.ActionHandler
 
 --[[
 AddComponentAction("POINT", "aoespell", function(inst, doer, pos, actions, right, target)

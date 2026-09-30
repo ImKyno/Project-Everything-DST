@@ -25,6 +25,24 @@ WATHGRITHR.DESCRIBE.ACCESSORY_BLACK_ROSE = "Prickly and fury!"
 
 WATHGRITHR.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Forged in the fires of darkness!"
 
+WATHGRITHR.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "I shall honor thy death by consuming it!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_BISHOPHEAD = "A thunderous weapon forged from a fallen foe!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon's power shall guide me through battle!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_REDRING = "The warmth of victory shall sustain me!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_BLUERING = "The ring shall bear the burning wrath of the sun!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_PURPLERING = "Let madness fuel my most devastating blows!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_ORANGERING = "Let my hands work with the speed of a warrior!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_GREENRING = "More spoils for the victorious!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_BLACKRING = "A ring worthy of a conqueror!"
+
 WATHGRITHR.DESCRIBE.BLOWPIPE_RUINS = "A weapon forged from the horn of an ancient foe!"
 WATHGRITHR.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WATHGRITHR.DESCRIBE.BOOK_BIRCHNUT = "A tome of powerful tree guardians!"
 WATHGRITHR.DESCRIBE.BOOK_LOOTING = "The spoils of battle shall be mine!"
 
 WATHGRITHR.DESCRIBE.BOOK_LUNARSTRIKE = "A divine beam to smite mine foes!"
+
+WATHGRITHR.DESCRIBE.BISHOPHEAD_BROKEN = "The fallen warrior's power has faded."

@@ -1,4 +1,4 @@
--- DEPRECATED. Sundered Debuff is now handled in "oe_debuffs_util.lua".
+-- DEPRECATED. Sundered Debuff is now handled in "oe_debuffs_defs.lua".
 -- Kept in case someone wants to use this for something else.
 local assets =
 {

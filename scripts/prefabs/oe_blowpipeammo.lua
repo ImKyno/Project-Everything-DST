@@ -1,5 +1,5 @@
 local SpDamageUtil = require("components/spdamageutil")
-local BRWDebuffsUtil = require("prefabs/oe_debuffs_util")
+local OEDebuffsDefs = require("prefabs/oe_debuffs_defs")
 
 local assets =
 {
@@ -196,7 +196,7 @@ local function OnHitDartsSundering(inst, attacker, target)
         end
 
         if target:IsValid() then
-            BRWDebuffsUtil.Sunder_Apply(target)
+            OEDebuffsDefs.Sunder_Apply(target)
 
             target:PushEvent("attacked", { attacker = attacker, damage = 0, weapon = inst })
         end

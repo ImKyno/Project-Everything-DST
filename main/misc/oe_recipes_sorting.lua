@@ -39,6 +39,13 @@ SortAfter("armor_flowers",           "armorgrass",            "ARMOUR")
 SortAfter("accessory_magic_candle",  "nightstick",            "LIGHT")
 
 SortAfter("accessory_magic_candle",  "onemanband",            "MAGIC")
+SortAfter("accessory_redring",       "telestaff",             "MAGIC")
+SortAfter("accessory_bluering",      "accessory_redring",     "MAGIC")
+SortAfter("accessory_purplering",    "accessory_bluering",    "MAGIC")
+
+SortAfter("accessory_redring",       "amulet",                "RESTORATION")
+
+SortAfter("accessory_bluering",      "blueamulet",            "SUMMER")
 
 SortAfter("blowpipe",                "sleepbomb",             "WEAPONS")
 SortAfter("blowpipeammo_common",     "blowpipe",              "WEAPONS")
@@ -53,6 +60,9 @@ SortAfter("rockygauntlet",           "abacus",                "WEAPONS")
 
 SortAfter("blowpipe_ruins",          "ruins_bat",             "CRAFTING_STATION")
 SortAfter("blackamulet",             "greenamulet",           "CRAFTING_STATION")
+SortAfter("accessory_orangering",    "greenstaff",            "CRAFTING_STATION")
+SortAfter("accessory_greenring",     "accessory_orangering",  "CRAFTING_STATION")
+SortAfter("accessory_blackring",     "accessory_greenring",   "CRAFTING_STATION")
 
 SortAfter("transmute_blackgem",      "transmute_greengem",    "CHARACTER")
 SortAfter("book_birchnut",           "book_moon",             "CHARACTER")

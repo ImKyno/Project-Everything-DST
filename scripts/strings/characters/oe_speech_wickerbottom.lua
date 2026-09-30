@@ -30,6 +30,24 @@ WICKERBOTTOM.DESCRIBE.ACCESSORY_BLACK_ROSE = "A symbol of misfortune."
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "An unusually sinister application of candle-making."
 
+WICKERBOTTOM.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A chalice containing the remarkably potent blood of an ancient beast."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_BISHOPHEAD = "A salvaged clockwork piece, repurposed to discharge electrical blasts."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_MOON_PENDANT = "An intriguing lunar artifact whose properties fluctuate with the moon's phases."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_REDRING = "A curious artifact that appears to siphon vitality from defeated creatures."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_BLUERING = "It's capable of absorbing the thermal damage normally inflicted upon its wearer."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_PURPLERING = "Its potency appears inversely proportional to one's mental stability."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_ORANGERING = "An ingenious artifact for increasing manual efficiency and reducing wasted time."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_GREENRING = "An apparent tendency to produce additional material gains."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_BLACKRING = "An ominous accessory seemingly designed to maximize one's martial prowess."
+
 WICKERBOTTOM.DESCRIBE.BLOWPIPE_RUINS = "An unusual blowpipe fashioned from an ancient beast's horn."
 WICKERBOTTOM.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -82,3 +100,5 @@ WICKERBOTTOM.DESCRIBE.BOOK_BIRCHNUT = "A practical application of nature's wrath
 WICKERBOTTOM.DESCRIBE.BOOK_LOOTING = "An informative treatise on the acquisition of spoils from one's adversaries."
 
 WICKERBOTTOM.DESCRIBE.BOOK_LUNARSTRIKE = "An extraordinary, concentrated lunar energy and its destructive applications."
+
+WICKERBOTTOM.DESCRIBE.BISHOPHEAD_BROKEN = "A severely damaged clockwork head. Its electrical systems are no longer operational."

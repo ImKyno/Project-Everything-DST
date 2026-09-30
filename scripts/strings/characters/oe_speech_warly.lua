@@ -25,6 +25,24 @@ WARLY.DESCRIBE.ACCESSORY_BLACK_ROSE = "I wouldn't make any confections with that
 
 WARLY.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Something's wrong with that candle's illumination."
 
+WARLY.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A rather ominous vintage."
+
+WARLY.DESCRIBE.ACCESSORY_BISHOPHEAD = "A rather shocking culinary... er, mechanical contraption."
+
+WARLY.DESCRIBE.ACCESSORY_MOON_PENDANT = "A celestial accessory with a rather fickle nature."
+
+WARLY.DESCRIBE.ACCESSORY_REDRING = "A warm little reminder that every victory has its rewards."
+
+WARLY.DESCRIBE.ACCESSORY_BLUERING = "A charming solution to an otherwise scorching problem."
+
+WARLY.DESCRIBE.ACCESSORY_PURPLERING = "A ring with a taste for instability."
+
+WARLY.DESCRIBE.ACCESSORY_ORANGERING = "Faster preparation means more time to perfect my recipes."
+
+WARLY.DESCRIBE.ACCESSORY_GREENRING = "A little extra never goes to waste."
+
+WARLY.DESCRIBE.ACCESSORY_BLACKRING = "A rather brutal approach to personal defense."
+
 WARLY.DESCRIBE.BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
 WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WARLY.DESCRIBE.BOOK_BIRCHNUT = "A rather woody approach to personal protection."
 WARLY.DESCRIBE.BOOK_LOOTING = "A guide to extracting every last morsel of value."
 
 WARLY.DESCRIBE.BOOK_LUNARSTRIKE = "A rather explosive way to bring a little light to the table."
+
+WARLY.DESCRIBE.BISHOPHEAD_BROKEN = "A rather unappetizing piece of mechanical wreckage."

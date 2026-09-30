@@ -1,4 +1,4 @@
-local BRWDebuffsUtil = require("prefabs/oe_debuffs_util")
+local OEDebuffsDefs = require("prefabs/oe_debuffs_defs")
 
 local assets =
 {
@@ -83,7 +83,7 @@ local book_defs =
         fx = "fx_book_looting",
 
         fn = function(inst, reader)
-            local count, affected = BRWDebuffsUtil.Looting_ApplyToArea(reader)
+            local count, affected = OEDebuffsDefs.Looting_ApplyToArea(reader)
 
             if count == 0 then
                 return false, "LOOTINGNOTARGETS"

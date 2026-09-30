@@ -25,6 +25,24 @@ WALTER.DESCRIBE.ACCESSORY_BLACK_ROSE = "I've never seen that kind of rose before
 
 WALTER.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "This candle is definitely not normal."
 
+WALTER.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "That's a pretty unusual canteen."
+
+WALTER.DESCRIBE.ACCESSORY_BISHOPHEAD = "A Bishop's head that packs quite a punch!"
+
+WALTER.DESCRIBE.ACCESSORY_MOON_PENDANT = "I wonder what happens when the moon changes shape!"
+
+WALTER.DESCRIBE.ACCESSORY_REDRING = "A little extra warmth is always handy in winter."
+
+WALTER.DESCRIBE.ACCESSORY_BLUERING = "It keeps the heat from hurting! That's pretty neat."
+
+WALTER.DESCRIBE.ACCESSORY_PURPLERING = "I'll go insane if I keep using that ring."
+
+WALTER.DESCRIBE.ACCESSORY_ORANGERING = "With this, I can finish my tasks in record time!"
+
+WALTER.DESCRIBE.ACCESSORY_GREENRING = "You never know when a little extra might come in handy!"
+
+WALTER.DESCRIBE.ACCESSORY_BLACKRING = "That looks like it could clear out a whole crowd!"
+
 WALTER.DESCRIBE.BLOWPIPE_RUINS = "Hey, my slingshot can do that too!"
 WALTER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WALTER.DESCRIBE.BOOK_BIRCHNUT = "The forest's patrol is on duty!"
 WALTER.DESCRIBE.BOOK_LOOTING = "A good scout never leaves useful supplies behind!"
 
 WALTER.DESCRIBE.BOOK_LUNARSTRIKE = "A lunar laser!"
+
+WALTER.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like this old thing needs a little fixing."

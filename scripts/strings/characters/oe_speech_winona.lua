@@ -25,6 +25,24 @@ WINONA.DESCRIBE.ACCESSORY_BLACK_ROSE = "Okay, that's a bit scary."
 
 WINONA.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Messing with this kind of thing doesn't end well, usually."
 
+WINONA.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A cup full of monster blood. That's certainly one way to get stronger."
+
+WINONA.DESCRIBE.ACCESSORY_BISHOPHEAD = "Impressive electrical engineering."
+
+WINONA.DESCRIBE.ACCESSORY_MOON_PENDANT = "A clever little gadget powered by the moon."
+
+WINONA.DESCRIBE.ACCESSORY_REDRING = "Now that's a useful little piece of hardware."
+
+WINONA.DESCRIBE.ACCESSORY_BLUERING = "A handy little heat sink."
+
+WINONA.DESCRIBE.ACCESSORY_PURPLERING = "Looks like losing your mind has its perks."
+
+WINONA.DESCRIBE.ACCESSORY_ORANGERING = "Now that's a useful boost to productivity!"
+
+WINONA.DESCRIBE.ACCESSORY_GREENRING = "Getting more out of the same amount of work? I'll take it."
+
+WINONA.DESCRIBE.ACCESSORY_BLACKRING = "Looks like someone's planning to take on the whole neighborhood."
+
 WINONA.DESCRIBE.BLOWPIPE_RUINS = "Now that's what I call repurposing old parts."
 WINONA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WINONA.DESCRIBE.BOOK_BIRCHNUT = "That's a pretty solid security team."
 WINONA.DESCRIBE.BOOK_LOOTING = "Now that's what I call making the most of a tough job."
 
 WINONA.DESCRIBE.BOOK_LUNARSTRIKE = "That old lady knows how to handle things."
+
+WINONA.DESCRIBE.BISHOPHEAD_BROKEN = "The wiring's shot. This'll need some serious repairs."

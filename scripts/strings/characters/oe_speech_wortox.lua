@@ -25,6 +25,24 @@ WORTOX.DESCRIBE.ACCESSORY_BLACK_ROSE = "As dark as the night."
 
 WORTOX.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "A wee flame from the shadowy side!"
 
+WORTOX.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Souls taste better than blood."
+
+WORTOX.DESCRIBE.ACCESSORY_BISHOPHEAD = "A little shock never hurts."
+
+WORTOX.DESCRIBE.ACCESSORY_MOON_PENDANT = "Waxing, waning, changing light."
+
+WORTOX.DESCRIBE.ACCESSORY_REDRING = "Warmth from the fallen! What a wicked little ring!"
+
+WORTOX.DESCRIBE.ACCESSORY_BLUERING = "The ring takes the heat, so I don't."
+
+WORTOX.DESCRIBE.ACCESSORY_PURPLERING = "The less sense, the more offense! Hyuyu!"
+
+WORTOX.DESCRIBE.ACCESSORY_ORANGERING = "A speedy hand for work on demand!"
+
+WORTOX.DESCRIBE.ACCESSORY_GREENRING = "One for you and one for me! Hyuyu!"
+
+WORTOX.DESCRIBE.ACCESSORY_BLACKRING = "One swing for many foes! Hyuyu!"
+
 WORTOX.DESCRIBE.BLOWPIPE_RUINS = "A little toot, and then a rather nasty surprise!"
 WORTOX.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WORTOX.DESCRIBE.BOOK_BIRCHNUT = "Barky bodyguards! Hyuyu!"
 WORTOX.DESCRIBE.BOOK_LOOTING = "Take their treasures, leave them in tatters! Hyuyu!"
 
 WORTOX.DESCRIBE.BOOK_LUNARSTRIKE = "A beam from the moon to make shadows swoon!"
+
+WORTOX.DESCRIBE.BISHOPHEAD_BROKEN = "No more sparks."

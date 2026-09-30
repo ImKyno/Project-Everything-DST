@@ -25,6 +25,24 @@ WENDY.DESCRIBE.ACCESSORY_BLACK_ROSE = "This is such a nice flower."
 
 WENDY.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "It carries a little piece of darkness with it."
 
+WENDY.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "The blood of a fallen guardian, still granting strength."
+
+WENDY.DESCRIBE.ACCESSORY_BISHOPHEAD = "A severed head that still has a spark of life."
+
+WENDY.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon waxes and wanes, as does all life."
+
+WENDY.DESCRIBE.ACCESSORY_REDRING = "It draws warmth from the life of others."
+
+WENDY.DESCRIBE.ACCESSORY_BLUERING = "The ring bears the pain of the heat."
+
+WENDY.DESCRIBE.ACCESSORY_PURPLERING = "Perhaps madness is simply another kind of strength."
+
+WENDY.DESCRIBE.ACCESSORY_ORANGERING = "Even the dullest tasks can be finished in a flash."
+
+WENDY.DESCRIBE.ACCESSORY_GREENRING = "Greed has a way of rewarding itself."
+
+WENDY.DESCRIBE.ACCESSORY_BLACKRING = "A symbol of power over those who stand in your way."
+
 WENDY.DESCRIBE.BLOWPIPE_RUINS = "It carries the breath of something long dead."
 WENDY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WENDY.DESCRIBE.BOOK_BIRCHNUT = "Even trees have something worth protecting."
 WENDY.DESCRIBE.BOOK_LOOTING = "Even death has its rewards, it seems."
 
 WENDY.DESCRIBE.BOOK_LUNARSTRIKE = "A celestial light to deliver a most terrible fate."
+
+WENDY.DESCRIBE.BISHOPHEAD_BROKEN = "A lifeless head, stripped of its former power."

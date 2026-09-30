@@ -25,6 +25,24 @@ WANDA.DESCRIBE.ACCESSORY_BLACK_ROSE = "A sign of the end of times."
 
 WANDA.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "It seems to have a taste for the dark."
 
+WANDA.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A rather expensive way to borrow a monster's vitality."
+
+WANDA.DESCRIBE.ACCESSORY_BISHOPHEAD = "A shocking way to make an old head useful again."
+
+WANDA.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon's influence is never quite the same twice."
+
+WANDA.DESCRIBE.ACCESSORY_REDRING = "A small warmth for every life taken."
+
+WANDA.DESCRIBE.ACCESSORY_BLUERING = "A useful way to turn unbearable heat into someone else's problem."
+
+WANDA.DESCRIBE.ACCESSORY_PURPLERING = "A dangerous bargain between sanity and strength."
+
+WANDA.DESCRIBE.ACCESSORY_ORANGERING = "A marvelous way to save precious time."
+
+WANDA.DESCRIBE.ACCESSORY_GREENRING = "A fortunate little accessory for those who always want more."
+
+WANDA.DESCRIBE.ACCESSORY_BLACKRING = "A rather efficient way to deal with a crowd."
+
 WANDA.DESCRIBE.BLOWPIPE_RUINS = "An ancient weapon with a surprisingly simple mechanism."
 WANDA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WANDA.DESCRIBE.BOOK_BIRCHNUT = "I'd rather have four guards than one, thank you.
 WANDA.DESCRIBE.BOOK_LOOTING = "A little extra reward makes every battle worthwhile."
 
 WANDA.DESCRIBE.BOOK_LUNARSTRIKE = "Harnessing the moon's power? What could possibly go wrong?"
+
+WANDA.DESCRIBE.BISHOPHEAD_BROKEN = "Time has not been kind to this machine."

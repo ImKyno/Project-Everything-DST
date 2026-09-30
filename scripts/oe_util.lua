@@ -52,6 +52,28 @@ function OEIsEntityAlly(target, attacker)
     return target.components.follower ~= nil and target.components.follower:GetLeader() == attacker
 end
 
+function OEIsInCombat(inst)
+    local combat = inst.components.combat
+
+    if not combat then
+        return false
+    end
+
+    local lastattacker = combat.lastattacker
+
+    if lastattacker and lastattacker:IsValid()
+    and (lastattacker.components.health == nil or not lastattacker.components.health:IsDead()) then
+        if lastattacker.components.combat and lastattacker.components.combat.target == inst then
+            return true
+        end
+    end
+
+    local t = GetTime()
+
+    return (math.max(combat.laststartattacktime or 0, combat.lastdoattacktime or 0) + 6 > t)
+    or (combat:GetLastAttackedTime() + 6 > t)
+end
+
 function OEAddGemsToWeightedTable(tbl, weight)
     for gem, _ in pairs(TUNING.OE_GEMS_LIST) do
         if tbl[gem] == nil then
@@ -80,8 +102,16 @@ local function CommonChanceLuckAdditiveAbove(mult)
     end
 end
 
+local function CommonChanceLuckAdditiveCapped(mult, maxchance)
+    return function(inst, chance, luck)
+        return luck > 0 and math.min(chance + (luck * mult), maxchance) or chance
+    end
+end
+
 OELuckFormulas =
 {
-    HowlitzerUltConsumeAmmo = CommonChanceLuckAdditiveAbove(0.1),
+    HowlitzerUltConsumeAmmo  = CommonChanceLuckAdditiveAbove(0.1),
     BlowpipeAmmoTornadoSpawn = CommonChanceLuckAdditive(0.2),
+    CritDamage               = CommonChanceLuckAdditive(0.1),
+    GreenRingDuplicateItem   = CommonChanceLuckAdditiveCapped(0.1, 0.4), -- Caps at 40%.
 }

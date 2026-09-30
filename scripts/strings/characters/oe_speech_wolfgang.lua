@@ -25,6 +25,24 @@ WOLFGANG.DESCRIBE.ACCESSORY_BLACK_ROSE = "Scary flower!"
 
 WOLFGANG.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Spooky little candle."
 
+WOLFGANG.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Monster blood! Makes Wolfgang stronger!"
+
+WOLFGANG.DESCRIBE.ACCESSORY_BISHOPHEAD = "Little metal head makes big boom!"
+
+WOLFGANG.DESCRIBE.ACCESSORY_MOON_PENDANT = "Pretty moon makes Wolfgang stronger!"
+
+WOLFGANG.DESCRIBE.ACCESSORY_REDRING = "Red ring keeps Wolfgang warm and strong!"
+
+WOLFGANG.DESCRIBE.ACCESSORY_BLUERING = "Cold ring makes Wolfgang cooler."
+
+WOLFGANG.DESCRIBE.ACCESSORY_PURPLERING = "Purple ring makes Wolfgang hit very hard when head gets funny."
+
+WOLFGANG.DESCRIBE.ACCESSORY_ORANGERING = "Wolfgang works faster! More time for muscles!"
+
+WOLFGANG.DESCRIBE.ACCESSORY_GREENRING = "Gives Wolfgang extra goodies! Very nice!"
+
+WOLFGANG.DESCRIBE.ACCESSORY_BLACKRING = "Little ring makes Wolfgang MIGHTIER!"
+
 WOLFGANG.DESCRIBE.BLOWPIPE_RUINS = "A tiny pipe for throwing very big pain!"
 WOLFGANG.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WOLFGANG.DESCRIBE.BOOK_BIRCHNUT = "Don't need to protect Wolfgang tiny friends, 
 WOLFGANG.DESCRIBE.BOOK_LOOTING = "Book lady teaches Wolfgang how to get more stuff from bad guys!"
 
 WOLFGANG.DESCRIBE.BOOK_LUNARSTRIKE = "Mighty book calls down giant moon beam!"
+
+WOLFGANG.DESCRIBE.BISHOPHEAD_BROKEN = "Broken metal head."

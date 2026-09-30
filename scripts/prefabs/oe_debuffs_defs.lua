@@ -790,60 +790,350 @@ local function Looting_SetSaveData(inst)
     end)
 end
 
+--------------------------------------------------------------------------
+-- Crit Damage Debuff
+--------------------------------------------------------------------------
+local CRITDAMAGE_DEBUFF_KEY = "debuff_critdamage"
+
+local CRITDAMAGE_CHANCE_MIN = 0
+local CRITDAMAGE_CHANCE_MAX = 0
+local CRITDAMAGE_DAMAGE_MULT = 0
+
+local function CritDamage_GetChance(target, data)
+    if target == nil or data == nil then
+        return CRITDAMAGE_CHANCE_MIN
+    end
+
+    if data.getchance ~= nil then
+        return data.getchance(target, data)
+    end
+
+    local minchance = data.chance_min or CRITDAMAGE_CHANCE_MIN
+    local maxchance = data.chance_max or CRITDAMAGE_CHANCE_MAX
+
+    return minchance + (maxchance - minchance) * (data.chance or 0)
+end
+
+local function CritDamage_GetSanityChance(target, data)
+    if target == nil or target.components.sanity == nil then
+        return data.chance_min or CRITDAMAGE_CHANCE_MIN
+    end
+
+    local sanity = math.max(0, target.components.sanity.current)
+    local maxsanity = math.max(0, target.components.sanity.max)
+
+    if maxsanity <= 0 then
+        return data.chance_max or CRITDAMAGE_CHANCE_MAX
+    end
+
+    local percent = math.clamp(sanity / maxsanity, 0, 1)
+
+    if data.reverse_sanity then
+        percent = 1 - percent
+    end
+
+    local minchance = data.chance_min or CRITDAMAGE_CHANCE_MIN
+    local maxchance = data.chance_max or CRITDAMAGE_CHANCE_MAX
+
+    return minchance + (maxchance - minchance) * percent
+end
+
+local function CritDamage_SpawnTargetFX(target)
+    if target == nil then
+        return
+    end
+
+    local fx = SpawnPrefab("debuff_critdamage_target_fx")
+
+    if fx ~= nil then
+        target._critdamage_target_fx = fx
+
+        fx.entity:SetParent(target.entity)
+        fx.Transform:SetPosition(0, 0, 0)
+
+        local size
+
+        if target:HasTag("largecreature") then
+            size = 1.1
+        elseif target:HasTag("smallcreature") then
+            size = 0.5
+        else
+            size = 1
+        end
+
+        fx.Transform:SetScale(size, size, size)
+        fx.SoundEmitter:PlaySound("dontstarve/characters/walter/slingshot/poop")
+    end
+end
+
+local function CritDamage_SpawnPlayerFX(player)
+    if player == nil then
+        return
+    end
+
+    local fx = SpawnPrefab("debuff_critdamage_player_fx")
+
+    if fx ~= nil then
+        player._critdamage_player_fx = fx
+
+        fx.entity:SetParent(player.entity)
+        fx.Transform:SetPosition(0, 0, 0)
+    end
+end
+
+local function CritDamage_ApplyDamageMult(target, victim, weapon, multiplier, mount)
+    local data = target._critdamage_data
+
+    if data == nil then
+        return 1
+    end
+
+    local mult = 1
+
+    if data.customdamagemultfn ~= nil then
+        mult = data.customdamagemultfn(target, victim, weapon, multiplier, mount) or 1
+    end
+
+    local chance = CritDamage_GetChance(target, data)
+
+    if not TryLuckRoll(target, chance, OELuckFormulas.CritDamage) then
+        return mult
+    end
+
+    if data.oncrit ~= nil then
+        data.oncrit(target, victim, data)
+    end
+
+    if victim ~= nil and victim.entity:IsVisible() then
+        CritDamage_SpawnTargetFX(victim)
+    end
+
+    if target.entity:IsVisible() then
+        CritDamage_SpawnPlayerFX(target)
+    end
+
+    local damage_mult = data.damage_mult or CRITDAMAGE_DAMAGE_MULT
+
+    return mult * (1 + damage_mult / 100)
+end
+
+local function CritDamage_Remove(target)
+    if target == nil then
+        return
+    end
+
+    local data = target._critdamage_data
+
+    if data == nil then
+        return
+    end
+
+    if target.components.combat ~= nil and target.components.combat.customdamagemultfn == CritDamage_ApplyDamageMult then
+        target.components.combat.customdamagemultfn = data.customdamagemultfn
+    end
+
+    if data.deathfn ~= nil then
+        target:RemoveEventCallback("death", data.deathfn)
+    end
+
+    if target.components.timer ~= nil then
+        target.components.timer:StopTimer(CRITDAMAGE_DEBUFF_KEY)
+    end
+
+    target._critdamage_data = nil
+end
+
+local function CritDamage_Apply(target, duration, config)
+    if target == nil then
+        return
+    end
+
+    if target.components.health ~= nil and target.components.health:IsDead() then
+        return
+    end
+
+    config = config or {}
+
+    local data = target._critdamage_data
+
+    if data ~= nil then
+        if duration ~= nil then
+            if target.components.timer == nil then
+                target:AddComponent("timer")
+            end
+
+            target.components.timer:StopTimer(CRITDAMAGE_DEBUFF_KEY)
+            target.components.timer:StartTimer(CRITDAMAGE_DEBUFF_KEY, duration)
+
+            data.duration = duration
+        end
+
+        for key, value in pairs(config) do
+            data[key] = value
+        end
+
+        return
+    end
+
+    data =
+    {
+        chance_min         = config.chance_min or CRITDAMAGE_CHANCE_MIN,
+        chance_max         = config.chance_max or CRITDAMAGE_CHANCE_MAX,
+        damage_mult        = config.damage_mult or CRITDAMAGE_DAMAGE_MULT,
+        getchance          = config.getchance,
+        reverse_sanity     = config.reverse_sanity,
+        oncrit             = config.oncrit,
+        customdamagemultfn = nil,
+        deathfn            = nil,
+        duration           = duration or nil,
+    }
+
+    target._critdamage_data = data
+
+    if target.components.combat ~= nil then
+        data.customdamagemultfn = target.components.combat.customdamagemultfn
+        target.components.combat.customdamagemultfn = CritDamage_ApplyDamageMult
+    end
+
+    if duration ~= nil then
+        if target.components.timer == nil then
+            target:AddComponent("timer")
+        end
+
+        target.components.timer:StartTimer(CRITDAMAGE_DEBUFF_KEY, duration)
+    end
+
+    data.deathfn = function()
+        CritDamage_Remove(target)
+    end
+
+    target:ListenForEvent("death", data.deathfn)
+
+    if config.onapply ~= nil then
+        config.onapply(target, data)
+    end
+end
+
+local function CritDamage_OnTimerDone(target, data)
+    if data.name == CRITDAMAGE_DEBUFF_KEY then
+        CritDamage_Remove(target)
+    end
+end
+
+local function CritDamage_GetSaveData(target)
+    local data = target ~= nil and target._critdamage_data or nil
+
+    if data == nil then
+        return nil
+    end
+
+    local saved =
+    {
+        chance_min  = data.chance_min,
+        chance_max  = data.chance_max,
+        damage_mult = data.damage_mult,
+    }
+
+    if target.components.timer ~= nil and target.components.timer:TimerExists(CRITDAMAGE_DEBUFF_KEY) then
+        saved.expires = target.components.timer:GetTimeLeft(CRITDAMAGE_DEBUFF_KEY)
+    end
+
+    return saved
+end
+
+local function CritDamage_SetSaveData(inst)
+    AddDebuffPersistence(inst, "crit", function(target)
+        return CritDamage_GetSaveData(target)
+    end, function(target, saved)
+        if type(saved) ~= "table" then
+            return
+        end
+
+        CritDamage_Apply(target, saved.expires,
+        {
+            chance_min  = saved.chance_min,
+            chance_max  = saved.chance_max,
+            damage_mult = saved.damage_mult,
+        })
+    end)
+end
+
+local function CritDamage_IsCritDamage(target)
+    return target ~= nil and target._critdamage_data ~= nil
+end
+
+local function CritDamage_GetData(target)
+    return target ~= nil and target._critdamage_data or nil
+end
+
 return
 {
     -- Common Helpers.
-    GetTargetBBSize         = GetTargetBBSize,
+    GetTargetBBSize            = GetTargetBBSize,
 
     -- Sundered Debuff.
-    SUNDER_BIG_TAGS         = SUNDER_BIG_TAGS,
-    SUNDER_DEBUFF_KEY       = SUNDER_DEBUFF_KEY,
-    SUNDER_MODIFIER         = SUNDER_MODIFIER,
-    SUNDER_DURATION         = SUNDER_DURATION,
-    SUNDER_MAX_STACKS       = SUNDER_MAX_STACKS,
-    Sunder_IsBigTarget      = Sunder_IsBigTarget,
-    Sunder_Remove           = Sunder_Remove,
-    Sunder_RemoveStack      = Sunder_RemoveStack,
-    Sunder_Apply            = Sunder_Apply,
-    Sunder_GetStacks        = Sunder_GetStacks,
-    Sunder_IsSundered       = Sunder_IsSundered,
-    Sunder_GetModifier      = Sunder_GetModifier,
-    Sunder_GetMaxStacks     = Sunder_GetMaxStacks,
-    Sunder_GetDuration      = Sunder_GetDuration,
-    Sunder_GetSaveData      = Sunder_GetSaveData,
-    Sunder_SetSaveData      = Sunder_SetSaveData,
+    SUNDER_BIG_TAGS            = SUNDER_BIG_TAGS,
+    SUNDER_DEBUFF_KEY          = SUNDER_DEBUFF_KEY,
+    SUNDER_MODIFIER            = SUNDER_MODIFIER,
+    SUNDER_DURATION            = SUNDER_DURATION,
+    SUNDER_MAX_STACKS          = SUNDER_MAX_STACKS,
+    Sunder_IsBigTarget         = Sunder_IsBigTarget,
+    Sunder_Remove              = Sunder_Remove,
+    Sunder_RemoveStack         = Sunder_RemoveStack,
+    Sunder_Apply               = Sunder_Apply,
+    Sunder_GetStacks           = Sunder_GetStacks,
+    Sunder_IsSundered          = Sunder_IsSundered,
+    Sunder_GetModifier         = Sunder_GetModifier,
+    Sunder_GetMaxStacks        = Sunder_GetMaxStacks,
+    Sunder_GetDuration         = Sunder_GetDuration,
+    Sunder_GetSaveData         = Sunder_GetSaveData,
+    Sunder_SetSaveData         = Sunder_SetSaveData,
 
     -- Chilled Debuff.
-    CHILLED_DEBUFF_KEY      = CHILLED_DEBUFF_KEY,
-    CHILLED_SPEED_MODIFIER  = CHILLED_SPEED_MODIFIER,
-    CHILLED_DAMAGE_MODIFIER = CHILLED_DAMAGE_MODIFIER,
-    CHILLED_DURATION        = CHILLED_DURATION,
-    CHILLED_MAX_STACKS      = CHILLED_MAX_STACKS,
-    Chilled_Remove          = Chilled_Remove,
-    Chilled_RemoveStack     = Chilled_RemoveStack,
-    Chilled_Apply           = Chilled_Apply,
-    Chilled_GetStacks       = Chilled_GetStacks,
-    Chilled_IsChilled       = Chilled_IsChilled,
-    Chilled_GetModifier     = Chilled_GetModifier,
-    Chilled_GetMaxStacks    = Chilled_GetMaxStacks,
-    Chilled_GetDuration     = Chilled_GetDuration,
-    Chilled_GetDamage       = Chilled_GetDamage,
-    Chilled_GetSaveData     = Chilled_GetSaveData,
-    Chilled_SetSaveData     = Chilled_SetSaveData,
+    CHILLED_DEBUFF_KEY         = CHILLED_DEBUFF_KEY,
+    CHILLED_SPEED_MODIFIER     = CHILLED_SPEED_MODIFIER,
+    CHILLED_DAMAGE_MODIFIER    = CHILLED_DAMAGE_MODIFIER,
+    CHILLED_DURATION           = CHILLED_DURATION,
+    CHILLED_MAX_STACKS         = CHILLED_MAX_STACKS,
+    Chilled_Remove             = Chilled_Remove,
+    Chilled_RemoveStack        = Chilled_RemoveStack,
+    Chilled_Apply              = Chilled_Apply,
+    Chilled_GetStacks          = Chilled_GetStacks,
+    Chilled_IsChilled          = Chilled_IsChilled,
+    Chilled_GetModifier        = Chilled_GetModifier,
+    Chilled_GetMaxStacks       = Chilled_GetMaxStacks,
+    Chilled_GetDuration        = Chilled_GetDuration,
+    Chilled_GetDamage          = Chilled_GetDamage,
+    Chilled_GetSaveData        = Chilled_GetSaveData,
+    Chilled_SetSaveData        = Chilled_SetSaveData,
 
     -- Looting Debuff.
-    LOOTING_DEBUFF_KEY      = LOOTING_DEBUFF_KEY,
-    LOOTING_MODIFIER        = LOOTING_MODIFIER,
-    LOOTING_DURATION        = LOOTING_DURATION,
-    LOOTING_MAX_STACKS      = LOOTING_MAX_STACKS,
-    LOOTING_RADIUS          = LOOTING_RADIUS,
-    Looting_Remove          = Looting_Remove,
-    Looting_RemoveStack     = Looting_RemoveStack,
-    Looting_Apply           = Looting_Apply,
-    Looting_ApplyToArea     = Looting_ApplyToArea,
-    Looting_GetStacks       = Looting_GetStacks,
-    Looting_GetModifier     = Looting_GetModifier,
-    Looting_IsLooted        = Looting_IsLooted,
-    Looting_GetSaveData     = Looting_GetSaveData,
-    Looting_SetSaveData     = Looting_SetSaveData,
+    LOOTING_DEBUFF_KEY         = LOOTING_DEBUFF_KEY,
+    LOOTING_MODIFIER           = LOOTING_MODIFIER,
+    LOOTING_DURATION           = LOOTING_DURATION,
+    LOOTING_MAX_STACKS         = LOOTING_MAX_STACKS,
+    LOOTING_RADIUS             = LOOTING_RADIUS,
+    Looting_Remove             = Looting_Remove,
+    Looting_RemoveStack        = Looting_RemoveStack,
+    Looting_Apply              = Looting_Apply,
+    Looting_ApplyToArea        = Looting_ApplyToArea,
+    Looting_GetStacks          = Looting_GetStacks,
+    Looting_GetModifier        = Looting_GetModifier,
+    Looting_IsLooted           = Looting_IsLooted,
+    Looting_GetSaveData        = Looting_GetSaveData,
+    Looting_SetSaveData        = Looting_SetSaveData,
+
+    -- Crit Damage Debuff.
+    CRITDAMAGE_DEBUFF_KEY      = CRITDAMAGE_DEBUFF_KEY,
+    CRITDAMAGE_CHANCE_MIN      = CRITDAMAGE_CHANCE_MIN,
+    CRITDAMAGE_CHANCE_MAX      = CRITDAMAGE_CHANCE_MAX,
+    CRITDAMAGE_DAMAGE_MULT     = CRITDAMAGE_DAMAGE_MULT,
+    CritDamage_Apply           = CritDamage_Apply,
+    CritDamage_Remove          = CritDamage_Remove,
+    CritDamage_IsCritDamage    = CritDamage_IsCritDamage,
+    CritDamage_GetData         = CritDamage_GetData,
+    CritDamage_GetChance       = CritDamage_GetChance,
+    CritDamage_GetSanityChance = CritDamage_GetSanityChance,
+    CritDamage_GetSaveData     = CritDamage_GetSaveData,
+    CritDamage_SetSaveData     = CritDamage_SetSaveData,
 }

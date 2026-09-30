@@ -1,8 +1,35 @@
-local _G = GLOBAL
+local _G         = GLOBAL
+local ACTIONS    = _G.ACTIONS
+local WX78Common = require("prefabs/wx78_common")
+
+require("stategraphs/commonstates")
+
+local function GetWX78SpinState(inst, target)
+    if target ~= nil and target.components.pickable ~= nil and inst.GetModuleTypeCount and inst:GetModuleTypeCount("spin") > 0
+    and not target.components.pickable.quickpick then
+        local item = inst.components.inventory:GetEquippedItem(_G.EQUIPSLOTS.HANDS)
+
+        if WX78Common.CanSpinUsingItem(item) then
+            return not inst.sg:HasStateTag("prespin")
+            and (inst.sg:HasStateTag("spinning") and "wx_spin" or "wx_spin_start") or nil
+        end
+    end
+end
+
+local function IsHasted(inst)
+    local item = inst.replica.inventory ~= nil
+    and inst.replica.inventory:GetEquippedItem(_G.EQUIPSLOTS.PLAYERACCESSORY) or nil
+
+    if item ~= nil and item:HasTag("hastesource") then
+        return true
+    end
+
+    return false
+end
 
 -- Case where we want to say something before casting our ultimate.
 -- This also spawns a reticule in the target area as well.
-AddStategraphPostInit("wilson", function(sg)
+local function UltimateStategraphPostInit(sg)
     local _castspell = sg.states["castspell"]
     local _castspell_onenter = _castspell.onenter
 
@@ -42,7 +69,9 @@ AddStategraphPostInit("wilson", function(sg)
 
         return _castspell_onenter(inst, ...)
     end
+end
 
+local function AbacusStategraphPostInit(sg)
     local _attack = sg.states["attack"]
     local _attack_onenter = _attack.onenter
 
@@ -97,4 +126,80 @@ AddStategraphPostInit("wilson", function(sg)
 
         _attack_onenter(inst, ...)
     end
-end)
+end
+
+local function OrangeRingStategraphPostInit(sg)
+    local _pickhandler       = sg.actionhandlers[ACTIONS.PICK].deststate
+    local _harvesthandler    = sg.actionhandlers[ACTIONS.HARVEST].deststate
+    local _buildhandler      = sg.actionhandlers[ACTIONS.BUILD].deststate
+    local _dismantlehandler  = sg.actionhandlers[ACTIONS.DISMANTLE].deststate
+    local _takeitemhandler   = sg.actionhandlers[ACTIONS.TAKEITEM].deststate
+    local _takesinglehandler = sg.actionhandlers[ACTIONS.TAKESINGLEITEM].deststate
+
+    sg.actionhandlers[ACTIONS.PICK].deststate = function(inst, action, ...)
+        if IsHasted(inst) then
+            if spinstate ~= nil then
+                return spinstate
+            end
+
+            return "doshortaction"
+        end
+
+        return _pickhandler(inst, action, ...)
+    end
+
+    sg.actionhandlers[ACTIONS.HARVEST].deststate = function(inst, action, ...)
+        local target = action.target or action.invobject
+
+        if IsHasted(inst) then
+            return "doshortaction"
+        end
+
+        return _harvesthandler(inst, action, ...)
+    end
+
+    sg.actionhandlers[ACTIONS.BUILD].deststate = function(inst, action, ...)
+        local target = action.target or action.invobject
+        local recipe = _G.GetValidRecipe(action.recipe)
+
+    if recipe ~= nil and not TUNING.OE_STATEGRAPH_BLACKLIST[recipe.sg_state] and IsHasted(inst) then
+            return "domediumaction" -- doshortaction is too fast, ruins the mood.
+        end
+
+        return _buildhandler(inst, action, ...)
+    end
+
+    sg.actionhandlers[ACTIONS.DISMANTLE].deststate = function(inst, action, ...)
+        local target = action.target or action.invobject
+
+        if IsHasted(inst) then
+            return "doshortaction"
+        end
+
+        return _dismantlehandler(inst, action, ...)
+    end
+
+    sg.actionhandlers[ACTIONS.TAKEITEM].deststate = function(inst, action, ...)
+        local target = action.target or action.invobject
+
+        if IsHasted(inst) then
+            return "doshortaction"
+        end
+
+        return _takeitemhandler(inst, action, ...)
+    end
+
+    sg.actionhandlers[ACTIONS.TAKESINGLEITEM].deststate = function(inst, action, ...)
+        local target = action.target or action.invobject
+
+        if IsHasted(inst) then
+            return "doshortaction"
+        end
+
+        return _takesinglehandler(inst, action, ...)
+    end
+end
+
+AddStategraphPostInit("wilson", UltimateStategraphPostInit)
+AddStategraphPostInit("wilson", AbacusStategraphPostInit)
+AddStategraphPostInit("wilson", OrangeRingStategraphPostInit)

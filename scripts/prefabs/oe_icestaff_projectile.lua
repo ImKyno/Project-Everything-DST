@@ -1,4 +1,4 @@
-local BRWDebuffsUtil = require("prefabs/oe_debuffs_util")
+local OEDebuffsDefs = require("prefabs/oe_debuffs_defs")
 
 local assets =
 {
@@ -141,7 +141,7 @@ local function OnAttack(inst, attacker, target, skipsanity)
     end
 
     if data.chilled and target:IsValid() then
-        BRWDebuffsUtil.Chilled_Apply(target, data.chilled_stacks, data.chilled_damage)
+        OEDebuffsDefs.Chilled_Apply(target, data.chilled_stacks, data.chilled_damage)
     end
 
     if target.components.sleeper ~= nil and target.components.sleeper:IsAsleep() then

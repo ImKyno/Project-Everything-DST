@@ -29,6 +29,17 @@ local BLOWPIPEAMMO =
     "blowpipeammo_malbatross",
 }
 
+local RING_GEMS =
+{
+    "redring",
+    "bluering",
+    "purplering",
+    "yellowring",
+    "orangering",
+    "greenring",
+    "blackring",
+}
+
 local DUMMY_TARGETS =
 {
     "punchingbag",
@@ -56,6 +67,18 @@ function c_giveallblowpipeammo()
 
         for k, v in pairs(BLOWPIPEAMMO) do
             c_give(v, 120, true)
+        end
+    end
+end
+
+function c_giveallringgems()
+    local player = ConsoleCommandPlayer()
+
+    if player ~= nil then
+        c_select(player)
+
+        for k, v in pairs(RING_GEMS) do
+            c_give(v, nil, true)
         end
     end
 end

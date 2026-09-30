@@ -1,5 +1,6 @@
 local _G       = GLOBAL
 local require  = _G.require
+local ACTIONS  = _G.ACTIONS
 
 -- Mod Tunings.
 TUNING.OE_DEBUG_MODE = true -- Turn off on releases.
@@ -26,9 +27,31 @@ TUNING.OE_GREENGEM_TIER =
     ["greengem"]  = true,
 }
 
+TUNING.OE_STATEGRAPH_BLACKLIST = -- This blocks the Haste Buff.
+{
+    give                   = true,
+    carvewood              = true,
+    carvewood_boards       = true,
+    form_log               = true,
+    form_moon              = true,
+    form_bush              = true,
+    form_bush2             = true,
+    form_juicy             = true,
+    form_monkey            = true,
+    form_bulb              = true,
+    spawn_mutated_creature = true,
+}
+
 TUNING.OE_MISC =
 {
     ULT_ANNOUNCEMENT_COOLDOWN = 10,
+
+    GEMS =
+    {
+        HEALTH = 10,
+        HUNGER = 5,
+        SANITY = 0,
+    },
 
     BLUEGEM =
     {
@@ -51,11 +74,14 @@ TUNING.OE_MISC =
         },
     },
 
-    GEMS =
+    GEARS =
     {
-        HEALTH = 10,
-        HUNGER = 5,
-        SANITY = 0,
+        REPAIR_VALUE = 10 / 2,
+    },
+
+    WAGPUNK_BITS =
+    {
+        REPAIR_VALUE = 10 / 2,
     },
 }
 
@@ -107,6 +133,140 @@ TUNING.OE_ACCESSORIES =
         {
             WALKSPEED = 7,
             RUNSPEED = 7,
+        },
+    },
+
+    MINOTAURBLOOD =
+    {
+        BONUS = 50,
+        SHADOWLEVEL = 1,
+    },
+
+    BISHOPHEAD =
+    {
+        USES = 20,
+        SLOW = 0.9,
+        DAMAGE = 40,
+        COOLDOWN = 10,
+    },
+
+    MOON_PENDANT =
+    {
+        CHANCE = 0.02, -- Chance from dropping.
+
+        DAMAGE =
+        {
+            QUARTER = 1.05,
+            HALF = 1.10,
+            THREEQUARTER = 1.15,
+            FULL = 1.20,
+            GLASSED = 1.20,
+        },
+
+        SPEED =
+        {
+            QUARTER = 1.05,
+            HALF = 1.10,
+            THREEQUARTER = 1.15,
+            FULL = 1.20,
+            GLASSED = 1.20,
+        },
+
+        HEALTH =
+        {
+            FULL = 1,
+            GLASSED = 1,
+        },
+    },
+
+    RING_GEMS =
+    {
+        SHADOWLEVEL = 1,
+
+        RED =
+        {
+            USES = 150,
+
+            HEALTH =
+            {
+                MIN = 1,
+                MAX = 3,
+            },
+
+            TEMPERATURE =
+            {
+                MIN = 2,
+                MAX = 3,
+            },
+        },
+
+        BLUE =
+        {
+            USES = 150,
+            OVERHEAT_DAMAGE = 1,
+
+            TEMPERATURE =
+            {
+                MIN = -2,
+                MAX = -3,
+            },
+        },
+
+        PURPLE =
+        {
+            USES = 100,
+
+            CRITDAMAGE =
+            {
+                DAMAGE_MULT = 50, -- +50% Damage.
+
+                CHANCE =
+                {
+                    MIN = 0.01,
+                    MAX = 0.40,
+                },
+            },
+        },
+
+        ORANGE =
+        {
+            USES = 150,
+            WORKEFFICIENCY_MULT = 2,
+
+            ALLOWED_ACTIONS =
+            {
+                [ACTIONS.PICK] = true,
+                [ACTIONS.HARVEST] = true,
+                [ACTIONS.BUILD] = true,
+                [ACTIONS.DISMANTLE] = true,
+                [ACTIONS.TAKEITEM] = true,
+                [ACTIONS.TAKESINGLEITEM] = true,
+            },
+        },
+
+        GREEN =
+        {
+            USES = 50,
+            DUPLICATE_CHANCE = 0.05,
+
+            RECIPE_BLACKLIST = -- You can't duplicate these!
+            {
+                "greenamulet",
+                "greenstaff",
+                "accessory_greenring",
+            },
+        },
+
+        BLACK =
+        {
+            USES = 150,
+
+            AOE =
+            {
+                RANGE = 2.5,
+                DAMAGE_MULT = 0.6,
+                DAMAGE_PERCENT = 0.5,
+            },
         },
     },
 }

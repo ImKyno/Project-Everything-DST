@@ -25,6 +25,24 @@ WAXWELL.DESCRIBE.ACCESSORY_BLACK_ROSE = "She's always watching over me."
 
 WAXWELL.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "An ominous fleeting light."
 
+WAXWELL.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Power at the cost of one's peace of mind. How familiar."
+
+WAXWELL.DESCRIBE.ACCESSORY_BISHOPHEAD = "It's a shame to see them go, but they're still useful."
+
+WAXWELL.DESCRIBE.ACCESSORY_MOON_PENDANT = "A little lunar influence can go a long way."
+
+WAXWELL.DESCRIBE.ACCESSORY_REDRING = "A little warmth, courtesy of one's unfortunate adversaries."
+
+WAXWELL.DESCRIBE.ACCESSORY_BLUERING = "A convenient little solution to an otherwise rather unpleasant heat problem."
+
+WAXWELL.DESCRIBE.ACCESSORY_PURPLERING = "I have done this before. I crave such power."
+
+WAXWELL.DESCRIBE.ACCESSORY_ORANGERING = "At last, a way to make tedious labor more tolerable."
+
+WAXWELL.DESCRIBE.ACCESSORY_GREENRING = "A little greed never hurt anyone. Usually."
+
+WAXWELL.DESCRIBE.ACCESSORY_BLACKRING = "A fitting accessory for those who prefer to rule by force."
+
 WAXWELL.DESCRIBE.BLOWPIPE_RUINS = "A crude weapon made from an ancient creature's remains."
 WAXWELL.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -77,3 +95,5 @@ WAXWELL.DESCRIBE.BOOK_BIRCHNUT = "I suppose even them can be useful minions."
 WAXWELL.DESCRIBE.BOOK_LOOTING = "One should always profit from a little conflict."
 
 WAXWELL.DESCRIBE.BOOK_LUNARSTRIKE = "Divine intervention."
+
+WAXWELL.DESCRIBE.BISHOPHEAD_BROKEN = "A once formidable machine, now little more than scrap."

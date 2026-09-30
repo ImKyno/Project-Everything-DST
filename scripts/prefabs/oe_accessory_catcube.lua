@@ -17,33 +17,11 @@ local function OnMeow(inst)
     inst.SoundEmitter:PlaySound("dontstarve_DLC001/creatures/catcoon/pickup")
 end
 
-local function OnIsInCombat(inst)
-    local combat = inst.components.combat
-
-    if not combat then
-        return false
-    end
-
-    local lastattacker = combat.lastattacker
-
-    if lastattacker and lastattacker:IsValid()
-    and (lastattacker.components.health == nil or not lastattacker.components.health:IsDead()) then
-        if lastattacker.components.combat and lastattacker.components.combat.target == inst then
-            return true
-        end
-    end
-
-    local t = GetTime()
-
-    return (math.max(combat.laststartattacktime or 0, combat.lastdoattacktime or 0) + 6 > t)
-    or (combat:GetLastAttackedTime() + 6 > t)
-end
-
 local function OnHeal(inst, owner)
     if owner.components.health ~= nil and owner.components.health:GetPercent() < HEALTH_THRESHOLD and not owner.components.oldager
     and owner.components.hunger ~= nil and owner.components.hunger.current > 5
     and owner.components.sanity ~= nil and owner.components.sanity:GetPercent() > SANITY_THRESHOLD
-    and not OnIsInCombat(owner) then
+    and not OEIsInCombat(owner) then
         owner.components.health:DoDelta(CONVERSION_AMOUNT, false, "accessory_catcube")
         owner.components.hunger:DoDelta(-CONVERSION_AMOUNT)
     end

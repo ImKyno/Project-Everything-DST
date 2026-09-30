@@ -175,6 +175,76 @@ AddRecipe2("accessory_magic_candle",
     TECH.MAGIC_THREE, {}, { "LIGHT", "MAGIC" }
 )
 
+AddRecipe2("accessory_bishophead",
+    {
+        Ingredient("bishophead_broken", 1),
+        Ingredient("gears", 5),
+        Ingredient("wagpunk_bits", 5),
+    },
+
+    TECH.SCIENCE_TWO, {}, { "WEAPONS", "LIGHT" }
+)
+
+AddRecipe2("accessory_redring",
+    {
+        Ingredient("goldnugget", 3),
+        Ingredient("mitegland", 2),
+        Ingredient("redgem", 1),
+    },
+
+    TECH.MAGIC_THREE, {}, { "RESTORATION", "MAGIC" }
+)
+
+AddRecipe2("accessory_bluering",
+    {
+        Ingredient("goldnugget", 3),
+        Ingredient("ice", 2),
+        Ingredient("bluegem", 1),
+    },
+
+    TECH.MAGIC_THREE, {}, { "SUMMER", "MAGIC" }
+)
+
+AddRecipe2("accessory_purplering",
+    {
+        Ingredient("goldnugget", 3),
+        Ingredient("nightmarefuel", 2),
+        Ingredient("purplegem", 1),
+    },
+
+    TECH.MAGIC_THREE, {}, { "MAGIC" }
+)
+
+AddRecipe2("accessory_orangering",
+    {
+        Ingredient("thulecite", 1),
+        Ingredient("nightmarefuel", 2),
+        Ingredient("orangegem", 1),
+    },
+
+    TECH.ANCIENT_FOUR, { nounlock = true }, { "CRAFTING_STATION" }
+)
+
+AddRecipe2("accessory_greenring",
+    {
+        Ingredient("thulecite", 1),
+        Ingredient("nightmarefuel", 2),
+        Ingredient("greengem", 1),
+    },
+
+    TECH.ANCIENT_FOUR, { nounlock = true }, { "CRAFTING_STATION" }
+)
+
+AddRecipe2("accessory_blackring",
+    {
+        Ingredient("thulecite", 1),
+        Ingredient("nightmarefuel", 2),
+        Ingredient("blackgem", 1),
+    },
+
+    TECH.ANCIENT_FOUR, { nounlock = true }, { "CRAFTING_STATION" }
+)
+
 -- Character Recipes.
 AddCharacterRecipe("transmute_blackgem",
     {

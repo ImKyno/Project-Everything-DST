@@ -72,6 +72,7 @@ local function MakeGem(colour, precious)
         inst:AddComponent("repairer")
         inst.components.repairer.repairmaterial = MATERIALS.GEM
         inst.components.repairer.workrepairvalue = TUNING.REPAIR_GEMS_WORK
+        inst.components.repairer.finiteusesrepairvalue = TUNING.OE_MISC[string.upper(colour.."GEM")].REPAIR_VALUE
 
         MakeHauntableLaunchAndSmash(inst)
 

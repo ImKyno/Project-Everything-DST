@@ -33,6 +33,24 @@ WURT.DESCRIBE.ACCESSORY_BLACK_ROSE = "Scary, florp."
 
 WURT.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Is scary little lamp, florp."
 
+WURT.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Glurrgh..."
+
+WURT.DESCRIBE.ACCESSORY_BISHOPHEAD = "Metalfolk head goes boom, glorp!"
+
+WURT.DESCRIBE.ACCESSORY_MOON_PENDANT = "Glowy and magical, florp!"
+
+WURT.DESCRIBE.ACCESSORY_REDRING = "Ring make me warm. Good!"
+
+WURT.DESCRIBE.ACCESSORY_BLUERING = "It cold to touch, florp."
+
+WURT.DESCRIBE.ACCESSORY_PURPLERING = "It make me crazy!!"
+
+WURT.DESCRIBE.ACCESSORY_ORANGERING = "Finish work quick, glorp."
+
+WURT.DESCRIBE.ACCESSORY_GREENRING = "Gives more goodies!"
+
+WURT.DESCRIBE.ACCESSORY_BLACKRING = "Ring make big bonk!"
+
 WURT.DESCRIBE.BLOWPIPE_RUINS = "Shoots many pokey things at once, florp!"
 WURT.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -85,3 +103,5 @@ WURT.DESCRIBE.BOOK_BIRCHNUT = "Not very strong like Mermfolk, florp."
 WURT.DESCRIBE.BOOK_LOOTING = "Take goodies from piggies? Gimme!"
 
 WURT.DESCRIBE.BOOK_LUNARSTRIKE = "Zap the bad things, florp!"
+
+WURT.DESCRIBE.BISHOPHEAD_BROKEN = "Piece from metalfolk."
