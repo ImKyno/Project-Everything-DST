@@ -39,6 +39,8 @@ WEBBER.DESCRIBE.ACCESSORY_PURPLERING = "It gets stronger as we fall."
 
 WEBBER.DESCRIBE.ACCESSORY_ORANGERING = "We can finish our chores faster and go play!"
 
+WEBBER.DESCRIBE.ACCESSORY_YELLOWRING = "It feels so fast!"
+
 WEBBER.DESCRIBE.ACCESSORY_GREENRING = "Sometimes we get extra stuff! That's lucky!"
 
 WEBBER.DESCRIBE.ACCESSORY_BLACKRING = "It's kinda scary... but very powerful!"

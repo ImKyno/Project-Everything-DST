@@ -47,6 +47,8 @@ WURT.DESCRIBE.ACCESSORY_PURPLERING = "It make me crazy!!"
 
 WURT.DESCRIBE.ACCESSORY_ORANGERING = "Finish work quick, glorp."
 
+WURT.DESCRIBE.ACCESSORY_YELLOWRING = "Attack fast! Very fast!"
+
 WURT.DESCRIBE.ACCESSORY_GREENRING = "Gives more goodies!"
 
 WURT.DESCRIBE.ACCESSORY_BLACKRING = "Ring make big bonk!"

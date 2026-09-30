@@ -37,6 +37,8 @@ WOODIE.DESCRIBE.ACCESSORY_BLUERING = "Gets colder every time you take somethin' 
 
 WOODIE.DESCRIBE.ACCESSORY_ORANGERING = "Now I can get more trees down before supper."
 
+WOODIE.DESCRIBE.ACCESSORY_YELLOWRING = "Things are getting a little frantic."
+
 WOODIE.DESCRIBE.ACCESSORY_GREENRING = "Can't say no to a little extra."
 
 WOODIE.DESCRIBE.ACCESSORY_PURPLERING = "Don't reckon this thing's good for your head."

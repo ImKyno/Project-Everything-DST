@@ -39,6 +39,8 @@ WARLY.DESCRIBE.ACCESSORY_PURPLERING = "A ring with a taste for instability."
 
 WARLY.DESCRIBE.ACCESSORY_ORANGERING = "Faster preparation means more time to perfect my recipes."
 
+WARLY.DESCRIBE.ACCESSORY_YELLOWRING = "A rather energetic accessory."
+
 WARLY.DESCRIBE.ACCESSORY_GREENRING = "A little extra never goes to waste."
 
 WARLY.DESCRIBE.ACCESSORY_BLACKRING = "A rather brutal approach to personal defense."

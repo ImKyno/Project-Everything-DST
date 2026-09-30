@@ -188,7 +188,7 @@ AddRecipe2("accessory_bishophead",
 AddRecipe2("accessory_redring",
     {
         Ingredient("goldnugget", 3),
-        Ingredient("mitegland", 2),
+        Ingredient("nightmarefuel", 2),
         Ingredient("redgem", 1),
     },
 
@@ -198,7 +198,7 @@ AddRecipe2("accessory_redring",
 AddRecipe2("accessory_bluering",
     {
         Ingredient("goldnugget", 3),
-        Ingredient("ice", 2),
+        Ingredient("nightmarefuel", 2),
         Ingredient("bluegem", 1),
     },
 
@@ -220,6 +220,16 @@ AddRecipe2("accessory_orangering",
         Ingredient("thulecite", 1),
         Ingredient("nightmarefuel", 2),
         Ingredient("orangegem", 1),
+    },
+
+    TECH.ANCIENT_FOUR, { nounlock = true }, { "CRAFTING_STATION" }
+)
+
+AddRecipe2("accessory_yellowring",
+    {
+        Ingredient("thulecite", 1),
+        Ingredient("nightmarefuel", 2),
+        Ingredient("yellowgem", 1),
     },
 
     TECH.ANCIENT_FOUR, { nounlock = true }, { "CRAFTING_STATION" }

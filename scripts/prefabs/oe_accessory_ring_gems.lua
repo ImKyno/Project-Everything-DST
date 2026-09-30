@@ -198,25 +198,112 @@ local function OnPerformActionOrange(owner, data)
 end
 
 local function OnEquipOrange(inst, owner)
-    if owner ~= nil and owner.components.workmultiplier ~= nil then
-        owner.components.workmultiplier:AddMultiplier(ACTIONS.CHOP,   ORANGERING_WORKEFFICIENCY_MULT, inst)
-        owner.components.workmultiplier:AddMultiplier(ACTIONS.MINE,   ORANGERING_WORKEFFICIENCY_MULT, inst)
-        owner.components.workmultiplier:AddMultiplier(ACTIONS.HAMMER, ORANGERING_WORKEFFICIENCY_MULT, inst)
+    if owner ~= nil then
+        if owner.components.workmultiplier ~= nil then
+            owner.components.workmultiplier:AddMultiplier(ACTIONS.CHOP,   ORANGERING_WORKEFFICIENCY_MULT, inst)
+            owner.components.workmultiplier:AddMultiplier(ACTIONS.MINE,   ORANGERING_WORKEFFICIENCY_MULT, inst)
+            owner.components.workmultiplier:AddMultiplier(ACTIONS.HAMMER, ORANGERING_WORKEFFICIENCY_MULT, inst)
 
-        owner:ListenForEvent("working", OnWorkingOrange)
-        owner:ListenForEvent("performaction", OnPerformActionOrange)
+            owner:ListenForEvent("working", OnWorkingOrange)
+            owner:ListenForEvent("performaction", OnPerformActionOrange)
+        end
     end
 end
 
 local function OnUnequipOrange(inst, owner)
-    if owner ~= nil and owner.components.workmultiplier ~= nil then
-        owner.components.workmultiplier:RemoveMultiplier(ACTIONS.CHOP,   inst)
-        owner.components.workmultiplier:RemoveMultiplier(ACTIONS.MINE,   inst)
-        owner.components.workmultiplier:RemoveMultiplier(ACTIONS.HAMMER, inst)
+    if owner ~= nil then
+        if owner.components.workmultiplier ~= nil then
+            owner.components.workmultiplier:RemoveMultiplier(ACTIONS.CHOP,   inst)
+            owner.components.workmultiplier:RemoveMultiplier(ACTIONS.MINE,   inst)
+            owner.components.workmultiplier:RemoveMultiplier(ACTIONS.HAMMER, inst)
 
-        owner:RemoveEventCallback("working", OnWorkingOrange)
-        owner:RemoveEventCallback("performaction", OnPerformActionOrange)
+            owner:RemoveEventCallback("working", OnWorkingOrange)
+            owner:RemoveEventCallback("performaction", OnPerformActionOrange)
+        end
     end
+end
+
+-- Yellow Ring
+local YELLOWRING_DEBUFF_KEY = "yellowring"
+local YELLOWRING_SANITY_MIN = TUNING.OE_ACCESSORIES.RING_GEMS.YELLOW.SANITY.MIN
+local YELLOWRING_SANITY_MAX = TUNING.OE_ACCESSORIES.RING_GEMS.YELLOW.SANITY.MAX
+local YELLOWRING_ALLOWED_ACTIONS = TUNING.OE_ACCESSORIES.RING_GEMS.YELLOW.ALLOWED_ACTIONS
+local YELLOWRING_MIN_ATTACK_PERIOD_MULT = TUNING.OE_ACCESSORIES.RING_GEMS.YELLOW.MIN_ATTACK_PERIOD_MULT
+
+local function OnRepairYellow(inst, repair_item)
+    return repair_item ~= nil and repair_item.prefab == "yellowgem"
+end
+
+local function OnKilledYellow(owner, data)
+    if owner ~= nil and data ~= nil then
+        local victim = data.victim
+
+        if victim == nil then
+            return
+        end
+
+        local accessory = owner.components.inventory ~= nil
+        and owner.components.inventory:GetEquippedItem(EQUIPSLOTS.PLAYERACCESSORY) or nil
+
+        if accessory ~= nil then
+            if accessory.components.finiteuses ~= nil then
+                accessory.components.finiteuses:Use(1)
+            end
+        end
+
+        if owner.components.sanity ~= nil then
+            owner.components.sanity:DoDelta(math.random(YELLOWRING_SANITY_MIN, YELLOWRING_SANITY_MAX), false)
+        end
+    end
+end
+
+local function OnPerformActionYellow(owner, data)
+    if owner ~= nil and data ~= nil then
+        local bufferedaction = data.action
+        local allowed_action = bufferedaction ~= nil and bufferedaction.action
+
+        if allowed_action ~= nil then
+            if not YELLOWRING_ALLOWED_ACTIONS[allowed_action] then
+                return
+            end
+
+            local accessory = owner.components.inventory ~= nil
+            and owner.components.inventory:GetEquippedItem(EQUIPSLOTS.PLAYERACCESSORY) or nil
+
+            if accessory ~= nil then
+                if accessory.components.finiteuses ~= nil then
+                    accessory.components.finiteuses:Use(1)
+                end
+            end
+        end
+    end
+end
+
+local function OnEquipYellow(inst, owner)
+    if owner ~= nil then
+        if owner.components.combat ~= nil then
+            inst._min_attack_period = owner.components.combat.min_attack_period
+            owner.components.combat:SetAttackPeriod(inst._min_attack_period * inst.attackspeedsource_mult)
+        end
+
+        owner:ListenForEvent("killed", OnKilledYellow)
+        owner:ListenForEvent("performaction", OnPerformActionYellow)
+    end
+end
+
+local function OnUnequipYellow(inst, owner)
+    if owner ~= nil then
+        if owner.components.combat ~= nil then
+            if inst._min_attack_period ~= nil then
+                owner.components.combat:SetAttackPeriod(inst._min_attack_period)
+            end
+        end
+
+        owner:RemoveEventCallback("killed", OnKilledYellow)
+        owner:RemoveEventCallback("performaction", OnPerformActionYellow)
+    end
+
+    inst._min_attack_period = nil
 end
 
 -- Green Ring
@@ -409,6 +496,8 @@ local function fn(anim, tags, can_refuel)
     inst.AnimState:SetBuild("accessory_ring_gems")
     inst.AnimState:PlayAnimation(anim)
 
+    inst.AnimState:SetBloomEffectHandle("shaders/anim.ksh")
+
     inst:AddTag("ringgem")
     inst:AddTag("shadowlevel")
     inst:AddTag("playeraccessory")
@@ -558,6 +647,35 @@ local function orange()
     return inst
 end
 
+local function yellow()
+    local inst = fn("yellowring", { "yellowring", "attackspeedsource" }, true)
+
+    if not TheWorld.ismastersim then
+        return inst
+    end
+
+    inst.attackspeedsource_mult = YELLOWRING_MIN_ATTACK_PERIOD_MULT
+
+    inst.components.equippable:SetOnEquip(OnEquipYellow)
+    inst.components.equippable:SetOnUnequip(OnUnequipYellow)
+    inst.components.equippable.dapperness = TUNING.DAPPERNESS_SMALL
+    inst.components.equippable.is_magic_dapperness = true
+
+    inst:AddComponent("finiteuses")
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.YELLOW.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.YELLOW.USES)
+    inst.components.finiteuses:SetOnFinished(OnFinished)
+
+    inst:AddComponent("repairable")
+    inst.components.repairable.repairmaterial = MATERIALS.GEM
+    inst.components.repairable.checkmaterialfn = OnRepairYellow
+    inst.components.repairable.onrepaired = OnRepaired
+    inst.components.repairable.finiteusesrepairable = true
+    inst.components.repairable.noannounce = true
+
+    return inst
+end
+
 local function green()
     local inst = fn("greenring", { "greenring", "itemduplicator" }, true)
 
@@ -616,5 +734,6 @@ return Prefab("accessory_redring", red, assets, prefabs),
 Prefab("accessory_bluering", blue, assets, prefabs),
 Prefab("accessory_purplering", purple, assets, prefabs),
 Prefab("accessory_orangering", orange, assets, prefabs),
+Prefab("accessory_yellowring", yellow, assets, prefabs),
 Prefab("accessory_greenring", green, assets, prefabs),
 Prefab("accessory_blackring", black, assets, prefabs)

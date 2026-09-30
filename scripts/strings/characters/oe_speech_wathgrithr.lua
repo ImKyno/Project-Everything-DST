@@ -39,6 +39,8 @@ WATHGRITHR.DESCRIBE.ACCESSORY_PURPLERING = "Let madness fuel my most devastating
 
 WATHGRITHR.DESCRIBE.ACCESSORY_ORANGERING = "Let my hands work with the speed of a warrior!"
 
+WATHGRITHR.DESCRIBE.ACCESSORY_YELLOWRING = "Frenesi!"
+
 WATHGRITHR.DESCRIBE.ACCESSORY_GREENRING = "More spoils for the victorious!"
 
 WATHGRITHR.DESCRIBE.ACCESSORY_BLACKRING = "A ring worthy of a conqueror!"

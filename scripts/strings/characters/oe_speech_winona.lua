@@ -39,6 +39,8 @@ WINONA.DESCRIBE.ACCESSORY_PURPLERING = "Looks like losing your mind has its perk
 
 WINONA.DESCRIBE.ACCESSORY_ORANGERING = "Now that's a useful boost to productivity!"
 
+WINONA.DESCRIBE.ACCESSORY_YELLOWRING = "I need to pick up the pace."
+
 WINONA.DESCRIBE.ACCESSORY_GREENRING = "Getting more out of the same amount of work? I'll take it."
 
 WINONA.DESCRIBE.ACCESSORY_BLACKRING = "Looks like someone's planning to take on the whole neighborhood."

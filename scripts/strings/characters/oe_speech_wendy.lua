@@ -39,6 +39,8 @@ WENDY.DESCRIBE.ACCESSORY_PURPLERING = "Perhaps madness is simply another kind of
 
 WENDY.DESCRIBE.ACCESSORY_ORANGERING = "Even the dullest tasks can be finished in a flash."
 
+WENDY.DESCRIBE.ACCESSORY_YELLOWRING = "A frenzy of violence, neatly contained in a ring."
+
 WENDY.DESCRIBE.ACCESSORY_GREENRING = "Greed has a way of rewarding itself."
 
 WENDY.DESCRIBE.ACCESSORY_BLACKRING = "A symbol of power over those who stand in your way."

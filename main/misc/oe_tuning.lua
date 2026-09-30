@@ -27,7 +27,7 @@ TUNING.OE_GREENGEM_TIER =
     ["greengem"]  = true,
 }
 
-TUNING.OE_STATEGRAPH_BLACKLIST = -- This blocks the Haste Buff.
+TUNING.OE_STATEGRAPH_ACTIONS_BLACKLIST = -- This blocks the Haste Buff.
 {
     give                   = true,
     carvewood              = true,
@@ -40,6 +40,20 @@ TUNING.OE_STATEGRAPH_BLACKLIST = -- This blocks the Haste Buff.
     form_monkey            = true,
     form_bulb              = true,
     spawn_mutated_creature = true,
+}
+
+TUNING.OE_STATEGRAPH_ATTACKS_WHITELIST = -- States that can be speedup by attack speed modifiers.
+{
+    "attack",
+    "slingshot_shoot",
+    "wx_spin",
+    "wx_spin_start",
+    "blowdart",
+    "throw",
+    "attack_pillow_pre",
+    "attack_prop_pre",
+    "multithrust_pre",
+    "helmsplitter_pre",
 }
 
 TUNING.OE_MISC =
@@ -241,6 +255,23 @@ TUNING.OE_ACCESSORIES =
                 [ACTIONS.DISMANTLE] = true,
                 [ACTIONS.TAKEITEM] = true,
                 [ACTIONS.TAKESINGLEITEM] = true,
+            },
+        },
+
+        YELLOW =
+        {
+            USES = 150,
+            MIN_ATTACK_PERIOD_MULT = 0.75,
+
+            SANITY =
+            {
+                MIN = 1,
+                MAX = 3,
+            },
+
+            ALLOWED_ACTIONS =
+            {
+                [ACTIONS.ATTACK] = true,
             },
         },
 

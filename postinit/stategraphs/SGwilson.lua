@@ -162,7 +162,7 @@ local function OrangeRingStategraphPostInit(sg)
         local target = action.target or action.invobject
         local recipe = _G.GetValidRecipe(action.recipe)
 
-    if recipe ~= nil and not TUNING.OE_STATEGRAPH_BLACKLIST[recipe.sg_state] and IsHasted(inst) then
+    if recipe ~= nil and not TUNING.OE_STATEGRAPH_ACTIONS_BLACKLIST[recipe.sg_state] and IsHasted(inst) then
             return "domediumaction" -- doshortaction is too fast, ruins the mood.
         end
 
@@ -200,6 +200,40 @@ local function OrangeRingStategraphPostInit(sg)
     end
 end
 
+local function AttackSpeedStategraphPostInit(sg)
+    for _, statename in ipairs(TUNING.OE_STATEGRAPH_ATTACKS_WHITELIST) do
+        local state = sg.states[statename]
+
+        if state ~= nil and state.onenter ~= nil then
+            local _onenter = state.onenter
+
+            state.onenter = function(inst, ...)
+                local accessory = inst.components.inventory ~= nil
+                and inst.components.inventory:GetEquippedItem(_G.EQUIPSLOTS.PLAYERACCESSORY) or nil
+
+                local attackspeedsource = accessory ~= nil and accessory:HasTag("attackspeedsource")
+                local attackspeedsource_mult = accessory ~= nil and accessory.attackspeedsource_mult
+
+                if not attackspeedsource then
+                    _onenter(inst, ...)
+                    return
+                end
+
+                local _SetTimeout = inst.sg.SetTimeout
+
+                inst.sg.SetTimeout = function(sgself, timeout)
+                    _SetTimeout(sgself, timeout * attackspeedsource_mult)
+                end
+
+                _onenter(inst, ...)
+
+                inst.sg.SetTimeout = _SetTimeout
+            end
+        end
+    end
+end
+
 AddStategraphPostInit("wilson", UltimateStategraphPostInit)
 AddStategraphPostInit("wilson", AbacusStategraphPostInit)
 AddStategraphPostInit("wilson", OrangeRingStategraphPostInit)
+AddStategraphPostInit("wilson", AttackSpeedStategraphPostInit)

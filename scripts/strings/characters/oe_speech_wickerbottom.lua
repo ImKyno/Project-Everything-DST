@@ -44,6 +44,8 @@ WICKERBOTTOM.DESCRIBE.ACCESSORY_PURPLERING = "Its potency appears inversely prop
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_ORANGERING = "An ingenious artifact for increasing manual efficiency and reducing wasted time."
 
+WICKERBOTTOM.DESCRIBE.ACCESSORY_YELLOWRING = "A fascinating artifact that appears to induce a state of heightened physical activity."
+
 WICKERBOTTOM.DESCRIBE.ACCESSORY_GREENRING = "An apparent tendency to produce additional material gains."
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_BLACKRING = "An ominous accessory seemingly designed to maximize one's martial prowess."

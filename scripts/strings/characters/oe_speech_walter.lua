@@ -39,6 +39,8 @@ WALTER.DESCRIBE.ACCESSORY_PURPLERING = "I'll go insane if I keep using that ring
 
 WALTER.DESCRIBE.ACCESSORY_ORANGERING = "With this, I can finish my tasks in record time!"
 
+WALTER.DESCRIBE.ACCESSORY_YELLOWRING = "It really gets me moving!"
+
 WALTER.DESCRIBE.ACCESSORY_GREENRING = "You never know when a little extra might come in handy!"
 
 WALTER.DESCRIBE.ACCESSORY_BLACKRING = "That looks like it could clear out a whole crowd!"

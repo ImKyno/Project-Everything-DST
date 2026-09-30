@@ -39,6 +39,8 @@ WAXWELL.DESCRIBE.ACCESSORY_PURPLERING = "I have done this before. I crave such p
 
 WAXWELL.DESCRIBE.ACCESSORY_ORANGERING = "At last, a way to make tedious labor more tolerable."
 
+WAXWELL.DESCRIBE.ACCESSORY_YELLOWRING = "A little frenzy can be quite useful."
+
 WAXWELL.DESCRIBE.ACCESSORY_GREENRING = "A little greed never hurt anyone. Usually."
 
 WAXWELL.DESCRIBE.ACCESSORY_BLACKRING = "A fitting accessory for those who prefer to rule by force."

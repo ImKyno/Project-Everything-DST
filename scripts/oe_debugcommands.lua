@@ -31,13 +31,13 @@ local BLOWPIPEAMMO =
 
 local RING_GEMS =
 {
-    "redring",
-    "bluering",
-    "purplering",
-    "yellowring",
-    "orangering",
-    "greenring",
-    "blackring",
+    "accessory_redring",
+    "accessory_bluering",
+    "accessory_purplering",
+    "accessory_yellowring",
+    "accessory_orangering",
+    "accessory_greenring",
+    "accessory_blackring",
 }
 
 local DUMMY_TARGETS =

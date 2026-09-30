@@ -39,6 +39,8 @@ WILSON.DESCRIBE.ACCESSORY_PURPLERING = "I feel like this ring wants me to lose m
 
 WILSON.DESCRIBE.ACCESSORY_ORANGERING = "A little extra speed makes chores much easier."
 
+WILSON.DESCRIBE.ACCESSORY_YELLOWRING = "I feel like I could attack a little faster."
+
 WILSON.DESCRIBE.ACCESSORY_GREENRING = "Maybe I'll get a little more than I paid for."
 
 WILSON.DESCRIBE.ACCESSORY_BLACKRING = "A ring that seems to promise victory over all."

@@ -39,6 +39,8 @@ WOLFGANG.DESCRIBE.ACCESSORY_PURPLERING = "Purple ring makes Wolfgang hit very ha
 
 WOLFGANG.DESCRIBE.ACCESSORY_ORANGERING = "Wolfgang works faster! More time for muscles!"
 
+WOLFGANG.DESCRIBE.ACCESSORY_YELLOWRING = "Fists go very fast!"
+
 WOLFGANG.DESCRIBE.ACCESSORY_GREENRING = "Gives Wolfgang extra goodies! Very nice!"
 
 WOLFGANG.DESCRIBE.ACCESSORY_BLACKRING = "Little ring makes Wolfgang MIGHTIER!"

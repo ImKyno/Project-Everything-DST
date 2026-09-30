@@ -39,6 +39,8 @@ WILLOW.DESCRIBE.ACCESSORY_PURPLERING = "The crazier I get, the harder I hit!"
 
 WILLOW.DESCRIBE.ACCESSORY_ORANGERING = "Faster work means more time for burning!"
 
+WILLOW.DESCRIBE.ACCESSORY_YELLOWRING = "Burning frenzy!"
+
 WILLOW.DESCRIBE.ACCESSORY_GREENRING = "Why settle for one when I can have two?"
 
 WILLOW.DESCRIBE.ACCESSORY_BLACKRING = "A ring with some destructive potential."

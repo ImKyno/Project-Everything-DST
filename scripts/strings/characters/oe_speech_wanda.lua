@@ -39,6 +39,8 @@ WANDA.DESCRIBE.ACCESSORY_PURPLERING = "A dangerous bargain between sanity and st
 
 WANDA.DESCRIBE.ACCESSORY_ORANGERING = "A marvelous way to save precious time."
 
+WANDA.DESCRIBE.ACCESSORY_YELLOWRING = "A small boost to one's fury."
+
 WANDA.DESCRIBE.ACCESSORY_GREENRING = "A fortunate little accessory for those who always want more."
 
 WANDA.DESCRIBE.ACCESSORY_BLACKRING = "A rather efficient way to deal with a crowd."

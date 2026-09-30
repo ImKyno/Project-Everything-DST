@@ -39,6 +39,8 @@ WORTOX.DESCRIBE.ACCESSORY_PURPLERING = "The less sense, the more offense! Hyuyu!
 
 WORTOX.DESCRIBE.ACCESSORY_ORANGERING = "A speedy hand for work on demand!"
 
+WORTOX.DESCRIBE.ACCESSORY_YELLOWRING = "A flurry of fury!"
+
 WORTOX.DESCRIBE.ACCESSORY_GREENRING = "One for you and one for me! Hyuyu!"
 
 WORTOX.DESCRIBE.ACCESSORY_BLACKRING = "One swing for many foes! Hyuyu!"
