@@ -160,7 +160,7 @@ local function MinotaurChestSpawnerPostInit(inst)
                         end
                     end
 
-                    if not has_blackitems then
+                    if not has_blackitems and math.random() < TUNING.OE_MISC.MINOTAUR.CHEST_CHANCE then
                         local black_item = _G.SpawnPrefab(blackitemlist[math.random(#blackitemlist)])
 
                         if black_item ~= nil then

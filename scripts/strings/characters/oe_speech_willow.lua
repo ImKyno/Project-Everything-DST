@@ -27,6 +27,8 @@ WILLOW.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Now that's a candle I can get behind."
 
 WILLOW.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Drinking monster blood? Bleh."
 
+WILLOW.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Old book, old wisdom. Hope it's worth the trouble."
+
 WILLOW.DESCRIBE.ACCESSORY_BISHOPHEAD = "A real headbanger!"
 
 WILLOW.DESCRIBE.ACCESSORY_MOON_PENDANT = "I wonder if it can make things burn brighter."

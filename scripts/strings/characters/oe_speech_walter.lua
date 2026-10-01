@@ -27,6 +27,8 @@ WALTER.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "This candle is definitely not normal."
 
 WALTER.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "That's a pretty unusual canteen."
 
+WALTER.DESCRIBE.ACCESSORY_MINOTAURBOOK = "There's gotta be some incredible stories in a book this old!"
+
 WALTER.DESCRIBE.ACCESSORY_BISHOPHEAD = "A Bishop's head that packs quite a punch!"
 
 WALTER.DESCRIBE.ACCESSORY_MOON_PENDANT = "I wonder what happens when the moon changes shape!"

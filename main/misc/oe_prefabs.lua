@@ -10,6 +10,7 @@ PrefabFiles =
     "oe_accessory_luck_dice",
     "oe_accessory_magic_candle",
     "oe_accessory_minotaurblood",
+    "oe_accessory_minotaurbook",
     "oe_accessory_moon_pendant",
     "oe_accessory_ring_gems",
     "oe_amulet",

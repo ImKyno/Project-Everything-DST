@@ -27,6 +27,8 @@ WAXWELL.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "An ominous fleeting light."
 
 WAXWELL.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Power at the cost of one's peace of mind. How familiar."
 
+WAXWELL.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Hmph. There's always a price for it."
+
 WAXWELL.DESCRIBE.ACCESSORY_BISHOPHEAD = "It's a shame to see them go, but they're still useful."
 
 WAXWELL.DESCRIBE.ACCESSORY_MOON_PENDANT = "A little lunar influence can go a long way."

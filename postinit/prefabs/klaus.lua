@@ -1,21 +1,19 @@
 local _G = GLOBAL
 
 local function KlausPostInit(inst)
-	local function OnDeath(inst)
-		if inst.components.lootdropper ~= nil then
-			if inst.enraged and inst:IsUnchained() then
-				inst:DoTaskInTime(1.1, function()
-					inst.components.lootdropper:SpawnLootPrefab("icestaff_upgraded")
-				end)
-			end
-		end
-	end
+    if not _G.TheWorld.ismastersim then
+        return inst
+    end
 
-	if not _G.TheWorld.ismastersim then
-		return inst
-	end
+    inst:ListenForEvent("loot_prefab_spawned", function(inst, data)
+        if inst.enraged and inst:IsUnchained() and not inst._loot_prefab_spawned then
+            inst._loot_prefab_spawned = true
 
-	inst:ListenForEvent("death", OnDeath)
+            if inst.components.lootdropper ~= nil then
+                inst.components.lootdropper:SpawnLootPrefab("icestaff_upgraded")
+            end
+        end
+    end)
 end
 
 AddPrefabPostInit("klaus", KlausPostInit)

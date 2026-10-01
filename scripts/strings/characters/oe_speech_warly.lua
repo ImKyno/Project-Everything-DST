@@ -27,6 +27,8 @@ WARLY.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Something's wrong with that candle's il
 
 WARLY.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A rather ominous vintage."
 
+WARLY.DESCRIBE.ACCESSORY_MINOTAURBOOK = "A venerable collection of knowledge."
+
 WARLY.DESCRIBE.ACCESSORY_BISHOPHEAD = "A rather shocking culinary... er, mechanical contraption."
 
 WARLY.DESCRIBE.ACCESSORY_MOON_PENDANT = "A celestial accessory with a rather fickle nature."

@@ -27,6 +27,8 @@ WANDA.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "It seems to have a taste for the dark."
 
 WANDA.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A rather expensive way to borrow a monster's vitality."
 
+WANDA.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Knowledge survives long after the bodies that held it are gone."
+
 WANDA.DESCRIBE.ACCESSORY_BISHOPHEAD = "A shocking way to make an old head useful again."
 
 WANDA.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon's influence is never quite the same twice."

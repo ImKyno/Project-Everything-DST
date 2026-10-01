@@ -35,6 +35,8 @@ WURT.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Is scary little lamp, florp."
 
 WURT.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Glurrgh..."
 
+WURT.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Flurghh... wanna know how is the story!"
+
 WURT.DESCRIBE.ACCESSORY_BISHOPHEAD = "Metalfolk head goes boom, glorp!"
 
 WURT.DESCRIBE.ACCESSORY_MOON_PENDANT = "Glowy and magical, florp!"

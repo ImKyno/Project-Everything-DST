@@ -27,6 +27,8 @@ WATHGRITHR.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Forged in the fires of darkness!"
 
 WATHGRITHR.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "I shall honor thy death by consuming it!"
 
+WATHGRITHR.DESCRIBE.ACCESSORY_MINOTAURBOOK = "How can I learn from them if I can't read it?"
+
 WATHGRITHR.DESCRIBE.ACCESSORY_BISHOPHEAD = "A thunderous weapon forged from a fallen foe!"
 
 WATHGRITHR.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon's power shall guide me through battle!"

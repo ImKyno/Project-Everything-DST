@@ -27,6 +27,8 @@ WILSON.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "It seems to feed of darkness."
 
 WILSON.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Filled with the blood of that creature."
 
+WILSON.DESCRIBE.ACCESSORY_MINOTAURBOOK = "There's a lot of knowledge in here. Probably too much."
+
 WILSON.DESCRIBE.ACCESSORY_BISHOPHEAD = "A Bishop's head, repurposed into a shocking weapon!"
 
 WILSON.DESCRIBE.ACCESSORY_MOON_PENDANT = "A lunar trinket that seems to change with the moon."

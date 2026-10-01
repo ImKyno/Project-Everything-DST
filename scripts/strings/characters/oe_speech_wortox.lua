@@ -27,6 +27,8 @@ WORTOX.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "A wee flame from the shadowy side!"
 
 WORTOX.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Souls taste better than blood."
 
+WORTOX.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Wisdom for a curious mind."
+
 WORTOX.DESCRIBE.ACCESSORY_BISHOPHEAD = "A little shock never hurts."
 
 WORTOX.DESCRIBE.ACCESSORY_MOON_PENDANT = "Waxing, waning, changing light."

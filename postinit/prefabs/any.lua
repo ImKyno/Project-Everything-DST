@@ -22,6 +22,10 @@ local function IsValidDropSource(inst)
     return not inst:HasAnyTag("shadow", "shadowcreature", "shadow_aligned")
 end
 
+local function IsValidDropPrefab(inst)
+    return not table.contains(TUNING.OE_ACCESSORIES.MOON_PENDANT.PREFAB_BLACKLIST, inst.prefab)
+end
+
 local function AnyMoonPendantPostInit(inst)
     if not _G.TheWorld.ismastersim then
         return inst
@@ -29,7 +33,7 @@ local function AnyMoonPendantPostInit(inst)
 
     if inst.components.combat ~= nil and inst.components.health ~= nil and IsValidDropSource(inst) then
         inst:ListenForEvent("loot_prefab_spawned", function(inst, data)
-            if _G.TheWorld.state.isfullmoon and not inst._loot_prefab_spawned then
+            if _G.TheWorld.state.isfullmoon and not inst._loot_prefab_spawned and IsValidDropPrefab(inst) then
                 inst._loot_prefab_spawned = true
 
                 if math.random() < TUNING.OE_ACCESSORIES.MOON_PENDANT.CHANCE then

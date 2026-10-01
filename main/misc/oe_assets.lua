@@ -35,6 +35,7 @@ local OE_ICONS =
     "accessory_luck_dice",
     "accessory_magic_candle",
     "accessory_minotaurblood",
+    "accessory_minotaurbook",
     "accessory_moon_pendant",
     "accessory_opalpreciousring",
     "accessory_orangering",

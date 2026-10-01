@@ -69,6 +69,7 @@ local INIT_POSTINIT_PREFABS =
     "walrus",
     "winona_battery_high",
     "winter_tree",
+    "worm_boss_segment",
 }
 
 local INIT_POSTINIT_SCENARIOS =

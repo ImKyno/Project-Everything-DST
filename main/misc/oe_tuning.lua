@@ -86,6 +86,11 @@ TUNING.OE_MISC =
             DEFENSE = 0.067,
             MAX_DEFENSE = 0.75,
         },
+
+        WORM_BOSS =
+        {
+            CHANCE = 1 / 84,
+        },
     },
 
     GEARS =
@@ -96,6 +101,12 @@ TUNING.OE_MISC =
     WAGPUNK_BITS =
     {
         REPAIR_VALUE = 10 / 2,
+    },
+
+    MINOTAUR =
+    {
+        CHEST_CHANCE = 0.77,
+        ACCESSORY_CHANCE = 0.30,
     },
 }
 
@@ -203,6 +214,12 @@ TUNING.OE_ACCESSORIES =
         SHADOWLEVEL = 1,
     },
 
+    MINOTAURBOOK =
+    {
+        BONUS = 50,
+        SHADOWLEVEL = 1,
+    },
+
     BISHOPHEAD =
     {
         USES = 20,
@@ -237,6 +254,15 @@ TUNING.OE_ACCESSORIES =
         {
             FULL = 1,
             GLASSED = 1,
+        },
+
+        PREFAB_BLACKLIST =
+        {
+            "alterguardian_phase1",
+            "alterguardian_phase2",
+            "alterguardian_phase3",
+            "alterguardian_phase3dead",
+            "alterguardian_phase1_lunarrift",
         },
     },
 

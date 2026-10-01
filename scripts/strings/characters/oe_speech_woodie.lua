@@ -27,6 +27,8 @@ WOODIE.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "That candle is sinister."
 
 WOODIE.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "That's a lot of blood for such a little cup."
 
+WOODIE.DESCRIBE.ACCESSORY_MINOTAURBOOK = "That's a lotta old knowledge in one book."
+
 WOODIE.DESCRIBE.ACCESSORY_BISHOPHEAD = "That's one shocking piece of scrap."
 
 WOODIE.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon's got a few tricks up its sleeve, eh?"

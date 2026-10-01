@@ -7,6 +7,11 @@ local assets =
     Asset("ATLAS_BUILD", "images/inventoryimages/oe_inventoryimages.xml", 256),
 }
 
+local prefabs =
+{
+    "tophat_shadow_fx",
+}
+
 local function OnApplyStatus(inst, bonus)
     if inst._bonusstats then
         return false
@@ -57,6 +62,32 @@ local function OnRemoveStatus(inst)
     inst._bonusstats = nil
 end
 
+local function OnHideFX(inst)
+    if inst.fx ~= nil then
+        inst.fx:Remove()
+        inst.fx = nil
+    end
+end
+
+local function OnShowFX(inst)
+    if inst.fx == nil then
+        inst.fx = SpawnPrefab("tophat_shadow_fx")
+        inst.fx.entity:SetParent(inst.entity)
+
+        inst.fx.Follower:FollowSymbol(inst.GUID, "accessory", 0, 20, 0, true)
+    end
+end
+
+local function OnUpdateFX(inst)
+    if inst.components.inventoryitem ~= nil then
+        if inst.components.inventoryitem:IsHeld() then
+            OnHideFX(inst)
+        else
+            OnShowFX(inst)
+        end
+    end
+end
+
 local function OnEquip(inst, owner)
     if owner ~= nil then
         OnApplyStatus(owner, TUNING.OE_ACCESSORIES.MINOTAURBLOOD.BONUS)
@@ -97,8 +128,11 @@ local function fn()
     end
 
     inst:AddComponent("inspectable")
-    inst:AddComponent("inventoryitem")
     inst:AddComponent("furnituredecor")
+
+    inst:AddComponent("inventoryitem")
+    inst.components.inventoryitem:SetOnDroppedFn(OnUpdateFX)
+    inst.components.inventoryitem:SetOnPutInInventoryFn(OnUpdateFX)
 
     inst:AddComponent("shadowlevel")
     inst.components.shadowlevel:SetDefaultLevel(TUNING.OE_ACCESSORIES.MINOTAURBLOOD.SHADOWLEVEL)
@@ -110,9 +144,11 @@ local function fn()
     inst.components.equippable.dapperness = -TUNING.DAPPERNESS_MED_LARGE
     inst.components.equippable.is_magic_dapperness = true
 
+    inst:DoTaskInTime(0, OnUpdateFX)
+
     MakeHauntableLaunch(inst)
 
     return inst
 end
 
-return Prefab("accessory_minotaurblood", fn, assets)
+return Prefab("accessory_minotaurblood", fn, assets, prefabs)

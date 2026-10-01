@@ -32,6 +32,8 @@ WICKERBOTTOM.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "An unusually sinister applicatio
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A chalice containing the remarkably potent blood of an ancient beast."
 
+WICKERBOTTOM.DESCRIBE.ACCESSORY_MINOTAURBOOK = "An extraordinary compendium of ancient knowledge!"
+
 WICKERBOTTOM.DESCRIBE.ACCESSORY_BISHOPHEAD = "A salvaged clockwork piece, repurposed to discharge electrical blasts."
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_MOON_PENDANT = "An intriguing lunar artifact whose properties fluctuate with the moon's phases."

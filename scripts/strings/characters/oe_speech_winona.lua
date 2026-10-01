@@ -27,6 +27,8 @@ WINONA.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Messing with this kind of thing doesn'
 
 WINONA.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A cup full of monster blood. That's certainly one way to get stronger."
 
+WINONA.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Old-school knowledge."
+
 WINONA.DESCRIBE.ACCESSORY_BISHOPHEAD = "Impressive electrical engineering."
 
 WINONA.DESCRIBE.ACCESSORY_MOON_PENDANT = "A clever little gadget powered by the moon."

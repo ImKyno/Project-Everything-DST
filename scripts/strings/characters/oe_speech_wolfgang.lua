@@ -27,6 +27,8 @@ WOLFGANG.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Spooky little candle."
 
 WOLFGANG.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Monster blood! Makes Wolfgang stronger!"
 
+WOLFGANG.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Too many weird symbols!"
+
 WOLFGANG.DESCRIBE.ACCESSORY_BISHOPHEAD = "Little metal head makes big boom!"
 
 WOLFGANG.DESCRIBE.ACCESSORY_MOON_PENDANT = "Pretty moon makes Wolfgang stronger!"

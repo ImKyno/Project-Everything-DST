@@ -27,6 +27,8 @@ WENDY.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "It carries a little piece of darkness w
 
 WENDY.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "The blood of a fallen guardian, still granting strength."
 
+WENDY.DESCRIBE.ACCESSORY_MINOTAURBOOK = "The wisdom of the dead often comes at the expense of the living."
+
 WENDY.DESCRIBE.ACCESSORY_BISHOPHEAD = "A severed head that still has a spark of life."
 
 WENDY.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon waxes and wanes, as does all life."

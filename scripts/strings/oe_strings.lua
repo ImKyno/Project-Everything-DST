@@ -29,6 +29,8 @@ STRINGS.RECIPE_DESC.ACCESSORY_MAGIC_CANDLE = "Light up your way with a magical f
 
 STRINGS.NAMES.ACCESSORY_MINOTAURBLOOD = "Blood of the Ancients"
 
+STRINGS.NAMES.ACCESSORY_MINOTAURBOOK = "Wisdom of the Ancients"
+
 STRINGS.NAMES.ACCESSORY_BISHOPHEAD = "Salvaged Bishop Head"
 STRINGS.RECIPE_DESC.ACCESSORY_BISHOPHEAD = "Unleash your inner electricity."
 

@@ -27,6 +27,8 @@ WEBBER.DESCRIBE.ACCESSORY_MAGIC_CANDLE = "Oooh! Spooky!"
 
 WEBBER.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Ew! It's kinda scary."
 
+WEBBER.DESCRIBE.ACCESSORY_MINOTAURBOOK = "We don't understand what's written."
+
 WEBBER.DESCRIBE.ACCESSORY_BISHOPHEAD = "It still works!"
 
 WEBBER.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon gives it different powers! That's so cool!"
