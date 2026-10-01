@@ -45,6 +45,8 @@ WOLFGANG.DESCRIBE.ACCESSORY_GREENRING = "Gives Wolfgang extra goodies! Very nice
 
 WOLFGANG.DESCRIBE.ACCESSORY_BLACKRING = "Little ring makes Wolfgang MIGHTIER!"
 
+WOLFGANG.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Shiny ring protects Wolfgang when things get scary!"
+
 WOLFGANG.DESCRIBE.BLOWPIPE_RUINS = "A tiny pipe for throwing very big pain!"
 WOLFGANG.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

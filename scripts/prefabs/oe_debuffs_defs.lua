@@ -64,9 +64,9 @@ end
 local SUNDER_BIG_TAGS = { "epic", "largecreature" }
 local SUNDER_DEBUFF_KEY = "debuff_sunder"
 
-local SUNDER_MODIFIER = TUNING.OE_BLOWPIPEAMMO.SUNDERING.DEBUFF.MODIFIER
-local SUNDER_DURATION = TUNING.OE_BLOWPIPEAMMO.SUNDERING.DEBUFF.DURATION
-local SUNDER_MAX_STACKS = TUNING.OE_BLOWPIPEAMMO.SUNDERING.DEBUFF.MAX_STACKS
+local SUNDER_MODIFIER = TUNING.OE_DEBUFFS.SUNDER.MODIFIER
+local SUNDER_DURATION = TUNING.OE_DEBUFFS.SUNDER.DURATION
+local SUNDER_MAX_STACKS = TUNING.OE_DEBUFFS.SUNDER.MAX_STACKS
 
 local function Sunder_IsBigTarget(target)
     return target ~= nil and target:HasTags(SUNDER_BIG_TAGS)
@@ -323,10 +323,10 @@ end
 local CHILLED_COLOUR = { 45 / 255, 85 / 255, 105 / 255, 0 }
 local CHILLED_DEBUFF_KEY = "debuff_chilled"
 
-local CHILLED_SPEED_MODIFIER = TUNING.OE_ICESTAFF_UPGRADED.DEBUFF.MODIFIER.SPEED
-local CHILLED_DAMAGE_MODIFIER = TUNING.OE_ICESTAFF_UPGRADED.DEBUFF.MODIFIER.DAMAGE
-local CHILLED_DURATION = TUNING.OE_ICESTAFF_UPGRADED.DEBUFF.DURATION
-local CHILLED_MAX_STACKS = TUNING.OE_ICESTAFF_UPGRADED.DEBUFF.MAX_STACKS
+local CHILLED_SPEED_MODIFIER = TUNING.OE_DEBUFFS.CHILLED.MODIFIER.SPEED
+local CHILLED_DAMAGE_MODIFIER = TUNING.OE_DEBUFFS.CHILLED.MODIFIER.DAMAGE
+local CHILLED_DURATION = TUNING.OE_DEBUFFS.CHILLED.DURATION
+local CHILLED_MAX_STACKS = TUNING.OE_DEBUFFS.CHILLED.MAX_STACKS
 
 local function Chilled_PushColour(target, r, g, b, a)
     if target.components.colouradder ~= nil then
@@ -397,12 +397,42 @@ local function Chilled_CreateFX(target, data)
     Chilled_UpdateFX(target, data)
 end
 
-local function Chilled_SetModifier(target, data)
+local function Chilled_UpdateSpeed(target, data)
     local stacks = #data.tasks
 
     if target.components.locomotor ~= nil then
-        target.components.locomotor:SetExternalSpeedMultiplier(target, CHILLED_DEBUFF_KEY, CHILLED_SPEED_MODIFIER ^ stacks)
+        if target.components.rider ~= nil and target.components.rider:IsRiding() then
+            target.components.locomotor:RemoveExternalSpeedMultiplier(target, CHILLED_DEBUFF_KEY)
+        else
+            if stacks > 0 then
+                target.components.locomotor:SetExternalSpeedMultiplier(target, CHILLED_DEBUFF_KEY, CHILLED_SPEED_MODIFIER ^ stacks)
+            else
+                target.components.locomotor:RemoveExternalSpeedMultiplier(target, CHILLED_DEBUFF_KEY)
+            end
+        end
     end
+end
+
+local function Chilled_OnMounted(target)
+    local data = target._chilling_data
+
+    if data ~= nil then
+        Chilled_UpdateSpeed(target, data)
+    end
+end
+
+local function Chilled_OnDismounted(target)
+    local data = target._chilling_data
+
+    if data ~= nil then
+        Chilled_UpdateSpeed(target, data)
+    end
+end
+
+local function Chilled_SetModifier(target, data)
+    local stacks = #data.tasks
+
+    Chilled_UpdateSpeed(target, data)
 
     if target.components.combat ~= nil then
         if data.affectdamage then
@@ -456,6 +486,14 @@ local function Chilled_Remove(target)
         target:RemoveEventCallback("death", data.deathfn)
     end
 
+    if data.mountedfn ~= nil then
+        target:RemoveEventCallback("mounted", data.mountedfn)
+    end
+
+    if data.dismountedfn ~= nil then
+        target:RemoveEventCallback("dismounted", data.dismountedfn)
+    end
+
     target._chilling_data = nil
 end
 
@@ -502,7 +540,17 @@ local function Chilled_Apply(target, maxstacks, affectdamage, duration)
             Chilled_Remove(target)
         end
 
+        data.mountedfn = function()
+            Chilled_OnMounted(target)
+        end
+
+        data.dismountedfn = function()
+            Chilled_OnDismounted(target)
+        end
+
         target:ListenForEvent("death", data.deathfn)
+        target:ListenForEvent("mounted", data.mountedfn)
+        target:ListenForEvent("dismounted", data.dismountedfn)
     elseif affectdamage then
         data.affectdamage = true
     end
@@ -610,10 +658,10 @@ end
 --------------------------------------------------------------------------
 local LOOTING_DEBUFF_KEY = "debuff_looting"
 
-local LOOTING_MODIFIER = TUNING.OE_BOOKS.LOOTING.DEBUFF.MODIFIER
-local LOOTING_DURATION = TUNING.OE_BOOKS.LOOTING.DEBUFF.DURATION
-local LOOTING_MAX_STACKS = TUNING.OE_BOOKS.LOOTING.DEBUFF.MAX_STACKS
-local LOOTING_RADIUS = TUNING.OE_BOOKS.LOOTING.DEBUFF.RADIUS
+local LOOTING_MODIFIER = TUNING.OE_DEBUFFS.LOOTING.MODIFIER
+local LOOTING_DURATION = TUNING.OE_DEBUFFS.LOOTING.DURATION
+local LOOTING_RADIUS = TUNING.OE_DEBUFFS.LOOTING.RADIUS
+local LOOTING_MAX_STACKS = TUNING.OE_DEBUFFS.LOOTING.MAX_STACKS
 
 local function Looting_Update(target, data)
     if target.components.lootdropper == nil then
@@ -795,9 +843,9 @@ end
 --------------------------------------------------------------------------
 local CRITDAMAGE_DEBUFF_KEY = "debuff_critdamage"
 
-local CRITDAMAGE_CHANCE_MIN = 0
-local CRITDAMAGE_CHANCE_MAX = 0
-local CRITDAMAGE_DAMAGE_MULT = 0
+local CRITDAMAGE_CHANCE_MIN = TUNING.OE_DEBUFFS.CRITDAMAGE.CHANCE.MIN
+local CRITDAMAGE_CHANCE_MAX = TUNING.OE_DEBUFFS.CRITDAMAGE.CHANCE.MAX
+local CRITDAMAGE_DAMAGE_MULT = TUNING.OE_DEBUFFS.CRITDAMAGE.MODIFIER
 
 local function CritDamage_GetChance(target, data)
     if target == nil or data == nil then
@@ -1066,6 +1114,197 @@ local function CritDamage_GetData(target)
     return target ~= nil and target._critdamage_data or nil
 end
 
+--------------------------------------------------------------------------
+-- God Mode Debuff
+--------------------------------------------------------------------------
+local GODMODE_DEBUFF_KEY = "debuff_godmode"
+
+local GODMODE_THRESHOLD = TUNING.OE_DEBUFFS.GODMODE.THRESHOLD
+local GODMODE_DURATION = TUNING.OE_DEBUFFS.GODMODE.DURATION
+
+local function GodMode_SetModifier(target)
+    if target.components.health ~= nil then
+        target.components.health:SetInvincible(true)
+    end
+
+    if target.AnimState ~= nil then
+        target.AnimState:SetHaunted(true)
+    end
+
+    if target.SoundEmitter ~= nil then
+        target.SoundEmitter:PlaySound("dontstarve/common/lava_arena/spell/start_light_orb")
+    end
+end
+
+local function GodMode_RemoveModifier(target)
+    if target.components.health ~= nil then
+        target.components.health:SetInvincible(false)
+    end
+
+    if target.AnimState ~= nil then
+        target.AnimState:SetHaunted(false)
+    end
+
+    if target.SoundEmitter ~= nil then
+        target.SoundEmitter:PlaySound("dontstarve/common/lava_arena/spell/stop_light_orb")
+    end
+end
+
+local function GodMode_CreateFX(target, data)
+    local fx = SpawnPrefab("battlesong_instant_panic_fx")
+
+    if fx ~= nil then
+        fx.Transform:SetNoFaced()
+        target:AddChild(fx)
+
+        data.fx = fx
+    end
+
+    local godmode_ground_fx = SpawnPrefab("debuff_godmode_ground_fx")
+
+    if godmode_ground_fx ~= nil then
+        target:AddChild(godmode_ground_fx)
+
+        data.godmode_ground_fx = godmode_ground_fx
+    end
+
+    local godmode_particles_fx = SpawnPrefab("debuff_godmode_particles_fx")
+
+    if godmode_particles_fx ~= nil then
+        target:AddChild(godmode_particles_fx)
+
+        data.godmode_particles_fx = godmode_particles_fx
+    end
+end
+
+local function GodMode_RemoveFX(target, data)
+    if data == nil then
+        return
+    end
+
+    if data.fx ~= nil and data.fx:IsValid() then
+        data.fx:Remove()
+    end
+
+    if data.godmode_ground_fx ~= nil and data.godmode_ground_fx:IsValid() then
+        data.godmode_ground_fx.AnimState:PushAnimation("buff_pst", false)
+        data.godmode_ground_fx:ListenForEvent("animover", data.godmode_ground_fx.Remove)
+    end
+
+    if data.godmode_particles_fx ~= nil and data.godmode_particles_fx:IsValid() then
+        data.godmode_particles_fx.AnimState:PushAnimation("level1_pst", false)
+        data.godmode_particles_fx:ListenForEvent("animover", data.godmode_particles_fx.Remove)
+    end
+end
+
+local function GodMode_Remove(target)
+    if target == nil then
+        return
+    end
+
+    local data = target._godmode_data
+
+    if data == nil then
+        return
+    end
+
+    if data.task ~= nil then
+        data.task:Cancel()
+        data.task = nil
+    end
+
+    if data.deathfn ~= nil then
+        target:RemoveEventCallback("death", data.deathfn)
+    end
+
+    target._godmode_data = nil
+
+    GodMode_RemoveModifier(target)
+    GodMode_RemoveFX(target, data)
+end
+
+local function GodMode_Apply(target, duration)
+    if target == nil or not target:IsValid() then
+        return
+    end
+
+    if target.components.health ~= nil and target.components.health:IsDead() then
+        return
+    end
+
+    local data = target._godmode_data
+
+    if data == nil then
+        data = { task = nil, expires = nil, fx = nil, godmode_ground_fx = nil, godmode_particles_fx = nil }
+
+        target._godmode_data = data
+
+        GodMode_CreateFX(target, data)
+
+        data.deathfn = function()
+            GodMode_Remove(target)
+        end
+
+        target:ListenForEvent("death", data.deathfn)
+    elseif data.task ~= nil then
+        data.task:Cancel()
+        data.task = nil
+    end
+
+    duration = duration or GODMODE_DURATION
+
+    data.expires = GetTime() + duration
+    data.task = target:DoTaskInTime(duration, GodMode_Remove)
+
+    GodMode_SetModifier(target, data)
+end
+
+local function GodMode_IsActive(target)
+    return target ~= nil and target._godmode_data ~= nil and target._godmode_data.task ~= nil
+end
+
+local function GodMode_GetDuration(target)
+    local data = target ~= nil and target._godmode_data or nil
+
+    if data == nil or data.expires == nil then
+        return 0
+    end
+
+    return math.max(0, data.expires - GetTime())
+end
+
+local function GodMode_GetSaveData(target)
+    local data = target._godmode_data
+
+    if data == nil or data.expires == nil then
+        return nil
+    end
+
+    local remaining = math.max(0, data.expires - GetTime())
+
+    if remaining <= 0 then
+        return nil
+    end
+
+    return { remaining = remaining }
+end
+
+local function GodMode_SetSaveData(inst)
+    AddDebuffPersistence(inst, "godmode", function(target)
+        return GodMode_GetSaveData(target)
+    end, function(target, saved)
+        if type(saved) ~= "table" then
+            return
+        end
+
+        local remaining = saved.remaining
+
+        if type(remaining) == "number" and remaining > 0 then
+            GodMode_Apply(target, remaining)
+        end
+    end)
+end
+
 return
 {
     -- Common Helpers.
@@ -1136,4 +1375,15 @@ return
     CritDamage_GetSanityChance = CritDamage_GetSanityChance,
     CritDamage_GetSaveData     = CritDamage_GetSaveData,
     CritDamage_SetSaveData     = CritDamage_SetSaveData,
+
+    -- God Mode Debuff.
+    GODMODE_DEBUFF_KEY         = GODMODE_DEBUFF_KEY,
+    GODMODE_THRESHOLD          = GODMODE_THRESHOLD,
+    GODMODE_DURATION           = GODMODE_DURATION,
+    GodMode_Remove             = GodMode_Remove,
+    GodMode_Apply              = GodMode_Apply,
+    GodMode_IsActive           = GodMode_IsActive,
+    GodMode_GetDuration        = GodMode_GetDuration,
+    GodMode_GetSaveData        = GodMode_GetSaveData,
+    GodMode_SetSaveData        = GodMode_SetSaveData,
 }

@@ -45,6 +45,8 @@ WANDA.DESCRIBE.ACCESSORY_GREENRING = "A fortunate little accessory for those who
 
 WANDA.DESCRIBE.ACCESSORY_BLACKRING = "A rather efficient way to deal with a crowd."
 
+WANDA.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A timely reprieve from an otherwise rather inconvenient end."
+
 WANDA.DESCRIBE.BLOWPIPE_RUINS = "An ancient weapon with a surprisingly simple mechanism."
 WANDA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

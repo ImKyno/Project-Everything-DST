@@ -45,6 +45,8 @@ WOODIE.DESCRIBE.ACCESSORY_PURPLERING = "Don't reckon this thing's good for your 
 
 WOODIE.DESCRIBE.ACCESSORY_BLACKRING = "That's a pretty ominous piece of jewelry."
 
+WOODIE.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "That little gem sure knows when to lend a hand."
+
 WOODIE.DESCRIBE.BLOWPIPE_RUINS = "Made from a horn. That's one way to put it to good use."
 WOODIE.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

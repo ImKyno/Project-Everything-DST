@@ -53,6 +53,8 @@ WURT.DESCRIBE.ACCESSORY_GREENRING = "Gives more goodies!"
 
 WURT.DESCRIBE.ACCESSORY_BLACKRING = "Ring make big bonk!"
 
+WURT.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Pretty gem protects me, florp."
+
 WURT.DESCRIBE.BLOWPIPE_RUINS = "Shoots many pokey things at once, florp!"
 WURT.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

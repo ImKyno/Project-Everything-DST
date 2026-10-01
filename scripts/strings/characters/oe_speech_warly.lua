@@ -45,6 +45,8 @@ WARLY.DESCRIBE.ACCESSORY_GREENRING = "A little extra never goes to waste."
 
 WARLY.DESCRIBE.ACCESSORY_BLACKRING = "A rather brutal approach to personal defense."
 
+WARLY.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A safeguard for life's most perilous moments."
+
 WARLY.DESCRIBE.BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
 WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

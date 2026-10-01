@@ -45,6 +45,8 @@ WILLOW.DESCRIBE.ACCESSORY_GREENRING = "Why settle for one when I can have two?"
 
 WILLOW.DESCRIBE.ACCESSORY_BLACKRING = "A ring with some destructive potential."
 
+WILLOW.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Glittering, like a burning star!"
+
 WILLOW.DESCRIBE.BLOWPIPE_RUINS = "A blowpipe that spits something much hotter than fire."
 WILLOW.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

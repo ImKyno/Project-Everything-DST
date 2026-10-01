@@ -12,6 +12,8 @@ local function AnyDebuffsPostInit(inst)
         OEDebuffsDefs.Sunder_SetSaveData(inst)
         OEDebuffsDefs.Chilled_SetSaveData(inst)
         OEDebuffsDefs.Looting_SetSaveData(inst)
+        OEDebuffsDefs.CritDamage_SetSaveData(inst)
+        OEDebuffsDefs.GodMode_SetSaveData(inst)
     end
 end
 

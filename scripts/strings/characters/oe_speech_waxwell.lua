@@ -45,6 +45,8 @@ WAXWELL.DESCRIBE.ACCESSORY_GREENRING = "A little greed never hurt anyone. Usuall
 
 WAXWELL.DESCRIBE.ACCESSORY_BLACKRING = "A fitting accessory for those who prefer to rule by force."
 
+WAXWELL.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A rather exquisite reprieve from an untimely demise."
+
 WAXWELL.DESCRIBE.BLOWPIPE_RUINS = "A crude weapon made from an ancient creature's remains."
 WAXWELL.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

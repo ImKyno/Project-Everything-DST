@@ -99,6 +99,53 @@ TUNING.OE_MISC =
     },
 }
 
+TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custom data...
+{
+    SUNDER =
+    {
+        MODIFIER = -0.10,
+        DURATION = 10,
+        MAX_STACKS = 3,
+    },
+
+    CHILLED =
+    {
+        MODIFIER =
+        {
+            SPEED = 0.9,
+            DAMAGE = 0.9,
+        },
+
+        DURATION = 10,
+        MAX_STACKS = 3,
+    },
+
+    LOOTING =
+    {
+        MODIFIER = 2.5,
+        DURATION = 60 * 5,
+        RADIUS = 20,
+        MAX_STACKS = 3,
+    },
+
+    CRITDAMAGE =
+    {
+        MODIFIER = 0,
+
+        CHANCE =
+        {
+            MIN = 0,
+            MAX = 0,
+        },
+    },
+
+    GODMODE =
+    {
+        THRESHOLD = 0.25,
+        DURATION = 10,
+    },
+}
+
 TUNING.OE_ACCESSORIES =
 {
     BLACK_ROSE =
@@ -199,7 +246,7 @@ TUNING.OE_ACCESSORIES =
 
         RED =
         {
-            USES = 150,
+            USES = 100,
 
             HEALTH =
             {
@@ -216,7 +263,7 @@ TUNING.OE_ACCESSORIES =
 
         BLUE =
         {
-            USES = 150,
+            USES = 100,
             OVERHEAT_DAMAGE = 1,
 
             TEMPERATURE =
@@ -244,7 +291,7 @@ TUNING.OE_ACCESSORIES =
 
         ORANGE =
         {
-            USES = 150,
+            USES = 100,
             WORKEFFICIENCY_MULT = 2,
 
             ALLOWED_ACTIONS =
@@ -260,7 +307,7 @@ TUNING.OE_ACCESSORIES =
 
         YELLOW =
         {
-            USES = 150,
+            USES = 100,
             MIN_ATTACK_PERIOD_MULT = 0.75,
 
             SANITY =
@@ -277,7 +324,7 @@ TUNING.OE_ACCESSORIES =
 
         GREEN =
         {
-            USES = 50,
+            USES = 25,
             DUPLICATE_CHANCE = 0.05,
 
             RECIPE_BLACKLIST = -- You can't duplicate these!
@@ -290,13 +337,25 @@ TUNING.OE_ACCESSORIES =
 
         BLACK =
         {
-            USES = 150,
+            USES = 100,
 
             AOE =
             {
                 RANGE = 2.5,
                 DAMAGE_MULT = 0.6,
                 DAMAGE_PERCENT = 0.5,
+            },
+        },
+
+        OPALPRECIOUS =
+        {
+            USES = 15,
+
+            DEBUFF =
+            {
+                THRESHOLD = 0.25,
+                DURATION = 10,
+                COOLDOWN = 30,
             },
         },
     },
@@ -340,8 +399,8 @@ TUNING.OE_BOOKS =
         {
             MODIFIER = 2.5,
             DURATION = 60 * 5,
-            MAX_STACKS = 3,
             RADIUS = 20,
+            MAX_STACKS = 3,
         },
     },
 

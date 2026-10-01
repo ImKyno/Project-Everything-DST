@@ -391,7 +391,7 @@ local projectiles =
         freezes          = false,
         chilled          = true,
         chilled_damage   = true,
-        chilled_stacks   = nil,
+        chilled_stacks   = 3,
 
         lightoverride    = 1,
         addcolour        = nil,

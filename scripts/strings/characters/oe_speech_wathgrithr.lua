@@ -45,6 +45,8 @@ WATHGRITHR.DESCRIBE.ACCESSORY_GREENRING = "More spoils for the victorious!"
 
 WATHGRITHR.DESCRIBE.ACCESSORY_BLACKRING = "A ring worthy of a conqueror!"
 
+WATHGRITHR.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "The moon's grace shall shield me from death's embrace!"
+
 WATHGRITHR.DESCRIBE.BLOWPIPE_RUINS = "A weapon forged from the horn of an ancient foe!"
 WATHGRITHR.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

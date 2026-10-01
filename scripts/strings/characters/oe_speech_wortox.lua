@@ -45,6 +45,8 @@ WORTOX.DESCRIBE.ACCESSORY_GREENRING = "One for you and one for me! Hyuyu!"
 
 WORTOX.DESCRIBE.ACCESSORY_BLACKRING = "One swing for many foes! Hyuyu!"
 
+WORTOX.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "When death draws near, the moon keeps me here! Hyuyu!"
+
 WORTOX.DESCRIBE.BLOWPIPE_RUINS = "A little toot, and then a rather nasty surprise!"
 WORTOX.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

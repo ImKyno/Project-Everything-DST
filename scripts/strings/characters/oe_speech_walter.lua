@@ -45,6 +45,8 @@ WALTER.DESCRIBE.ACCESSORY_GREENRING = "You never know when a little extra might 
 
 WALTER.DESCRIBE.ACCESSORY_BLACKRING = "That looks like it could clear out a whole crowd!"
 
+WALTER.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A lifesaver that only shines when you're in real trouble!"
+
 WALTER.DESCRIBE.BLOWPIPE_RUINS = "Hey, my slingshot can do that too!"
 WALTER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

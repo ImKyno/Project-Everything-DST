@@ -45,6 +45,8 @@ WENDY.DESCRIBE.ACCESSORY_GREENRING = "Greed has a way of rewarding itself."
 
 WENDY.DESCRIBE.ACCESSORY_BLACKRING = "A symbol of power over those who stand in your way."
 
+WENDY.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Even when death draws near, the moon grants a reprieve."
+
 WENDY.DESCRIBE.BLOWPIPE_RUINS = "It carries the breath of something long dead."
 WENDY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

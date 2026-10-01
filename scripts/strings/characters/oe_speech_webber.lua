@@ -45,6 +45,8 @@ WEBBER.DESCRIBE.ACCESSORY_GREENRING = "Sometimes we get extra stuff! That's luck
 
 WEBBER.DESCRIBE.ACCESSORY_BLACKRING = "It's kinda scary... but very powerful!"
 
+WEBBER.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "It glows all pretty when we're in danger!"
+
 WEBBER.DESCRIBE.BLOWPIPE_RUINS = "A spooky old pipe that shoots darts!" 
 WEBBER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

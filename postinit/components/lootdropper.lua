@@ -16,7 +16,7 @@ AddComponentPostInit("lootdropper", function(self)
         local stacks = data ~= nil and #data.tasks or 0
 
         if stacks > 0 then
-            local modifier = TUNING.OE_BOOKS.LOOTING.DEBUFF.MODIFIER
+            local modifier = TUNING.OE_DEBUFFS.LOOTING.MODIFIER
 
             return math.min(result * (modifier ^ stacks), 1)
         end

@@ -18,6 +18,7 @@ local INIT_POSTINIT_COMPONENTS =
     "combat",
     "drownable",
     "finiteuses",
+    "health",
     "inventoryitem_replica",
     "lootdropper",
     "projectile",
@@ -31,6 +32,7 @@ local INIT_POSTINIT_PREFABS =
     "any", -- Applied to all prefabs.
 
     "altar_prototyper",
+    "alterguardian_phase3dead",
     "ancienttree_fruits",
     "balatro_machine",
     "bee",

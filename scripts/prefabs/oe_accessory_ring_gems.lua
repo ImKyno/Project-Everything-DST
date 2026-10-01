@@ -480,7 +480,88 @@ local function OnUnequipBlack(inst, owner)
     inst._blackring_data = nil
 end
 
-local function fn(anim, tags, can_refuel)
+-- Opal Precious Ring
+local OPALPRECIOUSRING_DEBUFF_KEY = "opalpreciousring"
+local OPALPRECIOUSRING_GODMODE_THRESHOLD = TUNING.OE_ACCESSORIES.RING_GEMS.OPALPRECIOUS.DEBUFF.THRESHOLD
+local OPALPRECIOUSRING_GODMODE_DURATION = TUNING.OE_ACCESSORIES.RING_GEMS.OPALPRECIOUS.DEBUFF.DURATION
+local OPALPRECIOUSRING_GODMODE_COOLDOWN = TUNING.OE_ACCESSORIES.RING_GEMS.OPALPRECIOUS.DEBUFF.COOLDOWN
+
+local function OnRepairOpalPrecious(inst, repair_item)
+    return repair_item ~= nil and repair_item.prefab == "opalpreciousgem"
+end
+
+local function OnDroppedOpalPrecious(inst)
+    inst.Light:Enable(true)
+end
+
+local function OnPutInInventoryOpalPrecious(inst)
+    inst.Light:Enable(false)
+end
+
+local function OnActivateOpalPrecious(owner, data)
+    if owner ~= nil then
+        local accessory = owner.components.inventory ~= nil
+        and owner.components.inventory:GetEquippedItem(EQUIPSLOTS.PLAYERACCESSORY) or nil
+
+        if accessory ~= nil then
+            if accessory._triggered then
+                return
+            end
+
+            local percent = owner.components.health:GetPercent()
+
+            if percent <= OPALPRECIOUSRING_GODMODE_THRESHOLD then
+                if accessory.components.rechargeable ~= nil then
+                    accessory.components.rechargeable:Discharge(OPALPRECIOUSRING_GODMODE_COOLDOWN)
+                end
+
+                if accessory.components.finiteuses ~= nil then
+                    accessory.components.finiteuses:Use(1)
+                end
+
+                accessory._triggered = true
+
+                OEDebuffsDefs.GodMode_Apply(owner, OPALPRECIOUSRING_GODMODE_DURATION)
+            end
+        end
+    end
+end
+
+local function OnDischargedOpalPrecious(inst)
+    inst._triggered = true
+end
+
+local function OnChargedOpalPrecious(inst)
+    inst._triggered = false
+
+    local owner = inst.components.inventoryitem ~= nil and inst.components.inventoryitem.owner or nil
+
+    if owner ~= nil then
+        if inst.components.equippable ~= nil and inst.components.equippable:IsEquipped() then
+            OnActivateOpalPrecious(owner)
+        end
+    end
+end
+
+local function OnEquipOpalPrecious(inst, owner)
+    if owner ~= nil then
+        owner:ListenForEvent("healthdelta", OnActivateOpalPrecious)
+
+        inst:DoTaskInTime(0, function()
+            OnActivateOpalPrecious(owner)
+        end)
+    end
+end
+
+local function OnUnequipOpalPrecious(inst, owner)
+    if owner ~= nil then
+        owner:RemoveEventCallback("healthdelta", OnActivateOpalPrecious)
+
+        OEDebuffsDefs.GodMode_Remove(owner)
+    end
+end
+
+local function fn(anim, tags, can_refuel, has_light)
     local inst = CreateEntity()
 
     inst.entity:AddTransform()
@@ -488,6 +569,16 @@ local function fn(anim, tags, can_refuel)
     inst.entity:AddSoundEmitter()
     inst.entity:AddFollower()
     inst.entity:AddNetwork()
+
+    if has_light then
+        inst.entity:AddLight()
+
+        inst.Light:SetFalloff(0.4)
+        inst.Light:SetIntensity(.3)
+        inst.Light:SetRadius(0.5)
+        inst.Light:SetColour(237/255, 237/255, 209/255)
+        inst.Light:Enable(true)
+    end
 
     MakeInventoryPhysics(inst)
     MakeInventoryFloatable(inst)
@@ -527,6 +618,15 @@ local function fn(anim, tags, can_refuel)
     inst:AddComponent("equippable")
     inst.components.equippable.equipslot = EQUIPSLOTS.PLAYERACCESSORY
 
+    inst:AddComponent("finiteuses")
+    inst.components.finiteuses:SetOnFinished(OnFinished)
+
+    -- inst:AddComponent("repairable")
+    -- inst.components.repairable.repairmaterial = MATERIALS.GEM
+    -- inst.components.repairable.onrepaired = OnRepaired
+    -- inst.components.repairable.finiteusesrepairable = true
+    -- inst.components.repairable.noannounce = true
+
     MakeHauntableLaunch(inst)
 
     return inst
@@ -539,6 +639,11 @@ local function red()
         return inst
     end
 
+    -- inst.components.repairable.checkmaterialfn = OnRepairRed
+
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.RED.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.RED.USES)
+
     inst.components.equippable:SetOnEquip(OnEquipRed)
     inst.components.equippable:SetOnUnequip(OnUnequipRed)
     inst.components.equippable.dapperness = TUNING.DAPPERNESS_SMALL
@@ -546,18 +651,6 @@ local function red()
 
     inst:AddComponent("insulator")
     inst.components.insulator:SetInsulation(TUNING.INSULATION_SMALL)
-
-    inst:AddComponent("finiteuses")
-    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.RED.USES)
-    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.RED.USES)
-    inst.components.finiteuses:SetOnFinished(OnFinished)
-
-    inst:AddComponent("repairable")
-    inst.components.repairable.repairmaterial = MATERIALS.GEM
-    inst.components.repairable.checkmaterialfn = OnRepairRed
-    inst.components.repairable.onrepaired = OnRepaired
-    inst.components.repairable.finiteusesrepairable = true
-    inst.components.repairable.noannounce = true
 
     return inst
 end
@@ -569,6 +662,11 @@ local function blue()
         return inst
     end
 
+    -- inst.components.repairable.checkmaterialfn = OnRepairBlue
+
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.BLUE.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.BLUE.USES)
+
     inst.components.equippable:SetOnEquip(OnEquipBlue)
     inst.components.equippable:SetOnUnequip(OnUnequipBlue)
     inst.components.equippable.dapperness = TUNING.DAPPERNESS_SMALL
@@ -577,18 +675,6 @@ local function blue()
     inst:AddComponent("insulator")
     inst.components.insulator:SetInsulation(TUNING.INSULATION_SMALL)
     inst.components.insulator:SetSummer()
-
-    inst:AddComponent("finiteuses")
-    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.BLUE.USES)
-    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.BLUE.USES)
-    inst.components.finiteuses:SetOnFinished(OnFinished)
-
-    inst:AddComponent("repairable")
-    inst.components.repairable.repairmaterial = MATERIALS.GEM
-    inst.components.repairable.checkmaterialfn = OnRepairBlue
-    inst.components.repairable.onrepaired = OnRepaired
-    inst.components.repairable.finiteusesrepairable = true
-    inst.components.repairable.noannounce = true
 
     return inst
 end
@@ -600,22 +686,15 @@ local function purple()
         return inst
     end
 
+    -- inst.components.repairable.checkmaterialfn = OnRepairPurple
+
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.PURPLE.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.PURPLE.USES)
+
     inst.components.equippable:SetOnEquip(OnEquipPurple)
     inst.components.equippable:SetOnUnequip(OnUnequipPurple)
     inst.components.equippable.dapperness = -TUNING.DAPPERNESS_HUGE
     inst.components.equippable.is_magic_dapperness = true
-
-    inst:AddComponent("finiteuses")
-    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.PURPLE.USES)
-    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.PURPLE.USES)
-    inst.components.finiteuses:SetOnFinished(OnFinished)
-
-    inst:AddComponent("repairable")
-    inst.components.repairable.repairmaterial = MATERIALS.GEM
-    inst.components.repairable.checkmaterialfn = OnRepairPurple
-    inst.components.repairable.onrepaired = OnRepaired
-    inst.components.repairable.finiteusesrepairable = true
-    inst.components.repairable.noannounce = true
 
     return inst
 end
@@ -627,22 +706,15 @@ local function orange()
         return inst
     end
 
+    -- inst.components.repairable.checkmaterialfn = OnRepairOrange
+
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.ORANGE.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.ORANGE.USES)
+
     inst.components.equippable:SetOnEquip(OnEquipOrange)
     inst.components.equippable:SetOnUnequip(OnUnequipOrange)
     inst.components.equippable.dapperness = TUNING.DAPPERNESS_SMALL
     inst.components.equippable.is_magic_dapperness = true
-
-    inst:AddComponent("finiteuses")
-    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.ORANGE.USES)
-    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.ORANGE.USES)
-    inst.components.finiteuses:SetOnFinished(OnFinished)
-
-    inst:AddComponent("repairable")
-    inst.components.repairable.repairmaterial = MATERIALS.GEM
-    inst.components.repairable.checkmaterialfn = OnRepairOrange
-    inst.components.repairable.onrepaired = OnRepaired
-    inst.components.repairable.finiteusesrepairable = true
-    inst.components.repairable.noannounce = true
 
     return inst
 end
@@ -656,22 +728,15 @@ local function yellow()
 
     inst.attackspeedsource_mult = YELLOWRING_MIN_ATTACK_PERIOD_MULT
 
+    -- inst.components.repairable.checkmaterialfn = OnRepairYellow
+
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.YELLOW.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.YELLOW.USES)
+
     inst.components.equippable:SetOnEquip(OnEquipYellow)
     inst.components.equippable:SetOnUnequip(OnUnequipYellow)
     inst.components.equippable.dapperness = TUNING.DAPPERNESS_SMALL
     inst.components.equippable.is_magic_dapperness = true
-
-    inst:AddComponent("finiteuses")
-    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.YELLOW.USES)
-    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.YELLOW.USES)
-    inst.components.finiteuses:SetOnFinished(OnFinished)
-
-    inst:AddComponent("repairable")
-    inst.components.repairable.repairmaterial = MATERIALS.GEM
-    inst.components.repairable.checkmaterialfn = OnRepairYellow
-    inst.components.repairable.onrepaired = OnRepaired
-    inst.components.repairable.finiteusesrepairable = true
-    inst.components.repairable.noannounce = true
 
     return inst
 end
@@ -683,22 +748,15 @@ local function green()
         return inst
     end
 
+    -- inst.components.repairable.checkmaterialfn = OnRepairGreen
+
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.GREEN.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.GREEN.USES)
+
     inst.components.equippable:SetOnEquip(OnEquipGreen)
     inst.components.equippable:SetOnUnequip(OnUnequipGreen)
     inst.components.equippable.dapperness = TUNING.DAPPERNESS_SMALL
     inst.components.equippable.is_magic_dapperness = true
-
-    inst:AddComponent("finiteuses")
-    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.GREEN.USES)
-    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.GREEN.USES)
-    inst.components.finiteuses:SetOnFinished(OnFinished)
-
-    inst:AddComponent("repairable")
-    inst.components.repairable.repairmaterial = MATERIALS.GEM
-    inst.components.repairable.checkmaterialfn = OnRepairGreen
-    inst.components.repairable.onrepaired = OnRepaired
-    inst.components.repairable.finiteusesrepairable = true
-    inst.components.repairable.noannounce = true
 
     return inst
 end
@@ -710,22 +768,46 @@ local function black()
         return inst
     end
 
+    -- inst.components.repairable.checkmaterialfn = OnRepairBlack
+
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.BLACK.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.BLACK.USES)
+
     inst.components.equippable:SetOnEquip(OnEquipBlack)
     inst.components.equippable:SetOnUnequip(OnUnequipBlack)
     inst.components.equippable.dapperness = -TUNING.DAPPERNESS_MED_LARGE
     inst.components.equippable.is_magic_dapperness = true
 
-    inst:AddComponent("finiteuses")
-    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.BLACK.USES)
-    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.BLACK.USES)
-    inst.components.finiteuses:SetOnFinished(OnFinished)
+    return inst
+end
 
-    inst:AddComponent("repairable")
-    inst.components.repairable.repairmaterial = MATERIALS.GEM
-    inst.components.repairable.checkmaterialfn = OnRepairBlack
-    inst.components.repairable.onrepaired = OnRepaired
-    inst.components.repairable.finiteusesrepairable = true
-    inst.components.repairable.noannounce = true
+local function opalprecious()
+    local inst = fn("opalpreciousring", { "opalpreciousring", "invincibilitysource" }, true, true)
+
+    if not TheWorld.ismastersim then
+        return inst
+    end
+
+    inst._triggered = false
+
+    -- inst.components.repairable.checkmaterialfn = OnRepairOpalPrecious
+
+    inst.components.inventoryitem:SetOnDroppedFn(OnDroppedOpalPrecious)
+    inst.components.inventoryitem:SetOnPutInInventoryFn(OnPutInInventoryOpalPrecious)
+
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.OPALPRECIOUS.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.OPALPRECIOUS.USES)
+
+    inst.components.equippable:SetOnEquip(OnEquipOpalPrecious)
+    inst.components.equippable:SetOnUnequip(OnUnequipOpalPrecious)
+    inst.components.equippable.dapperness = TUNING.DAPPERNESS_MED_LARGE
+    inst.components.equippable.is_magic_dapperness = true
+
+    inst:AddComponent("rechargeable")
+    inst.components.rechargeable:SetChargeTime(OPALPRECIOUSRING_GODMODE_COOLDOWN)
+    inst.components.rechargeable:SetOnDischargedFn(OnDischargedOpalPrecious)
+    inst.components.rechargeable:SetOnChargedFn(OnChargedOpalPrecious)
+    inst.components.rechargeable:Discharge(0)
 
     return inst
 end
@@ -736,4 +818,5 @@ Prefab("accessory_purplering", purple, assets, prefabs),
 Prefab("accessory_orangering", orange, assets, prefabs),
 Prefab("accessory_yellowring", yellow, assets, prefabs),
 Prefab("accessory_greenring", green, assets, prefabs),
-Prefab("accessory_blackring", black, assets, prefabs)
+Prefab("accessory_blackring", black, assets, prefabs),
+Prefab("accessory_opalpreciousring", opalprecious, assets, prefabs)

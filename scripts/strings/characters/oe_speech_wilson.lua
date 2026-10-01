@@ -45,6 +45,8 @@ WILSON.DESCRIBE.ACCESSORY_GREENRING = "Maybe I'll get a little more than I paid 
 
 WILSON.DESCRIBE.ACCESSORY_BLACKRING = "A ring that seems to promise victory over all."
 
+WILSON.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A beautiful opal with a rather timely protective quality."
+
 WILSON.DESCRIBE.BLOWPIPE_RUINS = "Forged from the beast's horn!"
 WILSON.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

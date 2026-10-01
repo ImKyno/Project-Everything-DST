@@ -45,6 +45,8 @@ WINONA.DESCRIBE.ACCESSORY_GREENRING = "Getting more out of the same amount of wo
 
 WINONA.DESCRIBE.ACCESSORY_BLACKRING = "Looks like someone's planning to take on the whole neighborhood."
 
+WINONA.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "An impressive emergency protection."
+
 WINONA.DESCRIBE.BLOWPIPE_RUINS = "Now that's what I call repurposing old parts."
 WINONA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

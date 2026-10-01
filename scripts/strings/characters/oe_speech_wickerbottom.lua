@@ -50,6 +50,8 @@ WICKERBOTTOM.DESCRIBE.ACCESSORY_GREENRING = "An apparent tendency to produce add
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_BLACKRING = "An ominous accessory seemingly designed to maximize one's martial prowess."
 
+WICKERBOTTOM.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A lunar trinket that appears to confer temporary invulnerability under extreme duress."
+
 WICKERBOTTOM.DESCRIBE.BLOWPIPE_RUINS = "An unusual blowpipe fashioned from an ancient beast's horn."
 WICKERBOTTOM.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

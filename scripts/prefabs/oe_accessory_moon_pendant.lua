@@ -196,7 +196,7 @@ local function fn()
     inst.Light:SetFalloff(0.4)
     inst.Light:SetIntensity(.3)
     inst.Light:SetRadius(0.5)
-    inst.Light:SetColour(237 / 255, 237 / 255, 209 / 255)
+    inst.Light:SetColour(237/255, 237/255, 209/255)
     inst.Light:Enable(true)
 
     MakeInventoryPhysics(inst)

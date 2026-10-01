@@ -21,6 +21,7 @@ PrefabFiles =
     "oe_books_fx",
     "oe_debuff_chilled",
     "oe_debuff_critdamage",
+    "oe_debuff_godmode",
     "oe_debuff_sunder",
     "oe_firestaff_projectile",
     "oe_firestaff_projectile_meteor",

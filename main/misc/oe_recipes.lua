@@ -305,3 +305,10 @@ AddDeconstructRecipe("icestaff_upgraded",
     Ingredient("livinglog", 4),
     Ingredient("nightmarefuel", 6),
 })
+
+AddDeconstructRecipe("accessory_opalpreciousring",
+{
+    Ingredient("purebrilliance", 3),
+    Ingredient("moonstorm_spark", 2),
+    Ingredient("opalpreciousgem", 1),
+})
