@@ -2,6 +2,7 @@ local _G = GLOBAL
 
 local INIT_POSTINIT_MISC =
 {
+    -- "entityscript",
     "messagebottletreasures",
 }
 
@@ -54,6 +55,7 @@ local INIT_POSTINIT_PREFABS =
     "icestaff",
     "inventoryitem_classified",
     "klaus",
+    "klaus_sack",
     "minotaur",
     "minotaurchestspawner",
     "moonbase",
@@ -80,6 +82,11 @@ local INIT_POSTINIT_SCENARIOS =
 local INIT_POSTINIT_STATEGRAPHS =
 {
     "wilson",
+}
+
+local INIT_POSTINIT_SCREENS =
+{
+    "mapscreen",
 }
 
 local INIT_POSTINIT_WIDGETS =
@@ -111,6 +118,10 @@ end
 
 for _, v in pairs(INIT_POSTINIT_STATEGRAPHS) do
     modimport("postinit/stategraphs/SG"..v)
+end
+
+for _, v in pairs(INIT_POSTINIT_SCREENS) do
+    modimport("postinit/screens/"..v)
 end
 
 for _, v in pairs(INIT_POSTINIT_WIDGETS) do

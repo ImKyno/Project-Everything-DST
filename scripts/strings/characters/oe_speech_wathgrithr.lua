@@ -103,3 +103,5 @@ WATHGRITHR.DESCRIBE.BOOK_LOOTING = "The spoils of battle shall be mine!"
 WATHGRITHR.DESCRIBE.BOOK_LUNARSTRIKE = "A divine beam to smite mine foes!"
 
 WATHGRITHR.DESCRIBE.BISHOPHEAD_BROKEN = "The fallen warrior's power has faded."
+
+WATHGRITHR.DESCRIBE.COMPASS_KLAUS = "Will it find me another battle?"

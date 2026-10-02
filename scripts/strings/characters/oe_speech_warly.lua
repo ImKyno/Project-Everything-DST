@@ -103,3 +103,5 @@ WARLY.DESCRIBE.BOOK_LOOTING = "A guide to extracting every last morsel of value.
 WARLY.DESCRIBE.BOOK_LUNARSTRIKE = "A rather explosive way to bring a little light to the table."
 
 WARLY.DESCRIBE.BISHOPHEAD_BROKEN = "A rather unappetizing piece of mechanical wreckage."
+
+WARLY.DESCRIBE.COMPASS_KLAUS = "Point the way to ingredients!"

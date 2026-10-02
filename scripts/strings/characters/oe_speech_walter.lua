@@ -103,3 +103,5 @@ WALTER.DESCRIBE.BOOK_LOOTING = "A good scout never leaves useful supplies behind
 WALTER.DESCRIBE.BOOK_LUNARSTRIKE = "A lunar laser!"
 
 WALTER.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like this old thing needs a little fixing."
+
+WALTER.DESCRIBE.COMPASS_KLAUS = "It appears to be pointing to something ominous."

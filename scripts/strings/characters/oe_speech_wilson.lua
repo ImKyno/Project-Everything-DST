@@ -103,3 +103,5 @@ WILSON.DESCRIBE.BOOK_LOOTING = "A study of post-combat acquisitions."
 WILSON.DESCRIBE.BOOK_LUNARSTRIKE = "Concentrated lunar energy!"
 
 WILSON.DESCRIBE.BISHOPHEAD_BROKEN = "Its electrical components are badly damaged."
+
+WILSON.DESCRIBE.COMPASS_KLAUS = "Its construction is com-passable."

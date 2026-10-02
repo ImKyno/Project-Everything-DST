@@ -103,3 +103,5 @@ WORTOX.DESCRIBE.BOOK_LOOTING = "Take their treasures, leave them in tatters! Hyu
 WORTOX.DESCRIBE.BOOK_LUNARSTRIKE = "A beam from the moon to make shadows swoon!"
 
 WORTOX.DESCRIBE.BISHOPHEAD_BROKEN = "No more sparks."
+
+WORTOX.DESCRIBE.COMPASS_KLAUS = "Oh! I know to what this is pointing to..."

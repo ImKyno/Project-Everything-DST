@@ -941,3 +941,18 @@ TUNING.OE_BIRCHNUTDRAKEALLY =
     WALKSPEED = 4,
     RUNSPEED = 4,
 }
+
+TUNING.OE_COMPASS_KLAUS =
+{
+    FUEL = 480 * 4,
+    UPDATE_PERIOD = 0.5,
+
+    TARGETS =
+    {
+        {
+            tag = "klaus_sack",
+            prefab = "klaus_sack",
+            name = _G.STRINGS.NAMES.KLAUS_SACK, -- For GetDisplayName.
+        },
+    },
+}

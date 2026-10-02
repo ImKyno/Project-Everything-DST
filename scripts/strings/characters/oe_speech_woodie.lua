@@ -103,3 +103,5 @@ WOODIE.DESCRIBE.BOOK_LOOTING = "There's more to a fight than just winnin'."
 WOODIE.DESCRIBE.BOOK_LUNARSTRIKE = "That's one way to bring down the moon."
 
 WOODIE.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like it took one too many hits."
+
+WOODIE.DESCRIBE.COMPASS_KLAUS = "Could help me find something."

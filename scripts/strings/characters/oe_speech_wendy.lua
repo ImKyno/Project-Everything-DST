@@ -103,3 +103,5 @@ WENDY.DESCRIBE.BOOK_LOOTING = "Even death has its rewards, it seems."
 WENDY.DESCRIBE.BOOK_LUNARSTRIKE = "A celestial light to deliver a most terrible fate."
 
 WENDY.DESCRIBE.BISHOPHEAD_BROKEN = "A lifeless head, stripped of its former power."
+
+WENDY.DESCRIBE.COMPASS_KLAUS = "Can it find happiness?"

@@ -103,3 +103,5 @@ WAXWELL.DESCRIBE.BOOK_LOOTING = "One should always profit from a little conflict
 WAXWELL.DESCRIBE.BOOK_LUNARSTRIKE = "Divine intervention."
 
 WAXWELL.DESCRIBE.BISHOPHEAD_BROKEN = "A once formidable machine, now little more than scrap."
+
+WAXWELL.DESCRIBE.COMPASS_KLAUS = "They can't hide from me now."

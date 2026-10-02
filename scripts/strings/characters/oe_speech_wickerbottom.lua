@@ -108,3 +108,5 @@ WICKERBOTTOM.DESCRIBE.BOOK_LOOTING = "An informative treatise on the acquisition
 WICKERBOTTOM.DESCRIBE.BOOK_LUNARSTRIKE = "An extraordinary, concentrated lunar energy and its destructive applications."
 
 WICKERBOTTOM.DESCRIBE.BISHOPHEAD_BROKEN = "A severely damaged clockwork head. Its electrical systems are no longer operational."
+
+WICKERBOTTOM.DESCRIBE.COMPASS_KLAUS = "Almost as good as the Dewey Decimal System for finding things."

@@ -118,6 +118,7 @@ local function fn()
     inst:AddTag("playeraccessory")
     inst:AddTag("furnituredecor")
     inst:AddTag("shadowlevel")
+    inst:AddTag("bookcabinet_item")
 
     inst.pickupsound = "paper"
 

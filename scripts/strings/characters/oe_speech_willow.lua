@@ -103,3 +103,5 @@ WILLOW.DESCRIBE.BOOK_LOOTING = "More loot means more things to burn!"
 WILLOW.DESCRIBE.BOOK_LUNARSTRIKE = "Finally, a book that knows how to make things explode!"
 
 WILLOW.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like this one's been through a few explosions."
+
+WILLOW.DESCRIBE.COMPASS_KLAUS = "Alright, find me a greater foe to burn."

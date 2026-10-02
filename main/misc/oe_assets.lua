@@ -60,6 +60,7 @@ local OE_ICONS =
     "book_birchnut",
     "book_looting",
     "book_lunarstrike",
+    "compass_klaus",
     "divinghat",
     "firestaff_upgraded",
     "frozensword",

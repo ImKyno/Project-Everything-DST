@@ -34,6 +34,8 @@ local function SortAfter(a, b, filter_name)
     SortRecipe(a, b, filter_name, 1)
 end
 
+SortAfter("compass_klaus",           "compass",               "TOOLS")
+
 SortAfter("armor_flowers",           "armorgrass",            "ARMOUR")
 
 SortAfter("accessory_magic_candle",  "nightstick",            "LIGHT")

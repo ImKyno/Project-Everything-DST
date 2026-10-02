@@ -126,6 +126,18 @@ if TUNING.OE_BLOWPIPE.ENABLED then
     )
 end
 
+
+AddRecipe2("compass_klaus",
+    {
+        Ingredient("compass", 1),
+        Ingredient("charcoal", 3),
+        Ingredient("klaussackkey", 0),
+    },
+
+    TECH.LOST, {}, { "TOOLS" }
+)
+
+
 AddRecipe2("armor_flowers",
     {
         Ingredient("armorgrass", 1),

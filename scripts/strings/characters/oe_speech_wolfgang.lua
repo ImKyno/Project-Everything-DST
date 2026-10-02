@@ -103,3 +103,5 @@ WOLFGANG.DESCRIBE.BOOK_LOOTING = "Book lady teaches Wolfgang how to get more stu
 WOLFGANG.DESCRIBE.BOOK_LUNARSTRIKE = "Mighty book calls down giant moon beam!"
 
 WOLFGANG.DESCRIBE.BISHOPHEAD_BROKEN = "Broken metal head."
+
+WOLFGANG.DESCRIBE.COMPASS_KLAUS = "Wolfgang will follow tiny arrow."

@@ -20,6 +20,7 @@ PrefabFiles =
     "oe_bishophead_charge",
     "oe_books",
     "oe_books_fx",
+    "oe_compass_klaus",
     "oe_debuff_chilled",
     "oe_debuff_critdamage",
     "oe_debuff_godmode",

@@ -103,3 +103,5 @@ WINONA.DESCRIBE.BOOK_LOOTING = "Now that's what I call making the most of a toug
 WINONA.DESCRIBE.BOOK_LUNARSTRIKE = "That old lady knows how to handle things."
 
 WINONA.DESCRIBE.BISHOPHEAD_BROKEN = "The wiring's shot. This'll need some serious repairs."
+
+WINONA.DESCRIBE.COMPASS_KLAUS = "Point the way to adventure!"

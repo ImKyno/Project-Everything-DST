@@ -103,3 +103,5 @@ WEBBER.DESCRIBE.BOOK_LOOTING = "We can get even more goodies from monsters!"
 WEBBER.DESCRIBE.BOOK_LUNARSTRIKE = "Wow! It can make the moon shoot lasers!"
 
 WEBBER.DESCRIBE.BISHOPHEAD_BROKEN = "Oh no! It's all busted up!"
+
+WEBBER.DESCRIBE.COMPASS_KLAUS = "We're gonna be great in a hunt!"

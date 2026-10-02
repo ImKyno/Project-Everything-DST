@@ -90,6 +90,7 @@ function OEAddGemsToArray(arr)
     end
 end
 
+-- Luck Stuff.
 local function CommonChanceLuckAdditive(mult)
     return function(inst, chance, luck)
         return luck > 0 and chance + ( luck * mult )

@@ -111,3 +111,5 @@ WURT.DESCRIBE.BOOK_LOOTING = "Take goodies from piggies? Gimme!"
 WURT.DESCRIBE.BOOK_LUNARSTRIKE = "Zap the bad things, florp!"
 
 WURT.DESCRIBE.BISHOPHEAD_BROKEN = "Piece from metalfolk."
+
+WURT.DESCRIBE.COMPASS_KLAUS = "Find things faster, florp."

@@ -103,3 +103,5 @@ WANDA.DESCRIBE.BOOK_LOOTING = "A little extra reward makes every battle worthwhi
 WANDA.DESCRIBE.BOOK_LUNARSTRIKE = "Harnessing the moon's power? What could possibly go wrong?"
 
 WANDA.DESCRIBE.BISHOPHEAD_BROKEN = "Time has not been kind to this machine."
+
+WANDA.DESCRIBE.COMPASS_KLAUS = "No time to waste, show me the way!"
