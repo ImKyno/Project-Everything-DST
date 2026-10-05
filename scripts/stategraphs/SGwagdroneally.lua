@@ -814,8 +814,13 @@ local states =
         {
             EventHandler("animqueueover", function(inst)
                 if inst.AnimState:AnimDone() then
-                    local period = 1.2
-                    inst.sg:GoToState("idle", period * 0.75)
+                    if inst.sg.mem.turnoff then
+                        inst.sg.statemem.off = true
+                        inst.sg:GoToState("turnoff")
+                    else
+                        local period = 1.2
+                        inst.sg:GoToState("idle", period * 0.75)
+                    end
                 end
             end),
         },
@@ -831,6 +836,12 @@ local states =
             end
 
             inst._projectile = nil
+
+            local accessory = inst.wagdrone
+
+            if accessory ~= nil then
+                accessory:PushEvent("wagdroneallyattack", inst)
+            end
         end,
     },
 

@@ -4,6 +4,7 @@ local INIT_MAIN_MISC =
 {
     "tuning",
     "assets",
+    "constants",
     "prefabs",
     "actions",
     "containers",
@@ -24,6 +25,3 @@ end
 for _, v in pairs(INIT_MAIN_STATEGRAPHS) do
     modimport("main/stategraphs/SG"..v)
 end
-
--- Accessories Equipslot.
-_G.EQUIPSLOTS.PLAYERACCESSORY = "playeraccessory"

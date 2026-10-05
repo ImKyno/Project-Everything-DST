@@ -68,6 +68,7 @@ local INIT_POSTINIT_PREFABS =
     "statueruins",
     "tree_rock_data",
     "tumbleweed",
+    "wagdrone_parts",
     "wagpunk_bits",
     "walrus",
     "winona_battery_high",

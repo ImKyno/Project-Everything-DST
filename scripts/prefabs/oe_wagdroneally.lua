@@ -19,7 +19,7 @@ local PATHCAPS =
 
 local TARGET_MAX_DISTANCE = 20
 local FOLLOW_UPDATE_PERIOD = 0.05
-local FOLLOW_DISTANCE = 2.8
+local FOLLOW_DISTANCE = 3
 local ATTACK_DISTANCE = 1
 
 local function Target_OnUpdateFlicker(fx, dt)

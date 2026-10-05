@@ -39,11 +39,7 @@ local function OnGoAway(inst)
         inst.wagdrone = nil
 
         if wagdrone:IsValid() then
-            if not (wagdrone.sg:HasStateTag("death") or wagdrone.sg:HasStateTag("busy")) then
-                wagdrone.sg:GoToState("turnoff")
-            else
-                wagdrone.sg:GoToState("death")
-            end
+            wagdrone:PushEvent("despawn")
         end
     end
 end
@@ -107,6 +103,30 @@ local function OnVacate(inst, child)
 
         if inst.components.fueled ~= nil and not inst.components.fueled:IsEmpty() and child.components.burnable ~= nil then
             child.components.burnable:Ignite()
+        end
+    end
+end
+
+local function OnFinished(inst)
+    inst:Remove()
+end
+
+local function OnRepaired(inst, doer)
+    if doer ~= nil then
+        doer:PushEvent("repair")
+    end
+end
+
+local function OnAttack(inst, drone)
+    if inst.components.finiteuses ~= nil then
+        if inst.components.finiteuses:GetUses() <= 0 then
+            return
+        end
+
+        inst.components.finiteuses:Use(1)
+
+        if inst.components.finiteuses:GetUses() <= 0 then
+            OnGoAway(inst)
         end
     end
 end
@@ -196,10 +216,21 @@ local function fn()
     inst:AddComponent("migrationpetowner")
     inst.components.migrationpetowner:SetPetFn(OnMigration)
 
+    inst:AddComponent("finiteuses")
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.WAGDRONEALLY.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.WAGDRONEALLY.USES)
+    inst.components.finiteuses:SetOnFinished(OnFinished)
+
     inst:AddComponent("equippable")
     inst.components.equippable.equipslot = EQUIPSLOTS.PLAYERACCESSORY
     inst.components.equippable:SetOnEquip(OnEquip)
     inst.components.equippable:SetOnUnequip(OnUnequip)
+
+    inst:AddComponent("repairable")
+    inst.components.repairable.repairmaterial = MATERIALS.WAGDRONE_PARTS
+    inst.components.repairable.onrepaired = OnRepaired
+    inst.components.repairable.finiteusesrepairable = true
+    inst.components.repairable.noannounce = true
 
     inst:AddComponent("spawner")
     inst.components.spawner:Configure("wagdroneally", 0)
@@ -209,6 +240,7 @@ local function fn()
     inst.components.spawner.savenonpersistingchildasoccupied = true
     inst.components.spawner:CancelSpawning()
 
+    inst:ListenForEvent("wagdroneallyattack", OnAttack)
     inst:ListenForEvent("player_despawn", OnPlayerDespawn)
 
     MakeHauntableLaunch(inst)

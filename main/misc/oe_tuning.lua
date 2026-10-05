@@ -60,6 +60,11 @@ TUNING.OE_MISC =
 {
     ULT_ANNOUNCEMENT_COOLDOWN = 10,
 
+    NEW_MATERIALS =
+    {
+        WAGDRONE_PARTS = "wagdrone_parts",
+    },
+
     GEMS =
     {
         HEALTH = 10,
@@ -101,6 +106,11 @@ TUNING.OE_MISC =
     WAGPUNK_BITS =
     {
         REPAIR_VALUE = 10 / 2,
+    },
+
+    WAGDRONE_PARTS =
+    {
+        REPAIR_VALUE = 100,
     },
 
     MINOTAUR =
@@ -252,6 +262,9 @@ TUNING.OE_ACCESSORIES =
 
     MOON_PENDANT =
     {
+        FUEL = 480 * 1.5,
+        FUEL_REGEN_TICK = 20,
+        FUEL_REGEN_PERCENT = 0.02,
         CHANCE = 0.02, -- Chance from dropping.
 
         DAMAGE =
@@ -410,7 +423,7 @@ TUNING.OE_ACCESSORIES =
 
     WAGDRONEALLY =
     {
-        FUEL = 480,
+        USES = 100,
 
         FOLLOWER =
         {
