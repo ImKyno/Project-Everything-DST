@@ -17,6 +17,20 @@ local function AnyDebuffsPostInit(inst)
     end
 end
 
+local function AnyWorldLuckPostInit(inst)
+    if _G.TheWorld.net == inst then
+        if not _G.TheWorld.ismastersim then
+            return inst
+        end
+
+        inst:AddComponent("worldluck")
+
+        if TUNING.OE_DEBUG_MODE then
+            print("Odds and Ends Mod - WorldLuck component added to:", inst)
+        end
+    end
+end
+
 -- Creatures can drop the Moon Pendant during full moon.
 local function IsValidDropSource(inst)
     return not inst:HasAnyTag("shadow", "shadowcreature", "shadow_aligned")
@@ -49,4 +63,5 @@ local function AnyMoonPendantPostInit(inst)
 end
 
 AddPrefabPostInitAny(AnyDebuffsPostInit)
+AddPrefabPostInitAny(AnyWorldLuckPostInit)
 AddPrefabPostInitAny(AnyMoonPendantPostInit)

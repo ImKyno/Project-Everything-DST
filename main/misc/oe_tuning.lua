@@ -60,6 +60,12 @@ TUNING.OE_MISC =
 {
     ULT_ANNOUNCEMENT_COOLDOWN = 10,
 
+    WORLDLUCK =
+    {
+        MIN = -0.15,
+        MAX = 0.15,
+    },
+
     NEW_MATERIALS =
     {
         WAGDRONE_PARTS = "wagdrone_parts",

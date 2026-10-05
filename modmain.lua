@@ -2,6 +2,7 @@ local _G      = GLOBAL
 local require = _G.require
 
 require("oe_util")
+require("oe_rpc")
 
 local INIT_STRINGS =
 {
