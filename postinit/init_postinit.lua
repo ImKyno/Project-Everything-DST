@@ -24,6 +24,7 @@ local INIT_POSTINIT_COMPONENTS =
     "lootdropper",
     "projectile",
     "temperature",
+    "wagpunk_arena_manager",
     "weapon",
     "wisecracker",
 }

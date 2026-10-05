@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WILLOW = "Remember when these guys tried to shoot at us?",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WILLOW.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's light things up!",
@@ -29,6 +36,8 @@ WILLOW.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Drinking monster blood? Bleh."
 
 WILLOW.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Old book, old wisdom. Hope it's worth the trouble."
 
+WILLOW.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "Mmm! I don't even care what it does to me."
+
 WILLOW.DESCRIBE.ACCESSORY_BISHOPHEAD = "A real headbanger!"
 
 WILLOW.DESCRIBE.ACCESSORY_MOON_PENDANT = "I wonder if it can make things burn brighter."
@@ -48,6 +57,10 @@ WILLOW.DESCRIBE.ACCESSORY_GREENRING = "Why settle for one when I can have two?"
 WILLOW.DESCRIBE.ACCESSORY_BLACKRING = "A ring with some destructive potential."
 
 WILLOW.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Glittering, like a burning star!"
+
+WILLOW.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Don't worry! I'm a professional, kinda."
+
+WILLOW.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Listen and learn, the radio os talking!"
 
 WILLOW.DESCRIBE.BLOWPIPE_RUINS = "A blowpipe that spits something much hotter than fire."
 WILLOW.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

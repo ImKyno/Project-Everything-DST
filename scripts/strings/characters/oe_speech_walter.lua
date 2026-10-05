@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WALTER = "Looks safe enough.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WALTER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's make this one count!",
@@ -29,6 +36,8 @@ WALTER.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "That's a pretty unusual canteen."
 
 WALTER.DESCRIBE.ACCESSORY_MINOTAURBOOK = "There's gotta be some incredible stories in a book this old!"
 
+WALTER.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "That looks like the tastiest fruit I've ever seen!"
+
 WALTER.DESCRIBE.ACCESSORY_BISHOPHEAD = "A Bishop's head that packs quite a punch!"
 
 WALTER.DESCRIBE.ACCESSORY_MOON_PENDANT = "I wonder what happens when the moon changes shape!"
@@ -48,6 +57,10 @@ WALTER.DESCRIBE.ACCESSORY_GREENRING = "You never know when a little extra might 
 WALTER.DESCRIBE.ACCESSORY_BLACKRING = "That looks like it could clear out a whole crowd!"
 
 WALTER.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A lifesaver that only shines when you're in real trouble!"
+
+WALTER.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Impressive engineering!"
+
+WALTER.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "I've seen this radio before! It was it that brought me to this world."
 
 WALTER.DESCRIBE.BLOWPIPE_RUINS = "Hey, my slingshot can do that too!"
 WALTER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

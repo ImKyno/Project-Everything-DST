@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WATHGRITHR = "'Tis friend, no longer foe.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WATHGRITHR.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Valhalla shines eternal!",
@@ -29,6 +36,8 @@ WATHGRITHR.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "I shall honor thy death by consum
 
 WATHGRITHR.DESCRIBE.ACCESSORY_MINOTAURBOOK = "How can I learn from them if I can't read it?"
 
+WATHGRITHR.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "Where are the ancient meat feasts?"
+
 WATHGRITHR.DESCRIBE.ACCESSORY_BISHOPHEAD = "A thunderous weapon forged from a fallen foe!"
 
 WATHGRITHR.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon's power shall guide me through battle!"
@@ -48,6 +57,10 @@ WATHGRITHR.DESCRIBE.ACCESSORY_GREENRING = "More spoils for the victorious!"
 WATHGRITHR.DESCRIBE.ACCESSORY_BLACKRING = "A ring worthy of a conqueror!"
 
 WATHGRITHR.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "The moon's grace shall shield me from death's embrace!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_WAGDRONEALLY = "A device for commanding one's mechanical allies!"
+
+WATHGRITHR.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "It speaks without a tongue!"
 
 WATHGRITHR.DESCRIBE.BLOWPIPE_RUINS = "A weapon forged from the horn of an ancient foe!"
 WATHGRITHR.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

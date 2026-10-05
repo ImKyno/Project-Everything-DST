@@ -122,6 +122,10 @@ local book_defs =
             local MAX_TARGETS = TUNING.OE_BOOKS.LUNARSTRIKE.MAX_TARGETS
             local BEAM_INTERVAL = TUNING.OE_BOOKS.LUNARSTRIKE.INTERVAL
 
+            if TheWorld:HasTag("cave") then
+                return false, "LUNARSTRIKENOMOON"
+            end
+
             local CANT_TAGS = TheNet:GetPVPEnabled() and LUNARSTRIKE_CANT_TAGS_PVP or LUNARSTRIKE_CANT_TAGS
             local MUST_ONEOF_TAGS = LUNARSTRIKE_MUST_ONEOF_TAGS
 

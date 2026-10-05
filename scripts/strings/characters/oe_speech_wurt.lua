@@ -15,6 +15,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WURT = "Be nice! Glurgh.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WURT.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Ka-boom!!",
@@ -37,6 +44,8 @@ WURT.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Glurrgh..."
 
 WURT.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Flurghh... wanna know how is the story!"
 
+WURT.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "Yum! Want more of it!"
+
 WURT.DESCRIBE.ACCESSORY_BISHOPHEAD = "Metalfolk head goes boom, glorp!"
 
 WURT.DESCRIBE.ACCESSORY_MOON_PENDANT = "Glowy and magical, florp!"
@@ -56,6 +65,10 @@ WURT.DESCRIBE.ACCESSORY_GREENRING = "Gives more goodies!"
 WURT.DESCRIBE.ACCESSORY_BLACKRING = "Ring make big bonk!"
 
 WURT.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Pretty gem protects me, florp."
+
+WURT.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Weird metal thing, florp."
+
+WURT.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Hello? Someone there? I swear it was talking, florp!"
 
 WURT.DESCRIBE.BLOWPIPE_RUINS = "Shoots many pokey things at once, florp!"
 WURT.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

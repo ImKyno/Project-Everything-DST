@@ -1,10 +1,5 @@
 local _G = GLOBAL
 
-local ACCESSORY_REWARDS =
-{
-    ["amulet"] = "accessory_catcube",
-}
-
 local function CatcoonPostInit(inst)
     if not _G.TheWorld.ismastersim then
         return inst
@@ -14,7 +9,7 @@ local function CatcoonPostInit(inst)
         local _test = inst.components.trader.test
 
         inst.components.trader:SetAcceptTest(function(inst, item, giver, ...)
-            if item ~= nil and ACCESSORY_REWARDS[item.prefab] ~= nil then
+            if item ~= nil and TUNING.OE_MISC.CATCOON.ACCESSORY_REWARDS[item.prefab] ~= nil then
                 return true
             end
 
@@ -25,14 +20,19 @@ local function CatcoonPostInit(inst)
 
         inst.components.trader.onaccept = function(inst, giver, item, ...)
             if item ~= nil then
-                local reward = ACCESSORY_REWARDS[item.prefab]
+                local reward = TUNING.OE_MISC.CATCOON.ACCESSORY_REWARDS[item.prefab]
 
                 if reward ~= nil then
                     inst._accessory_reward = reward
 
                     item:Remove()
 
-                    inst.sg:GoToState("pawground_accessory")
+                    if giver then
+                        giver:PushEvent("makefriend") -- Don't become a follower through this interaction.
+
+                        inst:FacePoint(giver.Transform:GetWorldPosition())
+                        inst.sg:GoToState("pawground_accessory")
+                    end
 
                     return
                 end

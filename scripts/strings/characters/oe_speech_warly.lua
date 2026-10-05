@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WARLY = "A portable bomber.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WARLY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Bon appétit!",
@@ -29,6 +36,8 @@ WARLY.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A rather ominous vintage."
 
 WARLY.DESCRIBE.ACCESSORY_MINOTAURBOOK = "A venerable collection of knowledge."
 
+WARLY.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "Magnifique! Such a delectable fruit, worthy of the finest cuisine!"
+
 WARLY.DESCRIBE.ACCESSORY_BISHOPHEAD = "A rather shocking culinary... er, mechanical contraption."
 
 WARLY.DESCRIBE.ACCESSORY_MOON_PENDANT = "A celestial accessory with a rather fickle nature."
@@ -48,6 +57,10 @@ WARLY.DESCRIBE.ACCESSORY_GREENRING = "A little extra never goes to waste."
 WARLY.DESCRIBE.ACCESSORY_BLACKRING = "A rather brutal approach to personal defense."
 
 WARLY.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A safeguard for life's most perilous moments."
+
+WARLY.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Looks like a controller for machinery."
+
+WARLY.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "An old radio with a rather ominous aura."
 
 WARLY.DESCRIBE.BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
 WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

@@ -77,7 +77,9 @@ local function OnGetSpawnPoint(inst)
     local count = 0
 
     while offset == nil and count < 12 do
-        offset = FindWalkableOffset(pos, math.random() * TWOPI, math.random() * 5, 12, false, false, nil, false, true)
+        local radius = 2 + math.random() * 2
+
+        offset = FindWalkableOffset(pos, math.random() * TWOPI, radius, 12, false, false, nil, false, true)
         count = count + 1
     end
 

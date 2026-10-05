@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WEBBER = "We love how it flies around us!",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WEBBER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's give them something to remember!",
@@ -29,6 +36,8 @@ WEBBER.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Ew! It's kinda scary."
 
 WEBBER.DESCRIBE.ACCESSORY_MINOTAURBOOK = "We don't understand what's written."
 
+WEBBER.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "It's so yummy! We want more!"
+
 WEBBER.DESCRIBE.ACCESSORY_BISHOPHEAD = "It still works!"
 
 WEBBER.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon gives it different powers! That's so cool!"
@@ -48,6 +57,10 @@ WEBBER.DESCRIBE.ACCESSORY_GREENRING = "Sometimes we get extra stuff! That's luck
 WEBBER.DESCRIBE.ACCESSORY_BLACKRING = "It's kinda scary... but very powerful!"
 
 WEBBER.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "It glows all pretty when we're in danger!"
+
+WEBBER.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Wonder if we can control the flying machine with this controller."
+
+WEBBER.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "We wonder who's talking."
 
 WEBBER.DESCRIBE.BLOWPIPE_RUINS = "A spooky old pipe that shoots darts!" 
 WEBBER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

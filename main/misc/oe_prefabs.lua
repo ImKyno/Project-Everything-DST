@@ -11,8 +11,10 @@ PrefabFiles =
     "oe_accessory_magic_candle",
     "oe_accessory_minotaurblood",
     "oe_accessory_minotaurbook",
+    "oe_accessory_minotaurfruit",
     "oe_accessory_moon_pendant",
     "oe_accessory_ring_gems",
+    "oe_accessory_wagdroneally",
     "oe_amulet",
     "oe_armor_flowers",
     "oe_birchnutdrakeally",
@@ -40,6 +42,8 @@ PrefabFiles =
     "oe_rockygauntlet",
     "oe_staff_upgraded",
     "oe_staff_upgraded_fx",
+    "oe_wagdroneally",
+    "oe_wagdroneally_projectile",
 }
 
 if TUNING.OE_BLOWPIPE.ENABLED then

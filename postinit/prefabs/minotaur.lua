@@ -10,10 +10,8 @@ local function MinotaurPostInit(inst)
             inst._loot_prefab_spawned = true
 
             if math.random() < TUNING.OE_MISC.MINOTAUR.ACCESSORY_CHANCE then
-                local accessory = math.random() < 0.50 and "accessory_minotaurbook" or "accessory_minotaurblood"
-
                 if inst.components.lootdropper ~= nil then
-                    inst.components.lootdropper:SpawnLootPrefab(accessory)
+                    inst.components.lootdropper:SpawnLootPrefab(_G.GetRandomItem(TUNING.OE_MISC.MINOTAUR.ACCESSORIES))
                 end
             end
         end

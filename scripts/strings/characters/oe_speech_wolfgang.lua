@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WOLFGANG = "We are friends now.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WOLFGANG.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Wolfgang brings the moon down!",
@@ -29,6 +36,8 @@ WOLFGANG.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Monster blood! Makes Wolfgang stron
 
 WOLFGANG.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Too many weird symbols!"
 
+WOLFGANG.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "Wolfgang could eat a whole bunch!"
+
 WOLFGANG.DESCRIBE.ACCESSORY_BISHOPHEAD = "Little metal head makes big boom!"
 
 WOLFGANG.DESCRIBE.ACCESSORY_MOON_PENDANT = "Pretty moon makes Wolfgang stronger!"
@@ -48,6 +57,10 @@ WOLFGANG.DESCRIBE.ACCESSORY_GREENRING = "Gives Wolfgang extra goodies! Very nice
 WOLFGANG.DESCRIBE.ACCESSORY_BLACKRING = "Little ring makes Wolfgang MIGHTIER!"
 
 WOLFGANG.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Shiny ring protects Wolfgang when things get scary!"
+
+WOLFGANG.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Tiny box tells flying machine what to do."
+
+WOLFGANG.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Funny box makes talking noises."
 
 WOLFGANG.DESCRIBE.BLOWPIPE_RUINS = "A tiny pipe for throwing very big pain!"
 WOLFGANG.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

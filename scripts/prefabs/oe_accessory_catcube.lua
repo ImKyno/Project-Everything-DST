@@ -7,37 +7,41 @@ local assets =
     Asset("ATLAS_BUILD", "images/inventoryimages/oe_inventoryimages.xml", 256),
 }
 
-local CONVERSION_TIME   = TUNING.OE_ACCESSORIES.CATCUBE.CONVERSION.TIME
-local CONVERSION_AMOUNT = TUNING.OE_ACCESSORIES.CATCUBE.CONVERSION.AMOUNT
-local HEALTH_THRESHOLD  = TUNING.OE_ACCESSORIES.CATCUBE.CONVERSION.HEALTH_THRESHOLD
-local SANITY_THRESHOLD  = TUNING.OE_ACCESSORIES.CATCUBE.CONVERSION.SANITY_THRESHOLD
-local DAMAGE_MULT       = TUNING.OE_ACCESSORIES.CATCUBE.CONVERSION.DAMAGE_MULT
+local DOG_TAGS = { "hound", "warg" }
+local DAMAGE_MULT = TUNING.OE_ACCESSORIES.CATCUBE.DAMAGE_MULT
+local DEFENSE_MULT = TUNING.OE_ACCESSORIES.CATCUBE.DEFENSE_MULT
 
 local function OnMeow(inst)
     inst.SoundEmitter:PlaySound("dontstarve_DLC001/creatures/catcoon/pickup")
 end
 
-local function OnHeal(inst, owner)
-    if owner.components.health ~= nil and owner.components.health:GetPercent() < HEALTH_THRESHOLD and not owner.components.oldager
-    and owner.components.hunger ~= nil and owner.components.hunger.current > 5
-    and owner.components.sanity ~= nil and owner.components.sanity:GetPercent() > SANITY_THRESHOLD
-    and not OEIsInCombat(owner) then
-        owner.components.health:DoDelta(CONVERSION_AMOUNT, false, "accessory_catcube")
-        owner.components.hunger:DoDelta(-CONVERSION_AMOUNT)
+local function OnGetBonusDamage(inst, target)
+    return (target:HasAnyTag(DOG_TAGS) and DAMAGE_MULT) or 1
+end
+
+local function OnAddTypeResist(inst, tags, src, pct, key)
+    if inst.components.damagetyperesist ~= nil then
+        for _, tag in ipairs(tags) do
+            inst.components.damagetyperesist:AddResist(tag, src, pct, key)
+        end
     end
 end
 
-local function OnGetBonusDamage(inst, target)
-    return (target:HasAnyTag("hound", "warg") and DAMAGE_MULT) or 1
+local function OnRemoveTypeResist(inst, tags, src, key)
+    if inst.components.damagetyperesist ~= nil then
+        for _, tag in ipairs(tags) do
+            inst.components.damagetyperesist:RemoveResist(tag, src, key)
+        end
+    end
 end
 
 local function OnEquip(inst, owner)
     if owner ~= nil then
-        inst.task = inst:DoPeriodicTask(CONVERSION_TIME, OnHeal, nil, owner)
-
         if owner.components.damagetypebonus ~= nil then
             owner.components.damagetypebonus:AddBonusCallback(OnGetBonusDamage)
         end
+
+        OnAddTypeResist(owner, DOG_TAGS, inst, DEFENSE_MULT, "catcube")
 
         OnMeow(inst)
     end
@@ -45,14 +49,11 @@ end
 
 local function OnUnequip(inst, owner)
     if owner ~= nil then
-        if inst.task ~= nil then
-            inst.task:Cancel()
-            inst.task = nil
-        end
-
         if owner.components.damagetypebonus ~= nil then
             owner.components.damagetypebonus:RemoveBonusCallback(OnGetBonusDamage)
         end
+
+        OnRemoveTypeResist(owner, DOG_TAGS, inst, "catcube")
 
         OnMeow(inst)
     end

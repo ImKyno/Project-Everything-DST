@@ -149,6 +149,7 @@ local function MinotaurChestSpawnerPostInit(inst)
                         end
                     end
 
+                    --[[
                     local blackitemlist = { "blackamulet" }
 
                     local has_blackitems = false
@@ -167,6 +168,7 @@ local function MinotaurChestSpawnerPostInit(inst)
                             table.insert(all_items, black_item)
                         end
                     end
+                    ]]--
 
                     if #all_items > 0 then
                         GiveItemsWithOverflow(ent, all_items)

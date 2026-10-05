@@ -16,6 +16,8 @@ end
 
 local INIT_STRINGS_CHARACTERS =
 {
+    "npc", -- Non playable characters and other stuff.
+
     "wilson",
     "willow",
     "wolfgang",

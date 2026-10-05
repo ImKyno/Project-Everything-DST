@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WORTOX = "A friendly model that flies around.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WORTOX.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "A little mischief! Hyuyu!",
@@ -29,6 +36,8 @@ WORTOX.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Souls taste better than blood."
 
 WORTOX.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Wisdom for a curious mind."
 
+WORTOX.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "A scrumptious bite, with a curious price! Hyuyu!"
+
 WORTOX.DESCRIBE.ACCESSORY_BISHOPHEAD = "A little shock never hurts."
 
 WORTOX.DESCRIBE.ACCESSORY_MOON_PENDANT = "Waxing, waning, changing light."
@@ -48,6 +57,10 @@ WORTOX.DESCRIBE.ACCESSORY_GREENRING = "One for you and one for me! Hyuyu!"
 WORTOX.DESCRIBE.ACCESSORY_BLACKRING = "One swing for many foes! Hyuyu!"
 
 WORTOX.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "When death draws near, the moon keeps me here! Hyuyu!"
+
+WORTOX.DESCRIBE.ACCESSORY_WAGDRONEALLY = "The flying tin can follows this thing!"
+
+WORTOX.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "A little box that speaks to the air! Hyuyu!"
 
 WORTOX.DESCRIBE.BLOWPIPE_RUINS = "A little toot, and then a rather nasty surprise!"
 WORTOX.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

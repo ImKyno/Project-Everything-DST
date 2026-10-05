@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WINONA = "One of boss' creations, turned friendly.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WINONA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's end this!",
@@ -29,6 +36,8 @@ WINONA.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A cup full of monster blood. That's c
 
 WINONA.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Old-school knowledge."
 
+WINONA.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "There's something off with that fruit. I can tell."
+
 WINONA.DESCRIBE.ACCESSORY_BISHOPHEAD = "Impressive electrical engineering."
 
 WINONA.DESCRIBE.ACCESSORY_MOON_PENDANT = "A clever little gadget powered by the moon."
@@ -48,6 +57,10 @@ WINONA.DESCRIBE.ACCESSORY_GREENRING = "Getting more out of the same amount of wo
 WINONA.DESCRIBE.ACCESSORY_BLACKRING = "Looks like someone's planning to take on the whole neighborhood."
 
 WINONA.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "An impressive emergency protection."
+
+WINONA.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Just some tinkering here and there, and it's ready to use."
+
+WINONA.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "I know that radio. Boss projected it, I used to build them at the factory."
 
 WINONA.DESCRIBE.BLOWPIPE_RUINS = "Now that's what I call repurposing old parts."
 WINONA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

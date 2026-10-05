@@ -2,8 +2,9 @@ local WICKERBOTTOM = STRINGS.CHARACTERS.WICKERBOTTOM
 
 -- Strings unique to this character.
 WICKERBOTTOM.ACTIONFAIL.READ.TOOMANYDRAKES = "That would be a rather excessive amount of birchnutters, dear."
-WICKERBOTTOM.ACTIONFAIL.READ.LOOTINGNOTARGETS = "There are no suitable creatures nearby to plunder, dear."
-WICKERBOTTOM.ACTIONFAIL.READ.LUNARSTRIKENOTARGETS = "There are no suitable targets for a lunar strike, dear."
+WICKERBOTTOM.ACTIONFAIL.READ.LOOTINGNOTARGETS = "There are no suitable creatures nearby to plunder."
+WICKERBOTTOM.ACTIONFAIL.READ.LUNARSTRIKENOMOON = "The moon's energy rays can't reach this subterranean location."
+WICKERBOTTOM.ACTIONFAIL.READ.LUNARSTRIKENOTARGETS = "There are no suitable targets for a lunar strike."
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
@@ -11,6 +12,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 }
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WICKERBOTTOM = "This version is rather useful for combat.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
 
 WICKERBOTTOM.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
@@ -34,6 +42,8 @@ WICKERBOTTOM.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A chalice containing the remark
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_MINOTAURBOOK = "An extraordinary compendium of ancient knowledge!"
 
+WICKERBOTTOM.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "An exceptionally delectable ancient fruit."
+
 WICKERBOTTOM.DESCRIBE.ACCESSORY_BISHOPHEAD = "A salvaged clockwork piece, repurposed to discharge electrical blasts."
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_MOON_PENDANT = "An intriguing lunar artifact whose properties fluctuate with the moon's phases."
@@ -53,6 +63,10 @@ WICKERBOTTOM.DESCRIBE.ACCESSORY_GREENRING = "An apparent tendency to produce add
 WICKERBOTTOM.DESCRIBE.ACCESSORY_BLACKRING = "An ominous accessory seemingly designed to maximize one's martial prowess."
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A lunar trinket that appears to confer temporary invulnerability under extreme duress."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_WAGDRONEALLY = "An unauthorized control device. Its original function appears to have been commandeering machinery."
+
+WICKERBOTTOM.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "A Voxola PR-76 radio. A revolutionary piece of communications technology."
 
 WICKERBOTTOM.DESCRIBE.BLOWPIPE_RUINS = "An unusual blowpipe fashioned from an ancient beast's horn."
 WICKERBOTTOM.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

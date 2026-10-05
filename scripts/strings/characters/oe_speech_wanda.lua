@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WANDA = "I wonder if it remembers.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WANDA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Time for reckoning!",
@@ -29,6 +36,8 @@ WANDA.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "A rather expensive way to borrow a mon
 
 WANDA.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Knowledge survives long after the bodies that held it are gone."
 
+WANDA.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "An irresistible treat!"
+
 WANDA.DESCRIBE.ACCESSORY_BISHOPHEAD = "A shocking way to make an old head useful again."
 
 WANDA.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon's influence is never quite the same twice."
@@ -48,6 +57,10 @@ WANDA.DESCRIBE.ACCESSORY_GREENRING = "A fortunate little accessory for those who
 WANDA.DESCRIBE.ACCESSORY_BLACKRING = "A rather efficient way to deal with a crowd."
 
 WANDA.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A timely reprieve from an otherwise rather inconvenient end."
+
+WANDA.DESCRIBE.ACCESSORY_WAGDRONEALLY = "I don't have time to read the guide, let's skip to the fun part instead!"
+
+WANDA.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "How? This radio is not supposed to be here."
 
 WANDA.DESCRIBE.BLOWPIPE_RUINS = "An ancient weapon with a surprisingly simple mechanism."
 WANDA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

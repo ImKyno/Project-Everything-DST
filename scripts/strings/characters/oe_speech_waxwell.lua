@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WAXWELL = "I still don't like them.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WAXWELL.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Witness the wrath of The Moon!",
@@ -29,6 +36,8 @@ WAXWELL.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Power at the cost of one's peace of 
 
 WAXWELL.DESCRIBE.ACCESSORY_MINOTAURBOOK = "Hmph. There's always a price for it."
 
+WAXWELL.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "Exquisite flavor. A shame about the consequences."
+
 WAXWELL.DESCRIBE.ACCESSORY_BISHOPHEAD = "It's a shame to see them go, but they're still useful."
 
 WAXWELL.DESCRIBE.ACCESSORY_MOON_PENDANT = "A little lunar influence can go a long way."
@@ -48,6 +57,10 @@ WAXWELL.DESCRIBE.ACCESSORY_GREENRING = "A little greed never hurt anyone. Usuall
 WAXWELL.DESCRIBE.ACCESSORY_BLACKRING = "A fitting accessory for those who prefer to rule by force."
 
 WAXWELL.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A rather exquisite reprieve from an untimely demise."
+
+WAXWELL.DESCRIBE.ACCESSORY_WAGDRONEALLY = "They won't be needing this anytime soon. It's better with me."
+
+WAXWELL.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Ah, this old thing. I once used one to con someone rather badly."
 
 WAXWELL.DESCRIBE.BLOWPIPE_RUINS = "A crude weapon made from an ancient creature's remains."
 WAXWELL.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

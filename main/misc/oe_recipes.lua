@@ -126,7 +126,6 @@ if TUNING.OE_BLOWPIPE.ENABLED then
     )
 end
 
-
 AddRecipe2("compass_klaus",
     {
         Ingredient("compass", 1),
@@ -136,7 +135,6 @@ AddRecipe2("compass_klaus",
 
     TECH.LOST, {}, { "TOOLS" }
 )
-
 
 AddRecipe2("armor_flowers",
     {
@@ -265,6 +263,17 @@ AddRecipe2("accessory_blackring",
     },
 
     TECH.ANCIENT_FOUR, { nounlock = true }, { "CRAFTING_STATION" }
+)
+
+AddRecipe2("accessory_wagdroneally",
+    {
+        Ingredient("wagpunk_bits", 8),
+        Ingredient("gears", 6),
+        Ingredient("transistor", 4),
+        Ingredient("wagdrone_parts", 1),
+    },
+
+    TECH.WAGPUNK_WORKSTATION_TWO, { nounlock = true }, { "CRAFTING_STATION" }
 )
 
 -- Character Recipes.

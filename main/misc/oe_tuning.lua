@@ -106,7 +106,23 @@ TUNING.OE_MISC =
     MINOTAUR =
     {
         CHEST_CHANCE = 0.77,
-        ACCESSORY_CHANCE = 0.30,
+        ACCESSORY_CHANCE = 1.00,
+
+        ACCESSORIES =
+        {
+            "accessory_minotaurfruit",
+            "accessory_minotaurblood",
+            "accessory_minotaurbook",
+        },
+    },
+
+    CATCOON =
+    {
+        ACCESSORY_REWARDS =
+        {
+            ["taffy"] = "accessory_catcube",
+            ["gorge_caramel_cube"] = "accessory_catcube",
+        },
     },
 }
 
@@ -177,15 +193,14 @@ TUNING.OE_ACCESSORIES =
     CATCUBE =
     {
         PERISHTIME = 480 * 20,
+        DAMAGE_MULT = 1.25,
+        DEFENSE_MULT = 0.10,
 
-        CONVERSION =
+        SANITY =
         {
-            TIME = 15,
-            AMOUNT = 5,
-            HEALTH_THRESHOLD = 0.75,
-            SANITY_THRESHOLD = 0.75,
-            DAMAGE_MULT = 1.25,
-        }
+            MIN = 1,
+            MAX = 3,
+        },
     },
 
     LUCK_DICE =
@@ -217,6 +232,13 @@ TUNING.OE_ACCESSORIES =
     MINOTAURBOOK =
     {
         BONUS = 50,
+        SHADOWLEVEL = 1,
+    },
+
+    MINOTAURFRUIT =
+    {
+        BONUS = 50,
+        PENALTY = 25,
         SHADOWLEVEL = 1,
     },
 
@@ -385,6 +407,20 @@ TUNING.OE_ACCESSORIES =
             },
         },
     },
+
+    WAGDRONEALLY =
+    {
+        FUEL = 480,
+
+        FOLLOWER =
+        {
+            WALKSPEED = 7,
+            RUNSPEED = 7,
+
+            DAMAGE = 50,
+            ATTACK_PERIOD = 6,
+        },
+    },
 }
 
 TUNING.OE_AMULETS =
@@ -445,7 +481,7 @@ TUNING.OE_BOOKS =
             PLANAR_DAMAGE = 150,
             PLANAR_DAMAGE_TICK = 30,
             DOT_INTERVAL = 12,
-            RADIUS = 6,
+            RADIUS = 4.1,
         },
     }
 }

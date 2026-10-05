@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    GENERIC = "Fly it to win!",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WILSON.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Witness my great undertaking!",
@@ -29,6 +36,8 @@ WILSON.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "Filled with the blood of that creatur
 
 WILSON.DESCRIBE.ACCESSORY_MINOTAURBOOK = "There's a lot of knowledge in here. Probably too much."
 
+WILSON.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "That looks absolutely delicious! I wonder what the catch is."
+
 WILSON.DESCRIBE.ACCESSORY_BISHOPHEAD = "A Bishop's head, repurposed into a shocking weapon!"
 
 WILSON.DESCRIBE.ACCESSORY_MOON_PENDANT = "A lunar trinket that seems to change with the moon."
@@ -48,6 +57,10 @@ WILSON.DESCRIBE.ACCESSORY_GREENRING = "Maybe I'll get a little more than I paid 
 WILSON.DESCRIBE.ACCESSORY_BLACKRING = "A ring that seems to promise victory over all."
 
 WILSON.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A beautiful opal with a rather timely protective quality."
+
+WILSON.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Good thing that guy won't be needing it anymore."
+
+WILSON.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Hey! I used to own one of these radios, util Maxwell trapped me in here."
 
 WILSON.DESCRIBE.BLOWPIPE_RUINS = "Forged from the beast's horn!"
 WILSON.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

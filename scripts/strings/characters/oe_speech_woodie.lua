@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WOODIE = "Let's keep an eye on it, Luce.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WOODIE.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Bring 'em down!",
@@ -29,6 +36,8 @@ WOODIE.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "That's a lot of blood for such a litt
 
 WOODIE.DESCRIBE.ACCESSORY_MINOTAURBOOK = "That's a lotta old knowledge in one book."
 
+WOODIE.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "Tasty fruit, eh?"
+
 WOODIE.DESCRIBE.ACCESSORY_BISHOPHEAD = "That's one shocking piece of scrap."
 
 WOODIE.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon's got a few tricks up its sleeve, eh?"
@@ -48,6 +57,10 @@ WOODIE.DESCRIBE.ACCESSORY_PURPLERING = "Don't reckon this thing's good for your 
 WOODIE.DESCRIBE.ACCESSORY_BLACKRING = "That's a pretty ominous piece of jewelry."
 
 WOODIE.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "That little gem sure knows when to lend a hand."
+
+WOODIE.DESCRIBE.ACCESSORY_WAGDRONEALLY = "That could be useful for air support."
+
+WOODIE.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Luce, isn't that the radio we used to have at the cabin?"
 
 WOODIE.DESCRIBE.BLOWPIPE_RUINS = "Made from a horn. That's one way to put it to good use."
 WOODIE.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =

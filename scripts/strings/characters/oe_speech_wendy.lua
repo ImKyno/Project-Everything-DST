@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local WAGDRONE_FLYING_FRIENDLY =
+{
+    WENDY = "It kind of lost its spark.",
+}
+
+OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
+
 WENDY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Your fate is sealed!",
@@ -29,6 +36,8 @@ WENDY.DESCRIBE.ACCESSORY_MINOTAURBLOOD = "The blood of a fallen guardian, still 
 
 WENDY.DESCRIBE.ACCESSORY_MINOTAURBOOK = "The wisdom of the dead often comes at the expense of the living."
 
+WENDY.DESCRIBE.ACCESSORY_MINOTAURFRUIT = "Such a delightful taste, for such a dreadful price."
+
 WENDY.DESCRIBE.ACCESSORY_BISHOPHEAD = "A severed head that still has a spark of life."
 
 WENDY.DESCRIBE.ACCESSORY_MOON_PENDANT = "The moon waxes and wanes, as does all life."
@@ -48,6 +57,10 @@ WENDY.DESCRIBE.ACCESSORY_GREENRING = "Greed has a way of rewarding itself."
 WENDY.DESCRIBE.ACCESSORY_BLACKRING = "A symbol of power over those who stand in your way."
 
 WENDY.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Even when death draws near, the moon grants a reprieve."
+
+WENDY.DESCRIBE.ACCESSORY_WAGDRONEALLY = "To take control of something is to make it yours."
+
+WENDY.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "A voice from somewhere far away."
 
 WENDY.DESCRIBE.BLOWPIPE_RUINS = "It carries the breath of something long dead."
 WENDY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
