@@ -506,7 +506,7 @@ local function SpawnIceCircle(pool)
     circle.Transform:SetPosition(x, 0, z)
 
     if circle.SoundEmitter ~= nil then
-        circle.SoundEmitter:PlaySound("brw_sounds/common/debuffs/frozen/start")
+        circle.SoundEmitter:PlaySound("oe_sounds/common/debuffs/chilled/start")
     end
 
     circle.caster = pool.caster

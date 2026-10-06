@@ -22,7 +22,9 @@ local INIT_POSTINIT_COMPONENTS =
     "health",
     "inventoryitem_replica",
     "lootdropper",
+    "playercontroller",
     "projectile",
+    "talker",
     "temperature",
     "wagpunk_arena_manager",
     "weapon",
@@ -89,10 +91,12 @@ local INIT_POSTINIT_STATEGRAPHS =
 local INIT_POSTINIT_SCREENS =
 {
     "mapscreen",
+    "playerhud",
 }
 
 local INIT_POSTINIT_WIDGETS =
 {
+    "chatline",
     "healthbadge",
     "inventorybar",
     "itemtile",

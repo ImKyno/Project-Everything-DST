@@ -1,0 +1,538 @@
+local assets =
+{
+    Asset("ANIM", "anim/wagstaff_radio.zip"),
+
+    Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
+    Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
+    Asset("ATLAS_BUILD", "images/inventoryimages/oe_inventoryimages.xml", 256),
+
+    Asset("IMAGE", "images/hudimages/oe_spellimages.tex"),
+    Asset("ATLAS", "images/hudimages/oe_spellimages.xml"),
+
+    Asset("IMAGE", "images/hudimages/oe_npcchatflairimages.tex"),
+    Asset("ATLAS", "images/hudimages/oe_npcchatflairimages.xml"),
+
+    Asset("SOUNDPACKAGE", "sound/oe_sounds.fev"),
+    Asset("SOUND", "sound/oe_sfx.fsb"),
+}
+
+local prefabs =
+{
+    "wagstaff_radio_classified",
+}
+
+local ICON_SCALE = .6
+local ICON_RADIUS = 50
+
+local RADIO_RADIUS = 120
+local RADIO_FOCUS_RADIUS = RADIO_RADIUS
+
+local function IsRadioInCaves()
+    return TheWorld:HasTag("cave")
+end
+
+local function OnPlayDialLoop(inst)
+    inst.AnimState:SetSymbolMultColour("glow", 1, 0.35, 0.25, 1)
+    inst.AnimState:PushAnimation("dial_loop", true)
+end
+
+local function OnStopDialLoop(inst)
+    inst.AnimState:SetSymbolMultColour("glow", 1, 1, 1, 1)
+
+    inst.AnimState:PlayAnimation("dial")
+    inst.AnimState:PushAnimation("idle", true)
+end
+
+local function OnPlayDialLoopSound(inst)
+    inst.SoundEmitter:PlaySound("dontstarve/common/diviningrod_ping", "ping")
+    inst.SoundEmitter:SetParameter("ping", "intensity", 1)
+end
+
+local function OnStopDialLoopSound(inst)
+    inst.SoundEmitter:KillSound("ping")
+end
+
+local function OnGetRandomQuote(quotes)
+    return quotes[math.random(#quotes)]
+end
+
+local function OnFormatTime(time)
+    local strings = STRINGS.WAGSTAFF_RADIO.TIME
+
+    if time >= TUNING.TOTAL_DAY_TIME then
+        local days = math.floor(time / TUNING.TOTAL_DAY_TIME + .5)
+        return string.format("%d %s", days, days == 1 and strings.DAY or strings.DAYS)
+    elseif time >= 60 then
+        local minutes = math.floor(time / 60 + .5)
+        return string.format("%d %s", minutes, minutes == 1 and strings.MINUTE or strings.MINUTES)
+    else
+        local seconds = math.max(1, math.floor(time + .5))
+        return string.format("%d %s", seconds, seconds == 1 and strings.SECOND or strings.SECONDS)
+    end
+end
+
+-- Hounded Command
+local function OnGetHoundedIcon()
+    return TheWorld:HasTag("cave") and "spell_worms.tex" or "spell_hounds.tex"
+end
+
+local function OnBroadcastHounded(inst)
+    local hounded = TheWorld.components.hounded
+    local talker = inst.components.talker
+
+    if hounded ~= nil and talker ~= nil then
+        inst:AddTag("wagstaff_radio_talking")
+        OnPlayDialLoop(inst)
+
+        local sequence = {}
+
+        local intro = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.INTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.INTRO",
+            strid              = math.random(#intro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        if hounded:GetAttacking() then
+            local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.ATTACKING
+            table.insert(sequence,
+            {
+                strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.ATTACKING",
+                strid              = math.random(#quotes),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
+        elseif hounded:GetWarning() then
+            local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.IMMINENT
+            table.insert(sequence,
+            {
+                strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.IMMINENT",
+                strid              = math.random(#quotes),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
+        else
+            local time = hounded:GetTimeToAttack()
+
+            if time ~= nil and time > 0 then
+                local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.NEXT
+                local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
+                table.insert(sequence,
+                {
+                    formatted          = true,
+                    message            = message,
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
+            else
+                local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.FAIL
+                table.insert(sequence,
+                {
+                    strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.FAIL",
+                    strid              = math.random(#quotes),
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
+            end
+        end
+
+        local outro = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.OUTRO
+
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.OUTRO",
+            strid              = math.random(#outro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        talker:ChatterSequence(sequence, function()
+            inst:RemoveTag("wagstaff_radio_talking")
+            OnStopDialLoop(inst)
+        end, function()
+            OnPlayDialLoopSound(inst)
+            -- OnStopDialLoopSound(inst)
+        end)
+    end
+end
+
+-- Antlion Command
+local function OnGetAntlionIcon()
+    return TheWorld:HasTag("cave") and "spell_earthquake.tex" or "spell_antlion.tex"
+end
+
+local function OnBroadcastAntlion(inst)
+    local antlion = TheSim:FindFirstEntityWithTag("antlion")
+    local talker = inst.components.talker
+
+    if talker ~= nil then
+        inst:AddTag("wagstaff_radio_talking")
+        OnPlayDialLoop(inst)
+
+        local sequence = {}
+
+        local intro = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.INTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.INTRO",
+            strid              = math.random(#intro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        if antlion then
+            local sinkholespawner = antlion.components.sinkholespawner
+            local worldsettingstimer = antlion.components.worldsettingstimer
+
+            if antlion.AnimState:IsCurrentAnimation("cast_loop_active") then
+                local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.HAPPENING
+                table.insert(sequence,
+                {
+                    strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.HAPPENING",
+                    strid              = math.random(#quotes),
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
+            elseif sinkholespawner ~= nil and #sinkholespawner.targets > 0 then
+                local warning = false
+
+                for _, targetinfo in ipairs(sinkholespawner.targets) do
+                    if targetinfo.next_warning ~= nil then
+                        warning = true
+                        break
+                    end
+                end
+
+                if warning then
+                    local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.IMMINENT
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.IMMINENT",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                else
+                    local time = worldsettingstimer ~= nil and worldsettingstimer:GetTimeLeft("rage") or nil
+
+                    if time ~= nil and time > 0 then
+                        local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.NEXT
+                        local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
+
+                        table.insert(sequence,
+                        {
+                            formatted          = true,
+                            message             = message,
+                            time                = nil,
+                            forcetext           = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    end
+                end
+            end
+        else
+            local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL
+            table.insert(sequence,
+            {
+                strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL",
+                strid              = math.random(#quotes),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
+        end
+
+        local outro = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.OUTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.OUTRO",
+            strid              = math.random(#outro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        talker:ChatterSequence(sequence, function()
+            inst:RemoveTag("wagstaff_radio_talking")
+            OnStopDialLoop(inst)
+        end, function()
+            OnPlayDialLoopSound(inst)
+            -- OnStopDialLoopSound(inst)
+        end)
+    end
+end
+
+-- World Luck Command
+local function OnGetWorldLuckStatus(luck)
+    if luck >= 0.06 then
+        return "VERY_LUCKY"
+    elseif luck > 0 then
+        return "LUCKY"
+    elseif luck <= -0.06 then
+        return "VERY_UNLUCKY"
+    elseif luck < 0 then
+        return "UNLUCKY"
+    end
+
+    return "NEUTRAL"
+end
+
+local function OnBroadcastWorldLuck(inst)
+    local worldluck = TheWorld.net.components.worldluck
+    local talker = inst.components.talker
+
+    if worldluck ~= nil and talker ~= nil then
+        inst:AddTag("wagstaff_radio_talking")
+        OnPlayDialLoop(inst)
+
+        local sequence = {}
+
+        local intro = STRINGS.WAGSTAFF_RADIO.WORLDLUCK.QUOTES.INTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.WORLDLUCK.QUOTES.INTRO",
+            strid              = math.random(#intro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        local luck = worldluck:GetWorldLuck()
+        local status = OnGetWorldLuckStatus(luck)
+
+        local quotes = STRINGS.WAGSTAFF_RADIO.WORLDLUCK.QUOTES.STATUS[status]
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.WORLDLUCK.QUOTES.STATUS."..status,
+            strid              = math.random(#quotes),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        local outro = STRINGS.WAGSTAFF_RADIO.WORLDLUCK.QUOTES.OUTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.WORLDLUCK.QUOTES.OUTRO",
+            strid              = math.random(#outro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        talker:ChatterSequence(sequence, function()
+            inst:RemoveTag("wagstaff_radio_talking")
+            OnStopDialLoop(inst)
+        end)
+    end
+end
+
+local function OnCanUse(inst, user)
+    if user == nil or not user:HasTag("player") then
+        return false
+    end
+
+    if inst:HasTag("wagstaff_radio_talking") then
+        return false
+    end
+
+    if user.HUD then
+        local range = user.HUD:GetCurrentOpenSpellBook() == inst and 3 or 2
+        return user:IsNear(inst, range)
+    end
+
+    return true
+end
+
+local function OnOpenRadio(inst, user)
+    inst.AnimState:PushAnimation("idle", true)
+end
+
+local function OnCloseRadio(inst, user)
+    inst.AnimState:PushAnimation("idle", true)
+end
+
+local function OnInitRadioClassified(inst)
+    if inst.wagstaff_radio_classified ~= nil then
+        return
+    end
+
+    local classified = SpawnPrefab("wagstaff_radio_classified")
+    classified:OnInitializeRadio(inst)
+
+    inst.wagstaff_radio_classified = classified
+end
+
+local function fn()
+    local inst = CreateEntity()
+
+    inst.entity:AddTransform()
+    inst.entity:AddAnimState()
+    inst.entity:AddSoundEmitter()
+    inst.entity:AddFollower()
+    inst.entity:AddNetwork()
+
+    MakeInventoryPhysics(inst)
+    MakeInventoryFloatable(inst)
+
+    inst.AnimState:SetBank("wagstaff_radio")
+    inst.AnimState:SetBuild("wagstaff_radio")
+    inst.AnimState:PlayAnimation("idle")
+
+    inst:AddTag("furnituredecor")
+    inst:AddTag("wagstaff_radio")
+
+    inst.pickupsound = "metal"
+
+    -- This allows us to change the spellbook on different shards!
+    local RADIO_OPTIONS =
+    {
+        {
+            label = STRINGS.WAGSTAFF_RADIO.WEATHER.NAME,
+
+            onselect = function(inst)
+                inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.WEATHER.NAME)
+            end,
+
+            execute = function(inst)
+            end,
+
+            atlas = "images/hudimages/oe_spellimages.xml",
+            normal = "spell_weather.tex",
+
+            widget_scale = ICON_SCALE,
+            hit_radius = ICON_RADIUS,
+        },
+        {
+            label = STRINGS.WAGSTAFF_RADIO.HOUNDED.NAME,
+
+            onselect = function(inst)
+                inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.HOUNDED.NAME)
+            end,
+
+            execute = function(inst)
+                if inst.wagstaff_radio_classified ~= nil then
+                    inst.wagstaff_radio_classified:OnExecuteCommand(3)
+                end
+            end,
+
+            atlas = "images/hudimages/oe_spellimages.xml",
+            normal = OnGetHoundedIcon(),
+
+            widget_scale = ICON_SCALE,
+            hit_radius = ICON_RADIUS,
+        },
+        {
+            label = STRINGS.WAGSTAFF_RADIO.ANTLION.NAME,
+
+            onselect = function(inst)
+                inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.ANTLION.NAME)
+            end,
+
+            execute = function(inst)
+                if inst.wagstaff_radio_classified ~= nil then
+                    inst.wagstaff_radio_classified:OnExecuteCommand(4)
+                end
+            end,
+
+            atlas = "images/hudimages/oe_spellimages.xml",
+            normal = OnGetAntlionIcon(),
+
+            widget_scale = ICON_SCALE,
+            hit_radius = ICON_RADIUS,
+        },
+        {
+            label = STRINGS.WAGSTAFF_RADIO.WORLDLUCK.NAME,
+
+            onselect = function(inst)
+                inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.WORLDLUCK.NAME)
+            end,
+
+            execute = function(inst)
+                if inst.wagstaff_radio_classified ~= nil then
+                    inst.wagstaff_radio_classified:OnExecuteCommand(6)
+                end
+            end,
+
+            atlas = "images/hudimages/oe_spellimages.xml",
+            normal = "spell_worldluck.tex",
+
+            widget_scale = ICON_SCALE,
+            hit_radius = ICON_RADIUS,
+        },
+    }
+
+    if not IsRadioInCaves() then
+        table.insert(RADIO_OPTIONS, 2,
+        {
+            label = STRINGS.WAGSTAFF_RADIO.MOONPHASE.NAME,
+
+            onselect = function(inst)
+                inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.MOONPHASE.NAME)
+            end,
+
+            execute = function(inst)
+            end,
+
+            atlas = "images/hudimages/oe_spellimages.xml",
+            normal = "spell_moonphase.tex",
+
+            widget_scale = ICON_SCALE,
+            hit_radius = ICON_RADIUS,
+        })
+    end
+
+    inst:AddComponent("talker")
+    inst.components.talker.fontsize = 35
+    inst.components.talker.font = TALKINGFONT
+    inst.components.talker.colour = Vector3(151/255, 91/255, 61/255)
+    inst.components.talker.name_colour = Vector3(119/255, 66/255, 45/255)
+    inst.components.talker.offset = Vector3(0, -250, 0)
+    inst.components.talker.symbol = "radio"
+    inst.components.talker.chaticon = "npcchatflair_wagstaff_radio"
+    inst.components.talker:MakeChatter()
+
+    inst:AddComponent("spellbook")
+    inst.components.spellbook:SetRequiredTag("player")
+    inst.components.spellbook:SetRadius(RADIO_RADIUS)
+    inst.components.spellbook:SetFocusRadius(RADIO_FOCUS_RADIUS)
+    inst.components.spellbook:SetItems(RADIO_OPTIONS)
+    inst.components.spellbook:SetCanUseFn(OnCanUse)
+    inst.components.spellbook:SetOnOpenFn(OnOpenRadio)
+    inst.components.spellbook:SetOnCloseFn(OnCloseRadio)
+    inst.components.spellbook.opensound = "oe_sounds/common/wagstaff_radio/turnon"
+    inst.components.spellbook.closesound = "oe_sounds/common/wagstaff_radio/turnoff"
+
+    inst.entity:SetPristine()
+
+    if not TheWorld.ismastersim then
+        return inst
+    end
+
+    inst:AddComponent("inspectable")
+    inst:AddComponent("inventoryitem")
+    inst:AddComponent("furnituredecor")
+
+    OnInitRadioClassified(inst)
+
+    inst:ListenForEvent("wagstaff_radio_hounded", OnBroadcastHounded)
+    inst:ListenForEvent("wagstaff_radio_antlion", OnBroadcastAntlion)
+    inst:ListenForEvent("wagstaff_radio_worldluck", OnBroadcastWorldLuck)
+
+    MakeHauntableLaunch(inst)
+
+    return inst
+end
+
+return Prefab("wagstaff_radio", fn, assets)

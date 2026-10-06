@@ -1,23 +1,26 @@
 local _G            = GLOBAL
 local require       = _G.require
+local STRINGS       = _G.STRINGS
 local ACTIONS       = _G.ACTIONS
 local ActionHandler = _G.ActionHandler
 
---[[
-AddComponentAction("POINT", "aoespell", function(inst, doer, pos, actions, right, target)
-    if right and inst.components.aoespell ~= nil and inst.components.aoespell.cancastfn ~= nil then
-        local cancast = inst.components.aoespell.cancastfn(inst, doer, pos)
+AddComponentAction("SCENE", "spellbook", function(inst, doer, actions, right)
+    if right and inst:HasTag("wagstaff_radio") and not inst:HasTag("wagstaff_radio_talking") then
+        if doer.HUD ~= nil and doer.HUD:GetCurrentOpenSpellBook() == inst then
+            table.insert(actions, ACTIONS.CLOSESPELLBOOK)
 
-        if not cancast then
-            for i, action in ipairs(actions) do
-                if action == ACTIONS.CASTAOE then
-                    actions[i] = nil
-                end
+            return
+        end
+
+        if inst.replica.inventoryitem ~= nil then
+            local spellbook = inst.components.spellbook
+
+            if spellbook ~= nil and spellbook:CanBeUsedBy(doer) and doer.replica.inventory:GetActiveItem() == nil then
+                table.insert(actions, ACTIONS.USESPELLBOOK)
             end
         end
     end
 end)
-]]--
 
 AddComponentAction("POINT", "aoespell", function(inst, doer, pos, actions, right, target)
     if right and inst:HasTag("weaponreticulespawner") then
@@ -52,20 +55,36 @@ ACTIONS.CASTAOE.fn = function(act, ...)
     return _CASTAOEfn(act, ...)
 end
 
-ACTIONS.CASTAOE.stroverridefn = function(act)
+ACTIONS.CASTAOE.stroverridefn = function(act, ...)
     if act.invobject.prefab == "houndstooth_blowpipe" then
-        return _G.STRINGS.NAMES.HOUNDSOOTH_BLOWPIPE_ULTIMATE
+        return STRINGS.NAMES.HOUNDSOOTH_BLOWPIPE_ULTIMATE
     end
 
     if act.invobject.prefab == "blowpipe_ruins" then
-        return _G.STRINGS.NAMES.BLOWPIPE_THULECITE_ULTIMATE
+        return STRINGS.NAMES.BLOWPIPE_THULECITE_ULTIMATE
     end
 
     if act.invobject.prefab == "firestaff_upgraded" then
-        return _G.STRINGS.NAMES.CAST_ULTIMATE .." ".._G.STRINGS.NAMES.FIRESTAFF_UPGRADED_ULTIMATE
+        return STRINGS.NAMES.CAST_ULTIMATE .." "..STRINGS.NAMES.FIRESTAFF_UPGRADED_ULTIMATE
     end
 
     if act.invobject.prefab == "icestaff_upgraded" then
-        return _G.STRINGS.NAMES.CAST_ULTIMATE .." ".._G.STRINGS.NAMES.ICESTAFF_UPGRADED_ULTIMATE
+        return STRINGS.NAMES.CAST_ULTIMATE .." "..STRINGS.NAMES.ICESTAFF_UPGRADED_ULTIMATE
+    end
+end
+
+ACTIONS.USESPELLBOOK.stroverridefn = function(act, ...)
+    local obj = act.invobject or act.target
+
+    if obj ~= nil and obj.prefab == "wagstaff_radio" then
+        return STRINGS.ACTIONS.USESPELLBOOK.WAGSTAFF_RADIO
+    end
+end
+
+ACTIONS.CLOSESPELLBOOK.stroverridefn = function(act, ...)
+    local obj = act.invobject or act.target
+
+    if obj ~= nil and obj.prefab == "wagstaff_radio" then
+        return STRINGS.ACTIONS.CLOSESPELLBOOK.WAGSTAFF_RADIO
     end
 end

@@ -164,6 +164,16 @@ AddRecipe2("rockygauntlet",
     TECH.SCIENCE_TWO, {}, { "WEAPONS" }
 )
 
+AddRecipe2("wagstaff_radio",
+    {
+        Ingredient("wagpunk_bits", 6),
+        Ingredient("gears", 2),
+        Ingredient("transistor", 2),
+    },
+
+    TECH.LOST, {}, { "TOOLS", "DECOR" }
+)
+
 AddRecipe2("blackamulet",
     {
         Ingredient("thulecite", 2),

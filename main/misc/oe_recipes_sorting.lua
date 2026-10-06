@@ -35,6 +35,7 @@ local function SortAfter(a, b, filter_name)
 end
 
 SortAfter("compass_klaus",           "compass",               "TOOLS")
+SortAfter("wagstaff_radio",          "wagpunkbits_kit",       "TOOLS")
 
 SortAfter("armor_flowers",           "armorgrass",            "ARMOUR")
 
@@ -59,6 +60,8 @@ SortAfter("blowpipeammo_moose",      "blowpipeammo_electric", "WEAPONS")
 SortAfter("blowpipeammo_malbatross", "blowpipeammo_moose",    "WEAPONS")
 SortAfter("abacus",                  "glasscutter",           "WEAPONS")
 SortAfter("rockygauntlet",           "abacus",                "WEAPONS")
+
+SortAfter("wagstaff_radio",          "succulent_potted",      "DECOR")
 
 SortAfter("blowpipe_ruins",          "ruins_bat",             "CRAFTING_STATION")
 SortAfter("blackamulet",             "greenamulet",           "CRAFTING_STATION")

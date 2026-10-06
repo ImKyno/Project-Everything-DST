@@ -149,7 +149,7 @@ local function OnAttack(inst, attacker, target, skipsanity)
     end
 
     if target.SoundEmitter ~= nil then
-        target.SoundEmitter:PlaySound("oe_sounds/common/debuffs/frozen/start")
+        target.SoundEmitter:PlaySound("oe_sounds/common/debuffs/chilled/start")
     end
 end
 

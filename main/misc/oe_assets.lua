@@ -15,6 +15,12 @@ Assets =
     Asset("IMAGE", "images/hudimages/oe_hudimages.tex"),
     Asset("ATLAS", "images/hudimages/oe_hudimages.xml"),
 
+    Asset("IMAGE", "images/hudimages/oe_spellimages.tex"),
+    Asset("ATLAS", "images/hudimages/oe_spellimages.xml"),
+
+    Asset("IMAGE", "images/hudimages/oe_npcchatflairimages.tex"),
+    Asset("ATLAS", "images/hudimages/oe_npcchatflairimages.xml"),
+
     Asset("SOUNDPACKAGE", "sound/oe_sounds.fev"),
     Asset("SOUND", "sound/oe_sfx.fsb"),
 }
@@ -44,7 +50,6 @@ local OE_ICONS =
     "accessory_redring",
     "accessory_yellowring",
     "accessory_wagdroneally",
-    "accessory_wagstaff_radio",
     "armor_flowers",
     "bishophead_broken",
     "blackamulet",
@@ -70,6 +75,7 @@ local OE_ICONS =
     "icestaff_upgraded",
     "rockyclaw",
     "rockygauntlet",
+    "wagstaff_radio",
 
     -- Modded Skins.
     "ms_blowpipe_nature",
