@@ -166,8 +166,9 @@ AddRecipe2("rockygauntlet",
 
 AddRecipe2("wagstaff_radio",
     {
-        Ingredient("wagpunk_bits", 6),
-        Ingredient("gears", 2),
+        Ingredient("wagpunk_bits", 8),
+        Ingredient("trinket_6", 6),
+        Ingredient("gears", 4),
         Ingredient("transistor", 2),
     },
 

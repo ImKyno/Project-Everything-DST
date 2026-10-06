@@ -13,7 +13,6 @@ local function OnWashedAshore(inst)
 
         if hat ~= nil and hat:HasTag("diving_gear") then
             hat:PushEvent("diving_washed_ashore", { owner = inst })
-            print("EVENT PUSHED")
         end
     end
 end

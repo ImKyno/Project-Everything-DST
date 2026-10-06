@@ -43,13 +43,10 @@ local function OnStopDialLoop(inst)
     inst.AnimState:PushAnimation("idle", true)
 end
 
-local function OnPlayDialLoopSound(inst)
+local function OnTalk(inst)
+    inst.SoundEmitter:KillSound("ping")
     inst.SoundEmitter:PlaySound("dontstarve/common/diviningrod_ping", "ping")
     inst.SoundEmitter:SetParameter("ping", "intensity", 1)
-end
-
-local function OnStopDialLoopSound(inst)
-    inst.SoundEmitter:KillSound("ping")
 end
 
 local function OnGetRandomQuote(quotes)
@@ -71,7 +68,282 @@ local function OnFormatTime(time)
     end
 end
 
--- Hounded Command
+local function OnFormatMoonPhaseTime(days)
+    local strings = STRINGS.WAGSTAFF_RADIO.TIME
+
+    days = math.max(1, math.floor(days + .5))
+    return string.format("%d %s", days, days == 1 and strings.DAY or strings.DAYS)
+end
+
+-- Weather Command
+local function OnBroadcastWeather(inst)
+    local weather
+
+    if TheWorld:HasTag("cave") then
+        weather = TheWorld.net.components.caveweather
+    else
+        weather = TheWorld.net.components.weather
+    end
+
+    local talker = inst.components.talker
+
+    if talker ~= nil then
+        inst:AddTag("wagstaff_radio_talking")
+        OnPlayDialLoop(inst)
+
+        local sequence = {}
+
+        local intro = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.INTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.WEATHER.QUOTES.INTRO",
+            strid              = math.random(#intro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        if weather ~= nil then
+            local iscave = TheWorld:HasTag("cave")
+
+            if iscave then
+                if weather:IsAcidRaining() then
+                    local quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.ACIDRAIN
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.ACIDRAIN",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                elseif weather:IsRaining() then
+                    local quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.RAIN
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.RAIN",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                else
+                    local time = weather:GetTimeToNextPrecipitation()
+
+                    if time ~= nil and time > 0 then
+                        local preciptype = weather:GetNextPrecipitationType()
+                        local quotes
+                        local strtbl
+
+                        if preciptype == "acidrain" then
+                            quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.NEXT.ACIDRAIN
+                            strtbl = "WAGSTAFF_RADIO.WEATHER.QUOTES.NEXT.ACIDRAIN"
+                        else
+                            quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.NEXT.RAIN
+                            strtbl = "WAGSTAFF_RADIO.WEATHER.QUOTES.NEXT.RAIN"
+                        end
+
+                        local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
+                        table.insert(sequence,
+                        {
+                            formatted          = true,
+                            message            = message,
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    else
+                        local quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.FAIL
+                        table.insert(sequence,
+                        {
+                            strtbl             = "WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.FAIL",
+                            strid              = math.random(#quotes),
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    end
+                end
+            else
+                local iswinter = TheWorld.state.season == "winter"
+
+                if weather:IsSnowing() then
+                    local quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.SNOW
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.SNOW",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                elseif weather:IsRaining() then
+                    local quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.RAIN
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.RAIN",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                else
+                    local time = weather:GetTimeToNextPrecipitation()
+
+                    if time ~= nil and time > 0 then
+                        local preciptype = iswinter and "snow" or "rain"
+                        local quotes
+                        local strtbl
+
+                        if preciptype == "snow" then
+                            quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.NEXT.SNOW
+                            strtbl = "WAGSTAFF_RADIO.WEATHER.QUOTES.NEXT.SNOW"
+                        else
+                            quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.NEXT.RAIN
+                            strtbl = "WAGSTAFF_RADIO.WEATHER.QUOTES.NEXT.RAIN"
+                        end
+
+                        local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
+                        table.insert(sequence,
+                        {
+                            formatted          = true,
+                            message            = message,
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    else
+                        local quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.FAIL
+                        table.insert(sequence,
+                        {
+                            strtbl             = "WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.FAIL",
+                            strid              = math.random(#quotes),
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    end
+                end
+            end
+        else
+            local quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.FAIL
+            table.insert(sequence,
+            {
+                strtbl             = "WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.FAIL",
+                strid              = math.random(#quotes),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
+        end
+
+        local outro = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.OUTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.WEATHER.QUOTES.OUTRO",
+            strid              = math.random(#outro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        talker:ChatterSequence(sequence, function()
+            inst:RemoveTag("wagstaff_radio_talking")
+            OnStopDialLoop(inst)
+        end, function()
+            OnTalk(inst)
+        end)
+    end
+end
+
+-- Moon Phase Command
+local function OnBroadcastMoonPhase(inst)
+    local clock = TheWorld.net.components.clock
+    local talker = inst.components.talker
+
+    if talker ~= nil then
+        inst:AddTag("wagstaff_radio_talking")
+        OnPlayDialLoop(inst)
+
+        local sequence = {}
+
+        local intro = STRINGS.WAGSTAFF_RADIO.MOONPHASE.QUOTES.INTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.MOONPHASE.QUOTES.INTRO",
+            strid              = math.random(#intro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        if clock ~= nil then
+            local fullmoon_days = clock:GetDaysToNextFullMoon()
+            local newmoon_days = clock:GetDaysToNextNewMoon()
+
+            if fullmoon_days ~= nil and newmoon_days ~= nil then
+                local fullmoon_quotes = STRINGS.WAGSTAFF_RADIO.MOONPHASE.QUOTES.STATUS.NEXT.FULL
+                table.insert(sequence,
+                {
+                    formatted          = true,
+                    message            = string.format(fullmoon_quotes[math.random(#fullmoon_quotes)], OnFormatMoonPhaseTime(fullmoon_days)),
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
+
+                local newmoon_quotes = STRINGS.WAGSTAFF_RADIO.MOONPHASE.QUOTES.STATUS.NEXT.NEW
+                table.insert(sequence,
+                {
+                    formatted          = true,
+                    message            = string.format(newmoon_quotes[math.random(#newmoon_quotes)], OnFormatMoonPhaseTime(newmoon_days)),
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
+            else
+                local quotes = STRINGS.WAGSTAFF_RADIO.MOONPHASE.QUOTES.STATUS.FAIL
+                table.insert(sequence,
+                {
+                    strtbl             = "WAGSTAFF_RADIO.MOONPHASE.QUOTES.STATUS.FAIL",
+                    strid              = math.random(#quotes),
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
+            end
+        else
+            local quotes = STRINGS.WAGSTAFF_RADIO.MOONPHASE.QUOTES.STATUS.FAIL
+            table.insert(sequence,
+            {
+                strtbl             = "WAGSTAFF_RADIO.MOONPHASE.QUOTES.STATUS.FAIL",
+                strid              = math.random(#quotes),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
+        end
+
+        local outro = STRINGS.WAGSTAFF_RADIO.MOONPHASE.QUOTES.OUTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.MOONPHASE.QUOTES.OUTRO",
+            strid              = math.random(#outro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        talker:ChatterSequence(sequence, function()
+            inst:RemoveTag("wagstaff_radio_talking")
+            OnStopDialLoop(inst)
+        end, function()
+            OnTalk(inst)
+        end)
+    end
+end
+
+-- Hounded Command (Works for Depths Worms Waves too)
 local function OnGetHoundedIcon()
     return TheWorld:HasTag("cave") and "spell_worms.tex" or "spell_hounds.tex"
 end
@@ -158,19 +430,17 @@ local function OnBroadcastHounded(inst)
             inst:RemoveTag("wagstaff_radio_talking")
             OnStopDialLoop(inst)
         end, function()
-            OnPlayDialLoopSound(inst)
-            -- OnStopDialLoopSound(inst)
+            OnTalk(inst)
         end)
     end
 end
 
--- Antlion Command
+-- Antlion Command (This is also the Earthquake Command in Caves)
 local function OnGetAntlionIcon()
     return TheWorld:HasTag("cave") and "spell_earthquake.tex" or "spell_antlion.tex"
 end
 
 local function OnBroadcastAntlion(inst)
-    local antlion = TheSim:FindFirstEntityWithTag("antlion")
     local talker = inst.components.talker
 
     if talker ~= nil then
@@ -189,31 +459,23 @@ local function OnBroadcastAntlion(inst)
             echotochatpriority = CHATPRIORITIES.HIGH,
         })
 
-        if antlion then
-            local sinkholespawner = antlion.components.sinkholespawner
-            local worldsettingstimer = antlion.components.worldsettingstimer
+        if TheWorld:HasTag("cave") then
+            local quaker = TheWorld.net.components.quaker
 
-            if antlion.AnimState:IsCurrentAnimation("cast_loop_active") then
-                local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.HAPPENING
-                table.insert(sequence,
-                {
-                    strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.HAPPENING",
-                    strid              = math.random(#quotes),
-                    time               = nil,
-                    forcetext          = false,
-                    echotochatpriority = CHATPRIORITIES.HIGH,
-                })
-            elseif sinkholespawner ~= nil and #sinkholespawner.targets > 0 then
-                local warning = false
+            if quaker ~= nil then
+                local status = quaker:GetQuakeStatus()
 
-                for _, targetinfo in ipairs(sinkholespawner.targets) do
-                    if targetinfo.next_warning ~= nil then
-                        warning = true
-                        break
-                    end
-                end
-
-                if warning then
+                if status == "happening" then
+                    local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.HAPPENING
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.HAPPENING",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                elseif status == "imminent" then
                     local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.IMMINENT
                     table.insert(sequence,
                     {
@@ -223,34 +485,130 @@ local function OnBroadcastAntlion(inst)
                         forcetext          = false,
                         echotochatpriority = CHATPRIORITIES.HIGH,
                     })
-                else
-                    local time = worldsettingstimer ~= nil and worldsettingstimer:GetTimeLeft("rage") or nil
+                elseif status == "next" then
+                    local time = quaker:GetTimeToNextQuake()
 
                     if time ~= nil and time > 0 then
                         local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.NEXT
                         local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
-
                         table.insert(sequence,
                         {
                             formatted          = true,
-                            message             = message,
-                            time                = nil,
-                            forcetext           = false,
+                            message            = message,
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    else
+                        local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL
+                        table.insert(sequence,
+                        {
+                            strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL",
+                            strid              = math.random(#quotes),
+                            time               = nil,
+                            forcetext          = false,
                             echotochatpriority = CHATPRIORITIES.HIGH,
                         })
                     end
+                else
+                    local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext           = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
                 end
+            else
+                local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL
+                table.insert(sequence,
+                {
+                    strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL",
+                    strid              = math.random(#quotes),
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
             end
         else
-            local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL
-            table.insert(sequence,
-            {
-                strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL",
-                strid              = math.random(#quotes),
-                time               = nil,
-                forcetext          = false,
-                echotochatpriority = CHATPRIORITIES.HIGH,
-            })
+            local antlion = TheSim:FindFirstEntityWithTag("antlion")
+
+            if antlion ~= nil then
+                local sinkholespawner = antlion.components.sinkholespawner
+                local worldsettingstimer = antlion.components.worldsettingstimer
+
+                if antlion.AnimState:IsCurrentAnimation("cast_loop_active") then
+                    local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.HAPPENING
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.HAPPENING",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                else
+                    local warning = false
+
+                    if sinkholespawner ~= nil then
+                        for _, targetinfo in ipairs(sinkholespawner.targets) do
+                            if targetinfo.next_warning ~= nil then
+                                warning = true
+                                break
+                            end
+                        end
+                    end
+
+                    if warning then
+                        local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.IMMINENT
+                        table.insert(sequence,
+                        {
+                            strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.IMMINENT",
+                            strid              = math.random(#quotes),
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    else
+                        local time = worldsettingstimer ~= nil and worldsettingstimer:GetTimeLeft("rage") or nil
+
+                        if time ~= nil and time > 0 then
+                            local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.NEXT
+                            local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
+                            table.insert(sequence,
+                            {
+                                formatted          = true,
+                                message            = message,
+                                time               = nil,
+                                forcetext          = false,
+                                echotochatpriority = CHATPRIORITIES.HIGH,
+                            })
+                        else
+                            local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL
+                            table.insert(sequence,
+                            {
+                                strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL",
+                                strid              = math.random(#quotes),
+                                time               = nil,
+                                forcetext          = false,
+                                echotochatpriority = CHATPRIORITIES.HIGH,
+                            })
+                        end
+                    end
+                end
+            else
+                local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL
+                table.insert(sequence,
+                {
+                    strtbl             = "WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.FAIL",
+                    strid              = math.random(#quotes),
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
+            end
         end
 
         local outro = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.OUTRO
@@ -267,8 +625,7 @@ local function OnBroadcastAntlion(inst)
             inst:RemoveTag("wagstaff_radio_talking")
             OnStopDialLoop(inst)
         end, function()
-            OnPlayDialLoopSound(inst)
-            -- OnStopDialLoopSound(inst)
+            OnTalk(inst)
         end)
     end
 end
@@ -334,6 +691,8 @@ local function OnBroadcastWorldLuck(inst)
         talker:ChatterSequence(sequence, function()
             inst:RemoveTag("wagstaff_radio_talking")
             OnStopDialLoop(inst)
+        end, function()
+            OnTalk(inst)
         end)
     end
 end
@@ -406,6 +765,9 @@ local function fn()
             end,
 
             execute = function(inst)
+                if inst.wagstaff_radio_classified ~= nil then
+                    inst.wagstaff_radio_classified:OnExecuteCommand(1)
+                end
             end,
 
             atlas = "images/hudimages/oe_spellimages.xml",
@@ -483,6 +845,9 @@ local function fn()
             end,
 
             execute = function(inst)
+                if inst.wagstaff_radio_classified ~= nil then
+                    inst.wagstaff_radio_classified:OnExecuteCommand(2)
+                end
             end,
 
             atlas = "images/hudimages/oe_spellimages.xml",
@@ -526,6 +891,8 @@ local function fn()
 
     OnInitRadioClassified(inst)
 
+    inst:ListenForEvent("wagstaff_radio_weather", OnBroadcastWeather)
+    inst:ListenForEvent("wagstaff_radio_moonphase", OnBroadcastMoonPhase)
     inst:ListenForEvent("wagstaff_radio_hounded", OnBroadcastHounded)
     inst:ListenForEvent("wagstaff_radio_antlion", OnBroadcastAntlion)
     inst:ListenForEvent("wagstaff_radio_worldluck", OnBroadcastWorldLuck)
@@ -535,4 +902,4 @@ local function fn()
     return inst
 end
 
-return Prefab("wagstaff_radio", fn, assets)
+return Prefab("wagstaff_radio", fn, assets, prefabs)

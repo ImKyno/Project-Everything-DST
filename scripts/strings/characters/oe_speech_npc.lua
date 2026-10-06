@@ -70,11 +70,148 @@ STRINGS.WAGSTAFF_RADIO =
     WEATHER =
     {
         NAME = "Weather Forecast",
+
+        QUOTES =
+        {
+            INTRO =
+            {
+                "Welcome to VOX 5... your number one source for weather news.",
+                "This is your latest weather update.",
+                "You're tuned in to the weather report.",
+                "You're listening to the weather forecast!",
+                "Here's the latest news from the skies above.",
+            },
+
+            STATUS =
+            {
+                HAPPENING =
+                {
+                    RAIN =
+                    {
+                        "The skies have opened up. Rain is falling now!",
+                        "Clouds have gathered, and the rain has arrived!",
+                        "A steady rain is falling across the area!",
+                        "The clouds are pouring today!",
+                    },
+
+                    ACIDRAIN =
+                    {
+                        "The skies are turning hostile! Acid rain is falling!",
+                        "A dangerous shower is underway! Acid rain is falling!",
+                        "The clouds are leaking something much less pleasant!",
+                        "Acid rain has arrived! Keep away from the drops!",
+                    },
+
+                    SNOW =
+                    {
+                        "The temperature has dropped. Snow is falling.",
+                        "Looks like a snowstorm is happening right now.",
+                        "Winter has arrived early. Snow is falling now.",
+                        "A cold front has settled in. Snow is falling.",
+                    },
+                },
+
+                NEXT =
+                {
+                    RAIN =
+                    {
+                        "Clouds are gathering. Rain is expected in %s!",
+                        "The skies are darkening. Rain arrives in %s!",
+                        "Looks like a storm is approaching in %s!",
+                        "Rain is on the horizon, arriving in %s!",
+                    },
+
+                    ACIDRAIN =
+                    {
+                        "Something nasty is brewing overhead. Acid rain in %s!",
+                        "The clouds are turning sour. Acid rain arrives in %s!",
+                        "A dangerous shower is approaching in %s!",
+                        "The skies are preparing something unpleasant in %s!",
+                    },
+
+                    SNOW =
+                    {
+                        "A cold front is approaching. Snow arrives in %s!",
+                        "The temperature is falling. Snow is expected in %s!",
+                        "Winter is knocking. Snow arrives in %s!",
+                        "We are about to face a snowstorm in approximately %s!",
+                    },
+                },
+
+                FAIL =
+                {
+                    "The skies are quiet for now. No changes are expected.",
+                    "Nothing unusual on the horizon.",
+                    "The forecast is unclear. Keep watching the skies.",
+                    "Our readings show no significant weather ahead.",
+                },
+            },
+
+            OUTRO =
+            {
+                "That's the latest weather report. Keep an eye on the skies.",
+                "That's all for now. Stay dry, or don't.",
+                "Forecast complete. Watch the skies.",
+                "Until next time, stay prepared for whatever falls.",
+                "This was VOX 5 with your today's weather report.",
+            },
+        },
     },
 
     MOONPHASE =
     {
         NAME = "Moon Phase",
+
+        QUOTES =
+        {
+            INTRO =
+            {
+                "The night is clear, and the moon has a story to tell.",
+                "Look to the night sky. Here's what the moon has in store.",
+                "Another night, another turn of the lunar cycle.",
+                "The moon is on the air. Let's see what's next.",
+                "Above us, the lunar cycle continues. Here's tonight's reading.",
+            },
+
+            STATUS =
+            {
+                NEXT =
+                {
+                    FULL =
+                    {
+                        "The moon is growing brighter. Full moon in %s.",
+                        "A bright night is approaching. Full moon in %s.",
+                        "The full moon is on its way, arriving in %s.",
+                        "Moonlight will soon fill the night. Full moon in %s.",
+                    },
+
+                    NEW =
+                    {
+                        "The moon is fading into darkness. New moon in %s.",
+                        "A darker sky is approaching. New moon in %s.",
+                        "The moon will soon disappear from sight. New moon in %s.",
+                        "The night will soon belong to the darkness. New moon in %s.",
+                    },
+                },
+
+                FAIL =
+                {
+                    "The lunar readings are unclear tonight.",
+                    "Our lunar instruments are unable to provide a forecast.",
+                    "The moon's cycle cannot be determined at this time.",
+                    "No reliable lunar reading is available.",
+                },
+            },
+
+            OUTRO =
+            {
+                "The moon will keep its course. Until we meet beneath it again.",
+                "That's all for tonight. Let the moonlight guide you.",
+                "The night goes on, and so does the moon.",
+                "Until the next phase, keep one eye on the sky.",
+                "And so the lunar cycle continues. Good night.",
+            },
+        },
     },
 
     ANTLION =
@@ -85,55 +222,59 @@ STRINGS.WAGSTAFF_RADIO =
         {
             INTRO =
             {
-                "This is your scheduled seismic activity bulletin!",
-                "Attention, listeners. We interrupt your silence with a geological matter of some importance!",
-                "You are tuned to the Vox Seismic Broadcast. Incoming activity report!",
-                "Good day, survivors. Your local seismic forecast is now being updated!",
-                "Attention. Significant underground activity has been detected somewhere in the vicinity!",
+                "You're listening to the Wvulf's Seismic Watch.",
+                "Welcome to the seismic broadcast!",
+                "You're tuned in to the seismic report.",
+                "This is your latest seismic update.",
+                "This is the latest from beneath the surface.",
             },
 
             STATUS =
             {
                 HAPPENING =
                 {
-                    "Seismic activity is currently underway! I repeat, the ground is presently becoming unstable!",
                     "This is an active seismic event! Significant geological disturbance is occurring right now!",
-                    "Warning! Seismic activity is currently in progress! You may wish to find somewhere sturdy!",
-                    "Our instruments confirm that seismic activity is happening now! Hold onto something!",
+                    "Seismic event confirmed. The surrounding terrain is currently unstable!",
+                    "We're reading strong vibrations beneath the surface. This is happening now!",
+                    "The earth is shifting beneath you. Seek stable ground immediately!",
+                    "Heavy tremors detected! Whatever you're standing on, it may not stay still for long!",
                 },
 
                 IMMINENT =
                 {
-                    "Seismic activity is imminent! I repeat, significant ground disturbance is approaching!",
-                    "Warning! A seismic event is expected shortly! Prepare yourselves accordingly!",
-                    "Incoming seismic activity detected! The ground is expected to become unstable soon!",
-                    "This is not a drill! Seismic activity is imminent! Secure anything you don't want falling over!",
-                    "Our instruments indicate that significant seismic activity is approaching!",
+                    "The readings are rising. A seismic event is expected shortly!",
+                    "Underground pressure is building. Tremors may begin at any moment!",
+                    "Something is moving beneath the surface. Prepare for ground instability!",
+                    "Seismic readings have reached a critical level. Brace yourself!",
+                    "The instruments are picking up an approaching disturbance. Stay alert!",
                 },
 
                 NEXT =
                 {
-                    "Our instruments indicate the next Antlion attack will occur in %s.",
-                    "Current readings place the next Antlion attack in approximately %s.",
-                    "The next Antlion attack is expected in %s.",
-                    "According to our latest calculations, the Antlion should attack in %s.",
+                    "Current readings indicate the next seismic event in %s.",
+                    "The instruments predict another disturbance in %s.",
+                    "Our measurements place the next seismic event approximately %s from now.",
+                    "According to our latest calculations, seismic activity should begin in %s.",
+                    "The seismic pattern suggests another tremor will occur in %s.",
                 },
 
                 FAIL =
                 {
-                    "Our instruments are unable to determine the next seismic activity.",
+                    "The seismic readings have become too erratic to make a reliable prediction.",
                     "The current seismic readings are inconclusive. Further observation is required.",
-                    "No reliable seismic activity data is currently available.",
+                    "Our instruments can't establish a clear pattern in the underground activity.",
+                    "Seismic data is currently insufficient for a meaningful forecast.",
+                    "No reliable estimate can be made from the current seismic data.",
                 },
             },
 
             OUTRO =
             {
-                "That concludes this seismic activity report. Stay on solid ground.",
-                "You have been listening to the Vox Seismic Broadcast. Remain vigilant.",
-                "This concludes the current seismic bulletin. Try not to get buried.",
                 "End of transmission. Keep your footing!",
-                "That concludes our report. Should the ground begin shaking, you were warned.",
+                "Transmission complete. Stay alert for further ground movement.",
+                "That's all for now. Keep an eye on the ground beneath you.",
+                "End of report. Whatever happens next, try not to be underneath it.",
+                "That's the latest reading. If the ground starts moving, don't argue with it.",
             },
         },
     },
@@ -205,10 +346,5 @@ STRINGS.WAGSTAFF_RADIO =
                 "That is all for today's prophecy. Good luck out there in the... *static*",
             },
         },
-    },
-
-    TRIVIA =
-    {
-        NAME = "Trivia",
     },
 }

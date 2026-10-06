@@ -9,7 +9,7 @@ local function RemoveAllBlowDarts()
             _G.TheNet:SendRemoteExecute(command)
 
             if TUNING.OE_DEBUG_MODE then
-                print("Removing Blow Dart prefab:", prefab, "| In Shard:", shard)
+                print("Odds and Ends Mod - Removing Blow Dart prefab:", prefab, "| In Shard:", shard)
             end
         end
     end

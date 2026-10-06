@@ -16,6 +16,8 @@ local INIT_POSTINIT_COMPONENTS =
 {
     "aoespell",
     "burnable",
+    "caveweather",
+    "clock",
     "combat",
     "drownable",
     "finiteuses",
@@ -24,10 +26,12 @@ local INIT_POSTINIT_COMPONENTS =
     "lootdropper",
     "playercontroller",
     "projectile",
+    "quaker",
     "talker",
     "temperature",
     "wagpunk_arena_manager",
     "weapon",
+    "weather",
     "wisecracker",
 }
 
