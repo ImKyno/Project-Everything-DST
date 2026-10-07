@@ -60,8 +60,6 @@ WARLY.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A safeguard for life's most perilou
 
 WARLY.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Looks like a controller for machinery."
 
-WARLY.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "An old radio with a rather ominous aura."
-
 WARLY.DESCRIBE.BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
 WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WARLY.DESCRIBE.BOOK_LUNARSTRIKE = "A rather explosive way to bring a little ligh
 WARLY.DESCRIBE.BISHOPHEAD_BROKEN = "A rather unappetizing piece of mechanical wreckage."
 
 WARLY.DESCRIBE.COMPASS_KLAUS = "Point the way to ingredients!"
+
+WARLY.DESCRIBE.WAGSTAFF_RADIO = "An old radio that can provide useful information!"

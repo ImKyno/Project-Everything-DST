@@ -60,8 +60,6 @@ WILLOW.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Glittering, like a burning star!"
 
 WILLOW.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Don't worry! I'm a professional, kinda."
 
-WILLOW.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Listen and learn, the radio os talking!"
-
 WILLOW.DESCRIBE.BLOWPIPE_RUINS = "A blowpipe that spits something much hotter than fire."
 WILLOW.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WILLOW.DESCRIBE.BOOK_LUNARSTRIKE = "Finally, a book that knows how to make thing
 WILLOW.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like this one's been through a few explosions."
 
 WILLOW.DESCRIBE.COMPASS_KLAUS = "Alright, find me a greater foe to burn."
+
+WILLOW.DESCRIBE.WAGSTAFF_RADIO = "Listen and learn, the radio is on!"

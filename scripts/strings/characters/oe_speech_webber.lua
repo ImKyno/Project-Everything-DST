@@ -60,8 +60,6 @@ WEBBER.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "It glows all pretty when we're in 
 
 WEBBER.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Wonder if we can control the flying machine with this controller."
 
-WEBBER.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "We wonder who's talking."
-
 WEBBER.DESCRIBE.BLOWPIPE_RUINS = "A spooky old pipe that shoots darts!" 
 WEBBER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WEBBER.DESCRIBE.BOOK_LUNARSTRIKE = "Wow! It can make the moon shoot lasers!"
 WEBBER.DESCRIBE.BISHOPHEAD_BROKEN = "Oh no! It's all busted up!"
 
 WEBBER.DESCRIBE.COMPASS_KLAUS = "We're gonna be great in a hunt!"
+
+WEBBER.DESCRIBE.WAGSTAFF_RADIO = "We wonder who's talking."

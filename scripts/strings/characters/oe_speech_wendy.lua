@@ -60,8 +60,6 @@ WENDY.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Even when death draws near, the moo
 
 WENDY.DESCRIBE.ACCESSORY_WAGDRONEALLY = "To take control of something is to make it yours."
 
-WENDY.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "A voice from somewhere far away."
-
 WENDY.DESCRIBE.BLOWPIPE_RUINS = "It carries the breath of something long dead."
 WENDY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WENDY.DESCRIBE.BOOK_LUNARSTRIKE = "A celestial light to deliver a most terrible 
 WENDY.DESCRIBE.BISHOPHEAD_BROKEN = "A lifeless head, stripped of its former power."
 
 WENDY.DESCRIBE.COMPASS_KLAUS = "Can it find happiness?"
+
+WENDY.DESCRIBE.WAGSTAFF_RADIO = "A broadcast from somewhere far, far away."

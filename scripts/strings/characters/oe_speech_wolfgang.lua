@@ -60,8 +60,6 @@ WOLFGANG.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Shiny ring protects Wolfgang whe
 
 WOLFGANG.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Tiny box tells flying machine what to do."
 
-WOLFGANG.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Funny box makes talking noises."
-
 WOLFGANG.DESCRIBE.BLOWPIPE_RUINS = "A tiny pipe for throwing very big pain!"
 WOLFGANG.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WOLFGANG.DESCRIBE.BOOK_LUNARSTRIKE = "Mighty book calls down giant moon beam!"
 WOLFGANG.DESCRIBE.BISHOPHEAD_BROKEN = "Broken metal head."
 
 WOLFGANG.DESCRIBE.COMPASS_KLAUS = "Wolfgang will follow tiny arrow."
+
+WOLFGANG.DESCRIBE.WAGSTAFF_RADIO = "Tiny radio gives nice tips!"

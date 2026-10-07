@@ -60,8 +60,6 @@ WILSON.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A beautiful opal with a rather tim
 
 WILSON.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Good thing that guy won't be needing it anymore."
 
-WILSON.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Hey! I used to own one of these radios, util Maxwell trapped me in here."
-
 WILSON.DESCRIBE.BLOWPIPE_RUINS = "Forged from the beast's horn!"
 WILSON.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WILSON.DESCRIBE.BOOK_LUNARSTRIKE = "Concentrated lunar energy!"
 WILSON.DESCRIBE.BISHOPHEAD_BROKEN = "Its electrical components are badly damaged."
 
 WILSON.DESCRIBE.COMPASS_KLAUS = "Its construction is com-passable."
+
+WILSON.DESCRIBE.WAGSTAFF_RADIO = "Hey! I used to own one of these radios, util Maxwell trapped me in here."

@@ -60,8 +60,6 @@ WANDA.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A timely reprieve from an otherwise
 
 WANDA.DESCRIBE.ACCESSORY_WAGDRONEALLY = "I don't have time to read the guide, let's skip to the fun part instead!"
 
-WANDA.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "How? This radio is not supposed to be here."
-
 WANDA.DESCRIBE.BLOWPIPE_RUINS = "An ancient weapon with a surprisingly simple mechanism."
 WANDA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WANDA.DESCRIBE.BOOK_LUNARSTRIKE = "Harnessing the moon's power? What could possi
 WANDA.DESCRIBE.BISHOPHEAD_BROKEN = "Time has not been kind to this machine."
 
 WANDA.DESCRIBE.COMPASS_KLAUS = "No time to waste, show me the way!"
+
+WANDA.DESCRIBE.WAGSTAFF_RADIO = "How? This old radio is not supposed to be here."

@@ -8,6 +8,7 @@ local COMMANDS =
     ANTLION   = 4,
     TRIVIA    = 5,
     WORLDLUCK = 6,
+    RIFT      = 7,
 }
 
 local function OnExecuteCommand_Server(inst, cmd)
@@ -29,6 +30,8 @@ local function OnExecuteCommand_Server(inst, cmd)
         radio:PushEvent("wagstaff_radio_trivia")
     elseif cmd == COMMANDS.WORLDLUCK then
         radio:PushEvent("wagstaff_radio_worldluck")
+    elseif cmd == COMMANDS.RIFT then
+        radio:PushEvent("wagstaff_radio_rift")
     else
         return false
     end
@@ -46,6 +49,16 @@ local function OnExecuteCommand_Client(inst, cmd)
     return true
 end
 
+local function OnIsRiftEnabled(inst)
+    return inst.riftenabled:value()
+end
+
+local function OnRiftEnabled_Client(inst)
+    if inst._radio ~= nil then
+        inst._radio:PushEvent("wagstaff_radio_rift_enabled")
+    end
+end
+
 local function OnGetRadio(inst)
     return inst.radio:value()
 end
@@ -55,6 +68,28 @@ local function OnInitializeRadio(inst, radio)
     inst.radio:set(radio)
 
     inst.entity:SetParent(radio.entity)
+
+    if TheWorld.ismastersim then
+        local riftspawner = TheWorld.components.riftspawner
+
+        if riftspawner ~= nil then
+            if TheWorld:HasTag("cave") then
+                inst.riftenabled:set(riftspawner:GetShadowRiftsEnabled())
+            else
+                inst.riftenabled:set(riftspawner:GetLunarRiftsEnabled())
+            end
+        end
+
+        inst._onriftenabled = function(world, data)
+            inst.riftenabled:set(true)
+
+            if inst._radio ~= nil then
+                inst._radio:PushEvent("wagstaff_radio_rift_enabled")
+            end
+        end
+
+        TheWorld:ListenForEvent("wagstaff_radio_rift_enabled", inst._onriftenabled)
+    end
 end
 
 local function OnEntityReplicated(inst)
@@ -76,6 +111,12 @@ local function OnRemoveEntity(inst)
         radio.wagstaff_radio_classified = nil
     end
 
+    if TheWorld.ismastersim and inst._onriftenabled ~= nil then
+        TheWorld:RemoveEventCallback("wagstaff_radio_rift_enabled", inst._onriftenabled)
+
+        inst._onriftenabled = nil
+    end
+
     inst._radio = nil
 end
 
@@ -88,7 +129,9 @@ local function fn()
     inst:AddTag("CLASSIFIED")
 
     inst.radio = net_entity(inst.GUID, "wagstaff_radio_classified.radio", "radiodirty")
+    inst.riftenabled = net_bool(inst.GUID, "wagstaff_radio_classified.riftenabled", "riftenabledirty")
 
+    inst.OnIsRiftEnabled = OnIsRiftEnabled
     inst.OnGetRadio = OnGetRadio
     inst.OnInitializeRadio = OnInitializeRadio
     inst.OnRemoveEntity = OnRemoveEntity
@@ -98,6 +141,8 @@ local function fn()
     if not TheWorld.ismastersim then
         inst.OnEntityReplicated = OnEntityReplicated
         inst.OnExecuteCommand = OnExecuteCommand_Client
+
+        inst:ListenForEvent("riftenabledirty", OnRiftEnabled_Client)
 
         return inst
     end

@@ -68,8 +68,6 @@ WURT.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Pretty gem protects me, florp."
 
 WURT.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Weird metal thing, florp."
 
-WURT.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Hello? Someone there? I swear it was talking, florp!"
-
 WURT.DESCRIBE.BLOWPIPE_RUINS = "Shoots many pokey things at once, florp!"
 WURT.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -126,3 +124,5 @@ WURT.DESCRIBE.BOOK_LUNARSTRIKE = "Zap the bad things, florp!"
 WURT.DESCRIBE.BISHOPHEAD_BROKEN = "Piece from metalfolk."
 
 WURT.DESCRIBE.COMPASS_KLAUS = "Find things faster, florp."
+
+WURT.DESCRIBE.WAGSTAFF_RADIO = "Hello?? Someone there? I swear it was talking, florp!"

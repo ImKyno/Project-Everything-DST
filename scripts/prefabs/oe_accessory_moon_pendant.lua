@@ -53,7 +53,7 @@ local MOON_BUFFS =
 
 local function IsMoonBuffActive()
     if TheWorld:HasTag("cave") then
-        return false -- No moon in caves!
+        return false -- No moon in the Caves!
     end
 
     return TheWorld.state.isnight == true

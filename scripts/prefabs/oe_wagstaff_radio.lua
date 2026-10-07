@@ -697,6 +697,261 @@ local function OnBroadcastWorldLuck(inst)
     end
 end
 
+-- Rifts Command
+local function OnGetRiftIcon()
+    return TheWorld:HasTag("cave") and "spell_riftshadow.tex" or "spell_riftlunar.tex"
+end
+
+local function OnGetRiftStatus()
+    local iscave = IsRadioInCaves()
+    local riftspawner = TheWorld.components.riftspawner
+    local RIFT_IMMINENT_TIME = TUNING.TOTAL_DAY_TIME / 2
+
+    if riftspawner == nil then
+        return "FAIL"
+    end
+
+    if iscave then
+        if riftspawner:IsShadowPortalActive() then
+            return "HAPPENING"
+        end
+    else
+        if riftspawner:IsLunarPortalActive() then
+            return "HAPPENING"
+        end
+    end
+
+    local worldsettingstimer = riftspawner._worldsettingstimer
+
+    if worldsettingstimer ~= nil then
+        local time = worldsettingstimer:GetTimeLeft("rift_spawn_timer")
+
+        if time ~= nil and time > 0 then
+            if time <= RIFT_IMMINENT_TIME then
+                return "IMMINENT", time
+            end
+
+            return "NEXT", time
+        end
+    end
+
+    return "FAIL"
+end
+
+local function OnBroadcastRift(inst)
+    local riftspawner = TheWorld.components.riftspawner
+    local talker = inst.components.talker
+
+    if riftspawner ~= nil and talker ~= nil then
+        inst:AddTag("wagstaff_radio_talking")
+        OnPlayDialLoop(inst)
+
+        local sequence = {}
+
+        local intro = STRINGS.WAGSTAFF_RADIO.RIFT.QUOTES.INTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.RIFT.QUOTES.INTRO",
+            strid              = math.random(#intro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        local status, time = OnGetRiftStatus()
+
+        if status == "HAPPENING" then
+            local quotes = STRINGS.WAGSTAFF_RADIO.RIFT.QUOTES.STATUS.HAPPENING
+            table.insert(sequence,
+            {
+                strtbl             = "WAGSTAFF_RADIO.RIFT.QUOTES.STATUS.HAPPENING",
+                strid              = math.random(#quotes),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
+        elseif status == "IMMINENT" then
+            local quotes = STRINGS.WAGSTAFF_RADIO.RIFT.QUOTES.STATUS.IMMINENT
+            table.insert(sequence,
+            {
+                formatted          = true,
+                message            = string.format(quotes[math.random(#quotes)], OnFormatTime(time)),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
+
+        elseif status == "NEXT" then
+            local quotes = STRINGS.WAGSTAFF_RADIO.RIFT.QUOTES.STATUS.NEXT
+            table.insert(sequence,
+            {
+                formatted          = true,
+                message            = string.format(quotes[math.random(#quotes)], OnFormatTime(time)),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
+        else
+            local quotes = STRINGS.WAGSTAFF_RADIO.RIFT.QUOTES.STATUS.FAIL
+            table.insert(sequence,
+            {
+                strtbl             = "WAGSTAFF_RADIO.RIFT.QUOTES.STATUS.FAIL",
+                strid              = math.random(#quotes),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
+        end
+
+        local outro = STRINGS.WAGSTAFF_RADIO.RIFT.QUOTES.OUTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.RIFT.QUOTES.OUTRO",
+            strid              = math.random(#outro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        talker:ChatterSequence(sequence, function()
+            inst:RemoveTag("wagstaff_radio_talking")
+            OnStopDialLoop(inst)
+        end, function()
+            OnTalk(inst)
+        end)
+    end
+end
+
+local RADIO_COMMANDS =
+{
+    {
+        label = STRINGS.WAGSTAFF_RADIO.WEATHER.NAME,
+
+        onselect = function(inst)
+            inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.WEATHER.NAME)
+        end,
+
+        execute = function(inst)
+            if inst.wagstaff_radio_classified ~= nil then
+                inst.wagstaff_radio_classified:OnExecuteCommand(1)
+            end
+        end,
+
+        atlas = "images/hudimages/oe_spellimages.xml",
+        normal = "spell_weather.tex",
+
+        widget_scale = ICON_SCALE,
+        hit_radius = ICON_RADIUS,
+    },
+    {
+        label = STRINGS.WAGSTAFF_RADIO.MOONPHASE.NAME,
+
+        condition = function(inst)
+            return not IsRadioInCaves() -- No moon in the Caves!
+        end,
+
+        onselect = function(inst)
+            inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.MOONPHASE.NAME)
+        end,
+
+        execute = function(inst)
+            if inst.wagstaff_radio_classified ~= nil then
+                inst.wagstaff_radio_classified:OnExecuteCommand(2)
+            end
+        end,
+
+        atlas = "images/hudimages/oe_spellimages.xml",
+        normal = "spell_moonphase.tex",
+
+        widget_scale = ICON_SCALE,
+        hit_radius = ICON_RADIUS,
+    },
+    {
+        label = STRINGS.WAGSTAFF_RADIO.HOUNDED.NAME,
+
+        onselect = function(inst)
+            inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.HOUNDED.NAME)
+        end,
+
+        execute = function(inst)
+            if inst.wagstaff_radio_classified ~= nil then
+                inst.wagstaff_radio_classified:OnExecuteCommand(3)
+            end
+        end,
+
+        atlas = "images/hudimages/oe_spellimages.xml",
+        getnormal = OnGetHoundedIcon,
+
+        widget_scale = ICON_SCALE,
+        hit_radius = ICON_RADIUS,
+    },
+    {
+        label = STRINGS.WAGSTAFF_RADIO.ANTLION.NAME,
+
+        condition = function(inst)
+            return IsRadioInCaves() or TheWorld.state.issummer -- Only in the Caves or during Summer.
+        end,
+
+        onselect = function(inst)
+            inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.ANTLION.NAME)
+        end,
+
+        execute = function(inst)
+            if inst.wagstaff_radio_classified ~= nil then
+                inst.wagstaff_radio_classified:OnExecuteCommand(4)
+            end
+        end,
+
+        atlas = "images/hudimages/oe_spellimages.xml",
+        getnormal = OnGetAntlionIcon,
+
+        widget_scale = ICON_SCALE,
+        hit_radius = ICON_RADIUS,
+    },
+    {
+        label = STRINGS.WAGSTAFF_RADIO.WORLDLUCK.NAME,
+
+        onselect = function(inst)
+            inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.WORLDLUCK.NAME)
+        end,
+
+        execute = function(inst)
+            if inst.wagstaff_radio_classified ~= nil then
+                inst.wagstaff_radio_classified:OnExecuteCommand(6)
+            end
+        end,
+
+        atlas = "images/hudimages/oe_spellimages.xml",
+        normal = "spell_worldluck.tex",
+
+        widget_scale = ICON_SCALE,
+        hit_radius = ICON_RADIUS,
+    },
+    {
+        label = STRINGS.WAGSTAFF_RADIO.RIFT.NAME,
+
+        condition = function(inst)
+            return inst.wagstaff_radio_classified ~= nil and inst.wagstaff_radio_classified:OnIsRiftEnabled()
+        end,
+
+        onselect = function(inst)
+            inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.RIFT.NAME)
+        end,
+
+        execute = function(inst)
+            if inst.wagstaff_radio_classified ~= nil then
+                inst.wagstaff_radio_classified:OnExecuteCommand(7)
+            end
+        end,
+
+        atlas = "images/hudimages/oe_spellimages.xml",
+        getnormal = OnGetRiftIcon,
+
+        widget_scale = ICON_SCALE,
+        hit_radius = ICON_RADIUS,
+    },
+}
+
 local function OnCanUse(inst, user)
     if user == nil or not user:HasTag("player") then
         return false
@@ -707,15 +962,50 @@ local function OnCanUse(inst, user)
     end
 
     if user.HUD then
-        local range = user.HUD:GetCurrentOpenSpellBook() == inst and 3 or 2
+        local range = user.HUD:GetCurrentOpenSpellBook() == inst and 4 or 3
         return user:IsNear(inst, range)
     end
 
     return true
 end
 
+local function OnGetRadioOptions(inst)
+    local options = {}
+
+    for _, command in ipairs(RADIO_COMMANDS) do
+        if command.condition == nil or command.condition(inst) then
+            local option = {}
+
+            for k, v in pairs(command) do
+                option[k] = v
+            end
+
+            if option.getnormal ~= nil then
+                option.normal = option.getnormal(inst)
+                option.getnormal = nil
+            end
+
+            option.condition = nil
+
+            table.insert(options, option)
+        end
+    end
+
+    return options
+end
+
+local function OnRiftEnabled(inst)
+    if inst.components.spellbook ~= nil then
+        inst.components.spellbook:SetItems(OnGetRadioOptions(inst))
+    end
+end
+
 local function OnOpenRadio(inst, user)
     inst.AnimState:PushAnimation("idle", true)
+
+    if inst.components.spellbook ~= nil then
+        inst.components.spellbook:SetItems(OnGetRadioOptions(inst))
+    end
 end
 
 local function OnCloseRadio(inst, user)
@@ -754,110 +1044,6 @@ local function fn()
 
     inst.pickupsound = "metal"
 
-    -- This allows us to change the spellbook on different shards!
-    local RADIO_OPTIONS =
-    {
-        {
-            label = STRINGS.WAGSTAFF_RADIO.WEATHER.NAME,
-
-            onselect = function(inst)
-                inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.WEATHER.NAME)
-            end,
-
-            execute = function(inst)
-                if inst.wagstaff_radio_classified ~= nil then
-                    inst.wagstaff_radio_classified:OnExecuteCommand(1)
-                end
-            end,
-
-            atlas = "images/hudimages/oe_spellimages.xml",
-            normal = "spell_weather.tex",
-
-            widget_scale = ICON_SCALE,
-            hit_radius = ICON_RADIUS,
-        },
-        {
-            label = STRINGS.WAGSTAFF_RADIO.HOUNDED.NAME,
-
-            onselect = function(inst)
-                inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.HOUNDED.NAME)
-            end,
-
-            execute = function(inst)
-                if inst.wagstaff_radio_classified ~= nil then
-                    inst.wagstaff_radio_classified:OnExecuteCommand(3)
-                end
-            end,
-
-            atlas = "images/hudimages/oe_spellimages.xml",
-            normal = OnGetHoundedIcon(),
-
-            widget_scale = ICON_SCALE,
-            hit_radius = ICON_RADIUS,
-        },
-        {
-            label = STRINGS.WAGSTAFF_RADIO.ANTLION.NAME,
-
-            onselect = function(inst)
-                inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.ANTLION.NAME)
-            end,
-
-            execute = function(inst)
-                if inst.wagstaff_radio_classified ~= nil then
-                    inst.wagstaff_radio_classified:OnExecuteCommand(4)
-                end
-            end,
-
-            atlas = "images/hudimages/oe_spellimages.xml",
-            normal = OnGetAntlionIcon(),
-
-            widget_scale = ICON_SCALE,
-            hit_radius = ICON_RADIUS,
-        },
-        {
-            label = STRINGS.WAGSTAFF_RADIO.WORLDLUCK.NAME,
-
-            onselect = function(inst)
-                inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.WORLDLUCK.NAME)
-            end,
-
-            execute = function(inst)
-                if inst.wagstaff_radio_classified ~= nil then
-                    inst.wagstaff_radio_classified:OnExecuteCommand(6)
-                end
-            end,
-
-            atlas = "images/hudimages/oe_spellimages.xml",
-            normal = "spell_worldluck.tex",
-
-            widget_scale = ICON_SCALE,
-            hit_radius = ICON_RADIUS,
-        },
-    }
-
-    if not IsRadioInCaves() then
-        table.insert(RADIO_OPTIONS, 2,
-        {
-            label = STRINGS.WAGSTAFF_RADIO.MOONPHASE.NAME,
-
-            onselect = function(inst)
-                inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.MOONPHASE.NAME)
-            end,
-
-            execute = function(inst)
-                if inst.wagstaff_radio_classified ~= nil then
-                    inst.wagstaff_radio_classified:OnExecuteCommand(2)
-                end
-            end,
-
-            atlas = "images/hudimages/oe_spellimages.xml",
-            normal = "spell_moonphase.tex",
-
-            widget_scale = ICON_SCALE,
-            hit_radius = ICON_RADIUS,
-        })
-    end
-
     inst:AddComponent("talker")
     inst.components.talker.fontsize = 35
     inst.components.talker.font = TALKINGFONT
@@ -872,7 +1058,7 @@ local function fn()
     inst.components.spellbook:SetRequiredTag("player")
     inst.components.spellbook:SetRadius(RADIO_RADIUS)
     inst.components.spellbook:SetFocusRadius(RADIO_FOCUS_RADIUS)
-    inst.components.spellbook:SetItems(RADIO_OPTIONS)
+    inst.components.spellbook:SetItems(OnGetRadioOptions(inst))
     inst.components.spellbook:SetCanUseFn(OnCanUse)
     inst.components.spellbook:SetOnOpenFn(OnOpenRadio)
     inst.components.spellbook:SetOnCloseFn(OnCloseRadio)
@@ -882,6 +1068,8 @@ local function fn()
     inst.entity:SetPristine()
 
     if not TheWorld.ismastersim then
+        inst:ListenForEvent("wagstaff_radio_rift_enabled", OnRiftEnabled)
+
         return inst
     end
 
@@ -896,6 +1084,7 @@ local function fn()
     inst:ListenForEvent("wagstaff_radio_hounded", OnBroadcastHounded)
     inst:ListenForEvent("wagstaff_radio_antlion", OnBroadcastAntlion)
     inst:ListenForEvent("wagstaff_radio_worldluck", OnBroadcastWorldLuck)
+    inst:ListenForEvent("wagstaff_radio_rift", OnBroadcastRift)
 
     MakeHauntableLaunch(inst)
 

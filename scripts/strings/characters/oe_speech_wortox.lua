@@ -60,8 +60,6 @@ WORTOX.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "When death draws near, the moon ke
 
 WORTOX.DESCRIBE.ACCESSORY_WAGDRONEALLY = "The flying tin can follows this thing!"
 
-WORTOX.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "A little box that speaks to the air! Hyuyu!"
-
 WORTOX.DESCRIBE.BLOWPIPE_RUINS = "A little toot, and then a rather nasty surprise!"
 WORTOX.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WORTOX.DESCRIBE.BOOK_LUNARSTRIKE = "A beam from the moon to make shadows swoon!"
 WORTOX.DESCRIBE.BISHOPHEAD_BROKEN = "No more sparks."
 
 WORTOX.DESCRIBE.COMPASS_KLAUS = "Oh! I know to what this is pointing to..."
+
+WORTOX.DESCRIBE.WAGSTAFF_RADIO = "A little box that speaks to the air! Hyuyu!"

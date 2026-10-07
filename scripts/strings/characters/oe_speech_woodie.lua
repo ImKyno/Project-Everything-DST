@@ -60,8 +60,6 @@ WOODIE.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "That little gem sure knows when to
 
 WOODIE.DESCRIBE.ACCESSORY_WAGDRONEALLY = "That could be useful for air support."
 
-WOODIE.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Luce, isn't that the radio we used to have at the cabin?"
-
 WOODIE.DESCRIBE.BLOWPIPE_RUINS = "Made from a horn. That's one way to put it to good use."
 WOODIE.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WOODIE.DESCRIBE.BOOK_LUNARSTRIKE = "That's one way to bring down the moon."
 WOODIE.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like it took one too many hits."
 
 WOODIE.DESCRIBE.COMPASS_KLAUS = "Could help me find something."
+
+WOODIE.DESCRIBE.WAGSTAFF_RADIO = "Luce, isn't that the radio we used to have at the cabin?"

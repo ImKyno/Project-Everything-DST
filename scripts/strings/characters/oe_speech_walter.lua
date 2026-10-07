@@ -60,8 +60,6 @@ WALTER.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A lifesaver that only shines when 
 
 WALTER.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Impressive engineering!"
 
-WALTER.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "I've seen this radio before! It was it that brought me to this world."
-
 WALTER.DESCRIBE.BLOWPIPE_RUINS = "Hey, my slingshot can do that too!"
 WALTER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WALTER.DESCRIBE.BOOK_LUNARSTRIKE = "A lunar laser!"
 WALTER.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like this old thing needs a little fixing."
 
 WALTER.DESCRIBE.COMPASS_KLAUS = "It appears to be pointing to something ominous."
+
+WALTER.DESCRIBE.WAGSTAFF_RADIO = "I've seen this radio before! Can't remember where exactly..."

@@ -60,8 +60,6 @@ WAXWELL.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A rather exquisite reprieve from 
 
 WAXWELL.DESCRIBE.ACCESSORY_WAGDRONEALLY = "They won't be needing this anytime soon. It's better with me."
 
-WAXWELL.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "Ah, this old thing. I once used one to con someone rather badly."
-
 WAXWELL.DESCRIBE.BLOWPIPE_RUINS = "A crude weapon made from an ancient creature's remains."
 WAXWELL.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WAXWELL.DESCRIBE.BOOK_LUNARSTRIKE = "Divine intervention."
 WAXWELL.DESCRIBE.BISHOPHEAD_BROKEN = "A once formidable machine, now little more than scrap."
 
 WAXWELL.DESCRIBE.COMPASS_KLAUS = "They can't hide from me now."
+
+WAXWELL.DESCRIBE.WAGSTAFF_RADIO = "Ah, this old thing. I once used one to con someone rather badly."

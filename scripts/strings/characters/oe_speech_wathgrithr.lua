@@ -60,8 +60,6 @@ WATHGRITHR.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "The moon's grace shall shield 
 
 WATHGRITHR.DESCRIBE.ACCESSORY_WAGDRONEALLY = "A device for commanding one's mechanical allies!"
 
-WATHGRITHR.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "It speaks without a tongue!"
-
 WATHGRITHR.DESCRIBE.BLOWPIPE_RUINS = "A weapon forged from the horn of an ancient foe!"
 WATHGRITHR.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WATHGRITHR.DESCRIBE.BOOK_LUNARSTRIKE = "A divine beam to smite mine foes!"
 WATHGRITHR.DESCRIBE.BISHOPHEAD_BROKEN = "The fallen warrior's power has faded."
 
 WATHGRITHR.DESCRIBE.COMPASS_KLAUS = "Will it find me another battle?"
+
+WATHGRITHR.DESCRIBE.WAGSTAFF_RADIO = "The newsbringer!"

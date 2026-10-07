@@ -66,8 +66,6 @@ WICKERBOTTOM.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A lunar trinket that appears
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_WAGDRONEALLY = "An unauthorized control device. Its original function appears to have been commandeering machinery."
 
-WICKERBOTTOM.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "A Voxola PR-76 radio. A revolutionary piece of communications technology."
-
 WICKERBOTTOM.DESCRIBE.BLOWPIPE_RUINS = "An unusual blowpipe fashioned from an ancient beast's horn."
 WICKERBOTTOM.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -124,3 +122,5 @@ WICKERBOTTOM.DESCRIBE.BOOK_LUNARSTRIKE = "An extraordinary, concentrated lunar e
 WICKERBOTTOM.DESCRIBE.BISHOPHEAD_BROKEN = "A severely damaged clockwork head. Its electrical systems are no longer operational."
 
 WICKERBOTTOM.DESCRIBE.COMPASS_KLAUS = "Almost as good as the Dewey Decimal System for finding things."
+
+WICKERBOTTOM.DESCRIBE.WAGSTAFF_RADIO = "A Voxola PR-76 radio. A revolutionary piece of communications technology."

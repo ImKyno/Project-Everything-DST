@@ -60,8 +60,6 @@ WINONA.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "An impressive emergency protection
 
 WINONA.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Just some tinkering here and there, and it's ready to use."
 
-WINONA.DESCRIBE.ACCESSORY_WAGSTAFF_RADIO = "I know that radio. Boss projected it, I used to build them at the factory."
-
 WINONA.DESCRIBE.BLOWPIPE_RUINS = "Now that's what I call repurposing old parts."
 WINONA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
@@ -118,3 +116,5 @@ WINONA.DESCRIBE.BOOK_LUNARSTRIKE = "That old lady knows how to handle things."
 WINONA.DESCRIBE.BISHOPHEAD_BROKEN = "The wiring's shot. This'll need some serious repairs."
 
 WINONA.DESCRIBE.COMPASS_KLAUS = "Point the way to adventure!"
+
+WINONA.DESCRIBE.WAGSTAFF_RADIO = "I know that radio. Boss projected it!"

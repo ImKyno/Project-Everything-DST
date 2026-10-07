@@ -160,7 +160,7 @@ STRINGS.WAGSTAFF_RADIO =
 
     MOONPHASE =
     {
-        NAME = "Moon Phase",
+        NAME = "Lunar Cycle",
 
         QUOTES =
         {
@@ -281,7 +281,7 @@ STRINGS.WAGSTAFF_RADIO =
 
     WORLDLUCK =
     {
-        NAME = "Daily Luck",
+        NAME = "Fortune Teller",
 
         QUOTES =
         {
@@ -344,6 +344,71 @@ STRINGS.WAGSTAFF_RADIO =
                 "And that concludes today's reading. May the spirits guide your path.",
                 "Our reading comes to an end. Until tomorrow, may fate be kind to you.",
                 "That is all for today's prophecy. Good luck out there in the... *static*",
+            },
+        },
+    },
+
+    RIFT =
+    {
+        NAME = "Anomalous Frequency",
+
+        QUOTES =
+        {
+            INTRO =
+            {
+                "Welcome to Anomaly Radio! Let's see what the instruments picked up today.",
+                "You're listening to Anomaly Radio! Time to check today's readings.",
+                "Welcome back to Anomaly Radio! Let's see if anything strange is out there.",
+                "This is Anomaly Radio! Let's find out if the signal is back today.",
+                "Welcome to Anomaly Radio! The equipment is ready, so let's check the readings.",
+            },
+
+            STATUS =
+            {
+                HAPPENING =
+                {
+                    "We've got one! Anomaly confirmed! It's happening!",
+                    "It's here! The anomaly is active!",
+                    "There it is! We've got an active anomaly!",
+                    "The signal is live! Anomaly confirmed!",
+                    "The anomaly should be happening right now!",
+                    "The instruments are going wild! It's happening! it's happening!",
+                },
+
+                IMMINENT =
+                {
+                    "The signal is getting stronger. An anomaly may appear soon!",
+                    "Something is approaching the frequency threshold!",
+                    "The readings are rising. An anomalous event may be imminent!",
+                    "The interference is intensifying. Something may be coming through!",
+                },
+
+                NEXT =
+                {
+                    "The next anomalous event is expected in %s!",
+                    "Another signal anomaly is predicted in %s!",
+                    "Our readings indicate unusual activity in %s!",
+                    "The frequency is expected to return in %s!",
+                    "Another disturbance should occur in %s!",
+                },
+
+                FAIL =
+                {
+                    "The signal is too unstable to make a reliable prediction!",
+                    "Our instruments can't establish a pattern in the anomaly!",
+                    "The frequency has become impossible to track!",
+                    "No reliable data can be extracted from the current signal!",
+                    "The readings are inconclusive. Whatever this is, it isn't behaving normally!",
+                },
+            },
+
+            OUTRO =
+            {
+                "That's all from Anomaly Radio! Keep monitoring the frequencies...",
+                "This has been Anomaly Radio! Keep your eyes on the strange stuff!",
+                "Anomaly Radio signing off! We'll keep monitoring the signal!",
+                "That's it for Anomaly Radio! Back to the lab!",
+                "You've been listening to Anomaly Radio! Until the next strange signal!",
             },
         },
     },
