@@ -20,6 +20,9 @@ WALTER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Let's see if you can dodge this!",
 }
 
+WALTER.DESCRIBE.WX78MODULE_MAXSTATS = WALTER.DESCRIBE.WX78MODULE_MAXHEALTH
+WALTER.DESCRIBE.WX78MODULE_WATERPROOF = WALTER.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WALTER.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Perfect for a rugged adventure!"
 
 WALTER.DESCRIBE.ACCESSORY_CATCUBE = "Don't worry, Woby! You're still the best!"
@@ -118,3 +121,12 @@ WALTER.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like this old thing needs a little fi
 WALTER.DESCRIBE.COMPASS_KLAUS = "It appears to be pointing to something ominous."
 
 WALTER.DESCRIBE.WAGSTAFF_RADIO = "I've seen this radio before! Can't remember where exactly..."
+
+WALTER.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "I hope the radio helps me find something cool!",
+    COLD = "Getting colder... must've taken a wrong turn.",
+    HOT = "We're hot on the trail, Woby!",
+    WARM = "Getting warm...",
+    WARMER = "Warmer...",
+}

@@ -175,6 +175,16 @@ AddRecipe2("wagstaff_radio",
     TECH.LOST, {}, { "TOOLS", "DECOR" }
 )
 
+AddRecipe2("wagstaff_tracker",
+    {
+        Ingredient("wagstaff_radio", 1),
+        Ingredient("nightmarefuel", 4),
+        Ingredient("twigs", 2)
+    },
+
+    TECH.SCIENCE_TWO, {}, { "TOOLS", "PROTOTYPERS" }
+)
+
 AddRecipe2("blackamulet",
     {
         Ingredient("thulecite", 2),
@@ -323,6 +333,25 @@ AddCharacterRecipe("book_lunarstrike",
     },
 
     TECH.BOOKCRAFT_ONE, { builder_tag = "bookbuilder" }
+)
+
+AddCharacterRecipe("wx78module_maxstats",
+    {
+        Ingredient("scandata",             20),
+        Ingredient("wx78module_maxhealth2", 1),
+        Ingredient("wx78module_maxhunger",  1),
+        Ingredient("wx78module_maxsanity",  1),
+    },
+    TECH.ROBOTMODULECRAFT_ONE, { builder_tag = "upgrademoduleowner" }, { "CHARACTER", "RESTORATION" }
+)
+
+-- Impervious Circuit.
+AddCharacterRecipe("wx78module_waterproof",
+    {
+        Ingredient("scandata",      6),
+        Ingredient("tentaclespots", 1),
+    },
+    TECH.ROBOTMODULECRAFT_ONE, { builder_tag = "upgrademoduleowner" }, { "CHARACTER", "RAIN" }
 )
 
 -- Deconstruction Recipes.

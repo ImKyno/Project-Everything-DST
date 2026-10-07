@@ -20,6 +20,9 @@ WILSON.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Let the moonlight pass judgment!",
 }
 
+WILSON.DESCRIBE.WX78MODULE_MAXSTATS = WILSON.DESCRIBE.WX78MODULE_MAXHEALTH
+WILSON.DESCRIBE.WX78MODULE_WATERPROOF = WILSON.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WILSON.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "It gives me Moosebumps."
 
 WILSON.DESCRIBE.ACCESSORY_CATCUBE = "Meow. Meow, meow, meow."
@@ -118,3 +121,12 @@ WILSON.DESCRIBE.BISHOPHEAD_BROKEN = "Its electrical components are badly damaged
 WILSON.DESCRIBE.COMPASS_KLAUS = "Its construction is com-passable."
 
 WILSON.DESCRIBE.WAGSTAFF_RADIO = "Hey! I used to own one of these radios, util Maxwell trapped me in here."
+
+WILSON.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "It's some kind of homing device.",
+    COLD = "The signal is very faint.",
+    HOT = "This thing's going crazy!",
+    WARM = "I'm headed in the right direction.",
+    WARMER = "Must be getting pretty close.",
+}

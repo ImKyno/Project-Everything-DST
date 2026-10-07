@@ -17,7 +17,7 @@ AddClassPostConstruct("widgets/inventorybar", function(self, owner)
         local bg_w, bg_h = self.bg:GetLooseScale()
 
         if bg_w and self.equipslotinfo then
-            local scale = TUNING.OE_EQUIPSLOTS_RESCALE - (0.02 * (#self.equipslotinfo - 4))
+            local scale = TUNING.OE_EQUIPSLOTS_RESCALE + (0.02 * (#self.equipslotinfo - 4))
 
             self.bg:SetScale(bg_w + scale, bg_h)
             self.bgcover:SetScale(bg_w + scale, bg_h)

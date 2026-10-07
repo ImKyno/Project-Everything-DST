@@ -20,6 +20,9 @@ WORTOX.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Dance beneath the moon! Hyuyu!",
 }
 
+WORTOX.DESCRIBE.WX78MODULE_MAXSTATS = WORTOX.DESCRIBE.WX78MODULE_MAXHEALTH
+WORTOX.DESCRIBE.WX78MODULE_WATERPROOF = WORTOX.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WORTOX.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Stomp, stomp! Hyuyu!"
 
 WORTOX.DESCRIBE.ACCESSORY_CATCUBE = "You and me! We got this!"
@@ -118,3 +121,12 @@ WORTOX.DESCRIBE.BISHOPHEAD_BROKEN = "No more sparks."
 WORTOX.DESCRIBE.COMPASS_KLAUS = "Oh! I know to what this is pointing to..."
 
 WORTOX.DESCRIBE.WAGSTAFF_RADIO = "A little box that speaks to the air! Hyuyu!"
+
+WORTOX.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "It will guide me where I wish to go.",
+    COLD = "The trail's gone cold, I feel cajoled.",
+    HOT = "Red hot! We're near the spot!",
+    WARM = "Hey, hey, hey! We're on our way!",
+    WARMER = "I have to boast, we're getting close!",
+}

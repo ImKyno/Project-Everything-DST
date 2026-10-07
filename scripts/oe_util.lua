@@ -90,6 +90,37 @@ function OEAddGemsToArray(arr)
     end
 end
 
+function IsWX78PossessedBody(wx)
+    return wx ~= nil and wx.prefab == "wx78_possessedbody"
+end
+
+function IsWX78PossessedBackupBody(wx)
+    return wx ~= nil and wx.prefab == "wx78_backupbody" and wx.is_possessed == true
+end
+
+function WX78BodyUsesTransfer(wx)
+    return IsWX78PossessedBody(wx) or IsWX78PossessedBackupBody(wx)
+end
+
+-- Used by Backup/Possessed Body to transfer data.
+function GetWX78BodyTransferKey(wx, inst)
+    if wx == nil or not wx:IsValid() then
+        return nil
+    end
+
+    -- Possessed Body transfer keeps the same key on the chip.
+    -- While the original body is reconstructed through wx78_backupbody.
+    if WX78BodyUsesTransfer(wx) then
+        if inst ~= nil and inst._wx78_transfer_key ~= nil then
+            return inst._wx78_transfer_key
+        end
+
+        return tostring(wx.GUID)
+    end
+
+    return tostring(wx.GUID)
+end
+
 -- Luck Stuff.
 local function CommonChanceLuckAdditive(mult)
     return function(inst, chance, luck)

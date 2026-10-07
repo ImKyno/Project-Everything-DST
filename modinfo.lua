@@ -6,24 +6,38 @@ local STRINGS =
 {
     NAME =
     {
-        "Odds and Ends",
-        pt  = "Tudo um Pouco (Odds and Ends)",
+        "Odds and Ends (Alpha)",
+        pt  = "Tudo um Pouco (Odds and Ends) (Alpha)",
     },
 
     DESCRIPTION =
     {
 [[
-󰀏 Odds and Ends also known as Project E is a mod without a specific theme. It aims to add tons of new content, unique items and other stuff to the game. It's really about everything!
+󰀂 Odds and Ends also known as Project E aims to add tons of new content, such as unique items, structures, mechanics and other things to the game. It's really about everything!
+
+󰀏 Featuring the Public Alpha:
+Everything is subject to change and many things are placeholders and will be added later. Some stuff may not be finished yet.
+
+Always make sure to do backups of your world when playing an unstable version of the mod!
+
+󰀔 Found a bug? Got a suggestion? Head to our Discord!
 
 󰀌 Mod Version: 1.0-A (Alpha)
 󰀧 Update: Public Alpha
 ]],
         pt  =
 [[
-󰀏 Tudo um Pouco também conhecido como Projeto E é um mod sem um tema específico. Ele visa adicionar um monte de conteúdos, items unicos novos e outras coisas para o jogo. É realmente sobre tudo!
+󰀂 Tudo um Pouco também conhecido como Projeto E visa adicionar um monte de conteúdos, items unicos novos, estruturas, mecânicas e outras coisas para o jogo. É realmente sobre tudo!
+
+󰀏 Aprensentando o Alpha Público:
+Tudo é sujeito a mudança e algumas coisas são placeholders que serão adicionados mais tarde. Algumas coisas podem estar incompletas.
+
+Sempre faça Backups do seu mundo ao jogar uma versão instável do mod!
+
+󰀔 Encontrou um Bug? Tem uma sugestão? Entre em nosso Discord!
 
 󰀌 Versão do Mod: 1.0-A (Alpha)
-󰀧 Update: Public Alpha
+󰀧 Update: Alpha Público
 ]],
     },
 
@@ -285,7 +299,7 @@ version                      = "1.0-A (Alpha)"
 
 description                  = ChooseTranslationTable(STRINGS.DESCRIPTION)
 
-author                       = "Odd Team 󰀃"
+author                       = "Kyno 󰀃"
 api_version                  = 10
 priority                     = -50 -- Above 0 = Override other mods. | Below 0 = Overriden by other mods.
 
@@ -293,7 +307,7 @@ dst_compatible               = true
 all_clients_require_mod      = true
 client_only_mod              = false
 
-server_filter_tags           = {"Odds and Ends", "OE", "Entertainment", "Odd Team"}
+server_filter_tags           = { "Odds and Ends", "OE", "Entertainment", "Kyno" }
 
 icon                         = "ModiconOE.tex"
 icon_atlas                   = "ModiconOE.xml"

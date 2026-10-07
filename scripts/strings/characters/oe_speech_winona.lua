@@ -20,6 +20,9 @@ WINONA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Light up the sky!",
 }
 
+WINONA.DESCRIBE.WX78MODULE_MAXSTATS = WINONA.DESCRIBE.WX78MODULE_MAXHEALTH
+WINONA.DESCRIBE.WX78MODULE_WATERPROOF = WINONA.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WINONA.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Boots for when it's raining."
 
 WINONA.DESCRIBE.ACCESSORY_CATCUBE = "Cute lil' fella."
@@ -118,3 +121,12 @@ WINONA.DESCRIBE.BISHOPHEAD_BROKEN = "The wiring's shot. This'll need some seriou
 WINONA.DESCRIBE.COMPASS_KLAUS = "Point the way to adventure!"
 
 WINONA.DESCRIBE.WAGSTAFF_RADIO = "I know that radio. Boss projected it!"
+
+WINONA.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "I'm probably one of the few left that knows how to use these.",
+    COLD = "It's not picking anything up.",
+    HOT = "I'm sitting right on top of... something.",
+    WARM = "It's getting something.",
+    WARMER = "Gonna hit paydirt any second now.",
+}

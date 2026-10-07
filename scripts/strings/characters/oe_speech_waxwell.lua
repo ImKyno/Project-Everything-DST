@@ -20,6 +20,9 @@ WAXWELL.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Kneel beneath the lunar light.",
 }
 
+WAXWELL.DESCRIBE.WX78MODULE_MAXSTATS = WAXWELL.DESCRIBE.WX78MODULE_MAXHEALTH
+WAXWELL.DESCRIBE.WX78MODULE_WATERPROOF = WAXWELL.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WAXWELL.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "At least it has some dignity."
 
 WAXWELL.DESCRIBE.ACCESSORY_CATCUBE = "I prefer black cats."
@@ -118,3 +121,12 @@ WAXWELL.DESCRIBE.BISHOPHEAD_BROKEN = "A once formidable machine, now little more
 WAXWELL.DESCRIBE.COMPASS_KLAUS = "They can't hide from me now."
 
 WAXWELL.DESCRIBE.WAGSTAFF_RADIO = "Ah, this old thing. I once used one to con someone rather badly."
+
+WAXWELL.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "I can use this to find what I need.",
+    COLD = "Mostly just background noise.",
+    HOT = "It must be right under my nose!",
+    WARM = "This is the right direction.",
+    WARMER = "I should keep my eyes peeled.",
+}

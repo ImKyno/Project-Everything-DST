@@ -24,6 +24,13 @@ local function OnCastUltimate(inst, data)
     end
 end
 
+local function OnWX78StartRain(inst, data)
+    if inst.components.talker ~= nil and inst.prefab == "wx78" then
+        inst.components.talker:Say(_G.GetString(inst, "ANNOUNCE_MOISTURE_IMMUNE"))
+    end
+end
+
 AddComponentPostInit("wisecracker", function(self)
-    self.inst:ListenForEvent("oncastultimate", OnCastUltimate)
+    self.inst:ListenForEvent("oncastultimate",  OnCastUltimate)
+    self.inst:ListenForEvent("onwx78startrain", OnWX78StartRain)
 end)

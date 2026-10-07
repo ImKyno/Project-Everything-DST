@@ -46,6 +46,7 @@ PrefabFiles =
     "oe_wagdroneally_projectile",
     "oe_wagstaff_radio",
     "oe_wagstaff_radio_classified",
+    "oe_wagstaff_tracker",
 }
 
 if TUNING.OE_BLOWPIPE.ENABLED then

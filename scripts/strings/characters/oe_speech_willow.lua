@@ -20,6 +20,9 @@ WILLOW.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Let the moon burn brighter!",
 }
 
+WILLOW.DESCRIBE.WX78MODULE_MAXSTATS = WILLOW.DESCRIBE.WX78MODULE_MAXHEALTH
+WILLOW.DESCRIBE.WX78MODULE_WATERPROOF = WILLOW.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WILLOW.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "They'd burn nice."
 
 WILLOW.DESCRIBE.ACCESSORY_CATCUBE = "At least this one isn't going to ask for more food."
@@ -118,3 +121,12 @@ WILLOW.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like this one's been through a few ex
 WILLOW.DESCRIBE.COMPASS_KLAUS = "Alright, find me a greater foe to burn."
 
 WILLOW.DESCRIBE.WAGSTAFF_RADIO = "Listen and learn, the radio is on!"
+
+WILLOW.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "It's full of electrical junk.",
+    COLD = "It's making some kind of noise.",
+    HOT = "Gah! Enough with the beeping!",
+    WARM = "This thing is getting noisier.",
+    WARMER = "Must be close!",
+}

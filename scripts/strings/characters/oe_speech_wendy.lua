@@ -20,6 +20,9 @@ WENDY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Decided by destiny.",
 }
 
+WENDY.DESCRIBE.WX78MODULE_MAXSTATS = WENDY.DESCRIBE.WX78MODULE_MAXHEALTH
+WENDY.DESCRIBE.WX78MODULE_WATERPROOF = WENDY.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WENDY.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Wetness will make these shiny, unlike my soul."
 
 WENDY.DESCRIBE.ACCESSORY_CATCUBE = "I admit... it is a bit cute."
@@ -118,3 +121,12 @@ WENDY.DESCRIBE.BISHOPHEAD_BROKEN = "A lifeless head, stripped of its former powe
 WENDY.DESCRIBE.COMPASS_KLAUS = "Can it find happiness?"
 
 WENDY.DESCRIBE.WAGSTAFF_RADIO = "A broadcast from somewhere far, far away."
+
+WENDY.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "It is forever seeking its lost half.",
+    COLD = "The source is distant.",
+    HOT = "Something wicked is here!",
+    WARM = "The wickedness draws closer.",
+    WARMER = "It is very close now.",
+}

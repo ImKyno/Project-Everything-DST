@@ -20,6 +20,9 @@ WANDA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Your time has come!",
 }
 
+WANDA.DESCRIBE.WX78MODULE_MAXSTATS = WANDA.DESCRIBE.WX78MODULE_MAXHEALTH
+WANDA.DESCRIBE.WX78MODULE_WATERPROOF = WANDA.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WANDA.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Sturdy, but time will wear them down."
 
 WANDA.DESCRIBE.ACCESSORY_CATCUBE = "Ohhh! You're so cute!"
@@ -118,3 +121,12 @@ WANDA.DESCRIBE.BISHOPHEAD_BROKEN = "Time has not been kind to this machine."
 WANDA.DESCRIBE.COMPASS_KLAUS = "No time to waste, show me the way!"
 
 WANDA.DESCRIBE.WAGSTAFF_RADIO = "How? This old radio is not supposed to be here."
+
+WANDA.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "A rudimentar tracker.",
+    COLD = "There's nothing nearby.",
+    HOT = "It's very close! Should be somewhere around here.",
+    WARM = "Looks like it has picked up something.",
+    WARMER = "I'm getting close to it...",
+}

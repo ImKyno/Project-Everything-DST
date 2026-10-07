@@ -7,7 +7,7 @@ require("oe_rpc")
 local INIT_STRINGS =
 {
     "strings",
-    -- "strings_scrapbook",
+    "strings_scrapbook",
     "strings_skins",
 }
 

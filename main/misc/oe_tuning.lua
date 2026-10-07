@@ -505,6 +505,34 @@ TUNING.OE_BOOKS =
     }
 }
 
+TUNING.OE_WX78_MODULES =
+{
+    SCANNABLE_TAGS =
+    {
+        "tentacle_pillar_alive",
+    },
+
+    MAXSTATS =
+    {
+        HEALTH = 40,
+        HEALTH_MULT = 2.5,
+
+        HUNGER = 100,
+        HUNGER_MULT = 0.80,
+
+        SANITY = 100,
+        SANITY_MULT = 100 / (300 * 10),
+
+        ARMOR_MULT = 2,
+    },
+
+    WATERPROOF =
+    {
+        WATERPROOFNESS = 0.25,
+        WATERPROOFNESS_MULT = 2,
+    },
+}
+
 TUNING.OE_BLOWPIPE =
 {
     ENABLED = GetModConfigData("BLOWPIPE_CHANGES"),
@@ -1008,6 +1036,78 @@ TUNING.OE_COMPASS_KLAUS =
             tag = "klaus_sack",
             prefab = "klaus_sack",
             name = _G.STRINGS.NAMES.KLAUS_SACK, -- For GetDisplayName.
+        },
+    },
+}
+
+TUNING.OE_WAGSTAFF_TRACKER =
+{
+    DISTANCES =
+    {
+        { maxdist = 50,  describe = "hot",    pingtime = 1 },
+        { maxdist = 100, describe = "warmer", pingtime = 2 },
+        { maxdist = 200, describe = "warm",   pingtime = 4 },
+        { maxdist = 400, describe = "cold",   pingtime = 8 },
+    },
+
+    MAX_DISTANCE = 300,
+    DEFAULT_PING = 8,
+
+    SPECIAL_PREFAB_LIST =
+    {
+        ["dug_grass"] =
+        {
+            grass = true,
+        },
+
+        ["dug_sapling"] =
+        {
+            sapling = true,
+        },
+
+        ["dug_berrybush"] =
+        {
+            berrybush = true,
+        },
+
+        ["dug_berrybush2"] =
+        {
+            berrybush2 = true,
+        },
+
+        ["dug_berrybush_juicy"] =
+        {
+            berrybush_juicy = true,
+        },
+
+        ["dug_marsh_bush"] =
+        {
+            marsh_bush = true,
+        },
+
+        ["dug_sapling_moon"] =
+        {
+            sapling_moon = true,
+        },
+
+        ["dug_rock_avocado_bush"] =
+        {
+            rock_avocado_bush = true,
+        },
+
+        ["dug_bananabush"] =
+        {
+            bananabush = true,
+        },
+
+        ["dug_monkeytail"] =
+        {
+            monkeytail = true,
+        },
+
+        ["bootleg"] =
+        {
+            oceanwhirlbigportal = true,
         },
     },
 }

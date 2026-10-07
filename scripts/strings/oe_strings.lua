@@ -18,6 +18,12 @@ STRINGS.NAMES.HOUNDSOOTH_BLOWPIPE_ULTIMATE = "Lunar Strike"
 STRINGS.NAMES.FIRESTAFF_UPGRADED_ULTIMATE = "Ignis Ardere"
 STRINGS.NAMES.ICESTAFF_UPGRADED_ULTIMATE = "Glacies Claudere"
 
+STRINGS.NAMES.WX78MODULE_MAXSTATS = "Juggernaut Circuit"
+STRINGS.RECIPE_DESC.WX78MODULE_MAXSTATS = "Unmatched chassis performance to reign over the weak."
+
+STRINGS.NAMES.WX78MODULE_WATERPROOF = "Impervious Circuit"
+STRINGS.RECIPE_DESC.WX78MODULE_WATERPROOF = "Make your robotic body a little resistant against moisture."
+
 STRINGS.NAMES.ACCESSORY_BOOTS_MOOSE = "Moose Waders"
 STRINGS.NAMES.ACCESSORY_BOOTS_MOOSE_RANDOM = { "Moose Waders", "Goose Waders", "Moose Goose Waders" }
 
@@ -142,3 +148,6 @@ STRINGS.RECIPE_DESC.COMPASS_KLAUS = "Points the way to your doom."
 
 STRINGS.NAMES.WAGSTAFF_RADIO = "Voxola PR-76"
 STRINGS.RECIPE_DESC.WAGSTAFF_RADIO = "Tune in and listen to the broadcast of the day."
+
+STRINGS.NAMES.WAGSTAFF_TRACKER = "Divining Rod"
+STRINGS.RECIPE_DESC.WAGSTAFF_TRACKER = "It must be somewhere around here..."

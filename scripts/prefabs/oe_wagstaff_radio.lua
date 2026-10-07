@@ -6,6 +6,9 @@ local assets =
     Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
     Asset("ATLAS_BUILD", "images/inventoryimages/oe_inventoryimages.xml", 256),
 
+    Asset("IMAGE", "images/minimapimages/oe_minimapimages.tex"),
+    Asset("ATLAS", "images/minimapimages/oe_minimapimages.xml"),
+
     Asset("IMAGE", "images/hudimages/oe_spellimages.tex"),
     Asset("ATLAS", "images/hudimages/oe_spellimages.xml"),
 
@@ -1031,6 +1034,9 @@ local function fn()
     inst.entity:AddSoundEmitter()
     inst.entity:AddFollower()
     inst.entity:AddNetwork()
+
+    local minimap = inst.entity:AddMiniMapEntity()
+    minimap:SetIcon("wagstaff_radio.tex")
 
     MakeInventoryPhysics(inst)
     MakeInventoryFloatable(inst)

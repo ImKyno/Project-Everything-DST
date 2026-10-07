@@ -20,6 +20,9 @@ WARLY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Revenge is a dish best served cold.",
 }
 
+WARLY.DESCRIBE.WX78MODULE_MAXSTATS = WARLY.DESCRIBE.WX78MODULE_MAXHEALTH
+WARLY.DESCRIBE.WX78MODULE_WATERPROOF = WARLY.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WARLY.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Not exactly culinary."
 
 WARLY.DESCRIBE.ACCESSORY_CATCUBE = "This caramel cube has an unusual shape."
@@ -118,3 +121,12 @@ WARLY.DESCRIBE.BISHOPHEAD_BROKEN = "A rather unappetizing piece of mechanical wr
 WARLY.DESCRIBE.COMPASS_KLAUS = "Point the way to ingredients!"
 
 WARLY.DESCRIBE.WAGSTAFF_RADIO = "An old radio that can provide useful information!"
+
+WARLY.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "A finely tuned radar stick.",
+    COLD = "Hmm, keep looking.",
+    HOT = "I can almost smell it!",
+    WARM = "I've caught onto something!",
+    WARMER = "Warmer, warmer...!",
+}

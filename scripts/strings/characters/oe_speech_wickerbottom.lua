@@ -26,6 +26,9 @@ WICKERBOTTOM.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Observe the apex of my arsenal.",
 }
 
+WICKERBOTTOM.DESCRIBE.WX78MODULE_MAXSTATS = WICKERBOTTOM.DESCRIBE.WX78MODULE_MAXHEALTH
+WICKERBOTTOM.DESCRIBE.WX78MODULE_WATERPROOF = WICKERBOTTOM.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WICKERBOTTOM.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "A durable footwear for rain."
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_CATCUBE = "You're a cute little one!"
@@ -124,3 +127,12 @@ WICKERBOTTOM.DESCRIBE.BISHOPHEAD_BROKEN = "A severely damaged clockwork head. It
 WICKERBOTTOM.DESCRIBE.COMPASS_KLAUS = "Almost as good as the Dewey Decimal System for finding things."
 
 WICKERBOTTOM.DESCRIBE.WAGSTAFF_RADIO = "A Voxola PR-76 radio. A revolutionary piece of communications technology."
+
+WICKERBOTTOM.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "It is a magitechnical homing device.",
+    COLD = "The dial is moving faintly.",
+    HOT = "Here we are!",
+    WARM = "This is definitely the right track.",
+    WARMER = "Must be getting close.",
+}

@@ -60,3 +60,23 @@ if containers.params and containers.params.houndstooth_blowpipe then
         end
     end
 end
+
+params.wagstaff_tracker =
+{
+    widget =
+    {
+        slotpos = { _G.Vector3(0, 32 + 4, 0) },
+
+        animbank = "ui_cookpot_1x2",
+        animbuild = "ui_cookpot_1x2",
+
+        pos = _G.Vector3(0, 15, 0),
+    },
+
+    type = "hand_inv",
+    excludefromcrafting = true,
+}
+
+function params.wagstaff_tracker.itemtestfn(container, item, slot)
+    return not item:HasAnyTag("irreplaceable", "_container", "itemtracker_invalid")
+end

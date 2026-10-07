@@ -28,6 +28,9 @@ WURT.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Boooom!",
 }
 
+WURT.DESCRIBE.WX78MODULE_MAXSTATS = WURT.DESCRIBE.WX78MODULE_MAXHEALTH
+WURT.DESCRIBE.WX78MODULE_WATERPROOF = WURT.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WURT.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Boot for rain, yay!"
 
 WURT.DESCRIBE.ACCESSORY_CATCUBE = "Looks tasty, but won't eat it, florp."
@@ -126,3 +129,12 @@ WURT.DESCRIBE.BISHOPHEAD_BROKEN = "Piece from metalfolk."
 WURT.DESCRIBE.COMPASS_KLAUS = "Find things faster, florp."
 
 WURT.DESCRIBE.WAGSTAFF_RADIO = "Hello?? Someone there? I swear it was talking, florp!"
+
+WURT.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "What this weird box thingy?",
+    COLD = "Not making much noise now, florp.",
+    HOT = "It yelling at me!!",
+    WARM = "Noises getting louder.",
+    WARMER = "More louder!",
+}

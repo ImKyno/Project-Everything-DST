@@ -20,6 +20,9 @@ WOLFGANG.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "You will fall!",
 }
 
+WOLFGANG.DESCRIBE.WX78MODULE_MAXSTATS = WOLFGANG.DESCRIBE.WX78MODULE_MAXHEALTH
+WOLFGANG.DESCRIBE.WX78MODULE_WATERPROOF = WOLFGANG.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WOLFGANG.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Boots make Wolfgang feel mighty!"
 
 WOLFGANG.DESCRIBE.ACCESSORY_CATCUBE = "Is cute little cat of caramel."
@@ -118,3 +121,12 @@ WOLFGANG.DESCRIBE.BISHOPHEAD_BROKEN = "Broken metal head."
 WOLFGANG.DESCRIBE.COMPASS_KLAUS = "Wolfgang will follow tiny arrow."
 
 WOLFGANG.DESCRIBE.WAGSTAFF_RADIO = "Tiny radio gives nice tips!"
+
+WOLFGANG.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "Tiny radio in a stick.",
+    COLD = "The radio is talking.",
+    HOT = "Tiny radio is scaring me!",
+    WARM = "Ha! That is good one, tiny radio!",
+    WARMER = "Tiny radio is getting angry..."
+}

@@ -3,6 +3,9 @@ local resolvefilepath = _G.resolvefilepath
 
 Assets =
 {
+    Asset("ANIM", "anim/wx78_chips_upgraded.zip"),
+    Asset("ANIM", "anim/wx78_status_upgraded.zip"),
+    Asset("ANIM", "anim/wx78_status_chest_upgraded.zip"),
     Asset("ANIM", "anim/ui_houndstooth_blowpipe_upgraded_1x2.zip"),
 
     Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
@@ -76,6 +79,9 @@ local OE_ICONS =
     "rockyclaw",
     "rockygauntlet",
     "wagstaff_radio",
+    "wagstaff_tracker",
+    "wx78module_maxstats",
+    "wx78module_waterproof",
 
     -- Modded Skins.
     "ms_blowpipe_nature",

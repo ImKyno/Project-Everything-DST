@@ -20,6 +20,9 @@ WEBBER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Moonlight strike!",
 }
 
+WEBBER.DESCRIBE.WX78MODULE_MAXSTATS = WEBBER.DESCRIBE.WX78MODULE_MAXHEALTH
+WEBBER.DESCRIBE.WX78MODULE_WATERPROOF = WEBBER.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WEBBER.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "They're big! We like them!"
 
 WEBBER.DESCRIBE.ACCESSORY_CATCUBE = "Obri... obrigato!"
@@ -118,3 +121,12 @@ WEBBER.DESCRIBE.BISHOPHEAD_BROKEN = "Oh no! It's all busted up!"
 WEBBER.DESCRIBE.COMPASS_KLAUS = "We're gonna be great in a hunt!"
 
 WEBBER.DESCRIBE.WAGSTAFF_RADIO = "We wonder who's talking."
+
+WEBBER.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "Lead and we shall follow.",
+    COLD = "Nothing nearby.",
+    HOT = "We are close!",
+    WARM = "Going the right way.",
+    WARMER = "Something must be near.",
+}

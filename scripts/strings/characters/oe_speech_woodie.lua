@@ -20,6 +20,9 @@ WOODIE.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "The moon is rising!",
 }
 
+WOODIE.DESCRIBE.WX78MODULE_MAXSTATS = WOODIE.DESCRIBE.WX78MODULE_MAXHEALTH
+WOODIE.DESCRIBE.WX78MODULE_WATERPROOF = WOODIE.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WOODIE.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Now those are proper boots, eh?"
 
 WOODIE.DESCRIBE.ACCESSORY_CATCUBE = "Look Lucy! It's a cat made of caramel."
@@ -118,3 +121,12 @@ WOODIE.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like it took one too many hits."
 WOODIE.DESCRIBE.COMPASS_KLAUS = "Could help me find something."
 
 WOODIE.DESCRIBE.WAGSTAFF_RADIO = "Luce, isn't that the radio we used to have at the cabin?"
+
+WOODIE.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "I wonder if it gets the hockey game.",
+    COLD = "It's really fuzzy from here.",
+    HOT = "Loud and clear! Something's near!",
+    WARM = "I think I'm getting closer.",
+    WARMER = "Woah, careful there, bud.",
+}

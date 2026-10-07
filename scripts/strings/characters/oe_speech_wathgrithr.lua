@@ -20,6 +20,9 @@ WATHGRITHR.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "By the light of the moon, you shall perish!",
 }
 
+WATHGRITHR.DESCRIBE.WX78MODULE_MAXSTATS = WATHGRITHR.DESCRIBE.WX78MODULE_MAXHEALTH
+WATHGRITHR.DESCRIBE.WX78MODULE_WATERPROOF = WATHGRITHR.DESCRIBE.WX78MODULE_MAXHEALTH
+
 WATHGRITHR.DESCRIBE.ACCESSORY_BOOTS_MOOSE = "Boots worthy of a mighty hunt!"
 
 WATHGRITHR.DESCRIBE.ACCESSORY_CATCUBE = "A noble cat!"
@@ -118,3 +121,12 @@ WATHGRITHR.DESCRIBE.BISHOPHEAD_BROKEN = "The fallen warrior's power has faded."
 WATHGRITHR.DESCRIBE.COMPASS_KLAUS = "Will it find me another battle?"
 
 WATHGRITHR.DESCRIBE.WAGSTAFF_RADIO = "The newsbringer!"
+
+WATHGRITHR.DESCRIBE.WAGSTAFF_TRACKER =
+{
+    GENERIC = "A mechanical hunting hound. For the hunt.",
+    COLD = "All is quiet.",
+    HOT = "Sound the horns! We've arrived!",
+    WARM = "We've got the scent!",
+    WARMER = "The hound is excited. We're getting close.",
+}

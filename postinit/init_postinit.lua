@@ -3,7 +3,9 @@ local _G = GLOBAL
 local INIT_POSTINIT_MISC =
 {
     -- "entityscript",
+    "modcompatibility",
     "messagebottletreasures",
+    "wx78moduledefs",
 }
 
 local INIT_POSTINIT_BRAINS =
@@ -74,6 +76,7 @@ local INIT_POSTINIT_PREFABS =
     "rocky",
     "rubble",
     "statueruins",
+    "tentacle_pillar",
     "tree_rock_data",
     "tumbleweed",
     "wagdrone_parts",
@@ -82,6 +85,7 @@ local INIT_POSTINIT_PREFABS =
     "winona_battery_high",
     "winter_tree",
     "worm_boss_segment",
+    "wx78_scanner",
 }
 
 local INIT_POSTINIT_SCENARIOS =
@@ -106,6 +110,7 @@ local INIT_POSTINIT_WIDGETS =
     "healthbadge",
     "inventorybar",
     "itemtile",
+    "upgrademodulesdisplay",
 }
 
 for _, v in pairs(INIT_POSTINIT_MISC) do
