@@ -508,6 +508,8 @@ TUNING.OE_WX78_MODULES =
 
     MAXSTATS =
     {
+        USES = 4,
+
         HEALTH = 40,
         HEALTH_MULT = 2.5,
 
@@ -522,6 +524,8 @@ TUNING.OE_WX78_MODULES =
 
     WATERPROOF =
     {
+        USES = 4,
+
         WATERPROOFNESS = 0.25,
         WATERPROOFNESS_MULT = 2,
     },

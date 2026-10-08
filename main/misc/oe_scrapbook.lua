@@ -578,6 +578,39 @@ local OE_SCRAPBOOK_ITEMS =
         deps           = { "wagstaff_radio", "nightmarefuel", "twigs", "researchlab2" },
         specialinfo    = "WAGSTAFF_TRACKER",
     },
+
+    wx78module_maxstats =
+    {
+        name           = "wx78module_maxstats",
+        prefab         = "wx78module_maxstats",
+        tex            = "wx78module_maxstats.tex",
+        type           = "item",
+        subcat         = "upgrademodule",
+        craftingprefab = "wx78",
+        finiteuses     = TUNING.OE_WX78_MODULES.MAXSTATS.USES,
+        bank           = "wx78_chips_upgraded",
+        build          = "wx78_chips_upgraded",
+        anim           = "maxstats",
+        deps           = { "scandata", "wx78module_maxhealth2", "wx78module_maxhunger", "wx78module_maxsanity" },
+        specialinfo    = "WX78MODULE_MAXSTATS",
+    },
+
+    wx78module_waterproof =
+    {
+        name           = "wx78module_waterproof",
+        prefab         = "wx78module_waterproof",
+        tex            = "wx78module_waterproof.tex",
+        type           = "item",
+        subcat         = "upgrademodule",
+        craftingprefab = "wx78",
+        finiteuses     = TUNING.OE_WX78_MODULES.WATERPROOF.USES,
+        bank           = "wx78_chips_upgraded",
+        build          = "wx78_chips_upgraded",
+        anim           = "waterproof",
+        animoffsetx    = -20,
+        deps           = { "scandata", "tentaclespots" },
+        specialinfo    = "WX78MODULE_WATERPROOF",
+    },
 }
 
 local OE_SCRAPBOOK_ACCESSORIES =
