@@ -34,6 +34,11 @@ local function OnEquip(inst, owner)
         else
             owner.AnimState:OverrideSymbol("hand", "swap_rockygauntlet", "hand")
         end
+
+        if owner.components.combat ~= nil then
+            inst._min_attack_period = owner.components.combat.min_attack_period
+            owner.components.combat:SetAttackPeriod(inst._min_attack_period * inst.attackspeedsource_mult)
+        end
     end
 end
 
@@ -46,7 +51,15 @@ local function OnUnequip(inst, owner)
         end
 
         owner.AnimState:ClearOverrideSymbol("hand")
+
+        if owner.components.combat ~= nil then
+            if inst._min_attack_period ~= nil then
+                owner.components.combat:SetAttackPeriod(inst._min_attack_period)
+            end
+        end
     end
+
+    inst._min_attack_period = nil
 end
 
 local function fn()
@@ -66,6 +79,7 @@ local function fn()
     inst:AddTag("tool")
     inst:AddTag("punch")
     inst:AddTag("weapon")
+    inst:AddTag("attackspeedsource")
 
     inst.pickupsound = "rock"
     inst.foleysound = "dontstarve/movement/foley/marblearmour"
@@ -75,6 +89,8 @@ local function fn()
     if not TheWorld.ismastersim then
         return inst
     end
+
+    inst.attackspeedsource_mult = TUNING.OE_ROCKYGAUNTLET.MIN_ATTACK_PERIOD_MULT
 
     inst:AddComponent("inspectable")
 

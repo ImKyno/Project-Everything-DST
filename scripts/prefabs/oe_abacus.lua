@@ -70,6 +70,27 @@ local function OnUnequip(inst, owner)
         end
 
         owner.AnimState:ClearOverrideSymbol("book_closed")
+
+        if owner.prefab == "sewing_mannequin" then
+            owner.AnimState:Hide("ARM_carry")
+            owner.AnimState:Show("ARM_normal")
+        end
+    end
+end
+
+local function OnEquipToModel(inst, owner)
+    if owner ~= nil then
+        local skin_build = inst:GetSkinBuild()
+
+        if skin_build ~= nil then
+            owner:PushEvent("equipskinneditem", inst:GetSkinName())
+            owner.AnimState:OverrideItemSkinSymbol("swap_object", skin_build, "swap_abacus", inst.GUID, "swap_abacus")
+        else
+            owner.AnimState:OverrideSymbol("swap_object", "swap_abacus", "swap_abacus")
+        end
+
+        owner.AnimState:Show("ARM_carry")
+        owner.AnimState:Hide("ARM_normal")
     end
 end
 
@@ -82,7 +103,6 @@ local function fn()
     inst.entity:AddNetwork()
 
     MakeInventoryPhysics(inst)
-    MakeInventoryFloatable(inst, "med", 0.05, {1.1, 0.5, 1.1}, true, -9)
 
     inst.AnimState:SetBank("abacus")
     inst.AnimState:SetBuild("abacus")
@@ -98,7 +118,9 @@ local function fn()
     end
 
     inst:AddComponent("inspectable")
+
     inst:AddComponent("inventoryitem")
+    inst.components.inventoryitem:SetSinks(true)
 
     inst:AddComponent("weapon")
     inst.components.weapon:SetDamage(OnGetDamage)
@@ -106,6 +128,7 @@ local function fn()
     inst:AddComponent("equippable")
     inst.components.equippable:SetOnEquip(OnEquip)
     inst.components.equippable:SetOnUnequip(OnUnequip)
+    inst.components.equippable:SetOnEquipToModel(OnEquipToModel)
 
     inst:AddComponent("finiteuses")
     inst.components.finiteuses:SetMaxUses(TUNING.OE_ABACUS.USES)

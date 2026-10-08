@@ -11,10 +11,6 @@ local assets =
 
 local prefabs = {}
 
-local function IsLifeDrainable(target)
-    return target ~= nil and (not target:HasAnyTag(NON_LIFEFORM_TARGET_TAGS) or target:HasTag("lifedrainable"))
-end
-
 local function OnFinished(inst)
     inst.SoundEmitter:PlaySound("dontstarve/common/gem_shatter")
     inst:Remove()
@@ -28,8 +24,6 @@ end
 
 -- Red Ring
 local REDRING_DEBUFF_KEY = "redring"
-local REDRING_HEALTH_MIN = TUNING.OE_ACCESSORIES.RING_GEMS.RED.HEALTH.MIN
-local REDRING_HEALTH_MAX = TUNING.OE_ACCESSORIES.RING_GEMS.RED.HEALTH.MAX
 local REDRING_TEMPERATURE_MIN = TUNING.OE_ACCESSORIES.RING_GEMS.RED.TEMPERATURE.MIN
 local REDRING_TEMPERATURE_MAX = TUNING.OE_ACCESSORIES.RING_GEMS.RED.TEMPERATURE.MAX
 
@@ -41,7 +35,7 @@ local function OnKilledRed(owner, data)
     if owner ~= nil and data ~= nil then
         local victim = data.victim
 
-        if victim == nil or not IsLifeDrainable(victim) then
+        if victim == nil then
             return
         end
 
@@ -50,10 +44,6 @@ local function OnKilledRed(owner, data)
 
         if accessory ~= nil and accessory.components.finiteuses ~= nil then
             accessory.components.finiteuses:Use(1)
-        end
-
-        if owner.components.health ~= nil then
-            owner.components.health:DoDelta(math.random(REDRING_HEALTH_MIN, REDRING_HEALTH_MAX), false, REDRING_DEBUFF_KEY)
         end
 
         if owner.components.temperature ~= nil then
@@ -279,6 +269,17 @@ local function OnPerformActionYellow(owner, data)
     end
 end
 
+local function OnPerformSpinActionYellow(owner, didattack)
+    if owner ~= nil and didattack then
+        local accessory = owner.components.inventory ~= nil
+        and owner.components.inventory:GetEquippedItem(EQUIPSLOTS.PLAYERACCESSORY) or nil
+
+        if accessory ~= nil and accessory.components.finiteuses ~= nil then
+            accessory.components.finiteuses:Use(1)
+        end
+    end
+end
+
 local function OnEquipYellow(inst, owner)
     if owner ~= nil then
         if owner.components.combat ~= nil then
@@ -288,6 +289,7 @@ local function OnEquipYellow(inst, owner)
 
         owner:ListenForEvent("killed", OnKilledYellow)
         owner:ListenForEvent("performaction", OnPerformActionYellow)
+        owner:ListenForEvent("wx_performedspinaction", OnPerformSpinActionYellow)
     end
 end
 
@@ -301,6 +303,7 @@ local function OnUnequipYellow(inst, owner)
 
         owner:RemoveEventCallback("killed", OnKilledYellow)
         owner:RemoveEventCallback("performaction", OnPerformActionYellow)
+        owner:RemoveEventCallback("wx_performedspinaction", OnPerformSpinActionYellow)
     end
 
     inst._min_attack_period = nil
@@ -633,7 +636,7 @@ local function fn(anim, tags, can_refuel, has_light)
 end
 
 local function red()
-    local inst = fn("redring", { "redring" }, true)
+    local inst = fn("redring", { "redring", "freezingholder" }, true)
 
     if not TheWorld.ismastersim then
         return inst
@@ -656,7 +659,7 @@ local function red()
 end
 
 local function blue()
-    local inst = fn("bluering", { "bluering", "temperatureholder" }, true)
+    local inst = fn("bluering", { "bluering", "overheatholder" }, true)
 
     if not TheWorld.ismastersim then
         return inst
@@ -775,7 +778,7 @@ local function black()
 
     inst.components.equippable:SetOnEquip(OnEquipBlack)
     inst.components.equippable:SetOnUnequip(OnUnequipBlack)
-    inst.components.equippable.dapperness = -TUNING.DAPPERNESS_MED_LARGE
+    inst.components.equippable.dapperness = TUNING.DAPPERNESS_SMALL
     inst.components.equippable.is_magic_dapperness = true
 
     return inst

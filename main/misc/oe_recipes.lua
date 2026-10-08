@@ -62,7 +62,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
             Ingredient("houndstooth", 1),
         },
 
-        TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.COMMON.AMOUNT, description = "blowdart_pipe" }, { "WEAPONS" }
+        TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.COMMON.AMOUNT }, { "WEAPONS" }
     )
 
     AddRecipe2("blowpipeammo_heavy",
@@ -82,7 +82,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
             Ingredient("feather_robin", 1),
         },
 
-        TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.FIRE.AMOUNT, description = "blowdart_fire" }, { "WEAPONS" }
+        TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.FIRE.AMOUNT }, { "WEAPONS" }
     )
 
     AddRecipe2("blowpipeammo_sleep",
@@ -92,7 +92,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
             Ingredient("feather_crow", 1),
         },
 
-        TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.SLEEP.AMOUNT, description = "blowdart_sleep" }, { "WEAPONS" }
+        TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.SLEEP.AMOUNT }, { "WEAPONS" }
     )
 
     AddRecipe2("blowpipeammo_electric",
@@ -102,13 +102,13 @@ if TUNING.OE_BLOWPIPE.ENABLED then
             Ingredient("feather_canary", 1),
         },
 
-        TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.ELECTRIC.AMOUNT, description = "blowdart_yellow" }, { "WEAPONS" }
+        TECH.SCIENCE_TWO, { numtogive = TUNING.OE_BLOWPIPEAMMO.ELECTRIC.AMOUNT }, { "WEAPONS" }
     )
 
     AddRecipe2("blowpipeammo_moose",
         {
             Ingredient("cutreeds", 2),
-            Ingredient("goatmilk", 1),
+            Ingredient("stinger", 1),
             Ingredient("goose_feather", 1),
         },
 
@@ -209,6 +209,7 @@ AddRecipe2("accessory_magic_candle",
 AddRecipe2("accessory_bishophead",
     {
         Ingredient("bishophead_broken", 1),
+        Ingredient("purplegem", 1),
         Ingredient("gears", 5),
         Ingredient("wagpunk_bits", 5),
     },
@@ -319,6 +320,7 @@ AddCharacterRecipe("book_birchnut",
 AddCharacterRecipe("book_looting",
     {
         Ingredient("papyrus", 2),
+        Ingredient("nightmarefuel", 2),
         Ingredient("blackgem", 1),
     },
 

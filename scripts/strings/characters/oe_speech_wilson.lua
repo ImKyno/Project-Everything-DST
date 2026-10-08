@@ -120,7 +120,7 @@ WILSON.DESCRIBE.BISHOPHEAD_BROKEN = "Its electrical components are badly damaged
 
 WILSON.DESCRIBE.COMPASS_KLAUS = "Its construction is com-passable."
 
-WILSON.DESCRIBE.WAGSTAFF_RADIO = "Hey! I used to own one of these radios, util Maxwell trapped me in here."
+WILSON.DESCRIBE.WAGSTAFF_RADIO = "Hey! I used to own one of these radios, until Maxwell trapped me in here."
 
 WILSON.DESCRIBE.WAGSTAFF_TRACKER =
 {

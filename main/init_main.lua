@@ -25,3 +25,7 @@ end
 for _, v in pairs(INIT_MAIN_STATEGRAPHS) do
     modimport("main/stategraphs/SG"..v)
 end
+
+if TUNING.OE_SCRAPBOOK then
+    modimport("main/misc/oe_scrapbook")
+end

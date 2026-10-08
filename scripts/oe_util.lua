@@ -90,27 +90,56 @@ function OEAddGemsToArray(arr)
     end
 end
 
-function IsWX78PossessedBody(wx)
+function OEAbsorbTemperatureDamage(inst, damage, damage_per_use, tag)
+    if damage <= 0 then
+        return damage
+    end
+
+    local accessory = nil
+
+    if inst.components.inventory ~= nil then
+        accessory = inst.components.inventory:GetEquippedItem(EQUIPSLOTS.PLAYERACCESSORY)
+    end
+
+    if accessory ~= nil and accessory:HasTag(tag) and accessory.components.finiteuses ~= nil then
+        local finiteuses = accessory.components.finiteuses
+        local uses_needed = damage / damage_per_use
+        local uses_available = finiteuses.current
+
+        if uses_available > 0 then
+            local uses = math.min(uses_needed, uses_available)
+            local absorbed_damage = uses * damage_per_use
+
+            finiteuses:Use(uses)
+
+            damage = damage - absorbed_damage
+        end
+    end
+
+    return damage
+end
+
+function OEIsWX78PossessedBody(wx)
     return wx ~= nil and wx.prefab == "wx78_possessedbody"
 end
 
-function IsWX78PossessedBackupBody(wx)
+function OEIsWX78PossessedBackupBody(wx)
     return wx ~= nil and wx.prefab == "wx78_backupbody" and wx.is_possessed == true
 end
 
-function WX78BodyUsesTransfer(wx)
-    return IsWX78PossessedBody(wx) or IsWX78PossessedBackupBody(wx)
+function OEWX78BodyUsesTransfer(wx)
+    return OEIsWX78PossessedBody(wx) or OEIsWX78PossessedBackupBody(wx)
 end
 
 -- Used by Backup/Possessed Body to transfer data.
-function GetWX78BodyTransferKey(wx, inst)
+function OEGetWX78BodyTransferKey(wx, inst)
     if wx == nil or not wx:IsValid() then
         return nil
     end
 
     -- Possessed Body transfer keeps the same key on the chip.
     -- While the original body is reconstructed through wx78_backupbody.
-    if WX78BodyUsesTransfer(wx) then
+    if OEWX78BodyUsesTransfer(wx) then
         if inst ~= nil and inst._wx78_transfer_key ~= nil then
             return inst._wx78_transfer_key
         end

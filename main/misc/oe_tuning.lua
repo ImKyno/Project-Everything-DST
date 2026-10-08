@@ -7,6 +7,8 @@ TUNING.OE_DEBUG_MODE = true -- Turn off on releases.
 TUNING.OE_DEFAULT_FLOATER = { "med", nil, 0.65 }
 TUNING.OE_EQUIPSLOTS_RESCALE = 0.06
 
+TUNING.OE_SCRAPBOOK = GetModConfigData("MOD_SCRAPBOOK")
+
 TUNING.OE_RECIPES_TO_REMOVE =
 {
     ["blowdart_pipe"]   = true,
@@ -222,7 +224,7 @@ TUNING.OE_ACCESSORIES =
     LUCK_DICE =
     {
         MIN = 0,
-        MAX = 5,
+        MAX = 2,
         SCORE = 1400,
     },
 
@@ -275,9 +277,6 @@ TUNING.OE_ACCESSORIES =
 
         DAMAGE =
         {
-            QUARTER = 1.05,
-            HALF = 1.10,
-            THREEQUARTER = 1.15,
             FULL = 1.20,
             GLASSED = 1.20,
         },
@@ -314,12 +313,7 @@ TUNING.OE_ACCESSORIES =
         RED =
         {
             USES = 100,
-
-            HEALTH =
-            {
-                MIN = 1,
-                MAX = 3,
-            },
+            FREEZING_DAMAGE = 1,
 
             TEMPERATURE =
             {
@@ -392,7 +386,7 @@ TUNING.OE_ACCESSORIES =
         GREEN =
         {
             USES = 25,
-            DUPLICATE_CHANCE = 0.05,
+            DUPLICATE_CHANCE = 0.10,
 
             RECIPE_BLACKLIST = -- You can't duplicate these!
             {
@@ -436,7 +430,7 @@ TUNING.OE_ACCESSORIES =
             WALKSPEED = 7,
             RUNSPEED = 7,
 
-            DAMAGE = 50,
+            DAMAGE = 60,
             ATTACK_PERIOD = 6,
         },
     },
@@ -580,7 +574,7 @@ TUNING.OE_BLOWPIPEAMMO =
 
     COMMON =
     {
-        DAMAGE = 25.5,
+        DAMAGE = 22.5,
         RANGE = 30,
         SPEED = 50,
         AMOUNT = 10,
@@ -670,7 +664,7 @@ TUNING.OE_BLOWPIPEAMMO =
 
         AOE =
         {
-            DAMAGE = 17,
+            DAMAGE = 22.5,
             RADIUS = 2,
         },
     },
@@ -985,10 +979,11 @@ TUNING.OE_ABACUS =
 
 TUNING.OE_ROCKYGAUNTLET =
 {
-    DAMAGE = 90,
+    DAMAGE = 68,
     USES = 120,
     ROCK_TRIBUTE = 20,
     SLOW = 0.8,
+    MIN_ATTACK_PERIOD_MULT = 0.50,
 
     EFFICIENCY =
     {
@@ -1000,7 +995,7 @@ TUNING.OE_DIVINGHAT =
 {
     CONDITION = 850,
     ABSORPTION = 0.90,
-    SLOW = 0.9,
+    SLOW = 0.85,
 
     DROWNING =
     {

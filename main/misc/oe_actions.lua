@@ -61,7 +61,7 @@ ACTIONS.CASTAOE.stroverridefn = function(act, ...)
     end
 
     if act.invobject.prefab == "blowpipe_ruins" then
-        return STRINGS.NAMES.BLOWPIPE_THULECITE_ULTIMATE
+        return STRINGS.NAMES.BLOWPIPE_RUINS_ULTIMATE
     end
 
     if act.invobject.prefab == "firestaff_upgraded" then

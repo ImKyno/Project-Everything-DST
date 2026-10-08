@@ -443,6 +443,8 @@ local function fn()
     inst:AddTag("companion")
     inst:AddTag("notarget")
 
+    inst.scrapbook_proxy = "accessory_wagdroneally"
+
     inst.targeting = net_tinybyte(inst.GUID, "wagdroneally.targeting", "targetingdirty")
 
     inst:SetPrefabNameOverride("wagdrone_flying")

@@ -70,6 +70,8 @@ local function fn()
     inst:AddTag("wildfireprotected")
     inst:AddTag("magic_candle")
 
+    inst.scrapbook_proxy = "accessory_magic_candle"
+
     inst.entity:SetPristine()
 
     if not TheWorld.ismastersim then
