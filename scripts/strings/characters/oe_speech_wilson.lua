@@ -94,8 +94,6 @@ WILSON.DESCRIBE.FROZENSWORD = "A weapon tempered by true ice."
 
 WILSON.DESCRIBE.ABACUS = "I was really in need of one of these!"
 
-WILSON.DESCRIBE.ARMOR_FLOWERS = "A light layer of floral protection."
-
 WILSON.DESCRIBE.ROCKYCLAW = "It's very sturdy."
 
 WILSON.DESCRIBE.ROCKYGAUNTLET = "Here I come to save the day... or wreck it."

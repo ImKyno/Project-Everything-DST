@@ -94,8 +94,6 @@ WENDY.DESCRIBE.FROZENSWORD = "A blade as cold as the grave."
 
 WENDY.DESCRIBE.ABACUS = "A quaint tool for quiet calculations."
 
-WENDY.DESCRIBE.ARMOR_FLOWERS = "Flowers to ward off the sting of nature."
-
 WENDY.DESCRIBE.ROCKYCLAW = "A claw torn from its former owner."
 
 WENDY.DESCRIBE.ROCKYGAUNTLET = "It's so heavy..."

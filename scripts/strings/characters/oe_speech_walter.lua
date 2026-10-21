@@ -94,8 +94,6 @@ WALTER.DESCRIBE.FROZENSWORD = "Its blade is covered in thin sharp ice spikes!"
 
 WALTER.DESCRIBE.ABACUS = "I'll stay with paper and pencil..."
 
-WALTER.DESCRIBE.ARMOR_FLOWERS = "Looks like the bees might mistake me for one of their own."
-
 WALTER.DESCRIBE.ROCKYCLAW = "That thing could really give you a pinch!"
 
 WALTER.DESCRIBE.ROCKYGAUNTLET = "If you hit a wall, hit it hard!"

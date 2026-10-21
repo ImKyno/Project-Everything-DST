@@ -111,12 +111,6 @@ local function OnFinished(inst)
     inst:Remove()
 end
 
-local function OnRepaired(inst, doer)
-    if doer ~= nil then
-        doer:PushEvent("repair")
-    end
-end
-
 local function OnAttack(inst, drone)
     if inst.components.finiteuses ~= nil then
         if inst.components.finiteuses:GetUses() <= 0 then
@@ -183,6 +177,43 @@ local function OnPlayerDespawn(inst)
     end
 end
 
+local function OnSetup(inst)
+    inst:AddComponent("equippable")
+    inst.components.equippable.equipslot = EQUIPSLOTS.PLAYERACCESSORY
+    inst.components.equippable:SetOnEquip(OnEquip)
+    inst.components.equippable:SetOnUnequip(OnUnequip)
+end
+
+local function OnBroken(inst)
+    if inst.components.equippable ~= nil then
+        inst:RemoveComponent("equippable")
+
+        inst:AddTag("broken")
+
+        if inst.components.inspectable ~= nil then
+            inst.components.inspectable.nameoverride = "BROKEN_FORGEDITEM"
+        end
+    end
+end
+
+local function OnRepaired(inst)
+    local owner = inst.components.inventoryitem ~= nil and inst.components.inventoryitem.owner or nil
+
+    if owner ~= nil then
+        owner:PushEvent("repair")
+    end
+
+    if inst.components.equippable == nil then
+        OnSetup(inst)
+
+        inst:RemoveTag("broken")
+
+        if inst.components.inspectable ~= nil then
+            inst.components.inspectable.nameoverride = nil
+        end
+    end
+end
+
 local function fn()
     local inst = CreateEntity()
 
@@ -198,6 +229,7 @@ local function fn()
     inst.AnimState:SetBuild("accessory_wagdroneally")
     inst.AnimState:PlayAnimation("idle")
 
+    inst:AddTag("show_broken_ui")
     inst:AddTag("playeraccessory")
     inst:AddTag("furnituredecor")
 
@@ -226,12 +258,6 @@ local function fn()
     inst.components.equippable:SetOnEquip(OnEquip)
     inst.components.equippable:SetOnUnequip(OnUnequip)
 
-    inst:AddComponent("repairable")
-    inst.components.repairable.repairmaterial = MATERIALS.WAGDRONE_PARTS
-    inst.components.repairable.onrepaired = OnRepaired
-    inst.components.repairable.finiteusesrepairable = true
-    inst.components.repairable.noannounce = true
-
     inst:AddComponent("spawner")
     inst.components.spawner:Configure("wagdroneally", 0)
     inst.components.spawner.onvacate = OnVacate
@@ -244,6 +270,7 @@ local function fn()
     inst:ListenForEvent("player_despawn", OnPlayerDespawn)
 
     MakeHauntableLaunch(inst)
+    MakeForgeRepairable(inst, FORGEMATERIALS.WAGPUNKBITS, OnBroken, OnRepaired)
 
     return inst
 end

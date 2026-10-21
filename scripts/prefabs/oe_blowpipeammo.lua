@@ -210,7 +210,7 @@ local function OnHitDartsFire(inst, attacker, target)
             target.SoundEmitter:PlaySound("dontstarve/wilson/blowdart_impact_fire")
         end
 
-        if ammo_def.burn_type then
+        if inst.ammo_def ~= nil and inst.ammo_def.burn_type then
             if attacker ~= nil and not attacker._controlled_burner then
                 attacker._controlled_burner = true
             end

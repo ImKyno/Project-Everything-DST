@@ -37,7 +37,7 @@ end
 
 local function OnCheckSpeed(owner)
     return TheWorld.state.israining
-    or (owner.components.moisture ~= nil and owner.components.moisture:GetMoisture() >= THRESHOLD)
+    or (owner ~= nil and owner.components.moisture ~= nil and owner.components.moisture:GetMoisture() >= THRESHOLD)
 end
 
 local function OnUpdateSpeed(inst, owner)
@@ -59,7 +59,7 @@ local function OnMoistureDelta(owner, data)
 end
 
 local function OnRainChange(inst, israining)
-    local owner = inst.components.inventoryitem.owner
+    local owner = inst.components.inventoryitem ~= nil and inst.components.inventoryitem.owner
 
     if owner ~= nil then
         OnUpdateSpeed(inst, owner)
@@ -99,23 +99,25 @@ local function OnUnequip(inst, owner)
     if owner ~= nil then
         owner._boots = nil
 
-        inst.components.equippable.walkspeedmult = 1
-
-        inst:RemoveEventCallback("moisturedelta", OnMoistureDelta, owner)
-        inst:StopWatchingWorldState("israining", OnRainChange)
-
         OnStopFoleySound(inst)
 
         if inst._onlocomote ~= nil then
             inst:RemoveEventCallback("locomote", inst._onlocomote, owner)
         end
 
-        inst._owner = nil
+        if inst.components.equippable ~= nil then
+            inst.components.equippable.walkspeedmult = 1
+        end
 
         if inst.components.fueled ~= nil then
             inst.components.fueled:StopConsuming()
         end
+
+        inst:RemoveEventCallback("moisturedelta", OnMoistureDelta, owner)
+        inst:StopWatchingWorldState("israining", OnRainChange)
     end
+
+    inst._owner = nil
 end
 
 local function fn()

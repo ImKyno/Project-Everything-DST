@@ -94,8 +94,6 @@ WOLFGANG.DESCRIBE.FROZENSWORD = "Mighty ice sword makes Wolfgang mightier!"
 
 WOLFGANG.DESCRIBE.ABACUS = "Wolfgang does not need puny weapon!"
 
-WOLFGANG.DESCRIBE.ARMOR_FLOWERS = "Pretty flowers protect Wolfgang from buzzy bugs!"
-
 WOLFGANG.DESCRIBE.ROCKYCLAW = "Big rocky claw! Very strong!"
 
 WOLFGANG.DESCRIBE.ROCKYGAUNTLET = "Wolfgang will SMASH!"

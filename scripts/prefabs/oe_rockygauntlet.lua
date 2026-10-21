@@ -24,16 +24,23 @@ local function OnAttack(inst, owner, target)
     end
 end
 
-local function OnEquip(inst, owner)
+local function OnUpdateHandSymbol(inst, owner)
     if owner ~= nil then
         local skin_build = inst:GetSkinBuild()
 
         if skin_build ~= nil then
-            owner:PushEvent("equipskinneditem", inst:GetSkinName())
             owner.AnimState:OverrideItemSkinSymbol("hand", skin_build, "hand", inst.GUID, "swap_rockygauntlet")
         else
             owner.AnimState:OverrideSymbol("hand", "swap_rockygauntlet", "hand")
         end
+    end
+end
+
+local function OnEquip(inst, owner)
+    if owner ~= nil then
+        local skin_build = inst:GetSkinBuild()
+
+        OnUpdateHandSymbol(inst, owner)
 
         if owner.components.combat ~= nil then
             inst._min_attack_period = owner.components.combat.min_attack_period
@@ -51,6 +58,14 @@ local function OnUnequip(inst, owner)
         end
 
         owner.AnimState:ClearOverrideSymbol("hand")
+        owner.AnimState:ClearOverrideSymbol("swap_object") -- This is here just for not showing objects when unnequiping.
+
+        owner.AnimState:Hide("ARM_carry")
+        owner.AnimState:Show("ARM_normal")
+
+        if owner.components.skinner ~= nil then
+            owner.components.skinner:SetSkinMode() -- Re-applies hand skins.
+        end
 
         if owner.components.combat ~= nil then
             if inst._min_attack_period ~= nil then

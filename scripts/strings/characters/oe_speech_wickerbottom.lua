@@ -100,8 +100,6 @@ WICKERBOTTOM.DESCRIBE.FROZENSWORD = "A blade preserved in frost."
 
 WICKERBOTTOM.DESCRIBE.ABACUS = "Its positional bead system allows for surprisingly complex calculations."
 
-WICKERBOTTOM.DESCRIBE.ARMOR_FLOWERS = "A lightweight garment designed to deter hostile bees."
-
 WICKERBOTTOM.DESCRIBE.ROCKYCLAW = "The remarkably durable chela of a lobster."
 
 WICKERBOTTOM.DESCRIBE.ROCKYGAUNTLET = "A gauntlet made from the sturdy claws of a mighty underground crustacean."

@@ -94,8 +94,6 @@ WEBBER.DESCRIBE.FROZENSWORD = "A super cold sword!"
 
 WEBBER.DESCRIBE.ABACUS = "We were never good at math..."
 
-WEBBER.DESCRIBE.ARMOR_FLOWERS = "Maybe the bees will think we're flowers!"
-
 WEBBER.DESCRIBE.ROCKYCLAW = "It's really heavy!"
 
 WEBBER.DESCRIBE.ROCKYGAUNTLET = "They are heavy!"

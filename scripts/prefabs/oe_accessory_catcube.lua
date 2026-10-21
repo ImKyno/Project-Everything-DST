@@ -78,6 +78,7 @@ local function fn()
     inst:AddTag("playeraccessory")
     inst:AddTag("furnituredecor")
     inst:AddTag("show_spoilage")
+    inst:AddTag("pigelderfood")
     inst:AddTag("_named")
 
     inst.entity:SetPristine()

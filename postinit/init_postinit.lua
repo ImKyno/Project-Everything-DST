@@ -8,12 +8,6 @@ local INIT_POSTINIT_MISC =
     "wx78moduledefs",
 }
 
-local INIT_POSTINIT_BRAINS =
-{
-    "beebrain",
-    "butterflybrain",
-}
-
 local INIT_POSTINIT_COMPONENTS =
 {
     "aoespell",
@@ -30,6 +24,7 @@ local INIT_POSTINIT_COMPONENTS =
     "projectile",
     "quaker",
     "riftspawner",
+    "skinner",
     "talker",
     "temperature",
     "wagpunk_arena_manager",
@@ -46,7 +41,6 @@ local INIT_POSTINIT_PREFABS =
     "alterguardian_phase3dead",
     "ancienttree_fruits",
     "balatro_machine",
-    "bee",
     "bishop",
     "blowdart",
     "boomerang",
@@ -71,7 +65,6 @@ local INIT_POSTINIT_PREFABS =
     "minotaurchestspawner",
     "moonbase",
     "moose",
-    "mosquito",
     "player",
     "rocky",
     "rubble",
@@ -79,7 +72,6 @@ local INIT_POSTINIT_PREFABS =
     "tentacle_pillar",
     "tree_rock_data",
     "tumbleweed",
-    "wagdrone_parts",
     "wagpunk_bits",
     "walrus",
     "winona_battery_high",
@@ -115,10 +107,6 @@ local INIT_POSTINIT_WIDGETS =
 
 for _, v in pairs(INIT_POSTINIT_MISC) do
     modimport("postinit/oe_"..v)
-end
-
-for _, v in pairs(INIT_POSTINIT_BRAINS) do
-    modimport("postinit/brains/"..v)
 end
 
 for _, v in pairs(INIT_POSTINIT_COMPONENTS) do

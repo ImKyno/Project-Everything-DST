@@ -142,13 +142,6 @@ Hijack: Continuously drains Health from the wearer. Damage increases as Health d
 "This is where you fall."
 ]]
 
-SPECIALINFO.ARMOR_FLOWERS =
-[[
-Pacifies nearby Bees and Butterflies.
-
-Taking damage reduces the spoilage time of the armor.
-]]
-
 SPECIALINFO.BOOK_BIRCHNUT =
 [[
 Summons up to 8 Birchnutters to fight enemies.
@@ -197,7 +190,7 @@ Increased Hammer Efficiency.
 
 Heavy: Decreases Movement Speed by 20%.
 
-Vault Breaker: Increases Attack Speed by 50%. Inflicts targets with Sundered Debuff.
+Vault Breaker: Increases Attack Speed by 25%. Inflicts targets with Sundered Debuff.
 
 Sundered: Reduces target's Defense by 10%. Stacking up to 30%.
 

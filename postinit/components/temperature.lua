@@ -1,6 +1,4 @@
-local _G              = GLOBAL
-local FREEZING_DAMAGE = TUNING.OE_ACCESSORIES.RING_GEMS.RED.FREEZING_DAMAGE
-local OVERHEAT_DAMAGE = TUNING.OE_ACCESSORIES.RING_GEMS.BLUE.OVERHEAT_DAMAGE
+local _G = GLOBAL
 
 AddComponentPostInit("temperature", function(self)
     local _OnUpdate = self.OnUpdate
@@ -20,7 +18,7 @@ AddComponentPostInit("temperature", function(self)
         if self.current < 0 then
             local damage = self.hurtrate * dt
 
-            damage = _G.OEAbsorbTemperatureDamage(self.inst, damage, FREEZING_DAMAGE, "freezingholder")
+            damage = _G.OEAbsorbTemperatureDamage(self.inst, damage, 1, "absorbsfreezing")
 
             if damage > 0 then
                 self.inst.components.health:DoDelta(-damage, true, "cold")
@@ -32,7 +30,7 @@ AddComponentPostInit("temperature", function(self)
         if self.current > self.overheattemp then
             local damage = (self.overheathurtrate or self.hurtrate) * dt
 
-            damage = _G.OEAbsorbTemperatureDamage(self.inst, damage, OVERHEAT_DAMAGE, "overheatholder")
+            damage = _G.OEAbsorbTemperatureDamage(self.inst, damage, 1, "absorbsoverheat")
 
             if damage > 0 then
                 self.inst.components.health:DoDelta(-damage, true, "hot")

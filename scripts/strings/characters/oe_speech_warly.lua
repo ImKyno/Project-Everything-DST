@@ -94,8 +94,6 @@ WARLY.DESCRIBE.FROZENSWORD = "Sharp as ice."
 
 WARLY.DESCRIBE.ABACUS = "I could use it to do some simple calculations."
 
-WARLY.DESCRIBE.ARMOR_FLOWERS = "A fashionable solution to an irritating problem."
-
 WARLY.DESCRIBE.ROCKYCLAW = "A rather intimidating crustacean accessory."
 
 WARLY.DESCRIBE.ROCKYGAUNTLET = "A little smash and grab."

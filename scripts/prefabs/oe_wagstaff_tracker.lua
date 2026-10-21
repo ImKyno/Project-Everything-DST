@@ -392,6 +392,7 @@ local function fn()
 
     inst.track_data = {}
 
+    inst:AddComponent("tradable")
     inst:AddComponent("inventoryitem")
 
     inst:AddComponent("inspectable")

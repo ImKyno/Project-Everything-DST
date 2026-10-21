@@ -68,11 +68,6 @@ TUNING.OE_MISC =
         MAX = 0.15,
     },
 
-    NEW_MATERIALS =
-    {
-        WAGDRONE_PARTS = "wagdrone_parts",
-    },
-
     GEMS =
     {
         HEALTH = 10,
@@ -114,11 +109,6 @@ TUNING.OE_MISC =
     WAGPUNK_BITS =
     {
         REPAIR_VALUE = 10 / 2,
-    },
-
-    WAGDRONE_PARTS =
-    {
-        REPAIR_VALUE = 100,
     },
 
     MINOTAUR =
@@ -570,9 +560,9 @@ TUNING.OE_BLOWPIPEAMMO =
 
     OVERRIDES =
     {
-        bee         = "blowpipeammo_bee_proj",
-        killerbee   = "blowpipeammo_killerbee_proj",
-        mosquito    = "blowpipeammo_mosquito_proj",
+        bee = "blowpipeammo_bee_proj",
+        killerbee = "blowpipeammo_killerbee_proj",
+        mosquito = "blowpipeammo_mosquito_proj",
         houndstooth = "houndstooth_proj",
     },
 
@@ -987,7 +977,7 @@ TUNING.OE_ROCKYGAUNTLET =
     USES = 120,
     ROCK_TRIBUTE = 20,
     SLOW = 0.8,
-    MIN_ATTACK_PERIOD_MULT = 0.50,
+    MIN_ATTACK_PERIOD_MULT = 0.75,
 
     EFFICIENCY =
     {

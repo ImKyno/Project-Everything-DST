@@ -94,8 +94,6 @@ WOODIE.DESCRIBE.FROZENSWORD = "Wouldn't mind using that in winter."
 
 WOODIE.DESCRIBE.ABACUS = "Suppose it's handy if you're good with numbers."
 
-WOODIE.DESCRIBE.ARMOR_FLOWERS = "I guess the bees don't mind the flowers."
-
 WOODIE.DESCRIBE.ROCKYCLAW = "That's one hefty claw."
 
 WOODIE.DESCRIBE.ROCKYGAUNTLET = "Let's get crackin'."

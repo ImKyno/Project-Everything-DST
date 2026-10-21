@@ -38,8 +38,6 @@ SortAfter("compass_klaus",           "compass",                "TOOLS")
 SortAfter("wagstaff_radio",          "wagpunkbits_kit",        "TOOLS")
 SortAfter("wagstaff_tracker",        "wagstaff_radio",         "TOOLS")
 
-SortAfter("armor_flowers",           "armorgrass",             "ARMOUR")
-
 SortAfter("accessory_magic_candle",  "nightstick",             "LIGHT")
 
 SortAfter("accessory_magic_candle",  "onemanband",             "MAGIC")

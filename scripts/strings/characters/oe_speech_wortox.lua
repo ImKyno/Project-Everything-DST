@@ -94,8 +94,6 @@ WORTOX.DESCRIBE.FROZENSWORD = "What a cool sword! Hyuyu!"
 
 WORTOX.DESCRIBE.ABACUS = "I don't know how and why mortals use this."
 
-WORTOX.DESCRIBE.ARMOR_FLOWERS = "Flowers to fool the buzzing fools!"
-
 WORTOX.DESCRIBE.ROCKYCLAW = "A rocky claw from a rocky fellow!"
 
 WORTOX.DESCRIBE.ROCKYGAUNTLET = "Here comes the punchline! Hyuyu!"

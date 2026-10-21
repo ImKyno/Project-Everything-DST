@@ -91,28 +91,57 @@ function OEAddGemsToArray(arr)
 end
 
 function OEAbsorbTemperatureDamage(inst, damage, damage_per_use, tag)
-    if damage <= 0 then
+    if damage <= 0 or damage_per_use == nil or damage_per_use <= 0 then
         return damage
     end
 
-    local accessory = nil
-
-    if inst.components.inventory ~= nil then
-        accessory = inst.components.inventory:GetEquippedItem(EQUIPSLOTS.PLAYERACCESSORY)
+    if inst.components.inventory == nil then
+        return damage
     end
 
-    if accessory ~= nil and accessory:HasTag(tag) and accessory.components.finiteuses ~= nil then
-        local finiteuses = accessory.components.finiteuses
-        local uses_needed = damage / damage_per_use
-        local uses_available = finiteuses.current
+    local slots = { EQUIPSLOTS.HANDS, EQUIPSLOTS.BODY, EQUIPSLOTS.HEAD, EQUIPSLOTS.PLAYERACCESSORY }
 
-        if uses_available > 0 then
-            local uses = math.min(uses_needed, uses_available)
-            local absorbed_damage = uses * damage_per_use
+    for _, slot in ipairs(slots) do
+        local item = inst.components.inventory:GetEquippedItem(slot)
 
-            finiteuses:Use(uses)
+        if item ~= nil and item:HasTag(tag) then
+            local item_damage_per_use = damage_per_use
 
-            damage = damage - absorbed_damage
+            if tag == "absorbsfreezing" then
+                item_damage_per_use = item.freezing_damage or damage_per_use
+            elseif tag == "absorbsoverheat" then
+                item_damage_per_use = item.overheat_damage or damage_per_use
+            end
+
+            if item_damage_per_use > 0 then
+                if item.components.finiteuses ~= nil then
+                    local uses_available = item.components.finiteuses:GetUses()
+
+                    if uses_available > 0 then
+                        local uses = math.min(damage / item_damage_per_use, uses_available)
+                        local absorbed = uses * item_damage_per_use
+
+                        item.components.finiteuses:Use(uses)
+                        damage = damage - absorbed
+                    end
+                elseif item.components.armor ~= nil and not item.components.armor:IsIndestructible() then
+                    local absorbed = math.min(damage, item.components.armor.condition * item_damage_per_use)
+
+                    item.components.armor:TakeDamage(absorbed / item_damage_per_use)
+                    damage = damage - absorbed
+                elseif item.components.perishable ~= nil and item.components.perishable:IsPerishing() then
+                    local absorbed = math.min(damage, item_damage_per_use)
+                    local perish_damage = item.perish_damage or 0.01
+                    local perish_percent = absorbed / (item_damage_per_use) * perish_damage
+
+                    item.components.perishable:ReducePercent(perish_percent)
+                    damage = damage - absorbed
+                end
+            end
+
+            if damage <= 0 then
+                return 0
+            end
         end
     end
 

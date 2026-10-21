@@ -1,5 +1,6 @@
 local _G         = GLOBAL
 local ACTIONS    = _G.ACTIONS
+local require    = _G.require
 local WX78Common = require("prefabs/wx78_common")
 
 require("stategraphs/commonstates")
@@ -201,6 +202,8 @@ local function OrangeRingStategraphPostInit(sg)
 end
 
 local function AttackSpeedStategraphPostInit(sg)
+    local slots = { _G.EQUIPSLOTS.HANDS, _G.EQUIPSLOTS.BODY, _G.EQUIPSLOTS.HEAD }
+
     for _, statename in ipairs(TUNING.OE_STATEGRAPH_ATTACKS_WHITELIST) do
         local state = sg.states[statename]
 
@@ -208,21 +211,28 @@ local function AttackSpeedStategraphPostInit(sg)
             local _onenter = state.onenter
 
             state.onenter = function(inst, ...)
-                local accessory = inst.components.inventory ~= nil
-                and inst.components.inventory:GetEquippedItem(_G.EQUIPSLOTS.PLAYERACCESSORY) or nil
+                local item
 
-                local attackspeedsource = accessory ~= nil and accessory:HasTag("attackspeedsource")
-                local attackspeedsource_mult = accessory ~= nil and accessory.attackspeedsource_mult
+                if inst.components.inventory ~= nil then
+                    for _, slot in ipairs(slots) do
+                        local equipped = inst.components.inventory:GetEquippedItem(slot)
 
-                if not attackspeedsource then
-                    _onenter(inst, ...)
-                    return
+                        if equipped ~= nil and equipped:HasTag("attackspeedsource") and equipped.attackspeedsource_mult ~= nil then
+                            item = equipped
+                            break
+                        end
+                    end
                 end
 
+                if item == nil then
+                    return _onenter(inst, ...)
+                end
+
+                local mult = item.attackspeedsource_mult
                 local _SetTimeout = inst.sg.SetTimeout
 
                 inst.sg.SetTimeout = function(sgself, timeout)
-                    _SetTimeout(sgself, timeout * attackspeedsource_mult)
+                    _SetTimeout(sgself, timeout * mult)
                 end
 
                 _onenter(inst, ...)

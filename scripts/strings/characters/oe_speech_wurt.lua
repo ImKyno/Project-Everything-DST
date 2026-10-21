@@ -102,8 +102,6 @@ WURT.DESCRIBE.FROZENSWORD = "Shiny cold stab, glorp."
 
 WURT.DESCRIBE.ABACUS = "Glurgh... me not know how bead thing works!"
 
-WURT.DESCRIBE.ARMOR_FLOWERS = "Pretty flowers keep bees away, florp."
-
 WURT.DESCRIBE.ROCKYCLAW = "Big claw!"
 
 WURT.DESCRIBE.ROCKYGAUNTLET = "Is big hands of hurt, florp."

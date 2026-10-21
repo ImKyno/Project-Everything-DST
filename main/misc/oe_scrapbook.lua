@@ -62,7 +62,6 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         ScrapbookPrefabs[prefab] = nil
     end
 
-    AddScrapbookDeps(ScrapbookData, { "bee", "killerbee", "mosquito" }, { "blowpipe", "blowpipe_ruins", "houndstooth_blowpipe" })
     AddScrapbookDeps(ScrapbookData, { "walrus" }, { "blowpipeammo_sundering" })
 
     RemoveScrapbookDeps(ScrapbookData, { "walrus" }, { "blowdart_pipe" })
@@ -107,26 +106,6 @@ local OE_SCRAPBOOK_ITEMS =
         anim           = "idle",
         deps           = { "boards", "twigs", "goldnugget", "researchlab2" },
         specialinfo    = "ABACUS",
-    },
-
-    armor_flowers =
-    {
-        name           = "armor_flowers",
-        prefab         = "armor_flowers",
-        tex            = "armor_flowers.tex",
-        type           = "item",
-        subcat         = "armor",
-        dapperness     = TUNING.DAPPERNESS_TINY,
-        perishable     = TUNING.PERISH_FAST,
-        absorb_percent = TUNING.ARMORGRASS_ABSORPTION,
-        fueledtype     = "BURNABLE",
-        fuelvalue      = TUNING.LARGE_FUEL,
-        burnable       = true,
-        bank           = "armor_flowers",
-        build          = "armor_flowers",
-        anim           = "anim",
-        deps           = { "armorgrass", "petals", "butterfly", "bee", "killerbee" },
-        specialinfo    = "ARMOR_FLOWERS",
     },
 
     bishophead_broken =
@@ -926,7 +905,6 @@ local OE_SCRAPBOOK_ACCESSORIES =
         tex            = "accessory_wagdroneally.tex",
         type           = "item",
         subcat         = "playeraccessory",
-        repairitems    = { "wagdrone_parts" },
         finiteuses     = TUNING.OE_ACCESSORIES.WAGDRONEALLY.USES,
         weapondamage   = TUNING.OE_ACCESSORIES.WAGDRONEALLY.FOLLOWER.DAMAGE,
         bank           = "accessory_wagdroneally",

@@ -139,17 +139,25 @@ end
 ]]--
 
 local function OnUltConsumeAmmo(inst)
-    if inst.components.container ~= nil then
-        local ammo_stack = inst.components.container:GetItemInSlot(1)
-        local item = inst.components.container:RemoveItem(ammo_stack, false)
-
-        if item ~= nil then
-            item:Remove()
-            return true
-        end
-
+    if inst.components.container == nil then
         return false
     end
+
+    local ammo = inst.components.container:GetItemInSlot(1)
+
+    if ammo == nil or not ammo:IsValid() then
+        return false
+    end
+
+    local item = inst.components.container:RemoveItem(ammo, false)
+
+    if item ~= nil then
+        item:Remove()
+
+        return true
+    end
+
+    return false
 end
 
 local function OnCanCastUlt(inst)
@@ -164,100 +172,99 @@ local function OnCanCastUlt(inst)
 end
 
 local function OnCastUlt(inst, caster, targetpos)
-    if not TUNING.OE_HOWLITZER.ULT.CAN_ULT then
+    if not TUNING.OE_HOWLITZER.ULT.CAN_ULT or targetpos == nil then
         return false
     end
 
-    if targetpos == nil then
+    if inst.components.container == nil or inst.components.weapon == nil then
         return false
     end
 
-    if inst.components.container ~= nil and inst.components.weapon ~= nil then
-        local ammo = inst.components.container:GetItemInSlot(1)
+    local ammo = inst.components.container:GetItemInSlot(1)
 
-        if ammo == nil then
-            return false
-        end
+    if ammo == nil or not ammo:IsValid() then
+        return false
+    end
 
-        if ammo.ammo_def == nil then
-            return false
-        end
+    local ammo_def = ammo.ammo_def
 
-        if not inst.components.weapon:HasUltAttack() then
-            return false
-        end
+    if ammo_def == nil then
+        return false
+    end
 
-        inst.components.weapon:SetIsUltAttacking(true)
+    local weapon = inst.components.weapon
 
-        if not inst.components.weapon:CanUltAttack() then
-            inst.components.weapon:SetIsUltAttacking(false)
-            return false
-        end
+    if not weapon:HasUltAttack() then
+        return false
+    end
 
-        if ammo.ammo_def ~= nil then
-            inst.components.weapon._ult_ammo_def = ammo.ammo_def
-        end
+    weapon:SetIsUltAttacking(true)
 
-        if inst.components.weapon._ult_ammo_def == nil then
-            inst.components.weapon:SetIsUltAttacking(false)
-            return false
-        end
+    if not weapon:CanUltAttack() then
+        weapon:SetIsUltAttacking(false)
+        return false
+    end
 
-        if not OnUltConsumeAmmo(inst) then
-            inst.components.weapon._ult_ammo_def = nil
-            inst.components.weapon:SetIsUltAttacking(false)
-            return false
-        end
+    weapon._ult_ammo_def = ammo_def
 
-        local projectile = _G.SpawnPrefab("houndstooth_proj_ult")
+    local projectile = _G.SpawnPrefab("houndstooth_proj_ult")
 
-        if projectile ~= nil then
-            projectile.ammo_def = inst.components.weapon._ult_ammo_def -- Copy ammo effects.
+    if projectile == nil then
+        weapon._ult_ammo_def = nil
+        weapon:SetIsUltAttacking(false)
 
-            -- Adds planar damage to the ammo used.
-            if projectile.ammo_def.planar == nil and projectile.components.planardamage == nil then
-                local PLANAR_DAMAGE = projectile.ammo_def.damage
+        return false
+    end
 
-                projectile:AddComponent("planardamage")
-                projectile.components.planardamage:SetBaseDamage(PLANAR_DAMAGE)
+    projectile.ammo_def = ammo_def
 
-                projectile.ammo_def.spdamage = projectile.ammo_def.spdamage or {}
+    -- Add planar damage when the ammo does not define it.
+    if ammo_def.planar == nil and projectile.components.planardamage == nil then
+        local planar_damage = ammo_def.damage
 
-                if projectile.ammo_def.spdamage.planar == nil then
-                    projectile.ammo_def.spdamage.planar = PLANAR_DAMAGE
-                end
+        if planar_damage ~= nil then
+            projectile:AddComponent("planardamage")
+            projectile.components.planardamage:SetBaseDamage(planar_damage)
+
+            ammo_def.spdamage = ammo_def.spdamage or {}
+
+            if ammo_def.spdamage.planar == nil then
+                ammo_def.spdamage.planar = planar_damage
             end
-
-            if projectile.ammo_def.stimuli ~= nil then
-                projectile.components.blowpipeprojectile:SetStimuli(projectile.ammo_def.stimuli)
-            end
-
-            projectile.Transform:SetPosition(inst.Transform:GetWorldPosition())
-            projectile.components.blowpipeprojectile:Throw(inst, caster, targetpos)
-        else
-            inst.components.weapon._ult_ammo_def = nil
-            inst.components.weapon:SetIsUltAttacking(false)
-
-            return false
         end
+    end
 
-        if caster ~= nil then
-            local cooldown = TUNING.OE_HOWLITZER.ULT.COOLDOWN + TUNING.OE_MISC.ULT_ANNOUNCEMENT_COOLDOWN
-            caster:PushEvent("oncastultimate", { cooldown = cooldown, item = inst })
-        end
+    if ammo_def.stimuli ~= nil and projectile.components.blowpipeprojectile ~= nil then
+        projectile.components.blowpipeprojectile:SetStimuli(ammo_def.stimuli)
+    end
+
+    projectile.Transform:SetPosition(inst.Transform:GetWorldPosition())
+    projectile.components.blowpipeprojectile:Throw(inst, caster, targetpos)
+
+    if not OnUltConsumeAmmo(inst) then
+        projectile:Remove()
+
+        weapon._ult_ammo_def = nil
+        weapon:SetIsUltAttacking(false)
+
+        return false
+    end
+
+    if caster ~= nil then
+        local cooldown = TUNING.OE_HOWLITZER.ULT.COOLDOWN + TUNING.OE_MISC.ULT_ANNOUNCEMENT_COOLDOWN
+
+        caster:PushEvent("oncastultimate", { cooldown = cooldown, item = inst })
 
         if caster.SoundEmitter ~= nil then
             caster.SoundEmitter:PlaySound("dontstarve/common/lava_arena/blow_dart")
         end
-
-        if inst.components.rechargeable ~= nil then
-            inst.components.rechargeable:Discharge(TUNING.OE_HOWLITZER.ULT.COOLDOWN)
-        end
-
-        return true
     end
 
-    return false
+    if inst.components.rechargeable ~= nil then
+        inst.components.rechargeable:Discharge(TUNING.OE_HOWLITZER.ULT.COOLDOWN)
+    end
+
+    return true
 end
 
 local function OnDischarged(inst)

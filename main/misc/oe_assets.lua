@@ -53,7 +53,6 @@ local OE_ICONS =
     "accessory_redring",
     "accessory_yellowring",
     "accessory_wagdroneally",
-    "armor_flowers",
     "bishophead_broken",
     "blackamulet",
     "blackgem",

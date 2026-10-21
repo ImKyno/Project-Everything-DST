@@ -94,8 +94,6 @@ WANDA.DESCRIBE.FROZENSWORD = "A blade caught in a frozen moment."
 
 WANDA.DESCRIBE.ABACUS = "Simple arithmetic made tangible."
 
-WANDA.DESCRIBE.ARMOR_FLOWERS = "A surprisingly effective disguise."
-
 WANDA.DESCRIBE.ROCKYCLAW = "A rather heavy reminder of a rocky encounter."
 
 WANDA.DESCRIBE.ROCKYGAUNTLET = "Sometimes you gotta make a door."

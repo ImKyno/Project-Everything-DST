@@ -136,15 +136,6 @@ AddRecipe2("compass_klaus",
     TECH.LOST, {}, { "TOOLS" }
 )
 
-AddRecipe2("armor_flowers",
-    {
-        Ingredient("armorgrass", 1),
-        Ingredient("petals", 12),
-    },
-
-    TECH.NONE, {}, { "ARMOUR" }
-)
-
 AddRecipe2("abacus",
     {
         Ingredient("boards", 1),

@@ -94,8 +94,6 @@ WAXWELL.DESCRIBE.FROZENSWORD = "At least it has some flair."
 
 WAXWELL.DESCRIBE.ABACUS = "A rather primitive calculating device."
 
-WAXWELL.DESCRIBE.ARMOR_FLOWERS = "A way to avoid being stung."
-
 WAXWELL.DESCRIBE.ROCKYCLAW = "Quite the formidable souvenir."
 
 WAXWELL.DESCRIBE.ROCKYGAUNTLET = "I let my hands do the talking."

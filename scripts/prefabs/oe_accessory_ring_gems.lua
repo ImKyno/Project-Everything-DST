@@ -636,13 +636,15 @@ local function fn(anim, tags, can_refuel, has_light)
 end
 
 local function red()
-    local inst = fn("redring", { "redring", "freezingholder" }, true)
+    local inst = fn("redring", { "redring", "absorbsfreezing" }, true)
 
     if not TheWorld.ismastersim then
         return inst
     end
 
     -- inst.components.repairable.checkmaterialfn = OnRepairRed
+
+    inst.freezing_damage = TUNING.OE_ACCESSORIES.RING_GEMS.RED.FREEZING_DAMAGE
 
     inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.RED.USES)
     inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.RED.USES)
@@ -659,13 +661,15 @@ local function red()
 end
 
 local function blue()
-    local inst = fn("bluering", { "bluering", "overheatholder" }, true)
+    local inst = fn("bluering", { "bluering", "absorbsoverheat" }, true)
 
     if not TheWorld.ismastersim then
         return inst
     end
 
     -- inst.components.repairable.checkmaterialfn = OnRepairBlue
+
+    inst.overheat_damage = TUNING.OE_ACCESSORIES.RING_GEMS.BLUE.OVERHEAT_DAMAGE
 
     inst.components.finiteuses:SetMaxUses(TUNING.OE_ACCESSORIES.RING_GEMS.BLUE.USES)
     inst.components.finiteuses:SetUses(TUNING.OE_ACCESSORIES.RING_GEMS.BLUE.USES)

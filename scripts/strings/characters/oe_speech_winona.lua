@@ -94,8 +94,6 @@ WINONA.DESCRIBE.FROZENSWORD = "Efficient and intimidating."
 
 WINONA.DESCRIBE.ABACUS = "Tool for clever people."
 
-WINONA.DESCRIBE.ARMOR_FLOWERS = "A little floral engineering never hurts."
-
 WINONA.DESCRIBE.ROCKYCLAW = "Now that's a sturdy piece of hardware."
 
 WINONA.DESCRIBE.ROCKYGAUNTLET = "One girl wrecking crew!"

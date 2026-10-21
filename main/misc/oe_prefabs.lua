@@ -16,7 +16,6 @@ PrefabFiles =
     "oe_accessory_ring_gems",
     "oe_accessory_wagdroneally",
     "oe_amulet",
-    "oe_armor_flowers",
     "oe_birchnutdrakeally",
     "oe_bishophead_broken",
     "oe_bishophead_charge",

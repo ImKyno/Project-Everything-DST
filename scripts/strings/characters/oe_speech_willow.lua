@@ -94,8 +94,6 @@ WILLOW.DESCRIBE.FROZENSWORD = "Cold... but kinda cool."
 
 WILLOW.DESCRIBE.ABACUS = "UGH. I hate mathematics."
 
-WILLOW.DESCRIBE.ARMOR_FLOWERS = "Flowers won't stop a bee from stinging me, will they?"
-
 WILLOW.DESCRIBE.ROCKYCLAW = "I bet this could crack some things open."
 
 WILLOW.DESCRIBE.ROCKYGAUNTLET = "I'm doing this MY way."

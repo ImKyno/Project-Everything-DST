@@ -4,6 +4,7 @@ local STAVES =
 {
     ["firestaff_upgraded"] = "redstaff",
     ["icestaff_upgraded"]  = "bluestaff",
+    ["wagstaff_tracker"]   = "diviningrod",
 }
 
 local STAFF_FX =

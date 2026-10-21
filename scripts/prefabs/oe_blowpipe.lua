@@ -433,7 +433,7 @@ local blowpipes =
     },
 }
 
-if TUNING.OE_BLOWPIPE_RUINS.ENABLED then
+if TUNING.OE_BLOWPIPE.ENABLED then
     table.insert(blowpipes,
     {
         name           = "blowpipe_ruins",
