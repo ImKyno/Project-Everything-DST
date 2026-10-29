@@ -1,3 +1,12 @@
+if not TUNING.OE_IS_HOF_ENABLED then
+    if TUNING.OE_DEBUG_MODE then
+        print("Odds and Ends Mod - Heap of Foods is not enabled!")
+        print("Odds and Ends Mod - Skipping Mod Compatibility!")
+    end
+
+    return
+end
+
 local _G = GLOBAL
 
 TUNING.OE_WAGSTAFF_TRACKER = TUNING.OE_WAGSTAFF_TRACKER or {}

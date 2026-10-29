@@ -89,6 +89,7 @@ local function fn()
 
     inst:RemoveTag("_named")
 
+    inst:AddComponent("tradable")
     inst:AddComponent("inspectable")
     inst:AddComponent("furnituredecor")
 

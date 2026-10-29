@@ -412,4 +412,118 @@ STRINGS.WAGSTAFF_RADIO =
             },
         },
     },
+
+    MUSIC =
+    {
+        NAME = "Music Station",
+
+        QUOTES =
+        {
+            INTRO =
+            {
+                "Now playing: %s",
+                "Now playing: %s, enjoy the music!",
+                "You are listening to: %s",
+                "It's time for some classics! Now playing: %s",
+                "Today's melody is: %s",
+            },
+        },
+
+        TRACKS =
+        {
+            NAMES =
+            {
+                AUTUMN = "Work To Be Done",
+                WINTER = "Working Through Winter",
+                SPRING = "Spring Cleaning",
+                SUMMER = "Summer Jobs",
+
+                CAVES = "Cave Work",
+
+                MILD = "x",
+                HURRICANE = "x",
+                WET = "x",
+                DRY = "x",
+
+                TEMPERATE1 = "Temperate Work",
+                TEMPERATE2 = "Temperate Work - Classic",
+                HUMID = "Humid Work",
+                LUSH = "Lush Work",
+
+                PORKLAND1 = "Entering The City",
+
+                RANDOM1 = "Main Theme - Classic",
+                RANDOM2 = "D.R. Style",
+                RANDOM3 = "Creepy Forest",
+                RANDOM4 = "Hoedown",
+                RANDOM5 = "Main Theme - Shipwrecked",
+                RANDOM6 = "Main Theme - Hamlet",
+            },
+        },
+    },
+
+    APORKALYPSE =
+    {
+        NAME = "Omen Frequency",
+
+        QUOTES =
+        {
+            INTRO =
+            {
+                "Welcome to Plateau Observatory! Let's see what the instruments have picked up today.",
+                "You're listening to Plateau Observatory! Time to check the latest readings.",
+                "Welcome back to Plateau Observatory! Let's see if the old signs have returned.",
+                "This is Plateau Observatory! Let's find out if the signal is back today.",
+                "Welcome to Plateau Observatory! The equipment is ready. Let's check the readings.",
+            },
+
+            STATUS =
+            {
+                HAPPENING =
+                {
+                    "We've got one! The disturbance is confirmed! It's happening!",
+                    "It's here! The Aporkalypse is underway!",
+                    "There it is! The disturbance is in full swing!",
+                    "The readings are spiking! The Aporkalypse has begun!",
+                    "The signs are unmistakable! It's happening right now!",
+                    "The instruments are going wild! It's happening! It's happening!",
+                },
+
+                IMMINENT =
+                {
+                    "The readings are rising. The Aporkalypse may be near!",
+                    "Something is stirring on the Plateau. The event may be imminent!",
+                    "The disturbance is growing stronger. Something is approaching!",
+                    "The instruments are detecting unusual activity. Prepare for the worst!",
+                },
+
+                NEXT =
+                {
+                    "The next disturbance is expected in %s!",
+                    "Another disturbance is predicted in %s!",
+                    "Our readings indicate unusual activity in %s!",
+                    "The disturbance is expected to return in %s!",
+                    "The next period of anomalous activity is predicted in %s!",
+                },
+
+                FAIL =
+                {
+                    "The readings are too erratic to make a reliable prediction!",
+                    "Our instruments can't establish a pattern in the disturbance!",
+                    "The signal is too unstable to determine when it will return!",
+                    "No reliable data can be extracted from the current readings!",
+                    "The results are inconclusive. Whatever is happening, it defies our instruments!",
+                },
+            },
+
+            OUTRO =
+            {
+                "That's all from Plateau Observatory! Keep monitoring the readings...",
+                "This has been Plateau Observatory! Stay alert for further developments.",
+                "Plateau Observatory signing off! We'll keep monitoring the activity.",
+                "That's it for Plateau Observatory! Back to the lab.",
+                "You've been listening to Plateau Observatory! Until the next strange occurrence!",
+            },
+        },
+    },
 }

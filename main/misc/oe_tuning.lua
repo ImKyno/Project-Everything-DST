@@ -9,6 +9,12 @@ TUNING.OE_EQUIPSLOTS_RESCALE = 0.06
 
 TUNING.OE_SCRAPBOOK = GetModConfigData("MOD_SCRAPBOOK")
 
+-- Other Mods.
+TUNING.OE_IS_ABC_ENABLED = _G.KnownModIndex:IsModEnabled("workshop-3322803908") -- Above the Clouds.
+TUNING.OE_IS_IAS_ENABLED = _G.KnownModIndex:IsModEnabled("workshop-1467214795") or _G.KnownModIndex:IsModEnabled("workshop-3435352667") -- Island Adventures.
+TUNING.OE_IS_APO_ENABLED = _G.KnownModIndex:IsModEnabled("workshop-2174681153") or _G.KnownModIndex:IsModEnabled("The-Apparels-Overload") -- Apparels Overload.
+TUNING.OE_IS_HOF_ENABLED = _G.KnownModIndex:IsModEnabled("workshop-2334209327") or _G.KnownModIndex:IsModEnabled("Heap-of-Foods-Workshop-Main") -- Heap of Foods.
+
 TUNING.OE_RECIPES_TO_REMOVE =
 {
     ["blowdart_pipe"]   = true,
@@ -209,6 +215,11 @@ TUNING.OE_ACCESSORIES =
             MIN = 1,
             MAX = 3,
         },
+    },
+
+    HONEYBOTTLE =
+    {
+        PERISHTIME = 480 * 40,
     },
 
     LUCK_DICE =
@@ -1027,6 +1038,11 @@ TUNING.OE_COMPASS_KLAUS =
             name = _G.STRINGS.NAMES.KLAUS_SACK, -- For GetDisplayName.
         },
     },
+}
+
+TUNING.OE_WAGSTAFF_RADIO =
+{
+    TEND_RANGE = 12,
 }
 
 TUNING.OE_WAGSTAFF_TRACKER =

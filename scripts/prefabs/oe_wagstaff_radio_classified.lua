@@ -2,13 +2,17 @@ local prefabs = {}
 
 local COMMANDS =
 {
-    WEATHER   = 1,
-    MOONPHASE = 2,
-    HOUNDED   = 3,
-    ANTLION   = 4,
-    TRIVIA    = 5,
-    WORLDLUCK = 6,
-    RIFT      = 7,
+    WEATHER     = 1,
+    MOONPHASE   = 2,
+    HOUNDED     = 3,
+    ANTLION     = 4,
+    MUSIC       = 5,
+    WORLDLUCK   = 6,
+    RIFT        = 7,
+
+    -- Commands above 20 are reserved to other mods...
+    VOLCANO     = 20, -- Island Adventures.
+    APORKALYPSE = 21, -- Above the Clouds.
 }
 
 local function OnExecuteCommand_Server(inst, cmd)
@@ -26,12 +30,16 @@ local function OnExecuteCommand_Server(inst, cmd)
         radio:PushEvent("wagstaff_radio_hounded")
     elseif cmd == COMMANDS.ANTLION then
         radio:PushEvent("wagstaff_radio_antlion")
-    elseif cmd == COMMANDS.TRIVIA then
-        radio:PushEvent("wagstaff_radio_trivia")
+    elseif cmd == COMMANDS.MUSIC then
+        radio:PushEvent("wagstaff_radio_music")
     elseif cmd == COMMANDS.WORLDLUCK then
         radio:PushEvent("wagstaff_radio_worldluck")
     elseif cmd == COMMANDS.RIFT then
         radio:PushEvent("wagstaff_radio_rift")
+    elseif cmd == COMMANDS.VOLCANO then
+        radio:PushEvent("wagstaff_radio_volcano")
+    elseif cmd == COMMANDS.APORKALYPSE then
+        radio:PushEvent("wagstaff_radio_aporkalypse")
     else
         return false
     end

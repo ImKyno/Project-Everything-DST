@@ -2,6 +2,8 @@ local _G = GLOBAL
 
 local INIT_POSTINIT_MODS =
 {
+    "abovetheclouds",
+    "apparelsoverload",
     "shinyloots",
     "heapoffoods",
 }

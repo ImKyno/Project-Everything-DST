@@ -25,6 +25,7 @@ Assets =
     Asset("ATLAS", "images/hudimages/oe_npcchatflairimages.xml"),
 
     Asset("SOUNDPACKAGE", "sound/oe_sounds.fev"),
+    Asset("SOUND", "sound/oe_music.fsb"),
     Asset("SOUND", "sound/oe_sfx.fsb"),
 }
 
@@ -41,6 +42,7 @@ local OE_ICONS =
     "accessory_boots_moose",
     "accessory_catcube",
     "accessory_greenring",
+    "accessory_honeybottle",
     "accessory_luck_dice",
     "accessory_magic_candle",
     "accessory_minotaurblood",

@@ -329,6 +329,38 @@ local function OnValidItemGreen(owner, item, recipe)
         return false
     end
 
+    if recipe.name ~= nil and string.find(recipe.name, "blueprint") then
+        return false
+    end
+
+    if recipe.name ~= nil and string.find(recipe.name, "craftingset") then
+        return false
+    end
+
+    if recipe.actionstr ~= nil and string.find(recipe.actionstr, "SHOP") then
+        return false
+    end
+
+    if recipe.name ~= nil and string.find(recipe.name, "shop") then
+        return false
+    end
+
+    if recipe.actionstr ~= nil and string.find(recipe.actionstr, "TRADER") then
+        return false
+    end
+
+    if recipe.name ~= nil and string.find(recipe.name, "trader") then
+        return false
+    end
+
+    if recipe.hint_msg ~= nil and string.find(recipe.hint_msg, "HERMITCRAB") then
+        return false
+    end
+
+    if recipe.name ~= nil and string.find(recipe.name, "hermitcrab") then
+        return false
+    end
+
     if item.components.inventoryitem == nil then
         return false
     end

@@ -26,6 +26,9 @@ end
 
 local function OnUpdateHandSymbol(inst, owner)
     if owner ~= nil then
+        owner.AnimState:ClearOverrideSymbol("hand")
+        owner.AnimState:ClearOverrideSymbol("swap_object")
+
         local skin_build = inst:GetSkinBuild()
 
         if skin_build ~= nil then

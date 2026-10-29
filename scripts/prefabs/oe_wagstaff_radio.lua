@@ -1,3 +1,5 @@
+local RADIO_MUSIC_TRACKS = require("prefabs/oe_wagstaff_radio_tracks").RADIO_MUSIC_TRACKS
+
 local assets =
 {
     Asset("ANIM", "anim/wagstaff_radio.zip"),
@@ -16,6 +18,7 @@ local assets =
     Asset("ATLAS", "images/hudimages/oe_npcchatflairimages.xml"),
 
     Asset("SOUNDPACKAGE", "sound/oe_sounds.fev"),
+    Asset("SOUND", "sound/oe_music.fsb"),
     Asset("SOUND", "sound/oe_sfx.fsb"),
 }
 
@@ -24,14 +27,16 @@ local prefabs =
     "wagstaff_radio_classified",
 }
 
+local FARM_PLANT_TAGS = { "tendable_farmplant" }
+
 local ICON_SCALE = .6
 local ICON_RADIUS = 50
 
 local RADIO_RADIUS = 120
 local RADIO_FOCUS_RADIUS = RADIO_RADIUS
 
-local function IsRadioInCaves()
-    return TheWorld:HasTag("cave")
+local function IsRadioWorld(world)
+    return TheWorld:HasTag(world)
 end
 
 local function OnPlayDialLoop(inst)
@@ -44,6 +49,11 @@ local function OnStopDialLoop(inst)
 
     inst.AnimState:PlayAnimation("dial")
     inst.AnimState:PushAnimation("idle", true)
+end
+
+local function OnPlayMusicLoop(inst)
+    inst.AnimState:PlayAnimation("dial")
+    inst.AnimState:PushAnimation("music_loop", true)
 end
 
 local function OnTalk(inst)
@@ -79,15 +89,25 @@ local function OnFormatMoonPhaseTime(days)
 end
 
 -- Weather Command
-local function OnBroadcastWeather(inst)
-    local weather
+local function OnGetWorldWeather()
+    local weathers =
+    {
+        cave     = "caveweather",
+        island   = "plateauweather", -- Island Adventures.
+        porkland = "plateauweather", -- Above the Clouds.
+    }
 
-    if TheWorld:HasTag("cave") then
-        weather = TheWorld.net.components.caveweather
-    else
-        weather = TheWorld.net.components.weather
+    for tag, component in pairs(weathers) do
+        if TheWorld:HasTag(tag) then
+            return TheWorld.net.components[component]
+        end
     end
 
+    return TheWorld.net.components.weather
+end
+
+local function OnBroadcastWeather(inst)
+    local weather = OnGetWorldWeather()
     local talker = inst.components.talker
 
     if talker ~= nil then
@@ -110,7 +130,7 @@ local function OnBroadcastWeather(inst)
             local iscave = TheWorld:HasTag("cave")
 
             if iscave then
-                if weather:IsAcidRaining() then
+                if weather.IsAcidRaining ~= nil and weather:IsAcidRaining() then
                     local quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.ACIDRAIN
                     table.insert(sequence,
                     {
@@ -120,7 +140,7 @@ local function OnBroadcastWeather(inst)
                         forcetext          = false,
                         echotochatpriority = CHATPRIORITIES.HIGH,
                     })
-                elseif weather:IsRaining() then
+                elseif weather.IsRaining ~= nil and weather:IsRaining() then
                     local quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.RAIN
                     table.insert(sequence,
                     {
@@ -170,7 +190,7 @@ local function OnBroadcastWeather(inst)
             else
                 local iswinter = TheWorld.state.season == "winter"
 
-                if weather:IsSnowing() then
+                if weather.IsSnowing ~= nil and weather:IsSnowing() then
                     local quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.SNOW
                     table.insert(sequence,
                     {
@@ -180,7 +200,7 @@ local function OnBroadcastWeather(inst)
                         forcetext          = false,
                         echotochatpriority = CHATPRIORITIES.HIGH,
                     })
-                elseif weather:IsRaining() then
+                elseif weather.IsRaining ~= nil and weather:IsRaining() then
                     local quotes = STRINGS.WAGSTAFF_RADIO.WEATHER.QUOTES.STATUS.HAPPENING.RAIN
                     table.insert(sequence,
                     {
@@ -348,11 +368,32 @@ end
 
 -- Hounded Command (Works for Depths Worms Waves too)
 local function OnGetHoundedIcon()
-    return TheWorld:HasTag("cave") and "spell_worms.tex" or "spell_hounds.tex"
+    local icons =
+    {
+        cave     = "spell_worms.tex",
+        island   = "spell_crocodogs.tex",   -- Island Adventures.
+        porkland = "spell_vampirebats.tex", -- Above the Clouds.
+    }
+
+    for tag, icon in pairs(icons) do
+        if TheWorld:HasTag(tag) then
+            return icon
+        end
+    end
+
+    return "spell_hounds.tex"
+end
+
+local function OnGetWorldHounded()
+    if TUNING.OE_IS_ABC_ENABLED then
+        return TheWorld.components.batted -- Above the Clouds uses different batted component...
+    end
+
+    return TheWorld.components.batted or TheWorld.components.hounded
 end
 
 local function OnBroadcastHounded(inst)
-    local hounded = TheWorld.components.hounded
+    local hounded = OnGetWorldHounded()
     local talker = inst.components.talker
 
     if hounded ~= nil and talker ~= nil then
@@ -371,32 +412,13 @@ local function OnBroadcastHounded(inst)
             echotochatpriority = CHATPRIORITIES.HIGH,
         })
 
-        if hounded:GetAttacking() then
-            local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.ATTACKING
-            table.insert(sequence,
-            {
-                strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.ATTACKING",
-                strid              = math.random(#quotes),
-                time               = nil,
-                forcetext          = false,
-                echotochatpriority = CHATPRIORITIES.HIGH,
-            })
-        elseif hounded:GetWarning() then
-            local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.IMMINENT
-            table.insert(sequence,
-            {
-                strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.IMMINENT",
-                strid              = math.random(#quotes),
-                time               = nil,
-                forcetext          = false,
-                echotochatpriority = CHATPRIORITIES.HIGH,
-            })
-        else
+        if TUNING.OE_IS_ABC_ENABLED then
             local time = hounded:GetTimeToAttack()
 
             if time ~= nil and time > 0 then
                 local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.NEXT
                 local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
+
                 table.insert(sequence,
                 {
                     formatted          = true,
@@ -416,10 +438,57 @@ local function OnBroadcastHounded(inst)
                     echotochatpriority = CHATPRIORITIES.HIGH,
                 })
             end
+        else
+            if hounded:GetAttacking() then
+                local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.ATTACKING
+                table.insert(sequence,
+                {
+                    strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.ATTACKING",
+                    strid              = math.random(#quotes),
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
+            elseif hounded:GetWarning() then
+                local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.IMMINENT
+                table.insert(sequence,
+                {
+                    strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.IMMINENT",
+                    strid              = math.random(#quotes),
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
+            else
+                local time = hounded:GetTimeToAttack()
+
+                if time ~= nil and time > 0 then
+                    local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.NEXT
+                    local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
+
+                    table.insert(sequence,
+                    {
+                        formatted          = true,
+                        message            = message,
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                else
+                    local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.FAIL
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.FAIL",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                end
+            end
         end
 
         local outro = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.OUTRO
-
         table.insert(sequence,
         {
             strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.OUTRO",
@@ -633,6 +702,103 @@ local function OnBroadcastAntlion(inst)
     end
 end
 
+-- Music Command
+local function OnGetRandomRadioTrack(inst)
+    local season = TheWorld.state.season
+
+    local iscave = IsRadioWorld("cave")
+    local isisland = IsRadioWorld("island")
+    local isporkland = IsRadioWorld("porkland")
+
+    local tracks = {}
+
+    local function AddTracks(category)
+        if category ~= nil then
+            for _, track in pairs(category) do
+                tracks[#tracks + 1] = track
+            end
+        end
+    end
+
+    AddTracks(RADIO_MUSIC_TRACKS.random)
+    AddTracks(RADIO_MUSIC_TRACKS[season])
+
+    if iscave then
+        AddTracks(RADIO_MUSIC_TRACKS.caves)
+    end
+
+    if isporkland then
+        AddTracks(RADIO_MUSIC_TRACKS.porkland)
+    end
+
+    return #tracks > 0 and tracks[math.random(#tracks)] or nil
+end
+
+local function OnUpdateRadioMusic(inst)
+    local x, y, z = inst.Transform:GetWorldPosition()
+    local plants = TheSim:FindEntities(x, y, z, TUNING.OE_WAGSTAFF_RADIO.TEND_RANGE, FARM_PLANT_TAGS)
+
+    for _, plant in ipairs(plants) do
+        if plant ~= nil and plant.components.farmplanttendable ~= nil then
+            plant.components.farmplanttendable:TendTo()
+        end
+    end
+end
+
+local function OnStopRadioMusic(inst)
+    if inst.wagstaff_radio_music_task ~= nil then
+        inst.wagstaff_radio_music_task:Cancel()
+        inst.wagstaff_radio_music_task = nil
+    end
+
+    if inst.SoundEmitter ~= nil then
+        inst.SoundEmitter:KillSound("wagstaff_radio_music")
+    end
+
+    inst.wagstaff_radio_music_track = nil
+end
+
+local function OnBroadcastMusic(inst)
+    OnStopRadioMusic(inst)
+
+    local track = OnGetRandomRadioTrack(inst)
+
+    if track == nil then
+        return
+    end
+
+    inst.wagstaff_radio_music_track = track
+
+    inst.SoundEmitter:PlaySound(track.track, "wagstaff_radio_music")
+
+    inst.wagstaff_radio_music_task = inst:DoPeriodicTask(1, OnUpdateRadioMusic)
+
+    local talker = inst.components.talker
+
+    if talker ~= nil then
+        inst:AddTag("wagstaff_radio_talking")
+        OnPlayMusicLoop(inst)
+
+        local quotes = STRINGS.WAGSTAFF_RADIO.MUSIC.QUOTES.INTRO
+        local sequence =
+        {
+            {
+                formatted          = true,
+                message            = string.format(quotes[math.random(#quotes)], track.name),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            },
+        }
+
+        talker:ChatterSequence(sequence, function()
+            inst:RemoveTag("wagstaff_radio_talking")
+        end, function()
+            OnTalk(inst)
+        end)
+    end
+end
+
 -- World Luck Command
 local function OnGetWorldLuckStatus(luck)
     if luck >= 0.06 then
@@ -706,7 +872,7 @@ local function OnGetRiftIcon()
 end
 
 local function OnGetRiftStatus()
-    local iscave = IsRadioInCaves()
+    local iscave = IsRadioWorld("cave")
     local riftspawner = TheWorld.components.riftspawner
     local RIFT_IMMINENT_TIME = TUNING.TOTAL_DAY_TIME / 2
 
@@ -825,6 +991,115 @@ local function OnBroadcastRift(inst)
     end
 end
 
+-- Aporkalypse Command (Works for both Above the Clouds and Island Adventures Hamlet)
+local function OnBroadcastAporkalypse(inst)
+    local talker = inst.components.talker
+    local aporkalypse = TheWorld.net.components.aporkalypse
+
+    if talker ~= nil then
+        inst:AddTag("wagstaff_radio_talking")
+        OnPlayDialLoop(inst)
+
+        local sequence = {}
+
+        local intro = STRINGS.WAGSTAFF_RADIO.APORKALYPSE.QUOTES.INTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.APORKALYPSE.QUOTES.INTRO",
+            strid              = math.random(#intro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        if aporkalypse ~= nil then
+            local active = aporkalypse:GetAporkalypseActive()
+
+            if active then
+                local quotes = STRINGS.WAGSTAFF_RADIO.APORKALYPSE.QUOTES.STATUS.HAPPENING
+
+                table.insert(sequence,
+                {
+                    strtbl             = "WAGSTAFF_RADIO.APORKALYPSE.QUOTES.STATUS.HAPPENING",
+                    strid              = math.random(#quotes),
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
+            else
+                local time = aporkalypse:GetTimeToAporkalypse()
+
+                if time ~= nil and time > 0 then
+                    if time <= TUNING.APORKALYPSE_NEAR_TIME then
+                        local quotes = STRINGS.WAGSTAFF_RADIO.APORKALYPSE.QUOTES.STATUS.IMMINENT
+
+                        table.insert(sequence,
+                        {
+                            strtbl             = "WAGSTAFF_RADIO.APORKALYPSE.QUOTES.STATUS.IMMINENT",
+                            strid              = math.random(#quotes),
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    else
+                        local quotes = STRINGS.WAGSTAFF_RADIO.APORKALYPSE.QUOTES.STATUS.NEXT
+                        local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
+
+                        table.insert(sequence,
+                        {
+                            formatted          = true,
+                            message            = message,
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    end
+                else
+                    local quotes = STRINGS.WAGSTAFF_RADIO.APORKALYPSE.QUOTES.STATUS.FAIL
+
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.APORKALYPSE.QUOTES.STATUS.FAIL",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                end
+            end
+        else
+            local quotes = STRINGS.WAGSTAFF_RADIO.APORKALYPSE.QUOTES.STATUS.FAIL
+
+            table.insert(sequence,
+            {
+                strtbl             = "WAGSTAFF_RADIO.APORKALYPSE.QUOTES.STATUS.FAIL",
+                strid              = math.random(#quotes),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
+        end
+
+        local outro = STRINGS.WAGSTAFF_RADIO.APORKALYPSE.QUOTES.OUTRO
+
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.APORKALYPSE.QUOTES.OUTRO",
+            strid              = math.random(#outro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        talker:ChatterSequence(sequence, function()
+            inst:RemoveTag("wagstaff_radio_talking")
+            OnStopDialLoop(inst)
+        end, function()
+            OnTalk(inst)
+        end)
+    end
+end
+
 local RADIO_COMMANDS =
 {
     {
@@ -850,7 +1125,7 @@ local RADIO_COMMANDS =
         label = STRINGS.WAGSTAFF_RADIO.MOONPHASE.NAME,
 
         condition = function(inst)
-            return not IsRadioInCaves() -- No moon in the Caves!
+            return not IsRadioWorld("cave") -- No moon in the Caves!
         end,
 
         onselect = function(inst)
@@ -892,7 +1167,7 @@ local RADIO_COMMANDS =
         label = STRINGS.WAGSTAFF_RADIO.ANTLION.NAME,
 
         condition = function(inst)
-            return IsRadioInCaves() or TheWorld.state.issummer -- Only in the Caves or during Summer.
+            return IsRadioWorld("cave") or TheWorld.state.issummer -- Only in the Caves or during Summer.
         end,
 
         onselect = function(inst)
@@ -907,6 +1182,25 @@ local RADIO_COMMANDS =
 
         atlas = "images/hudimages/oe_spellimages.xml",
         getnormal = OnGetAntlionIcon,
+
+        widget_scale = ICON_SCALE,
+        hit_radius = ICON_RADIUS,
+    },
+    {
+        label = STRINGS.WAGSTAFF_RADIO.MUSIC.NAME,
+
+        onselect = function(inst)
+            inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.MUSIC.NAME)
+        end,
+
+        execute = function(inst)
+            if inst.wagstaff_radio_classified ~= nil then
+                inst.wagstaff_radio_classified:OnExecuteCommand(5)
+            end
+        end,
+
+        atlas = "images/hudimages/oe_spellimages.xml",
+        normal = "spell_music.tex",
 
         widget_scale = ICON_SCALE,
         hit_radius = ICON_RADIUS,
@@ -953,7 +1247,38 @@ local RADIO_COMMANDS =
         widget_scale = ICON_SCALE,
         hit_radius = ICON_RADIUS,
     },
+    {
+        label = STRINGS.WAGSTAFF_RADIO.APORKALYPSE.NAME,
+
+        condition = function(inst)
+            return IsRadioWorld("porkland")
+        end,
+
+        onselect = function(inst)
+            inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.APORKALYPSE.NAME)
+        end,
+
+        execute = function(inst)
+            if inst.wagstaff_radio_classified ~= nil then
+                inst.wagstaff_radio_classified:OnExecuteCommand(21)
+            end
+        end,
+
+        atlas = "images/hudimages/oe_spellimages.xml",
+        normal = "spell_aporkalypse.tex",
+
+        widget_scale = ICON_SCALE,
+        hit_radius = ICON_RADIUS,
+    },
 }
+
+local function OnPutInInventory(inst)
+    OnStopDialLoop(inst)
+end
+
+local function OnDropped(inst)
+    OnStopDialLoop(inst)
+end
 
 local function OnCanUse(inst, user)
     if user == nil or not user:HasTag("player") then
@@ -1004,6 +1329,8 @@ local function OnRiftEnabled(inst)
 end
 
 local function OnOpenRadio(inst, user)
+    OnStopRadioMusic(inst)
+
     inst.AnimState:PushAnimation("idle", true)
 
     if inst.components.spellbook ~= nil then
@@ -1080,8 +1407,11 @@ local function fn()
     end
 
     inst:AddComponent("inspectable")
-    inst:AddComponent("inventoryitem")
     inst:AddComponent("furnituredecor")
+
+    inst:AddComponent("inventoryitem")
+    inst.components.inventoryitem:SetOnPutInInventoryFn(OnPutInInventory)
+    inst.components.inventoryitem:SetOnDroppedFn(OnDropped)
 
     OnInitRadioClassified(inst)
 
@@ -1089,8 +1419,11 @@ local function fn()
     inst:ListenForEvent("wagstaff_radio_moonphase", OnBroadcastMoonPhase)
     inst:ListenForEvent("wagstaff_radio_hounded", OnBroadcastHounded)
     inst:ListenForEvent("wagstaff_radio_antlion", OnBroadcastAntlion)
+    inst:ListenForEvent("wagstaff_radio_music", OnBroadcastMusic)
     inst:ListenForEvent("wagstaff_radio_worldluck", OnBroadcastWorldLuck)
     inst:ListenForEvent("wagstaff_radio_rift", OnBroadcastRift)
+
+    inst:ListenForEvent("wagstaff_radio_aporkalypse", OnBroadcastAporkalypse)
 
     MakeHauntableLaunch(inst)
 
