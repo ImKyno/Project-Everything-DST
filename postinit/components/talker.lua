@@ -45,7 +45,7 @@ AddComponentPostInit("talker", function(self)
             local name_colour = self.name_colour ~= nil and { self.name_colour.x, self.name_colour.y, self.name_colour.z, 1 } or _G.WHITE
             local colour = self.colour ~= nil and { self.colour.x, self.colour.y, self.colour.z, 1 } or _G.WHITE
 
-            _G.ChatHistory:OnChatterMessage(self.inst, name_colour, message, colour, self.chaticon, self.chaticonbg, echotochatpriority)
+            -- _G.ChatHistory:OnChatterMessage(self.inst, name_colour, message, colour, self.chaticon, self.chaticonbg, echotochatpriority)
         end
     end
 

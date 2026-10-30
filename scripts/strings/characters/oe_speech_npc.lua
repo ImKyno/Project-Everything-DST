@@ -433,31 +433,97 @@ STRINGS.WAGSTAFF_RADIO =
         {
             NAMES =
             {
+                THEME_DS = "Main Theme - Classic",
+                THEME_SW = "Main Theme - Shipwrecked",
+                THEME_HAM = "Main Theme - Hamlet",
+
+                -- DST Songs.
                 AUTUMN = "Work To Be Done",
                 WINTER = "Working Through Winter",
                 SPRING = "Spring Cleaning",
                 SUMMER = "Summer Jobs",
+                CAVE = "Cave Work",
 
-                CAVES = "Cave Work",
+                -- SW Songs.
+                MILD = "Working On Island Time",
+                WET = "Work It Like A Hurricane",
+                GREEN = "Working In The Rain",
+                DRY = "Working The Heat",
+                ISLAND = "Sailing The Seas Of DS",
 
-                MILD = "x",
-                HURRICANE = "x",
-                WET = "x",
-                DRY = "x",
-
+                -- HAM Songs.
                 TEMPERATE1 = "Temperate Work",
                 TEMPERATE2 = "Temperate Work - Classic",
                 HUMID = "Humid Work",
                 LUSH = "Lush Work",
+                PORKLAND = "Entering The City",
 
-                PORKLAND1 = "Entering The City",
+                -- Misc Songs.
+                RANDOM1 = "D.R. Style",
+                RANDOM2 = "Creepy Forest",
+                RANDOM3 = "Hoedown",
+            },
+        },
+    },
 
-                RANDOM1 = "Main Theme - Classic",
-                RANDOM2 = "D.R. Style",
-                RANDOM3 = "Creepy Forest",
-                RANDOM4 = "Hoedown",
-                RANDOM5 = "Main Theme - Shipwrecked",
-                RANDOM6 = "Main Theme - Hamlet",
+    VOLCANO =
+    {
+        NAME = "Volcanic Activity",
+
+        QUOTES =
+        {
+            INTRO =
+            {
+                "Welcome to Magma Watch! Let's check the latest readings from the volcano.",
+                "You're listening to The Magma Watch! Time to see what the instruments have detected.",
+                "Welcome back to Magma Watch! Let's find out how restless the mountain is today.",
+                "This is Magma Watch! Let's take a look at the volcano's latest behavior.",
+                "Welcome to Magma Watch! The instruments are ready. Let's check for signs of an eruption.",
+            },
+
+            STATUS =
+            {
+                HAPPENING =
+                {
+                    "We've got an eruption! The volcano is active!",
+                    "It's happening! The mountain is spewing lava!",
+                    "There it is! A full-scale volcanic eruption!",
+                    "The readings are off the charts! The volcano has erupted!",
+                    "Magma, ash, and fire! The eruption is underway!",
+                },
+
+                IMMINENT =
+                {
+                    "The pressure is rising! An eruption may be imminent!",
+                    "The volcano is rumbling. Something is about to happen!",
+                    "Magma activity is increasing. An eruption could be near!",
+                    "The readings are becoming unstable. Prepare for an eruption!",
+                },
+
+                NEXT =
+                {
+                    "The next volcanic eruption is expected in %s!",
+                    "Our readings predict another eruption in %s!",
+                    "The volcano is expected to erupt again in %s!",
+                    "The next period of volcanic activity is predicted in %s!",
+                },
+
+                FAIL =
+                {
+                    "The readings are too unstable to predict the next eruption!",
+                    "Our instruments can't determine the volcano's activity cycle!",
+                    "The seismic readings are inconclusive. No reliable prediction can be made!",
+                    "The instruments aren't picking up a consistent pattern. Proceed with caution!",
+                },
+            },
+
+            OUTRO =
+            {
+                "That's all for Magma Watch! Keep an eye on the mountain...",
+                "This has been Magma Watch! Stay clear of any suspicious rumbling!",
+                "You've been listening to Magma Watch! Until our next broadcast.",
+                "That's it for Magma Watch! Back to the instruments.",
+                "This concludes Magma Watch! Stay safe out there!",
             },
         },
     },

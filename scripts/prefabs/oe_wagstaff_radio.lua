@@ -51,9 +51,41 @@ local function OnStopDialLoop(inst)
     inst.AnimState:PushAnimation("idle", true)
 end
 
+local function OnCreateMusicLoop()
+    local fx = CreateEntity()
+
+    fx.entity:AddTransform()
+    fx.entity:AddAnimState()
+    fx.entity:AddFollower()
+
+    fx.persists = false
+
+    fx.AnimState:SetBank("wagstaff_radio")
+    fx.AnimState:SetBuild("wagstaff_radio")
+    fx.AnimState:PlayAnimation("dial_music_loop", true)
+
+    fx:AddTag("FX")
+    fx:AddTag("NOCLICK")
+
+    fx.OnLoad = fx.Remove
+
+    return fx
+end
+
 local function OnPlayMusicLoop(inst)
-    inst.AnimState:PlayAnimation("dial")
-    inst.AnimState:PushAnimation("music_loop", true)
+    if inst.wagstaff_radio_music_fx == nil then
+        inst.wagstaff_radio_music_fx = OnCreateMusicLoop()
+        inst.wagstaff_radio_music_fx.entity:SetParent(inst.entity)
+
+        inst.wagstaff_radio_music_fx.Follower:FollowSymbol(inst.GUID, "radio", 0, -200, 0)
+    end
+end
+
+local function OnStopMusicLoop(inst)
+    if inst.wagstaff_radio_music_fx ~= nil then
+        inst.wagstaff_radio_music_fx:Remove()
+        inst.wagstaff_radio_music_fx = nil
+    end
 end
 
 local function OnTalk(inst)
@@ -93,7 +125,7 @@ local function OnGetWorldWeather()
     local weathers =
     {
         cave     = "caveweather",
-        island   = "plateauweather", -- Island Adventures.
+        island   = "shipwreckedweather", -- Island Adventures.
         porkland = "plateauweather", -- Above the Clouds.
     }
 
@@ -372,6 +404,7 @@ local function OnGetHoundedIcon()
     {
         cave     = "spell_worms.tex",
         island   = "spell_crocodogs.tex",   -- Island Adventures.
+        volcano  = "spell_crocodogs.tex",
         porkland = "spell_vampirebats.tex", -- Above the Clouds.
     }
 
@@ -396,7 +429,7 @@ local function OnBroadcastHounded(inst)
     local hounded = OnGetWorldHounded()
     local talker = inst.components.talker
 
-    if hounded ~= nil and talker ~= nil then
+    if talker ~= nil then
         inst:AddTag("wagstaff_radio_talking")
         OnPlayDialLoop(inst)
 
@@ -412,54 +445,8 @@ local function OnBroadcastHounded(inst)
             echotochatpriority = CHATPRIORITIES.HIGH,
         })
 
-        if TUNING.OE_IS_ABC_ENABLED then
-            local time = hounded:GetTimeToAttack()
-
-            if time ~= nil and time > 0 then
-                local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.NEXT
-                local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
-
-                table.insert(sequence,
-                {
-                    formatted          = true,
-                    message            = message,
-                    time               = nil,
-                    forcetext          = false,
-                    echotochatpriority = CHATPRIORITIES.HIGH,
-                })
-            else
-                local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.FAIL
-                table.insert(sequence,
-                {
-                    strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.FAIL",
-                    strid              = math.random(#quotes),
-                    time               = nil,
-                    forcetext          = false,
-                    echotochatpriority = CHATPRIORITIES.HIGH,
-                })
-            end
-        else
-            if hounded:GetAttacking() then
-                local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.ATTACKING
-                table.insert(sequence,
-                {
-                    strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.ATTACKING",
-                    strid              = math.random(#quotes),
-                    time               = nil,
-                    forcetext          = false,
-                    echotochatpriority = CHATPRIORITIES.HIGH,
-                })
-            elseif hounded:GetWarning() then
-                local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.IMMINENT
-                table.insert(sequence,
-                {
-                    strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.IMMINENT",
-                    strid              = math.random(#quotes),
-                    time               = nil,
-                    forcetext          = false,
-                    echotochatpriority = CHATPRIORITIES.HIGH,
-                })
-            else
+        if hounded ~= nil then
+            if TUNING.OE_IS_ABC_ENABLED then
                 local time = hounded:GetTimeToAttack()
 
                 if time ~= nil and time > 0 then
@@ -485,7 +472,65 @@ local function OnBroadcastHounded(inst)
                         echotochatpriority = CHATPRIORITIES.HIGH,
                     })
                 end
+            else
+                if hounded:GetAttacking() then
+                    local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.ATTACKING
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.ATTACKING",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                elseif hounded:GetWarning() then
+                    local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.IMMINENT
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.IMMINENT",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                else
+                    local time = hounded:GetTimeToAttack()
+
+                    if time ~= nil and time > 0 then
+                        local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.NEXT
+                        local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
+
+                        table.insert(sequence,
+                        {
+                            formatted          = true,
+                            message            = message,
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    else
+                        local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.FAIL
+                        table.insert(sequence,
+                        {
+                            strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.FAIL",
+                            strid              = math.random(#quotes),
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    end
+                end
             end
+        else
+            local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.FAIL
+            table.insert(sequence,
+            {
+                strtbl             = "WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.FAIL",
+                strid              = math.random(#quotes),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
         end
 
         local outro = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.OUTRO
@@ -713,25 +758,83 @@ local function OnGetRandomRadioTrack(inst)
     local tracks = {}
 
     local function AddTracks(category)
-        if category ~= nil then
-            for _, track in pairs(category) do
+        if type(category) ~= "table" then
+            return
+        end
+
+        for _, track in ipairs(category) do
+            if type(track) == "table" and track.track ~= nil then
                 tracks[#tracks + 1] = track
             end
         end
     end
 
-    AddTracks(RADIO_MUSIC_TRACKS.random)
-    AddTracks(RADIO_MUSIC_TRACKS[season])
+    AddTracks(RADIO_MUSIC_TRACKS.THEME)
+    AddTracks(RADIO_MUSIC_TRACKS.RANDOM)
+    AddTracks(RADIO_MUSIC_TRACKS.SEASON[season])
 
     if iscave then
-        AddTracks(RADIO_MUSIC_TRACKS.caves)
+        AddTracks(RADIO_MUSIC_TRACKS.CAVE)
+    end
+
+    if isisland then
+        AddTracks(RADIO_MUSIC_TRACKS.SHIPWRECKED)
     end
 
     if isporkland then
-        AddTracks(RADIO_MUSIC_TRACKS.porkland)
+        AddTracks(RADIO_MUSIC_TRACKS.HAMLET)
     end
 
-    return #tracks > 0 and tracks[math.random(#tracks)] or nil
+    if #tracks == 0 then
+        return nil
+    end
+
+    if inst._radio_track_playlist == nil then
+        local restored_tracks = {}
+
+        if inst._radio_saved_track_playlist ~= nil then
+            local tracks_by_id = {}
+
+            for _, track in ipairs(tracks) do
+                tracks_by_id[track.track] = track
+            end
+
+            for _, track_id in ipairs(inst._radio_saved_track_playlist) do
+                local track = tracks_by_id[track_id]
+
+                if track ~= nil then
+                    restored_tracks[#restored_tracks + 1] = track
+                end
+            end
+        end
+
+        inst._radio_track_playlist = #restored_tracks > 0 and restored_tracks or tracks
+        inst._radio_saved_track_playlist = nil
+    end
+
+    local playlist_changed = #inst._radio_track_playlist ~= #tracks
+
+    if not playlist_changed then
+        for i, track in ipairs(tracks) do
+            if inst._radio_track_playlist[i].track ~= track.track then
+                playlist_changed = true
+                break
+            end
+        end
+    end
+
+    if playlist_changed then
+        inst._radio_track_playlist = tracks
+        inst._radio_track_index = 0
+    end
+
+    inst._radio_track_index = (inst._radio_track_index or 0) % #inst._radio_track_playlist + 1
+
+    local track = inst._radio_track_playlist[inst._radio_track_index]
+
+    inst._radio_current_track = track.track
+
+    return track
 end
 
 local function OnUpdateRadioMusic(inst)
@@ -758,16 +861,19 @@ local function OnStopRadioMusic(inst)
     inst.wagstaff_radio_music_track = nil
 end
 
-local function OnBroadcastMusic(inst)
-    OnStopRadioMusic(inst)
-
-    local track = OnGetRandomRadioTrack(inst)
-
+local function OnPlayRadioTrack(inst, track)
     if track == nil then
         return
     end
 
+    OnStopRadioMusic(inst)
+
+    inst._radio_current_track = track.track
     inst.wagstaff_radio_music_track = track
+
+    if inst.wagstaff_radio_music_start ~= nil then
+        inst.wagstaff_radio_music_start:push()
+    end
 
     inst.SoundEmitter:PlaySound(track.track, "wagstaff_radio_music")
 
@@ -777,7 +883,8 @@ local function OnBroadcastMusic(inst)
 
     if talker ~= nil then
         inst:AddTag("wagstaff_radio_talking")
-        OnPlayMusicLoop(inst)
+
+        OnPlayDialLoop(inst)
 
         local quotes = STRINGS.WAGSTAFF_RADIO.MUSIC.QUOTES.INTRO
         local sequence =
@@ -797,6 +904,10 @@ local function OnBroadcastMusic(inst)
             OnTalk(inst)
         end)
     end
+end
+
+local function OnBroadcastMusic(inst)
+    OnPlayRadioTrack(inst, OnGetRandomRadioTrack(inst))
 end
 
 -- World Luck Command
@@ -976,6 +1087,113 @@ local function OnBroadcastRift(inst)
         table.insert(sequence,
         {
             strtbl             = "WAGSTAFF_RADIO.RIFT.QUOTES.OUTRO",
+            strid              = math.random(#outro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        talker:ChatterSequence(sequence, function()
+            inst:RemoveTag("wagstaff_radio_talking")
+            OnStopDialLoop(inst)
+        end, function()
+            OnTalk(inst)
+        end)
+    end
+end
+
+-- Volcano Command
+local function OnBroadcastVolcano(inst)
+    local talker = inst.components.talker
+    local volcano = TheWorld.components.volcanomanager
+
+    if talker ~= nil then
+        inst:AddTag("wagstaff_radio_talking")
+        OnPlayDialLoop(inst)
+
+        local sequence = {}
+
+        local intro = STRINGS.WAGSTAFF_RADIO.VOLCANO.QUOTES.INTRO
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.VOLCANO.QUOTES.INTRO",
+            strid              = math.random(#intro),
+            time               = nil,
+            forcetext          = false,
+            echotochatpriority = CHATPRIORITIES.HIGH,
+        })
+
+        if volcano ~= nil then
+            if volcano:IsErupting() then
+                local quotes = STRINGS.WAGSTAFF_RADIO.VOLCANO.QUOTES.STATUS.HAPPENING
+
+                table.insert(sequence,
+                {
+                    strtbl             = "WAGSTAFF_RADIO.VOLCANO.QUOTES.STATUS.HAPPENING",
+                    strid              = math.random(#quotes),
+                    time               = nil,
+                    forcetext          = false,
+                    echotochatpriority = CHATPRIORITIES.HIGH,
+                })
+            else
+                local time = volcano:GetTimeToNextEruption()
+
+                if time ~= nil and time > 0 then
+                    if time <= volcano:GetTimeUntilEruptionWarning() then
+                        local quotes = STRINGS.WAGSTAFF_RADIO.VOLCANO.QUOTES.STATUS.IMMINENT
+
+                        table.insert(sequence,
+                        {
+                            strtbl             = "WAGSTAFF_RADIO.VOLCANO.QUOTES.STATUS.IMMINENT",
+                            strid              = math.random(#quotes),
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    else
+                        local quotes = STRINGS.WAGSTAFF_RADIO.VOLCANO.QUOTES.STATUS.NEXT
+                        local message = string.format(quotes[math.random(#quotes)], OnFormatTime(time))
+
+                        table.insert(sequence,
+                        {
+                            formatted          = true,
+                            message            = message,
+                            time               = nil,
+                            forcetext          = false,
+                            echotochatpriority = CHATPRIORITIES.HIGH,
+                        })
+                    end
+                else
+                    local quotes = STRINGS.WAGSTAFF_RADIO.VOLCANO.QUOTES.STATUS.FAIL
+
+                    table.insert(sequence,
+                    {
+                        strtbl             = "WAGSTAFF_RADIO.VOLCANO.QUOTES.STATUS.FAIL",
+                        strid              = math.random(#quotes),
+                        time               = nil,
+                        forcetext          = false,
+                        echotochatpriority = CHATPRIORITIES.HIGH,
+                    })
+                end
+            end
+        else
+            local quotes = STRINGS.WAGSTAFF_RADIO.VOLCANO.QUOTES.STATUS.FAIL
+
+            table.insert(sequence,
+            {
+                strtbl             = "WAGSTAFF_RADIO.VOLCANO.QUOTES.STATUS.FAIL",
+                strid              = math.random(#quotes),
+                time               = nil,
+                forcetext          = false,
+                echotochatpriority = CHATPRIORITIES.HIGH,
+            })
+        end
+
+        local outro = STRINGS.WAGSTAFF_RADIO.VOLCANO.QUOTES.OUTRO
+
+        table.insert(sequence,
+        {
+            strtbl             = "WAGSTAFF_RADIO.VOLCANO.QUOTES.OUTRO",
             strid              = math.random(#outro),
             time               = nil,
             forcetext          = false,
@@ -1248,6 +1466,29 @@ local RADIO_COMMANDS =
         hit_radius = ICON_RADIUS,
     },
     {
+        label = STRINGS.WAGSTAFF_RADIO.VOLCANO.NAME,
+
+        condition = function(inst)
+            return IsRadioWorld("island") or IsRadioWorld("volcano")
+        end,
+
+        onselect = function(inst)
+            inst.components.spellbook:SetSpellName(STRINGS.WAGSTAFF_RADIO.VOLCANO.NAME)
+        end,
+
+        execute = function(inst)
+            if inst.wagstaff_radio_classified ~= nil then
+                inst.wagstaff_radio_classified:OnExecuteCommand(20)
+            end
+        end,
+
+        atlas = "images/hudimages/oe_spellimages.xml",
+        normal = "spell_volcano.tex",
+
+        widget_scale = ICON_SCALE,
+        hit_radius = ICON_RADIUS,
+    },
+    {
         label = STRINGS.WAGSTAFF_RADIO.APORKALYPSE.NAME,
 
         condition = function(inst)
@@ -1274,10 +1515,18 @@ local RADIO_COMMANDS =
 
 local function OnPutInInventory(inst)
     OnStopDialLoop(inst)
+
+    if inst.wagstaff_radio_music_stop ~= nil then
+        inst.wagstaff_radio_music_stop:push()
+    end
 end
 
 local function OnDropped(inst)
     OnStopDialLoop(inst)
+
+    if inst.wagstaff_radio_music_stop ~= nil then
+        inst.wagstaff_radio_music_stop:push()
+    end
 end
 
 local function OnCanUse(inst, user)
@@ -1329,7 +1578,12 @@ local function OnRiftEnabled(inst)
 end
 
 local function OnOpenRadio(inst, user)
+    if inst.wagstaff_radio_music_track ~= nil then
+        inst._radio_resume_track = true
+    end
+
     OnStopRadioMusic(inst)
+    OnStopMusicLoop(inst)
 
     inst.AnimState:PushAnimation("idle", true)
 
@@ -1351,6 +1605,53 @@ local function OnInitRadioClassified(inst)
     classified:OnInitializeRadio(inst)
 
     inst.wagstaff_radio_classified = classified
+end
+
+local function OnSave(inst, data)
+    data.radio_track_index = inst._radio_track_index
+    data.radio_current_track = inst._radio_current_track
+
+    data.radio_resume_track = inst._radio_resume_track == true or inst.wagstaff_radio_music_track ~= nil
+
+    if inst._radio_track_playlist ~= nil then
+        data.radio_track_playlist = {}
+
+        for i, track in ipairs(inst._radio_track_playlist) do
+            data.radio_track_playlist[i] = track.track
+        end
+    end
+end
+
+local function OnLoad(inst, data)
+    if data ~= nil then
+        inst._radio_track_index = data.radio_track_index or 0
+        inst._radio_current_track = data.radio_current_track
+        inst._radio_saved_track_playlist = data.radio_track_playlist
+
+        if data.radio_resume_track then
+            inst:DoTaskInTime(0, function()
+                if inst.components.inventoryitem ~= nil and inst.components.inventoryitem:IsHeld() then
+                    return
+                end
+
+                local saved_track = data.radio_current_track
+
+                OnGetRandomRadioTrack(inst)
+
+                for i, track in ipairs(inst._radio_track_playlist or {}) do
+                    if track.track == saved_track then
+                        inst._radio_track_index = i
+
+                        OnPlayRadioTrack(inst, track)
+
+                        return
+                    end
+                end
+
+                OnBroadcastMusic(inst)
+            end)
+        end
+    end
 end
 
 local function fn()
@@ -1398,10 +1699,15 @@ local function fn()
     inst.components.spellbook.opensound = "oe_sounds/common/wagstaff_radio/turnon"
     inst.components.spellbook.closesound = "oe_sounds/common/wagstaff_radio/turnoff"
 
+    inst.wagstaff_radio_music_start = net_event(inst.GUID, "wagstaff_radio_music_start")
+    inst.wagstaff_radio_music_stop = net_event(inst.GUID, "wagstaff_radio_music_stop")
+
     inst.entity:SetPristine()
 
     if not TheWorld.ismastersim then
         inst:ListenForEvent("wagstaff_radio_rift_enabled", OnRiftEnabled)
+        inst:ListenForEvent("wagstaff_radio_music_start", OnPlayMusicLoop)
+        inst:ListenForEvent("wagstaff_radio_music_stop", OnStopMusicLoop)
 
         return inst
     end
@@ -1423,7 +1729,11 @@ local function fn()
     inst:ListenForEvent("wagstaff_radio_worldluck", OnBroadcastWorldLuck)
     inst:ListenForEvent("wagstaff_radio_rift", OnBroadcastRift)
 
+    inst:ListenForEvent("wagstaff_radio_volcano", OnBroadcastVolcano)
     inst:ListenForEvent("wagstaff_radio_aporkalypse", OnBroadcastAporkalypse)
+
+    inst.OnSave = OnSave
+    inst.OnLoad = OnLoad
 
     MakeHauntableLaunch(inst)
 

@@ -5,7 +5,6 @@ local ACTIONS  = _G.ACTIONS
 -- Mod Tunings.
 TUNING.OE_DEBUG_MODE = true -- Turn off on releases.
 TUNING.OE_DEFAULT_FLOATER = { "med", nil, 0.65 }
-TUNING.OE_EQUIPSLOTS_RESCALE = 0.06
 
 TUNING.OE_SCRAPBOOK = GetModConfigData("MOD_SCRAPBOOK")
 
@@ -14,6 +13,8 @@ TUNING.OE_IS_ABC_ENABLED = _G.KnownModIndex:IsModEnabled("workshop-3322803908") 
 TUNING.OE_IS_IAS_ENABLED = _G.KnownModIndex:IsModEnabled("workshop-1467214795") or _G.KnownModIndex:IsModEnabled("workshop-3435352667") -- Island Adventures.
 TUNING.OE_IS_APO_ENABLED = _G.KnownModIndex:IsModEnabled("workshop-2174681153") or _G.KnownModIndex:IsModEnabled("The-Apparels-Overload") -- Apparels Overload.
 TUNING.OE_IS_HOF_ENABLED = _G.KnownModIndex:IsModEnabled("workshop-2334209327") or _G.KnownModIndex:IsModEnabled("Heap-of-Foods-Workshop-Main") -- Heap of Foods.
+
+TUNING.OE_EQUIPSLOTS_RESCALE = TUNING.OE_IS_ABC_ENABLED or TUNING.OE_IS_IAS_ENABLED and 0.02 or 0.07
 
 TUNING.OE_RECIPES_TO_REMOVE =
 {
@@ -1113,6 +1114,52 @@ TUNING.OE_WAGSTAFF_TRACKER =
         ["bootleg"] =
         {
             oceanwhirlbigportal = true,
+        },
+
+        -- Island Adventures and Above the Clouds.
+        ["dug_bambootree"] =
+        {
+            bambootree = true,
+        },
+
+        ["dug_bush_vine"] =
+        {
+            bush_vine = true,
+        },
+
+        ["dug_nettle"] =
+        {
+            nettle = true,
+        },
+
+        ["dug_coffeebush"] =
+        {
+            coffeebush = true,
+        },
+
+        ["dug_elephantcactus"] =
+        {
+            elephantcactus = true,
+            elephantcactus_active = true,
+        },
+
+        ["iron"] =
+        {
+            ancient_robot_ribs = true,
+            ancient_robot_claw = true,
+            ancient_robot_leg = true,
+            ancient_robot_head = true,
+            ancient_robots_assembly = true,
+        },
+
+        ["waterdrop"] =
+        {
+            lifeplant = true,
+        },
+
+        ["boat_cork_item"] =
+        {
+            boat_cork = true,
         },
     },
 }

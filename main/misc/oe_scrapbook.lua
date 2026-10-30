@@ -540,7 +540,7 @@ local OE_SCRAPBOOK_ITEMS =
         bank           = "wagstaff_radio",
         build          = "wagstaff_radio",
         anim           = "idle",
-        deps           = { "wagpunk_bits", "trinket_6", "gears", "transistor", "researchlab2" },
+        deps           = { "wagpunk_bits", "trinket_6", "gears", "transistor" },
         specialinfo    = "WAGSTAFF_RADIO",
     },
 
