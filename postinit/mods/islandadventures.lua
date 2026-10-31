@@ -22,14 +22,16 @@ AddComponentPostInit("shipwreckedweather", function(self, inst)
     local _moisture     = UpvalueHacker.GetUpvalue(OnUpdate, "_moisture")
     local _moistureceil = UpvalueHacker.GetUpvalue(OnUpdate, "_moistureceil")
     local _moisturerate = UpvalueHacker.GetUpvalue(OnUpdate, "_moisturerate")
+    local _hurricane    = UpvalueHacker.GetUpvalue(OnUpdate, "_hurricane")
     local PRECIP_TYPES  = UpvalueHacker.GetUpvalue(OnUpdate, "PRECIP_TYPES")
 
-    if _preciptype == nil or _moisture == nil or _moistureceil == nil or _moisturerate == nil or PRECIP_TYPES == nil then
+    if _preciptype == nil or _moisture == nil or _moistureceil == nil or _moisturerate == nil or _hurricane == nil
+    or PRECIP_TYPES == nil then
         return
     end
 
     function self:IsRaining()
-        return _preciptype:value() == PRECIP_TYPES.rain
+        return _preciptype:value() == PRECIP_TYPES.rain and not _hurricane:value()
     end
 
     function self:GetTimeToNextPrecipitation()
@@ -45,7 +47,13 @@ AddComponentPostInit("shipwreckedweather", function(self, inst)
             return nil
         end
 
-        return (moistureceil - moisture) / moisturerate
+        local time = (moistureceil - moisture) / moisturerate
+
+        if time > TUNING.VOX_WAGSTAFF_RADIO.MAX_FORECAST_TIME then
+            return nil
+        end
+
+        return time
     end
 end)
 
@@ -148,3 +156,22 @@ AddRecipe2("octopuskingshop_wagstaff_radio_blueprint",
 
 _G.OCTOPUSKING_LOOT = _G.OCTOPUSKING_LOOT or {}
 _G.OCTOPUSKING_LOOT.chestloot["musselbouillabaise"] = "wagstaff_radio_blueprint"
+
+TUNING.OE_WAGSTAFF_TRACKER = TUNING.OE_WAGSTAFF_TRACKER or {}
+
+TUNING.OE_WAGSTAFF_TRACKER.SPECIAL_PREFAB_LIST["dug_bambotree"]      = { bambotree      = true }
+TUNING.OE_WAGSTAFF_TRACKER.SPECIAL_PREFAB_LIST["dug_bush_vine"]      = { bush_vine      = true }
+TUNING.OE_WAGSTAFF_TRACKER.SPECIAL_PREFAB_LIST["dug_coffeebush"]     = { coffeebush     = true }
+TUNING.OE_WAGSTAFF_TRACKER.SPECIAL_PREFAB_LIST["dug_elephantcactus"] = { elephantcactus = true }
+
+TUNING.OE_WAGSTAFF_TRACKER.SPECIAL_PREFAB_LIST["dug_nettle"]         = { nettle         = true }
+TUNING.OE_WAGSTAFF_TRACKER.SPECIAL_PREFAB_LIST["waterdrop"]          = { lifeplant      = true }
+TUNING.OE_WAGSTAFF_TRACKER.SPECIAL_PREFAB_LIST["boat_cork_item"]     = { boat_cork      = true }
+TUNING.OE_WAGSTAFF_TRACKER.SPECIAL_PREFAB_LIST["iron"]               =
+{
+    ancient_robot_ribs      = true,
+    ancient_robot_claw      = true,
+    ancient_robot_leg       = true,
+    ancient_robot_head      = true,
+    ancient_robots_assembly = true,
+}

@@ -1,9 +1,6 @@
 local _G            = GLOBAL
 local require       = _G.require
 local UpvalueHacker = require("tools/oe_upvaluehacker")
-local _G            = GLOBAL
-local require       = _G.require
-local UpvalueHacker = require("tools/oe_upvaluehacker")
 
 AddComponentPostInit("clock", function(self, inst)
     local OnUpdate = self.OnUpdate

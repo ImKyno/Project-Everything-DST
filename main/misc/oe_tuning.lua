@@ -3,7 +3,7 @@ local require  = _G.require
 local ACTIONS  = _G.ACTIONS
 
 -- Mod Tunings.
-TUNING.OE_DEBUG_MODE = true -- Turn off on releases.
+TUNING.OE_DEBUG_MODE = false -- Turn off on releases.
 TUNING.OE_DEFAULT_FLOATER = { "med", nil, 0.65 }
 
 TUNING.OE_SCRAPBOOK = GetModConfigData("MOD_SCRAPBOOK")
@@ -331,8 +331,8 @@ TUNING.OE_ACCESSORIES =
 
             TEMPERATURE =
             {
-                MIN = -2,
-                MAX = -3,
+                MIN = -3,
+                MAX = -2,
             },
         },
 
@@ -1044,6 +1044,7 @@ TUNING.OE_COMPASS_KLAUS =
 TUNING.OE_WAGSTAFF_RADIO =
 {
     TEND_RANGE = 12,
+    MAX_FORECAST_TIME = 480 * 30,
 }
 
 TUNING.OE_WAGSTAFF_TRACKER =
@@ -1114,52 +1115,6 @@ TUNING.OE_WAGSTAFF_TRACKER =
         ["bootleg"] =
         {
             oceanwhirlbigportal = true,
-        },
-
-        -- Island Adventures and Above the Clouds.
-        ["dug_bambootree"] =
-        {
-            bambootree = true,
-        },
-
-        ["dug_bush_vine"] =
-        {
-            bush_vine = true,
-        },
-
-        ["dug_nettle"] =
-        {
-            nettle = true,
-        },
-
-        ["dug_coffeebush"] =
-        {
-            coffeebush = true,
-        },
-
-        ["dug_elephantcactus"] =
-        {
-            elephantcactus = true,
-            elephantcactus_active = true,
-        },
-
-        ["iron"] =
-        {
-            ancient_robot_ribs = true,
-            ancient_robot_claw = true,
-            ancient_robot_leg = true,
-            ancient_robot_head = true,
-            ancient_robots_assembly = true,
-        },
-
-        ["waterdrop"] =
-        {
-            lifeplant = true,
-        },
-
-        ["boat_cork_item"] =
-        {
-            boat_cork = true,
         },
     },
 }

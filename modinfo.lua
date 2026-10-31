@@ -22,7 +22,7 @@ Always make sure to do backups of your world when playing an unstable version of
 
 󰀔 Found a bug? Got a suggestion? Head to our Discord!
 
-󰀌 Mod Version: 1.1-A (Alpha)
+󰀌 Mod Version: 1.2-A (Alpha)
 󰀧 Update: Public Alpha
 ]],
         pt  =
@@ -36,7 +36,7 @@ Sempre faça Backups do seu mundo ao jogar uma versão instável do mod!
 
 󰀔 Encontrou um Bug? Tem uma sugestão? Entre em nosso Discord!
 
-󰀌 Versão do Mod: 1.1-A (Alpha)
+󰀌 Versão do Mod: 1.2-A (Alpha)
 󰀧 Update: Alpha Público
 ]],
     },
@@ -295,7 +295,7 @@ Sempre faça Backups do seu mundo ao jogar uma versão instável do mod!
 }
 
 name                         = ChooseTranslationTable(STRINGS.NAME)
-version                      = "1.1-A (Alpha)"
+version                      = "1.2-A (Alpha)"
 
 description                  = ChooseTranslationTable(STRINGS.DESCRIPTION)
 

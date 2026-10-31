@@ -40,6 +40,12 @@ AddComponentPostInit("weather", function(self, inst)
             return nil
         end
 
-        return (moistureceil - moisture) / moisturerate
+        local time = (moistureceil - moisture) / moisturerate
+
+        if time > TUNING.VOX_WAGSTAFF_RADIO.MAX_FORECAST_TIME then
+            return nil
+        end
+
+        return time
     end
 end)
