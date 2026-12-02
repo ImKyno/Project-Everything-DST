@@ -1,3 +1,5 @@
+local OEDebuffsDefs = require("prefabs/oe_debuffs_defs")
+
 local assets =
 {
     Asset("ANIM", "anim/frozensword.zip"),
@@ -44,6 +46,14 @@ local function OnGetDamage(inst)
     return season == "winter" and TUNING.OE_FROZENSWORD.DAMAGE.WINTER or TUNING.OE_FROZENSWORD.DAMAGE.NORMAL
 end
 
+local function GetSeasonalCritDamageChance()
+    return TheWorld.state.season.iswinter and TUNING.OE_FROZENSWORD.CRITDAMAGE.CHANCE.WINTER or TUNING.OE_FROZENSWORD.CRITDAMAGE.CHANCE.NORMAL
+end
+
+local function GetSeasonalCritDamageBonus()
+    return TheWorld.state.season.iswinter and TUNING.OE_FROZENSWORD.CRITDAMAGE.DAMAGE.WINTER or TUNING.OE_FROZENSWORD.CRITDAMAGE.DAMAGE.NORMAL
+end
+
 local function OnRepaired(inst, doer)
     if doer ~= nil then
         doer:PushEvent("repair")
@@ -56,6 +66,8 @@ end
 
 local function OnEquip(inst, owner)
     if owner ~= nil then
+        OEDebuffsDefs.CritDamage_AddBonus(owner, inst, GetSeasonalCritDamageChance, GetSeasonalCritDamageBonus)
+
         if inst.components.heater ~= nil then
             inst.components.heater:SetThermics(false, true)
         end
@@ -76,6 +88,8 @@ end
 
 local function OnUnequip(inst, owner)
     if owner ~= nil then
+        OEDebuffsDefs.CritDamage_RemoveBonus(owner, inst)
+
         if inst.components.heater ~= nil then
             inst.components.heater:SetThermics(false, false)
         end

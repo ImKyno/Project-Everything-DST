@@ -67,7 +67,7 @@ WURT.DESCRIBE.ACCESSORY_GREENRING = "Gives more goodies!"
 
 WURT.DESCRIBE.ACCESSORY_BLACKRING = "Ring make big bonk!"
 
-WURT.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Pretty gem protects me, florp."
+WURT.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Pretty rock protects me, florp."
 
 WURT.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Weird metal thing, florp."
 

@@ -226,7 +226,7 @@ local function black()
     inst.components.equippable:SetOnEquip(OnEquipBlack)
     inst.components.equippable:SetOnUnequip(OnUnequipBlack)
     inst.components.equippable:SetOnEquipToModel(OnEquipToModelBlack)
-    inst.components.equippable.dapperness = -TUNING.DAPPERNESS_SMALL
+    inst.components.equippable.dapperness = TUNING.CRAZINESS_MED
 
     inst:AddComponent("fueled")
     inst.components.fueled.fueltype = FUELTYPE.NIGHTMARE

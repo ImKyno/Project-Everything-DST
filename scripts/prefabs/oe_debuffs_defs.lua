@@ -852,14 +852,28 @@ local function CritDamage_GetChance(target, data)
         return CRITDAMAGE_CHANCE_MIN
     end
 
+    local chance
+
     if data.getchance ~= nil then
-        return data.getchance(target, data)
+        chance = data.getchance(target, data)
+    else
+        local minchance = data.chance_min or CRITDAMAGE_CHANCE_MIN
+        local maxchance = data.chance_max or CRITDAMAGE_CHANCE_MAX
+
+        chance = minchance + (maxchance - minchance) * (data.chance or 0)
     end
 
-    local minchance = data.chance_min or CRITDAMAGE_CHANCE_MIN
-    local maxchance = data.chance_max or CRITDAMAGE_CHANCE_MAX
+    for _, bonus in pairs(data.bonuses or {}) do
+        local bonus_chance = bonus.chance
 
-    return minchance + (maxchance - minchance) * (data.chance or 0)
+        if type(bonus_chance) == "function" then
+            bonus_chance = bonus_chance(target)
+        end
+
+        chance = chance + (bonus_chance or 0)
+    end
+
+    return chance
 end
 
 local function CritDamage_GetSanityChance(target, data)
@@ -910,7 +924,7 @@ local function CritDamage_SpawnTargetFX(target)
         end
 
         fx.Transform:SetScale(size, size, size)
-        fx.SoundEmitter:PlaySound("dontstarve/characters/walter/slingshot/poop")
+        fx.SoundEmitter:PlaySound("dontstarve/characters/walter/slingshot/poop", nil, 0.5)
     end
 end
 
@@ -952,6 +966,22 @@ local function CritDamage_ApplyDamageMult(target, victim, weapon, multiplier, mo
         data.oncrit(target, victim, data)
     end
 
+    local bonus_damage_mult = 0
+
+    for _, bonus in pairs(data.bonuses or {}) do
+        local damage_mult = bonus.damage_mult
+
+        if type(damage_mult) == "function" then
+            damage_mult = damage_mult(target)
+        end
+
+        bonus_damage_mult = bonus_damage_mult + (damage_mult or 0)
+
+        if bonus.oncrit ~= nil then
+            bonus.oncrit(target, victim, data)
+        end
+    end
+
     if victim ~= nil and victim.entity:IsVisible() then
         CritDamage_SpawnTargetFX(victim)
     end
@@ -960,7 +990,7 @@ local function CritDamage_ApplyDamageMult(target, victim, weapon, multiplier, mo
         CritDamage_SpawnPlayerFX(target)
     end
 
-    local damage_mult = data.damage_mult or CRITDAMAGE_DAMAGE_MULT
+    local damage_mult = (data.damage_mult or CRITDAMAGE_DAMAGE_MULT) + bonus_damage_mult
 
     return mult * (1 + damage_mult / 100)
 end
@@ -1031,6 +1061,8 @@ local function CritDamage_Apply(target, duration, config)
         getchance          = config.getchance,
         reverse_sanity     = config.reverse_sanity,
         oncrit             = config.oncrit,
+        bonuses            = {},
+        removeondeath      = config.removeondeath ~= false,
         customdamagemultfn = nil,
         deathfn            = nil,
         duration           = duration or nil,
@@ -1051,14 +1083,71 @@ local function CritDamage_Apply(target, duration, config)
         target.components.timer:StartTimer(CRITDAMAGE_DEBUFF_KEY, duration)
     end
 
-    data.deathfn = function()
-        CritDamage_Remove(target)
-    end
+    if data.removeondeath then
+        data.deathfn = function()
+            CritDamage_Remove(target)
+        end
 
-    target:ListenForEvent("death", data.deathfn)
+        target:ListenForEvent("death", data.deathfn)
+    end
 
     if config.onapply ~= nil then
         config.onapply(target, data)
+    end
+end
+
+local function CritDamage_AddBonus(target, source, chance, damage_mult, oncrit)
+    if target == nil or source == nil then
+        return
+    end
+
+    local function validate_bonus(value, name)
+        if value ~= nil and type(value) ~= "number" and type(value) ~= "function" then
+            error("CritDamage_AddBonus expects "..name.." to be a number or function", 2)
+        end
+    end
+
+    validate_bonus(chance, "chance")
+    validate_bonus(damage_mult, "damage_mult")
+
+    if oncrit ~= nil and type(oncrit) ~= "function" then
+        error("CritDamage_AddBonus expects oncrit to be a function", 2)
+    end
+
+    if target._critdamage_data == nil then
+        CritDamage_Apply(target, nil,
+        {
+            chance_min    = 0,
+            chance_max    = 0,
+            damage_mult   = CRITDAMAGE_DAMAGE_MULT,
+            removeondeath = false,
+        })
+    end
+
+    if target._critdamage_data == nil then
+        return
+    end
+
+    local bonuses = target._critdamage_data.bonuses
+
+    if bonuses == nil then
+        bonuses = {}
+        target._critdamage_data.bonuses = bonuses
+    end
+
+    bonuses[source] =
+    {
+        chance      = chance or 0,
+        damage_mult = damage_mult or 0,
+        oncrit      = oncrit,
+    }
+end
+
+local function CritDamage_RemoveBonus(target, source)
+    local data = target ~= nil and target._critdamage_data or nil
+
+    if data ~= nil and data.bonuses ~= nil then
+        data.bonuses[source] = nil
     end
 end
 
@@ -1077,9 +1166,10 @@ local function CritDamage_GetSaveData(target)
 
     local saved =
     {
-        chance_min  = data.chance_min,
-        chance_max  = data.chance_max,
-        damage_mult = data.damage_mult,
+        chance_min    = data.chance_min,
+        chance_max    = data.chance_max,
+        damage_mult   = data.damage_mult,
+        removeondeath = data.removeondeath,
     }
 
     if target.components.timer ~= nil and target.components.timer:TimerExists(CRITDAMAGE_DEBUFF_KEY) then
@@ -1099,9 +1189,10 @@ local function CritDamage_SetSaveData(inst)
 
         CritDamage_Apply(target, saved.expires,
         {
-            chance_min  = saved.chance_min,
-            chance_max  = saved.chance_max,
-            damage_mult = saved.damage_mult,
+            chance_min    = saved.chance_min,
+            chance_max    = saved.chance_max,
+            damage_mult   = saved.damage_mult,
+            removeondeath = saved.removeondeath,
         })
     end)
 end
@@ -1373,6 +1464,8 @@ return
     CritDamage_GetData         = CritDamage_GetData,
     CritDamage_GetChance       = CritDamage_GetChance,
     CritDamage_GetSanityChance = CritDamage_GetSanityChance,
+    CritDamage_AddBonus        = CritDamage_AddBonus,
+    CritDamage_RemoveBonus     = CritDamage_RemoveBonus,
     CritDamage_GetSaveData     = CritDamage_GetSaveData,
     CritDamage_SetSaveData     = CritDamage_SetSaveData,
 

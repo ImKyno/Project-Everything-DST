@@ -205,7 +205,7 @@ AddRecipe2("accessory_bishophead",
         Ingredient("wagpunk_bits", 5),
     },
 
-    TECH.SCIENCE_TWO, {}, { "WEAPONS", "LIGHT" }
+    TECH.SCIENCE_TWO, {}, { "WEAPONS" }
 )
 
 AddRecipe2("accessory_redring",
@@ -215,7 +215,7 @@ AddRecipe2("accessory_redring",
         Ingredient("redgem", 1),
     },
 
-    TECH.MAGIC_THREE, {}, { "RESTORATION", "MAGIC" }
+    TECH.MAGIC_THREE, {}, { "MAGIC", "WINTER" }
 )
 
 AddRecipe2("accessory_bluering",
@@ -225,7 +225,7 @@ AddRecipe2("accessory_bluering",
         Ingredient("bluegem", 1),
     },
 
-    TECH.MAGIC_THREE, {}, { "SUMMER", "MAGIC" }
+    TECH.MAGIC_THREE, {}, { "MAGIC", "SUMMER" }
 )
 
 AddRecipe2("accessory_purplering",
@@ -360,9 +360,29 @@ AddDeconstructRecipe("icestaff_upgraded",
     Ingredient("nightmarefuel", 6),
 })
 
+AddDeconstructRecipe("accessory_boots_moose",
+{
+    Ingredient("goose_feather", 5),
+    Ingredient("drumstick", 2),
+})
+
 AddDeconstructRecipe("accessory_opalpreciousring",
 {
     Ingredient("purebrilliance", 3),
     Ingredient("moonstorm_spark", 2),
     Ingredient("opalpreciousgem", 1),
 })
+
+AddDeconstructRecipe("accessory_minotaurbook",
+{
+    Ingredient("thulecite_pieces", 4),
+    Ingredient("nightmarefuel", 3),
+    Ingredient("papyrus", 2),
+})
+
+AddDeconstructRecipe("accessory_minotaurblood",
+{
+    Ingredient("thulecite", 5),
+})
+
+AddDeconstructRecipe("accessory_minotaurfruit", {})

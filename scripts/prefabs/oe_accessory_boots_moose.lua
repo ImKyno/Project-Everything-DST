@@ -138,6 +138,7 @@ local function fn()
 
     inst:AddTag("playeraccessory")
     inst:AddTag("furnituredecor")
+    inst:AddTag("waterproofer")
     inst:AddTag("_named")
 
     inst.pickupsound = "cloth"
@@ -153,6 +154,9 @@ local function fn()
     inst:AddComponent("inspectable")
     inst:AddComponent("inventoryitem")
     inst:AddComponent("furnituredecor")
+
+    inst:AddComponent("waterproofer")
+    inst.components.waterproofer:SetEffectiveness(TUNING.WATERPROOFNESS_SMALLMED)
 
     inst:AddComponent("named")
     inst.components.named.possiblenames = STRINGS.NAMES.ACCESSORY_BOOTS_MOOSE_RANDOM

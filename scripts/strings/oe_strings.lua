@@ -131,7 +131,7 @@ STRINGS.NAMES.BLACKMOONEYE = "Black Moonlens"
 STRINGS.NAMES.BLACKAMULET = "The Usurper"
 STRINGS.RECIPE_DESC.BLACKAMULET = "Grows stronger as its wearer weakens."
 
-STRINGS.NAMES.MAGIC_CANDLE = "Nightmare Candle"
+STRINGS.NAMES.MAGIC_CANDLE = "Magic Candle"
 
 STRINGS.NAMES.LUNARBEAM_FX = "Lunar Beam"
 

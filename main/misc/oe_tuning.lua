@@ -172,12 +172,39 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
 
     CRITDAMAGE =
     {
-        MODIFIER = 0,
+        MODIFIER = 50,
 
         CHANCE =
         {
             MIN = 0,
             MAX = 0,
+        },
+
+        CHARACTERS =
+        {
+            WOLFGANG =
+            {
+                CHANCE = 0.20,
+                MODIFIER = 20,
+            },
+
+            WES =
+            {
+                CHANCE = -0.10,
+                MODIFIER = -10,
+            },
+
+            WATHGRITHR =
+            {
+                CHANCE = 0.10,
+                MODIFIER = 10,
+            },
+
+            WANDA =
+            {
+                CHANCE = 0.25,
+                MODIFIER = 25,
+            },
         },
     },
 
@@ -246,6 +273,7 @@ TUNING.OE_ACCESSORIES =
     MINOTAURBLOOD =
     {
         BONUS = 50,
+        BONUS_WANDA = 1.5,
         SHADOWLEVEL = 1,
     },
 
@@ -342,7 +370,7 @@ TUNING.OE_ACCESSORIES =
 
             CRITDAMAGE =
             {
-                DAMAGE_MULT = 50, -- +50% Damage.
+                MODIFIER = 40, -- +40% Damage.
 
                 CHANCE =
                 {
@@ -416,7 +444,12 @@ TUNING.OE_ACCESSORIES =
 
             DEBUFF =
             {
-                THRESHOLD = 0.25,
+                THRESHOLD =
+                {
+                    NORMAL = 0.25,
+                    WANDA = 0.10,
+                },
+
                 DURATION = 10,
                 COOLDOWN = 30,
             },
@@ -938,6 +971,21 @@ TUNING.OE_FROZENSWORD =
     USES = 120,
     HEAT = -10,
     COOLDOWN = 6,
+
+    CRITDAMAGE =
+    {
+        CHANCE =
+        {
+            NORMAL = 0.05,
+            WINTER = 0.15,
+        },
+
+        DAMAGE =
+        {
+            NORMAL = 5,
+            WINTER = 15,
+        },
+    },
 
     DAMAGE =
     {

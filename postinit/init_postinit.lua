@@ -46,6 +46,7 @@ local INIT_POSTINIT_PREFABS =
     "boomerang",
     "catcoon",
     "cave_hole",
+    "characters",
     "chessjunk",
     "crabking",
     "daywalker2",

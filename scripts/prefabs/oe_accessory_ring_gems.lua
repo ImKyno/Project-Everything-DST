@@ -109,7 +109,7 @@ end
 -- Purple Ring
 local PURPLERING_CRITDAMAGE_CHANCE_MIN = TUNING.OE_ACCESSORIES.RING_GEMS.PURPLE.CRITDAMAGE.CHANCE.MIN
 local PURPLERING_CRITDAMAGE_CHANCE_MAX = TUNING.OE_ACCESSORIES.RING_GEMS.PURPLE.CRITDAMAGE.CHANCE.MAX
-local PURPLERING_CRITDAMAGE_DAMAGE_MULT = TUNING.OE_ACCESSORIES.RING_GEMS.PURPLE.CRITDAMAGE.DAMAGE_MULT
+local PURPLERING_CRITDAMAGE_MODIFIER = TUNING.OE_ACCESSORIES.RING_GEMS.PURPLE.CRITDAMAGE.MODIFIER
 
 local function OnRepairPurple(inst, repair_item)
     return repair_item ~= nil and repair_item.prefab == "purplegem"
@@ -123,23 +123,22 @@ end
 
 local function OnEquipPurple(inst, owner)
     if owner ~= nil then
-        OEDebuffsDefs.CritDamage_Apply(owner, nil,
-        {
-            chance_min     = PURPLERING_CRITDAMAGE_CHANCE_MIN,
-            chance_max     = PURPLERING_CRITDAMAGE_CHANCE_MAX,
-            damage_mult    = PURPLERING_CRITDAMAGE_DAMAGE_MULT,
-            getchance      = OEDebuffsDefs.CritDamage_GetSanityChance,
-            reverse_sanity = true,
-            oncrit         = function(target, victim, data)
-                OnCritDamagePurple(inst)
-            end,
-        })
+        OEDebuffsDefs.CritDamage_AddBonus(owner, inst, function(target)
+            return OEDebuffsDefs.CritDamage_GetSanityChance(target,
+            {
+                chance_min     = PURPLERING_CRITDAMAGE_CHANCE_MIN,
+                chance_max     = PURPLERING_CRITDAMAGE_CHANCE_MAX,
+                reverse_sanity = true,
+            })
+        end, PURPLERING_CRITDAMAGE_MODIFIER, function()
+            OnCritDamagePurple(inst)
+        end)
     end
 end
 
 local function OnUnequipPurple(inst, owner)
     if owner ~= nil then
-        OEDebuffsDefs.CritDamage_Remove(owner)
+        OEDebuffsDefs.CritDamage_RemoveBonus(owner, inst)
     end
 end
 
@@ -544,8 +543,10 @@ local function OnActivateOpalPrecious(owner, data)
             end
 
             local percent = owner.components.health:GetPercent()
+            local threshold = owner.prefab == "wanda" and OPALPRECIOUSRING_GODMODE_THRESHOLD.WANDA
+            or OPALPRECIOUSRING_GODMODE_THRESHOLD.NORMAL
 
-            if percent <= OPALPRECIOUSRING_GODMODE_THRESHOLD then
+            if percent <= threshold then
                 if accessory.components.rechargeable ~= nil then
                     accessory.components.rechargeable:Discharge(OPALPRECIOUSRING_GODMODE_COOLDOWN)
                 end
@@ -596,7 +597,7 @@ local function OnUnequipOpalPrecious(inst, owner)
     end
 end
 
-local function fn(anim, tags, can_refuel, has_light)
+local function fn(anim, tags, has_light, has_shadowlevel)
     local inst = CreateEntity()
 
     inst.entity:AddTransform()
@@ -625,9 +626,12 @@ local function fn(anim, tags, can_refuel, has_light)
     inst.AnimState:SetBloomEffectHandle("shaders/anim.ksh")
 
     inst:AddTag("ringgem")
-    inst:AddTag("shadowlevel")
     inst:AddTag("playeraccessory")
     inst:AddTag("furnituredecor")
+
+    if has_shadowlevel then
+        inst:AddTag("shadowlevel")
+    end
 
     if tags ~= nil then
         for _, tag in pairs(tags) do
@@ -647,8 +651,10 @@ local function fn(anim, tags, can_refuel, has_light)
     inst:AddComponent("inventoryitem")
     inst:AddComponent("furnituredecor")
 
-    inst:AddComponent("shadowlevel")
-    inst.components.shadowlevel:SetDefaultLevel(TUNING.OE_ACCESSORIES.RING_GEMS.SHADOWLEVEL)
+    if has_shadowlevel then
+        inst:AddComponent("shadowlevel")
+        inst.components.shadowlevel:SetDefaultLevel(TUNING.OE_ACCESSORIES.RING_GEMS.SHADOWLEVEL)
+    end
 
     inst:AddComponent("equippable")
     inst.components.equippable.equipslot = EQUIPSLOTS.PLAYERACCESSORY
@@ -668,7 +674,7 @@ local function fn(anim, tags, can_refuel, has_light)
 end
 
 local function red()
-    local inst = fn("redring", { "redring", "absorbsfreezing" }, true)
+    local inst = fn("redring", { "redring", "absorbsfreezing" }, false, true)
 
     if not TheWorld.ismastersim then
         return inst
@@ -693,7 +699,7 @@ local function red()
 end
 
 local function blue()
-    local inst = fn("bluering", { "bluering", "absorbsoverheat" }, true)
+    local inst = fn("bluering", { "bluering", "absorbsoverheat" }, false, true)
 
     if not TheWorld.ismastersim then
         return inst
@@ -719,7 +725,7 @@ local function blue()
 end
 
 local function purple()
-    local inst = fn("purplering", { "purplering", "critdamagesource" }, true)
+    local inst = fn("purplering", { "purplering", "critdamagesource" }, false, true)
 
     if not TheWorld.ismastersim then
         return inst
@@ -732,14 +738,14 @@ local function purple()
 
     inst.components.equippable:SetOnEquip(OnEquipPurple)
     inst.components.equippable:SetOnUnequip(OnUnequipPurple)
-    inst.components.equippable.dapperness = -TUNING.DAPPERNESS_HUGE
+    inst.components.equippable.dapperness = TUNING.CRAZINESS_MED
     inst.components.equippable.is_magic_dapperness = true
 
     return inst
 end
 
 local function orange()
-    local inst = fn("orangering", { "orangering", "hastesource" }, true)
+    local inst = fn("orangering", { "orangering", "hastesource" }, false, true)
 
     if not TheWorld.ismastersim then
         return inst
@@ -759,7 +765,7 @@ local function orange()
 end
 
 local function yellow()
-    local inst = fn("yellowring", { "yellowring", "attackspeedsource" }, true)
+    local inst = fn("yellowring", { "yellowring", "attackspeedsource" }, false, true)
 
     if not TheWorld.ismastersim then
         return inst
@@ -781,7 +787,7 @@ local function yellow()
 end
 
 local function green()
-    local inst = fn("greenring", { "greenring", "itemduplicator" }, true)
+    local inst = fn("greenring", { "greenring", "itemduplicator" }, false, true)
 
     if not TheWorld.ismastersim then
         return inst
@@ -801,7 +807,7 @@ local function green()
 end
 
 local function black()
-    local inst = fn("blackring", { "blackring" }, true)
+    local inst = fn("blackring", { "blackring" }, false, true)
 
     if not TheWorld.ismastersim then
         return inst
@@ -814,14 +820,14 @@ local function black()
 
     inst.components.equippable:SetOnEquip(OnEquipBlack)
     inst.components.equippable:SetOnUnequip(OnUnequipBlack)
-    inst.components.equippable.dapperness = TUNING.DAPPERNESS_SMALL
+    inst.components.equippable.dapperness = TUNING.CRAZINESS_MED
     inst.components.equippable.is_magic_dapperness = true
 
     return inst
 end
 
 local function opalprecious()
-    local inst = fn("opalpreciousring", { "opalpreciousring", "invincibilitysource" }, true, true)
+    local inst = fn("opalpreciousring", { "opalpreciousring", "invincibilitysource" }, true, false)
 
     if not TheWorld.ismastersim then
         return inst

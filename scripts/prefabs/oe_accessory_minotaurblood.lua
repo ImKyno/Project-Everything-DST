@@ -19,7 +19,12 @@ local function OnApplyStatus(inst, bonus)
 
     inst._bonusstats = bonus
 
-    if inst.components.health ~= nil then
+    if inst.prefab == "wanda" and inst.components.oldager ~= nil then
+        local bonus_wanda = TUNING.OE_ACCESSORIES.MINOTAURBLOOD.BONUS_WANDA
+
+        inst._minotaurblood_oldager_rate_mult = bonus_wanda
+        inst.components.oldager.rate = inst.components.oldager.rate / bonus_wanda
+    elseif inst.components.health ~= nil then
         local current_health = inst.health_percent or inst.components.health:GetPercent()
         inst.health_percent = nil
 
@@ -43,7 +48,13 @@ local function OnRemoveStatus(inst)
         return
     end
 
-    if inst.components.health ~= nil then
+    if inst._minotaurblood_oldager_rate_mult ~= nil then
+        if inst.components.oldager ~= nil then
+            inst.components.oldager.rate = inst.components.oldager.rate * inst._minotaurblood_oldager_rate_mult
+        end
+
+        inst._minotaurblood_oldager_rate_mult = nil
+    elseif inst.components.health ~= nil then
         local current_health = inst.health_percent or inst.components.health:GetPercent()
         inst.health_percent = nil
 

@@ -49,13 +49,13 @@ WOODIE.DESCRIBE.ACCESSORY_REDRING = "A little warmth goes a long way out here."
 
 WOODIE.DESCRIBE.ACCESSORY_BLUERING = "Gets colder every time you take somethin' down."
 
+WOODIE.DESCRIBE.ACCESSORY_PURPLERING = "Don't reckon this thing's good for your head."
+
 WOODIE.DESCRIBE.ACCESSORY_ORANGERING = "Now I can get more trees down before supper."
 
 WOODIE.DESCRIBE.ACCESSORY_YELLOWRING = "Things are getting a little frantic."
 
 WOODIE.DESCRIBE.ACCESSORY_GREENRING = "Can't say no to a little extra."
-
-WOODIE.DESCRIBE.ACCESSORY_PURPLERING = "Don't reckon this thing's good for your head."
 
 WOODIE.DESCRIBE.ACCESSORY_BLACKRING = "That's a pretty ominous piece of jewelry."
 

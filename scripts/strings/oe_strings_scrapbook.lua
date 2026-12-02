@@ -149,7 +149,7 @@ Summons up to 8 Birchnutters to fight enemies.
 
 SPECIALINFO.BOOK_LOOTING =
 [[
-Increases the chance of loot by 2.5% from nearby targets.
+Increases the chance of loot by 2.5% up to 7.5% from nearby targets.
 ]]
 
 SPECIALINFO.BOOK_LUNARSTRIKE =
@@ -172,23 +172,27 @@ Chilled: Increased damage during the Winter. Decreases temperature by 15 degrees
 
 Blizzard: When fully charged, the next attack will instantly freeze the target. 6 seconds Cooldown between uses.
 
+Intent: Increases Critical Strike Chance by 5% up to 15% during Winter.
+
+Resolve: Increases Critical Strike Damage by 5% up to 15% during Winter.
+
 "A frozen sword imbued with the winter's might."
 ]]
 
 SPECIALINFO.DIVINGHAT =
 [[
-Heavy: Decreases Movement Speed by 15%.
+Decreases Movement Speed by 15%.
 
 Ohmwrecker: Upon drowning, Prevents the survivor from losing items, taking damage and getting moisture. Drowning also damages the helmet.
 
-"TOWER DIVE THIS GUY, NOW!!!"
+"TOWER DIVE THIS GUY, NOW!"
 ]]
 
 SPECIALINFO.ROCKYGAUNTLET =
 [[
 Increased Hammer Efficiency.
 
-Heavy: Decreases Movement Speed by 20%.
+Decreases Movement Speed by 20%.
 
 Vault Breaker: Increases Attack Speed by 25%. Inflicts targets with Sundered Debuff.
 
@@ -235,9 +239,9 @@ Beta Circuits Tinkering II boosts this circuit to provide 50% waterproofness.
 
 SPECIALINFO.ACCESSORY_BISHOPHEAD =
 [[
-Heavy: Decreases Movement Speed by 10%.
+Decreases Movement Speed by 10%.
 
-High Voltage: When attacking creates a Shockwave that deals Electrical Damage. 10 seconds Cooldown between uses.
+High Voltage: When attacking creates a Shockwave that deals Electric Damage. 10 seconds Cooldown between uses.
 ]]
 
 SPECIALINFO.ACCESSORY_BLACK_ROSE =
@@ -256,7 +260,7 @@ Slippery When Wet: Increases Movement Speed by 25% when it's raining or Wetness 
 
 SPECIALINFO.ACCESSORY_CATCUBE =
 [[
-Feline Prowess: Increases Damage by 25% and Decreases Damage Taken by 10% against Hounds and Wargs.
+Feline Prowess: Increases Damage by 25% and Decreases Damage Taken by 10% against Hounds and Vargs.
 
 "Yayyyyyyyyyy!!!!!!!!!!!"
 ]]
@@ -272,7 +276,7 @@ SPECIALINFO.ACCESSORY_MAGIC_CANDLE =
 [[
 Haunted: Summons a Magic Candle that provides light.
 
-"Hey, it's me Geist, the Candle."
+"Hey, it's me. Geist, the Candle."
 ]]
 
 SPECIALINFO.ACCESSORY_MINOTAURBLOOD =
@@ -333,14 +337,14 @@ Cold Blood: Killing creatures lowers the survivor's temperature by 2-3 degrees.
 
 Thermal Absorption: Overheat Damage affects the ring instead of the survivor. Consumes 1 use per point of damage absorbed.
 
-"Keep it cool man! Keep it cool."
+"Keep it cool, man! Keep it cool."
 ]]
 
 SPECIALINFO.ACCESSORY_PURPLERING =
 [[
-Intent: Increases Critical Strike Chance by 1%.
+Intent: Increases Critical Strike Chance by 1% up to 40% as Sanity decreases.
 
-Resolve: Critical Strike Chance increases as Sanity decreases up to 40%. Critical Damage deals 50% Bonus Damage.
+Resolve: Increases Critical Strike Damage by 10%.
 
 "Mortality clarified in a single strike!"
 ]]
@@ -363,7 +367,7 @@ Mindfulness: Killing creatures restores 1-3 Sanity.
 
 SPECIALINFO.ACCESSORY_GREENRING =
 [[
-Overflow: 5% Chance to Duplicate the item crafted.
+Overflow: 10% Chance to Duplicate the item crafted.
 
 "His greed sickens me. He doesn't need two items."
 ]]
@@ -377,7 +381,7 @@ Tiamat: Allows the survivor to deal Area Damage but halves every Damage Dealt.
 
 SPECIALINFO.ACCESSORY_OPALPRECIOUSRING =
 [[
-Lifeline: Upon falling below 25% Health grants Invincibility for 10 seconds. 30 seconds cooldown between uses.
+Lifeline: Upon falling below 25% Health, grants Invincibility for 10 seconds. 30 seconds cooldown between uses.
 
 "By the light of the Moon!"
 ]]

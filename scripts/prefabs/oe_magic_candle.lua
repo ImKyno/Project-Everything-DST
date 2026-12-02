@@ -69,6 +69,7 @@ local function fn()
     inst:AddTag("notarget")
     inst:AddTag("wildfireprotected")
     inst:AddTag("magic_candle")
+    inst:AddTag("shadow_aligned")
 
     inst.scrapbook_proxy = "accessory_magic_candle"
 
