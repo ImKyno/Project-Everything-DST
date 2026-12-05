@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WANDA = "I wonder if it remembers.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WANDA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Time for reckoning!",
@@ -113,6 +106,10 @@ WANDA.DESCRIBE.BOOK_BIRCHNUT = "I'd rather have four guards than one, thank you.
 WANDA.DESCRIBE.BOOK_LOOTING = "A little extra reward makes every battle worthwhile."
 
 WANDA.DESCRIBE.BOOK_LUNARSTRIKE = "Harnessing the moon's power? What could possibly go wrong?"
+
+WANDA.DESCRIBE.BIRCHNUTDRAKEALLY = "A friendly face, despite its rather unsettling appearance."
+
+WANDA.DESCRIBE.WAGDRONEALLY = "I wonder if it remembers."
 
 WANDA.DESCRIBE.BISHOPHEAD_BROKEN = "Time has not been kind to this machine."
 

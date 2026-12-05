@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WENDY = "It kind of lost its spark.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WENDY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Your fate is sealed!",
@@ -115,6 +108,10 @@ WENDY.DESCRIBE.BOOK_LOOTING = "Even death has its rewards, it seems."
 WENDY.DESCRIBE.BOOK_LUNARSTRIKE = "A celestial light to deliver a most terrible fate."
 
 WENDY.DESCRIBE.BISHOPHEAD_BROKEN = "A lifeless head, stripped of its former power."
+
+WENDY.DESCRIBE.BIRCHNUTDRAKEALLY = "Even something so dreadful can find companionship."
+
+WENDY.DESCRIBE.WAGDRONEALLY = "It kind of lost its spark."
 
 WENDY.DESCRIBE.COMPASS_KLAUS = "Can it find happiness?"
 

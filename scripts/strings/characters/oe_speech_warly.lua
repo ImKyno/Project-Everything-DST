@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WARLY = "A portable bomber.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WARLY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Bon appétit!",
@@ -113,6 +106,10 @@ WARLY.DESCRIBE.BOOK_BIRCHNUT = "A rather woody approach to personal protection."
 WARLY.DESCRIBE.BOOK_LOOTING = "A guide to extracting every last morsel of value."
 
 WARLY.DESCRIBE.BOOK_LUNARSTRIKE = "A rather explosive way to bring a little light to the table."
+
+WARLY.DESCRIBE.BIRCHNUTDRAKEALLY = "A rather charming woodland companion."
+
+WARLY.DESCRIBE.WAGDRONEALLY = "A portable bomber."
 
 WARLY.DESCRIBE.BISHOPHEAD_BROKEN = "A rather unappetizing piece of mechanical wreckage."
 

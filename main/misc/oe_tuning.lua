@@ -245,6 +245,17 @@ TUNING.OE_ACCESSORIES =
         },
     },
 
+    GLOVES_LIFESTEAL =
+    {
+        PERISHTIME = 480 * 2,
+
+        AMOUNT =
+        {
+          MIN = 1,
+          MAX = 3,  
+        },
+    },
+
     HONEYBOTTLE =
     {
         PERISHTIME = 480 * 40,
@@ -1014,6 +1025,7 @@ TUNING.OE_ABACUS =
     SMART_CHARACTERS = -- Characters in here deals extra damage.
     {
         "wilson",
+        "wx78",
         "wickerbottom",
         "wanda",
     },
@@ -1035,7 +1047,7 @@ TUNING.OE_ROCKYGAUNTLET =
 {
     DAMAGE = 68,
     USES = 120,
-    ROCK_TRIBUTE = 20,
+    ROCK_TRIBUTE = 12,
     SLOW = 0.8,
     MIN_ATTACK_PERIOD_MULT = 0.75,
 
@@ -1061,6 +1073,12 @@ TUNING.OE_BIRCHNUTDRAKEALLY =
 {
     HEALTH = 100,
 
+    REGEN =
+    {
+        AMOUNT = 10,
+        PERIOD = 5,
+    },
+
     DAMAGE = 10,
     PERIOD = 2,
 
@@ -1070,8 +1088,8 @@ TUNING.OE_BIRCHNUTDRAKEALLY =
         MAX = 3,
     },
 
-    WALKSPEED = 4,
-    RUNSPEED = 4,
+    WALKSPEED = 3.5,
+    RUNSPEED = 3.5,
 }
 
 TUNING.OE_COMPASS_KLAUS =
@@ -1164,5 +1182,27 @@ TUNING.OE_WAGSTAFF_TRACKER =
         {
             oceanwhirlbigportal = true,
         },
+    },
+}
+
+TUNING.OE_VAULT_DAGGER =
+{
+    USES = 200,
+
+    DAMAGE = 51,
+    COOLDOWN = 5,
+    SHADOWLEVEL = 1,
+
+    COMBO_AMOUNT = 5,
+
+    CRITDAMAGE =
+    {
+        CHANCE = 0.25,
+    },
+
+    ULT =
+    {
+        CAN_ULT = true,
+        RANGE = 6.5,
     },
 }

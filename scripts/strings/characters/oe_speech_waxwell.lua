@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WAXWELL = "I still don't like them.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WAXWELL.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Witness the wrath of The Moon!",
@@ -113,6 +106,10 @@ WAXWELL.DESCRIBE.BOOK_BIRCHNUT = "I suppose even them can be useful minions."
 WAXWELL.DESCRIBE.BOOK_LOOTING = "One should always profit from a little conflict."
 
 WAXWELL.DESCRIBE.BOOK_LUNARSTRIKE = "Divine intervention."
+
+WAXWELL.DESCRIBE.BIRCHNUTDRAKEALLY = "A tree creature that knows its place."
+
+WAXWELL.DESCRIBE.WAGDRONEALLY = "I still don't like them."
 
 WAXWELL.DESCRIBE.BISHOPHEAD_BROKEN = "A once formidable machine, now little more than scrap."
 

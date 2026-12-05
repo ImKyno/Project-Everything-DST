@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WINONA = "One of boss' creations, turned friendly.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WINONA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's end this!",
@@ -113,6 +106,10 @@ WINONA.DESCRIBE.BOOK_BIRCHNUT = "That's a pretty solid security team."
 WINONA.DESCRIBE.BOOK_LOOTING = "Now that's what I call making the most of a tough job."
 
 WINONA.DESCRIBE.BOOK_LUNARSTRIKE = "That old lady knows how to handle things."
+
+WINONA.DESCRIBE.BIRCHNUTDRAKEALLY = "Someone's done a good job taming this little fella."
+
+WINONA.DESCRIBE.WAGDRONEALLY = "One of boss' creations, turned friendly."
 
 WINONA.DESCRIBE.BISHOPHEAD_BROKEN = "The wiring's shot. This'll need some serious repairs."
 

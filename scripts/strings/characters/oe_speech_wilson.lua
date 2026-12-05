@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    GENERIC = "Fly it to win!",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WILSON.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Witness my great undertaking!",
@@ -113,6 +106,10 @@ WILSON.DESCRIBE.BOOK_BIRCHNUT = "I didn't know they could be so protective."
 WILSON.DESCRIBE.BOOK_LOOTING = "A study of post-combat acquisitions."
 
 WILSON.DESCRIBE.BOOK_LUNARSTRIKE = "Concentrated lunar energy!"
+
+WILSON.DESCRIBE.BIRCHNUTDRAKEALLY = "It's much friendlier than it looks."
+
+WILSON.DESCRIBE.WAGDRONEALLY = "Fly it to win!"
 
 WILSON.DESCRIBE.BISHOPHEAD_BROKEN = "Its electrical components are badly damaged."
 

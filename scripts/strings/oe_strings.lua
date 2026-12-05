@@ -100,7 +100,7 @@ STRINGS.NAMES.BLOWPIPEAMMO_HEAVY = "Heavy Darts"
 STRINGS.RECIPE_DESC.BLOWPIPEAMMO_HEAVY = "Spit heavy teeth at your enemies."
 
 STRINGS.NAMES.BLOWPIPEAMMO_MOOSE = "Twister Darts"
-STRINGS.RECIPE_DESC.BLOWPIPEAMMO_MOOSE = "Spit tornados at your enemies"
+STRINGS.RECIPE_DESC.BLOWPIPEAMMO_MOOSE = "Spit tornados at your enemies."
 
 STRINGS.NAMES.BLOWPIPEAMMO_MALBATROSS = "Winged Darts"
 STRINGS.RECIPE_DESC.BLOWPIPEAMMO_MALBATROSS = "Spit flocks of feathers at your enemies."
@@ -144,6 +144,10 @@ STRINGS.RECIPE_DESC.BOOK_LOOTING = "Learn how to exploit your enemies for extra 
 STRINGS.NAMES.BOOK_LUNARSTRIKE = "Celestial Hex"
 STRINGS.RECIPE_DESC.BOOK_LUNARSTRIKE = "Atomize the shadows with a focused high-energy beam."
 
+STRINGS.NAMES.BIRCHNUTDRAKEALLY = "Friendly Birchnutter"
+
+STRINGS.NAMES.WAGDRONEALLY = "Friendly Warbler"
+
 STRINGS.NAMES.BISHOPHEAD_BROKEN = "Damaged Bishop Head"
 
 STRINGS.NAMES.COMPASS_TRACKING = "Tracking: %s"
@@ -156,3 +160,5 @@ STRINGS.RECIPE_DESC.WAGSTAFF_RADIO = "Tune in and listen to the broadcast of the
 
 STRINGS.NAMES.WAGSTAFF_TRACKER = "Divining Rod"
 STRINGS.RECIPE_DESC.WAGSTAFF_TRACKER = "It must be somewhere around here..."
+
+STRINGS.NAMES.VAULT_DAGGER = "Possessed Dagger"

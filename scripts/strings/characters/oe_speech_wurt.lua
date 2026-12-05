@@ -15,13 +15,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WURT = "Be nice! Glurgh.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WURT.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Ka-boom!!",
@@ -121,6 +114,10 @@ WURT.DESCRIBE.BOOK_BIRCHNUT = "Not very strong like Mermfolk, florp."
 WURT.DESCRIBE.BOOK_LOOTING = "Take goodies from piggies? Gimme!"
 
 WURT.DESCRIBE.BOOK_LUNARSTRIKE = "Zap the bad things, florp!"
+
+WURT.DESCRIBE.BIRCHNUTDRAKEALLY = "Tree friend! Not scary anymore, florp!"
+
+WURT.DESCRIBE.WAGDRONEALLY = "Be nice! Glurgh."
 
 WURT.DESCRIBE.BISHOPHEAD_BROKEN = "Piece from metalfolk."
 

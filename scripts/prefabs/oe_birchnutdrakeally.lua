@@ -360,8 +360,6 @@ local function fn()
 
     inst:AddTag("__follower")
 
-    inst:SetPrefabNameOverride("birchnutdrake")
-
     inst.entity:SetPristine()
 
     if not TheWorld.ismastersim then
@@ -380,6 +378,7 @@ local function fn()
 
     inst:AddComponent("health")
     inst.components.health:SetMaxHealth(TUNING.OE_BIRCHNUTDRAKEALLY.HEALTH)
+    inst.components.health:StartRegen(TUNING.OE_BIRCHNUTDRAKEALLY.REGEN.AMOUNT, TUNING.OE_BIRCHNUTDRAKEALLY.REGEN.PERIOD)
 
     inst:AddComponent("locomotor")
     inst.components.locomotor.walkspeed = TUNING.OE_BIRCHNUTDRAKEALLY.WALKSPEED

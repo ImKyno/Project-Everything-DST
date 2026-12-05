@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WOODIE = "Let's keep an eye on it, Luce.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WOODIE.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Bring 'em down!",
@@ -113,6 +106,10 @@ WOODIE.DESCRIBE.BOOK_BIRCHNUT = "I reckon the trees are finally fighting back!"
 WOODIE.DESCRIBE.BOOK_LOOTING = "There's more to a fight than just winnin'."
 
 WOODIE.DESCRIBE.BOOK_LUNARSTRIKE = "That's one way to bring down the moon."
+
+WOODIE.DESCRIBE.BIRCHNUTDRAKEALLY = "Well, aren't you a friendly little tree?"
+
+WOODIE.DESCRIBE.WAGDRONEALLY = "Let's keep an eye on it, Luce."
 
 WOODIE.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like it took one too many hits."
 

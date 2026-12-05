@@ -13,13 +13,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WICKERBOTTOM = "This version is rather useful for combat.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WICKERBOTTOM.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's see how you fare against this.",
@@ -119,6 +112,10 @@ WICKERBOTTOM.DESCRIBE.BOOK_BIRCHNUT = "A practical application of nature's wrath
 WICKERBOTTOM.DESCRIBE.BOOK_LOOTING = "An informative treatise on the acquisition of spoils from one's adversaries."
 
 WICKERBOTTOM.DESCRIBE.BOOK_LUNARSTRIKE = "An extraordinary, concentrated lunar energy and its destructive applications."
+
+WICKERBOTTOM.DESCRIBE.BIRCHNUTDRAKEALLY = "A surprisingly docile specimen."
+
+WICKERBOTTOM.DESCRIBE.WAGDRONEALLY = "This version is rather useful for combat."
 
 WICKERBOTTOM.DESCRIBE.BISHOPHEAD_BROKEN = "A severely damaged clockwork head. Its electrical systems are no longer operational."
 

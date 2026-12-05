@@ -78,8 +78,8 @@ local book_defs =
     {
         name = "book_looting",
         uses = TUNING.OE_BOOKS.LOOTING.USES,
-        read_sanity = -TUNING.SANITY_LARGE,
-        peruse_sanity = TUNING.SANITY_LARGE,
+        read_sanity = -TUNING.SANITY_HUGE,
+        peruse_sanity = TUNING.SANITY_HUGE,
         fx = "fx_book_looting",
 
         fn = function(inst, reader)

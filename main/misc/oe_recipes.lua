@@ -173,7 +173,7 @@ AddRecipe2("wagstaff_tracker",
         Ingredient("twigs", 2)
     },
 
-    TECH.SCIENCE_TWO, {}, { "TOOLS", "PROTOTYPERS" }
+    TECH.SCIENCE_TWO, {}, { "TOOLS" }
 )
 
 AddRecipe2("blackamulet",
@@ -311,7 +311,7 @@ AddCharacterRecipe("book_birchnut",
 AddCharacterRecipe("book_looting",
     {
         Ingredient("papyrus", 2),
-        Ingredient("nightmarefuel", 2),
+        Ingredient("nightmarefuel", 4),
         Ingredient("blackgem", 1),
     },
 

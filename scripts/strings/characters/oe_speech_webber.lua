@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WEBBER = "We love how it flies around us!",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WEBBER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's give them something to remember!",
@@ -113,6 +106,10 @@ WEBBER.DESCRIBE.BOOK_BIRCHNUT = "We think the trees like having something to do!
 WEBBER.DESCRIBE.BOOK_LOOTING = "We can get even more goodies from monsters!"
 
 WEBBER.DESCRIBE.BOOK_LUNARSTRIKE = "Wow! It can make the moon shoot lasers!"
+
+WEBBER.DESCRIBE.BIRCHNUTDRAKEALLY = "We have a new friend! Can we keep it?"
+
+WEBBER.DESCRIBE.WAGDRONEALLY = "We love how it flies around us!"
 
 WEBBER.DESCRIBE.BISHOPHEAD_BROKEN = "Oh no! It's all busted up!"
 

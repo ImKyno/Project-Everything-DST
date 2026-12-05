@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WOLFGANG = "We are friends now.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WOLFGANG.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Wolfgang brings the moon down!",
@@ -113,6 +106,10 @@ WOLFGANG.DESCRIBE.BOOK_BIRCHNUT = "Don't need to protect Wolfgang tiny friends, 
 WOLFGANG.DESCRIBE.BOOK_LOOTING = "Book lady teaches Wolfgang how to get more stuff from bad guys!"
 
 WOLFGANG.DESCRIBE.BOOK_LUNARSTRIKE = "Mighty book calls down giant moon beam!"
+
+WOLFGANG.DESCRIBE.BIRCHNUTDRAKEALLY = "Tiny tree monster is Wolfgang's friend!"
+
+WOLFGANG.DESCRIBE.WAGDRONEALLY = "We are friends now."
 
 WOLFGANG.DESCRIBE.BISHOPHEAD_BROKEN = "Broken metal head."
 

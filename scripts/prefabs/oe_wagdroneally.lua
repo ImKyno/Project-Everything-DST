@@ -447,8 +447,6 @@ local function fn()
 
     inst.targeting = net_tinybyte(inst.GUID, "wagdroneally.targeting", "targetingdirty")
 
-    inst:SetPrefabNameOverride("wagdrone_flying")
-
     inst.entity:SetPristine()
 
     if not TheWorld.ismastersim then
@@ -467,7 +465,6 @@ local function fn()
     inst:AddComponent("entitytracker")
 
     inst:AddComponent("inspectable")
-    inst.components.inspectable.getstatus = GetStatus
 
     inst:AddComponent("combat")
     inst.components.combat:SetDefaultDamage(TUNING.OE_ACCESSORIES.WAGDRONEALLY.FOLLOWER.DAMAGE)

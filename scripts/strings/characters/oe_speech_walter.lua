@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WALTER = "Looks safe enough.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WALTER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's make this one count!",
@@ -113,6 +106,10 @@ WALTER.DESCRIBE.BOOK_BIRCHNUT = "The forest's patrol is on duty!"
 WALTER.DESCRIBE.BOOK_LOOTING = "A good scout never leaves useful supplies behind!"
 
 WALTER.DESCRIBE.BOOK_LUNARSTRIKE = "A lunar laser!"
+
+WALTER.DESCRIBE.BIRCHNUTDRAKEALLY = "Hey, Woby! Look! A friendly tree monster!"
+
+WALTER.DESCRIBE.WAGDRONEALLY = "Looks safe enough."
 
 WALTER.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like this old thing needs a little fixing."
 

@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WORTOX = "A friendly model that flies around.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WORTOX.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "A little mischief! Hyuyu!",
@@ -113,6 +106,10 @@ WORTOX.DESCRIBE.BOOK_BIRCHNUT = "Barky bodyguards! Hyuyu!"
 WORTOX.DESCRIBE.BOOK_LOOTING = "Take their treasures, leave them in tatters! Hyuyu!"
 
 WORTOX.DESCRIBE.BOOK_LUNARSTRIKE = "A beam from the moon to make shadows swoon!"
+
+WORTOX.DESCRIBE.BIRCHNUTDRAKEALLY = "A prickly pal, how delightful!"
+
+WORTOX.DESCRIBE.WAGDRONEALLY = "A friendly model that flies around."
 
 WORTOX.DESCRIBE.BISHOPHEAD_BROKEN = "No more sparks."
 

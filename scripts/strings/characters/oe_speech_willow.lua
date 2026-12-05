@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WILLOW = "Remember when these guys tried to shoot at us?",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WILLOW.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's light things up!",
@@ -113,6 +106,10 @@ WILLOW.DESCRIBE.BOOK_BIRCHNUT = "A book about trees that fight for you? I'm list
 WILLOW.DESCRIBE.BOOK_LOOTING = "More loot means more things to burn!"
 
 WILLOW.DESCRIBE.BOOK_LUNARSTRIKE = "Finally, a book that knows how to make things explode!"
+
+WILLOW.DESCRIBE.BIRCHNUTDRAKEALLY = "At least this one won't try to bite me."
+
+WILLOW.DESCRIBE.WAGDRONEALLY = "Remember when these guys tried to shoot at us?"
 
 WILLOW.DESCRIBE.BISHOPHEAD_BROKEN = "Looks like this one's been through a few explosions."
 

@@ -144,12 +144,16 @@ Hijack: Continuously drains Health from the wearer. Damage increases as Health d
 
 SPECIALINFO.BOOK_BIRCHNUT =
 [[
-Summons up to 8 Birchnutters to fight enemies.
+Summons up to 8 Friendly Birchnutters to fight enemies.
+
+"Protect me, squire!"
 ]]
 
 SPECIALINFO.BOOK_LOOTING =
 [[
-Increases the chance of loot by 2.5% up to 7.5% from nearby targets.
+Increases the chance of loot by 2.5% up to 15% from nearby targets.
+
+"It is low indeed to profit in destruction."
 ]]
 
 SPECIALINFO.BOOK_LUNARSTRIKE =
@@ -157,6 +161,8 @@ SPECIALINFO.BOOK_LUNARSTRIKE =
 Calls upon the power of the Moon to obliterate your enemies.
 
 Lunar Beam: Summons up to 10 Lunar Beams on nearby targets. Targets inside the beam radius will consantly take damage.
+
+"The Moon also rises."
 ]]
 
 SPECIALINFO.COMPASS_KLAUS =

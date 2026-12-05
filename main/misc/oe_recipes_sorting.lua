@@ -63,8 +63,6 @@ SortAfter("blowpipeammo_malbatross", "blowpipeammo_moose",     "WEAPONS")
 SortAfter("abacus",                  "glasscutter",            "WEAPONS")
 SortAfter("rockygauntlet",           "abacus",                 "WEAPONS")
 
-SortAfter("wagstaff_tracker",        "carpentry_station",      "PROTOTYPERS")
-
 SortAfter("wagstaff_radio",          "succulent_potted",       "DECOR")
 
 SortAfter("blowpipe_ruins",          "ruins_bat",              "CRAFTING_STATION")

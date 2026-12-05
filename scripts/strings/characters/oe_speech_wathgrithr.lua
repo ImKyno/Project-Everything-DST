@@ -7,13 +7,6 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
-local WAGDRONE_FLYING_FRIENDLY =
-{
-    WATHGRITHR = "'Tis friend, no longer foe.",
-}
-
-OESetItemsDescribeMultiStrings("WAGDRONE_FLYING", { key = "FRIENDLY", strings = WAGDRONE_FLYING_FRIENDLY })
-
 WATHGRITHR.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Valhalla shines eternal!",
@@ -113,6 +106,10 @@ WATHGRITHR.DESCRIBE.BOOK_BIRCHNUT = "A tome of powerful tree guardians!"
 WATHGRITHR.DESCRIBE.BOOK_LOOTING = "The spoils of battle shall be mine!"
 
 WATHGRITHR.DESCRIBE.BOOK_LUNARSTRIKE = "A divine beam to smite mine foes!"
+
+WATHGRITHR.DESCRIBE.BIRCHNUTDRAKEALLY = "A little woodland warrior!"
+
+WATHGRITHR.DESCRIBE.WAGDRONEALLY = "'Tis friend, no longer foe."
 
 WATHGRITHR.DESCRIBE.BISHOPHEAD_BROKEN = "The fallen warrior's power has faded."
 

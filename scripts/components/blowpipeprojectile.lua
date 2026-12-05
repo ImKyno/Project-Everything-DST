@@ -72,6 +72,7 @@ end
 
 function BlowPipeProjectile:RotateToTarget(targetpos)
     local direction = targetpos - self.inst:GetPosition()
+
     direction:Normalize()
 
     local angle = math.acos(direction:Dot(Vector3(1, 0, 0))) / DEGREES
@@ -119,27 +120,16 @@ function BlowPipeProjectile:Throw(owner, attacker, targetpos)
     if attacker ~= nil and attacker:IsValid() then
         local x, y, z = self.inst.Transform:GetWorldPosition()
 
-        local entities = TheSim:FindEntities(
-            x,
-            0,
-            z,
-            4,
-            { "_combat", "_health" },
-            { "INLIMBO", "notarget", "noattack", "flight", "invisible",
-              "playerghost", "companion", "player", "wall" }
-        )
+        local entities = TheSim:FindEntities(x, 0, z, 4, { "_combat", "_health" },
+        { "INLIMBO", "notarget", "noattack", "flight", "invisible", "playerghost", "companion", "player", "wall" })
 
         local best_target = nil
         local best_distance = nil
 
         for _, entity in ipairs(entities) do
-            if entity ~= attacker
-            and entity.entity:IsValid()
-            and entity.entity:IsVisible()
-            and entity.components.health ~= nil
-            and not entity.components.health:IsDead()
-            and entity.components.combat ~= nil
-            and attacker.components.combat ~= nil
+            if entity ~= attacker and entity.entity:IsValid() and entity.entity:IsVisible()
+            and entity.components.health ~= nil and not entity.components.health:IsDead()
+            and entity.components.combat ~= nil and attacker.components.combat ~= nil
             and attacker.components.combat:CanTarget(entity)
             and entity.components.combat:CanBeAttacked(attacker)
             and not attacker.components.combat:IsAlly(entity) then
@@ -148,11 +138,9 @@ function BlowPipeProjectile:Throw(owner, attacker, targetpos)
                 local distance_sq = entity:GetDistanceSqToPoint(x, 0, z)
 
                 if distance_sq < hit_radius * hit_radius then
-                    local distance_from_edge =
-                        math.sqrt(distance_sq) - hit_radius
+                    local distance_from_edge = math.sqrt(distance_sq) - hit_radius
 
-                    if best_distance == nil
-                    or distance_from_edge < best_distance then
+                    if best_distance == nil or distance_from_edge < best_distance then
                         best_target = entity
                         best_distance = distance_from_edge
                     end
@@ -162,11 +150,13 @@ function BlowPipeProjectile:Throw(owner, attacker, targetpos)
 
         if best_target ~= nil then
             self:Hit(best_target)
+
             return
         end
     end
 
     self.inst.Physics:SetMotorVel(self.speed, 0, 0)
+
     self.inst:StartUpdatingComponent(self)
 
     self.inst:PushEvent("onthrown", { thrower = attacker, })
@@ -187,6 +177,7 @@ end
 function BlowPipeProjectile:Miss()
     if self.explodes then
         self:Explode()
+
         return
     end
 
@@ -200,6 +191,7 @@ end
 function BlowPipeProjectile:Hit(target)
     if self.explodes then
         self:Explode()
+
         return
     end
 
@@ -292,6 +284,7 @@ function BlowPipeProjectile:OnUpdate(dt)
         self.inst.Transform:SetPosition(self.dest.x, self.dest.y, self.dest.z)
 
         self:Miss()
+
         return
     end
 end
