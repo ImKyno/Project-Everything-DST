@@ -417,7 +417,7 @@ local staves =
         name            = "firestaff_upgraded",
         anim            = "redstaff",
         swap            = "swap_redstaff",
-        tags            = { "firestaff", "firestaff_upgraded", "rangedlighter", "rechargeable", "weaponreticulespawner" },
+        tags            = { "firestaff", "firestaff_upgraded", "rangedlighter", "rechargeable", "weaponultimate", "weaponreticulespawner" },
 
         fxcolour        = { 220/255, 100/255, 0/255 },
         castsound       = "dontstarve/common/lava_arena/spell/meteor",
@@ -505,7 +505,7 @@ local staves =
         name            = "icestaff_upgraded",
         anim            = "bluestaff",
         swap            = "swap_bluestaff",
-        tags            = { "icestaff", "icestaff_upgraded", "extinguisher", "rechargeable", "weaponreticulespawner" },
+        tags            = { "icestaff", "icestaff_upgraded", "extinguisher", "rechargeable", "weaponultimate", "weaponreticulespawner" },
 
         fxcolour        = { 60/255, 120/255, 255/255 },
         castsound       = "dontstarve/common/lava_arena/spell/meteor",

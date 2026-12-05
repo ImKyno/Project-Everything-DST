@@ -4,7 +4,9 @@ local Multithruster = Class(function(self, inst)
 
     self.enabled = false
     self.ready = false
+
     self.activation_mode = "rechargeable"
+    self.thrust_target = nil
 
     self.damage = 0
     self.cooldown = 5
@@ -21,6 +23,7 @@ function Multithruster:UpdateReady()
         self.ready = self.enabled and self.inst.components.rechargeable ~= nil and self.inst.components.rechargeable:IsCharged()
     elseif not self.enabled then
         self.ready = false
+        self.thrust_target = nil
     end
 
     if self.ready then
@@ -34,7 +37,9 @@ function Multithruster:SetActivationMode(mode)
     assert(mode == "rechargeable" or mode == "alternative", "Invalid Multithruster ActivationMode.")
 
     self.activation_mode = mode
+
     self.ready = false
+    self.thrust_target = nil
 
     self:UpdateReady()
 end
@@ -48,6 +53,10 @@ end
 function Multithruster:SetReady(ready)
     self.ready = self.enabled and ready
 
+    if not self.ready then
+        self.thrust_target = nil
+    end
+
     if self.ready then
         self.inst:AddTag("multithruster")
     else
@@ -55,24 +64,40 @@ function Multithruster:SetReady(ready)
     end
 end
 
-function Multithruster:StartThrusting(player)
+function Multithruster:StartThrusting(player, target)
     if not self.enabled or not self.ready then
         return false
     end
 
-    if player.sg ~= nil then
-        player.sg:PushEvent("start_multithrust")
-
-        return true
+    if player.sg == nil then
+        return false
     end
 
-    return false
+    if self.activation_mode == "alternative" then
+        target = target or self.thrust_target
+
+        if target == nil or not target:IsValid() then
+            return false
+        end
+
+        if self.thrust_target ~= nil and self.thrust_target ~= target then
+            return false
+        end
+
+        self.thrust_target = target
+
+        if not player.sg:HasStateTag("thrusting") then
+            player.sg:GoToState("multithrust", target)
+        end
+    end
+
+    return true
 end
 
 -- Creates a thrust that hits the given target.
 function Multithruster:DoThrust(player, target)
-    if player.sg ~= nil then
-        player.sg:PushEvent("do_multithrust")
+    if self.activation_mode == "alternative" and (not self.ready or target ~= self.thrust_target) then
+        return
     end
 
     if player.components.combat ~= nil and target ~= nil and target:IsValid() then
@@ -84,11 +109,8 @@ end
 
 -- Stop thrusting and reset it.
 function Multithruster:StopThrusting(player)
-    if player.sg ~= nil then
-        player.sg:PushEvent("stop_multithrust")
-    end
-
     self.ready = false
+    self.thrust_target = nil
 
     self.inst:RemoveTag("multithruster")
 
@@ -112,6 +134,8 @@ end
 function Multithruster:OnRemoveFromEntity()
     self.inst:RemoveEventCallback("rechargechange", self.onrechargechange)
     self.inst:RemoveTag("multithruster")
+
+    self.thrust_target = nil
 end
 
 return Multithruster

@@ -125,3 +125,10 @@ WORTOX.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "Hey, hey, hey! We're on our way!",
     WARMER = "I have to boast, we're getting close!",
 }
+
+WORTOX.DESCRIBE.VAULT_DAGGER = "A stab, a stab, then stabs galore! What fun, what fun, and evermore!"
+WORTOX.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "A little stab from afar!",
+    "Fly, sharp friend, fly!",
+}

@@ -125,3 +125,10 @@ WILLOW.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "This thing is getting noisier.",
     WARMER = "Must be close!",
 }
+
+WILLOW.DESCRIBE.VAULT_DAGGER = "A dagger that fights back? That's pretty neat."
+WILLOW.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Catch this!",
+    "Time to get stabbed!",
+}

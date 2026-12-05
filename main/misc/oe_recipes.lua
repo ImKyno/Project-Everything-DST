@@ -40,7 +40,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         {
             Ingredient("log", 3),
             Ingredient("papyrus", 2),
-            Ingredient("rope", 2)
+            Ingredient("rope", 2),
         },
 
         TECH.SCIENCE_TWO, {}, { "WEAPONS" }
@@ -170,7 +170,7 @@ AddRecipe2("wagstaff_tracker",
     {
         Ingredient("wagstaff_radio", 1),
         Ingredient("nightmarefuel", 4),
-        Ingredient("twigs", 2)
+        Ingredient("twigs", 2),
     },
 
     TECH.SCIENCE_TWO, {}, { "TOOLS" }
@@ -180,10 +180,21 @@ AddRecipe2("blackamulet",
     {
         Ingredient("thulecite", 2),
         Ingredient("nightmarefuel", 3),
-        Ingredient("blackgem", 1)
+        Ingredient("blackgem", 1),
     },
     
     TECH.ANCIENT_TWO, { nounlock = true }, { "CRAFTING_STATION" }
+)
+
+AddRecipe2("vault_dagger",
+    {
+        Ingredient("vault_orb_refined", 1),
+        Ingredient("nightmarefuel", 2),
+        Ingredient("thulecite", 2),
+        Ingredient("blackgem", 2),
+    },
+
+    TECH.VAULT_REFINE_ONE, { nounlock = true }, { "CRAFTING_STATION" }
 )
 
 AddRecipe2("accessory_magic_candle",
@@ -191,7 +202,7 @@ AddRecipe2("accessory_magic_candle",
         Ingredient("livinglog", 2),
         Ingredient("nightmarefuel", 5),
         Ingredient("purplegem", 1),
-        Ingredient("beeswax", 1)
+        Ingredient("beeswax", 1),
     },
 
     TECH.MAGIC_THREE, {}, { "LIGHT", "MAGIC" }
@@ -292,7 +303,7 @@ AddRecipe2("accessory_wagdroneally",
 -- Character Recipes.
 AddCharacterRecipe("transmute_blackgem",
     {
-        Ingredient("greengem", 3)
+        Ingredient("greengem", 3),
     }, 
     
     TECH.NONE, { product = "blackgem", description = "transmute_blackgem", builder_skill = "wilson_alchemy_6" }

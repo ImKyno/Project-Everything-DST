@@ -56,20 +56,19 @@ ACTIONS.CASTAOE.fn = function(act, ...)
 end
 
 ACTIONS.CASTAOE.stroverridefn = function(act, ...)
-    if act.invobject.prefab == "houndstooth_blowpipe" then
-        return STRINGS.NAMES.HOUNDSOOTH_BLOWPIPE_ULTIMATE
-    end
+    local prefab = act.invobject.prefab
+    local ultimate = STRINGS.NAMES[string.upper(prefab).."_ULTIMATE"]
 
-    if act.invobject.prefab == "blowpipe_ruins" then
-        return STRINGS.NAMES.BLOWPIPE_RUINS_ULTIMATE
+    if ultimate ~= nil and act.invobject:HasTag("weaponultimate") then
+        return ultimate
     end
 
     if act.invobject.prefab == "firestaff_upgraded" then
-        return STRINGS.NAMES.CAST_ULTIMATE .." "..STRINGS.NAMES.FIRESTAFF_UPGRADED_ULTIMATE
+        return STRINGS.NAMES.CAST_ULTIMATE.." "..STRINGS.NAMES.FIRESTAFF_UPGRADED_ULTIMATE
     end
 
     if act.invobject.prefab == "icestaff_upgraded" then
-        return STRINGS.NAMES.CAST_ULTIMATE .." "..STRINGS.NAMES.ICESTAFF_UPGRADED_ULTIMATE
+        return STRINGS.NAMES.CAST_ULTIMATE.." "..STRINGS.NAMES.ICESTAFF_UPGRADED_ULTIMATE
     end
 end
 

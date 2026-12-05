@@ -133,3 +133,10 @@ WURT.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "Noises getting louder.",
     WARMER = "More louder!",
 }
+
+WURT.DESCRIBE.VAULT_DAGGER = "Scary! It keeps poking, florp!"
+WURT.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Take this, florp!",
+    "Will not miss!",
+}

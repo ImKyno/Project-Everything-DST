@@ -125,3 +125,10 @@ WEBBER.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "Going the right way.",
     WARMER = "Something must be near.",
 }
+
+WEBBER.DESCRIBE.VAULT_DAGGER = "It keeps moving even when we let go!"
+WEBBER.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Incoming!",
+    "Let's see you dodge this!",
+}

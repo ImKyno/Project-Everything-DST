@@ -125,3 +125,10 @@ WALTER.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "Getting warm...",
     WARMER = "Warmer...",
 }
+
+WALTER.DESCRIBE.VAULT_DAGGER = "I wonder if it can hit a target from all the way over there!"
+WALTER.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Bullseye!",
+    "Coming through!",
+}

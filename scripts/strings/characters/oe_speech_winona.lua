@@ -125,3 +125,10 @@ WINONA.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "It's getting something.",
     WARMER = "Gonna hit paydirt any second now.",
 }
+
+WINONA.DESCRIBE.VAULT_DAGGER = "That's one way to get a tool to do the work for you."
+WINONA.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Fast and sharp!",
+    "Let's get this show on the road!",
+}

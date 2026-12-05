@@ -125,3 +125,10 @@ WORMWOOD.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "Humming",
     WARMER = "More humming!",
 }
+
+WORMWOOD.DESCRIBE.VAULT_DAGGER = "Very angry"
+WORMWOOD.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Fly!",
+    "Go! Go!",
+}

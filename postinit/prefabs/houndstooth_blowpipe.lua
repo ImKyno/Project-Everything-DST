@@ -427,6 +427,7 @@ end
 
 local function HoundsToothBlowPipePostInit(inst)
     inst:AddTag("rechargeable")
+    inst:AddTag("weaponultimate")
 
     if inst.components.aoetargeting == nil then
         inst:AddComponent("aoetargeting")

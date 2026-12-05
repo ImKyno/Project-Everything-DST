@@ -78,4 +78,4 @@ local function fn()
     return inst
 end
 
-return Prefab("oe_accessory_gloves_lifesteal", fn, assets)
+return Prefab("accessory_gloves_lifesteal", fn, assets)

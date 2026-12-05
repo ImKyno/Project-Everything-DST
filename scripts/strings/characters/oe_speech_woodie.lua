@@ -125,3 +125,10 @@ WOODIE.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "I think I'm getting closer.",
     WARMER = "Woah, careful there, bud.",
 }
+
+WOODIE.DESCRIBE.VAULT_DAGGER = "That thing's got a mind of its own, eh?"
+WOODIE.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Heads up!",
+    "Take a little poke!",
+}

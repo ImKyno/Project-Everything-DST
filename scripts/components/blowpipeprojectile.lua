@@ -4,6 +4,15 @@ local function ShowProjectile(inst, self)
     inst:Show()
 end
 
+local function CanHitTarget(inst, attacker, entity, oncanhit)
+    return entity ~= nil and entity ~= attacker and entity.entity:IsValid() and entity.entity:IsVisible()
+    and entity.components.health ~= nil and not entity.components.health:IsDead()
+    and entity.components.combat ~= nil and attacker ~= nil and attacker.components.combat ~= nil
+    and attacker.components.combat:CanTarget(entity) and entity.components.combat:CanBeAttacked(attacker)
+    and (oncanhit == nil or oncanhit(inst, attacker, entity))
+    and not attacker.components.combat:IsAlly(entity)
+end
+
 local BlowPipeProjectile = Class(function(self, inst)
     self.inst = inst
 
@@ -25,6 +34,7 @@ local BlowPipeProjectile = Class(function(self, inst)
     self.onthrown = nil
     self.onhit = nil
     self.onmiss = nil
+    self.oncanhit = nil
 
     self.launchoffset = nil
     self.delaytask = nil
@@ -64,6 +74,10 @@ end
 
 function BlowPipeProjectile:SetOnMissFn(fn)
     self.onmiss = fn
+end
+
+function BlowPipeProjectile:SetCanHitFn(fn)
+    self.oncanhit = fn
 end
 
 function BlowPipeProjectile:SetLaunchOffset(offset)
@@ -127,13 +141,7 @@ function BlowPipeProjectile:Throw(owner, attacker, targetpos)
         local best_distance = nil
 
         for _, entity in ipairs(entities) do
-            if entity ~= attacker and entity.entity:IsValid() and entity.entity:IsVisible()
-            and entity.components.health ~= nil and not entity.components.health:IsDead()
-            and entity.components.combat ~= nil and attacker.components.combat ~= nil
-            and attacker.components.combat:CanTarget(entity)
-            and entity.components.combat:CanBeAttacked(attacker)
-            and not attacker.components.combat:IsAlly(entity) then
-
+            if CanHitTarget(self.inst, attacker, entity, self.oncanhit) then
                 local hit_radius = entity:GetPhysicsRadius(0) + self.hitdist
                 local distance_sq = entity:GetDistanceSqToPoint(x, 0, z)
 
@@ -258,9 +266,7 @@ function BlowPipeProjectile:OnUpdate(dt)
     local best_distance = nil
 
     for _, entity in ipairs(entities) do
-        if entity ~= self.attacker and not OEIsEntityAlly(entity, self.attacker) and entity.entity:IsValid()
-        and entity.entity:IsVisible() and entity.components.health ~= nil and not entity.components.health:IsDead() then
-
+        if CanHitTarget(self.inst, self.attacker, entity, self.oncanhit) and not OEIsEntityAlly(entity, self.attacker) then
             local hit_radius = entity:GetPhysicsRadius(0) + self.hitdist
             local distance_sq = distsq(projectile_pos, entity:GetPosition())
 

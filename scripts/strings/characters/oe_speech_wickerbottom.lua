@@ -131,3 +131,10 @@ WICKERBOTTOM.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "This is definitely the right track.",
     WARMER = "Must be getting close.",
 }
+
+WICKERBOTTOM.DESCRIBE.VAULT_DAGGER = "An enchanted blade exhibiting seemingly independent offensive behavior."
+WICKERBOTTOM.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Let's test its aerodynamic properties!",
+    "A rather forceful delivery method.",
+}

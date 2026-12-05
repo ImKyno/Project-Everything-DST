@@ -125,3 +125,10 @@ WANDA.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "Looks like it has picked up something.",
     WARMER = "I'm getting close to it...",
 }
+
+WANDA.DESCRIBE.VAULT_DAGGER = "A weapon that wastes no time between strikes."
+WANDA.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Time to make a point.",
+    "Let's not waste a second.",
+}

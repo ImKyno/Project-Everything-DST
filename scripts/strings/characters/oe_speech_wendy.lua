@@ -125,3 +125,10 @@ WENDY.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "The wickedness draws closer.",
     WARMER = "It is very close now.",
 }
+
+WENDY.DESCRIBE.VAULT_DAGGER = "A blade possessed by something that knows only violence."
+WENDY.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Go forth and bring despair.",
+    "A little more death for the world.",
+}

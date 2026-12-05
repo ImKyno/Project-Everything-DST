@@ -58,11 +58,6 @@ Special Ability - Lunar Strike: Fires a projectile that explodes on the first ta
 Lunar Strike has a 15 seconds Cooldown.
 ]]
 
-SPECIALINFO.ABACUS =
-[[
-Damage is based on how smart the survivor is.
-]]
-
 SPECIALINFO.FIRESTAFF_UPGRADED =
 [[
 Shoots projectiles that ignite targets on fire.
@@ -131,6 +126,11 @@ Galeforce: 30% Chance to create a Tornado that moves around randomly dealing 5 D
 SPECIALINFO.BLOWPIPEAMMO_MALBATROSS =
 [[
 Feathered: Creates a flock of feathers around the main target that damages other nearby targets.
+]]
+
+SPECIALINFO.ABACUS =
+[[
+Damage is based on how smart the survivor is.
 ]]
 
 SPECIALINFO.BLACKAMULET = 
@@ -241,6 +241,21 @@ Plugs into WX-78's Beta circuit board. Crafting recipe is scanned from a Tentacl
 Requires 1 socket and provides 25% waterproofness.
 
 Beta Circuits Tinkering II boosts this circuit to provide 50% waterproofness.
+]]
+
+SPECIALINFO.VAULT_DAGGER =
+[[
+Intent: Increases Critical Strike Chance by 20%
+
+Thousand Blades: Every 5 consecutive hits against the same target within 3 seconds strikes them multiple times.
+
+When fully charged, press right-click to use its Special Ability.
+
+Special Ability - Shadow Hurl: Throws the Possessed Dagger and stops at the first target hit dealing twice the damage, then returns to its wielder.
+
+Shadow Hurl has a 2 seconds Cooldown.
+
+"The only thing I know for real."
 ]]
 
 SPECIALINFO.ACCESSORY_BISHOPHEAD =

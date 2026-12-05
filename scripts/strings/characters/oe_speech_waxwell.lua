@@ -125,3 +125,10 @@ WAXWELL.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "This is the right direction.",
     WARMER = "I should keep my eyes peeled.",
 }
+
+WAXWELL.DESCRIBE.VAULT_DAGGER = "A weapon with a will of its own. How troublesome."
+WAXWELL.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Do try to make yourself useful.",
+    "A most unpleasant surprise.",
+}

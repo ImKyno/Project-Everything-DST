@@ -1187,22 +1187,23 @@ TUNING.OE_WAGSTAFF_TRACKER =
 
 TUNING.OE_VAULT_DAGGER =
 {
-    USES = 200,
+    USES = 250,
 
-    DAMAGE = 51,
-    COOLDOWN = 5,
+    DAMAGE = 59.5,
+    COOLDOWN = 2,
     SHADOWLEVEL = 1,
 
     COMBO_AMOUNT = 5,
+    COMBO_TIMEOUT = 3,
 
     CRITDAMAGE =
     {
-        CHANCE = 0.25,
+        CHANCE = 0.20,
     },
 
     ULT =
     {
         CAN_ULT = true,
-        RANGE = 6.5,
+        RANGE = 10,
     },
 }

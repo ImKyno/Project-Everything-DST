@@ -125,3 +125,10 @@ WATHGRITHR.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "We've got the scent!",
     WARMER = "The hound is excited. We're getting close.",
 }
+
+WATHGRITHR.DESCRIBE.VAULT_DAGGER = "A blade possessed by a warrior's fury!"
+WATHGRITHR.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Fly, blade of battle!",
+    "Pierce them with fury!",
+}

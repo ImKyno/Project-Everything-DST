@@ -125,3 +125,10 @@ WARLY.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "I've caught onto something!",
     WARMER = "Warmer, warmer...!",
 }
+
+WARLY.DESCRIBE.VAULT_DAGGER = "A rather aggressive little utensil."
+WARLY.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "A little taste of doom!",
+    "Bon appétit!",
+}

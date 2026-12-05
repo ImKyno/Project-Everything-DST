@@ -439,7 +439,7 @@ if TUNING.OE_BLOWPIPE.ENABLED then
         name           = "blowpipe_ruins",
         anim           = "idle_ruins",
         swap           = "swap_blowpipe_ruins",
-        tags           = { "rechargeable" },
+        tags           = { "rechargeable", "weaponultimate" },
 
         impactfx       = "blowpipe_ruins_proj_ult_fx",
         range_min      = TUNING.OE_BLOWPIPE_RUINS.RANGE.MIN,

@@ -5,6 +5,8 @@ local assets =
     Asset("ANIM", "anim/vault_dagger.zip"),
     Asset("ANIM", "anim/swap_vault_dagger.zip"),
 
+    Asset("ANIM", "anim/shadow_transform_fx.zip"),
+
     Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
     Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
     Asset("ATLAS_BUILD", "images/inventoryimages/oe_inventoryimages.xml", 256),
@@ -17,6 +19,7 @@ local prefabs =
 
     "itemmimic_puff",
     "tophat_shadow_fx",
+    "vault_dagger_fx",
 }
 
 local function OnUltTarget()
@@ -109,7 +112,9 @@ local function OnResetThrownDagger(inst)
     inst:RemoveTag("NOCLICK")
 
     inst.ismoving = false
+
     inst._ult_returning = nil
+    inst._ult_thrown = nil
 
     inst.Physics:Stop()
     inst.Physics:SetCollisionGroup(COLLISION.OBSTACLES)
@@ -124,7 +129,7 @@ local function OnResetThrownDagger(inst)
     inst.AnimState:PlayAnimation("return")
     inst.AnimState:PushAnimation("idle", true)
 
-    inst.AnimState:SetMultColour(1, 1, 1, 1)
+    inst.entity:Show()
 end
 
 local function OnReturnDagger(inst)
@@ -134,11 +139,26 @@ local function OnReturnDagger(inst)
 
     inst._ult_returning = true
 
-    if inst.components.blowpipeprojectile ~= nil then
-        inst.components.blowpipeprojectile:Stop()
+    inst.AnimState:PlayAnimation("bounce")
+    inst.AnimState:PushAnimation("idle", true)
+
+    if inst.components.throwableprojectile ~= nil then
+        inst.components.throwableprojectile:Stop()
     end
 
     local owner = inst._ult_owner
+
+    if owner ~= nil and owner:IsValid() and inst.components.throwableprojectile ~= nil then
+        inst.Physics:SetMotorVel(5, 0, 0)
+
+        inst.entity:Hide()
+    end
+
+    local puff = SpawnPrefab(inst.ult_return_fx)
+
+    if puff ~= nil then
+        puff.Transform:SetPosition(inst:GetPosition():Get())
+    end
 
     inst:DoTaskInTime(15 * FRAMES, function()
         if not inst:IsValid() then
@@ -147,19 +167,39 @@ local function OnReturnDagger(inst)
 
         inst.Physics:Stop()
 
-        inst.AnimState:SetMultColour(0, 0, 0, 0)
-
         inst:DoTaskInTime(12 * FRAMES, function()
             if not inst:IsValid() then
                 return
             end
 
             if owner ~= nil and owner:IsValid() and owner.entity:IsVisible() and owner.components.inventory ~= nil then
-                inst.Transform:SetPosition(owner.Transform:GetWorldPosition())
+                local x, y, z = owner.Transform:GetWorldPosition()
+
+                inst.Transform:SetPosition(x, y, z)
 
                 OnResetThrownDagger(inst)
 
+                inst.catchfx:set(true)
+
+                inst._catch_fx_timeout_task = inst:DoTaskInTime(TUNING.OE_VAULT_DAGGER.COOLDOWN, function(inst)
+                    inst.catchfx:set(false)
+                    inst._catch_fx_timeout_task = nil
+                end)
+
+                inst._ult_return_cooldown_pending = true
+
+                inst._ult_return_cooldown_task = inst:DoTaskInTime(TUNING.OE_VAULT_DAGGER.COOLDOWN, function(inst)
+                    inst._ult_return_cooldown_pending = nil
+                    inst._ult_return_cooldown_task = nil
+                end)
+
                 owner.components.inventory:Equip(inst)
+
+                puff = SpawnPrefab("itemmimic_puff")
+
+                if puff ~= nil then
+                    puff.entity:AddFollower():FollowSymbol(owner.GUID, "swap_object", 50, -25, -1)
+                end
             else
                 OnResetThrownDagger(inst)
             end
@@ -171,9 +211,16 @@ end
 
 local function OnUltThrown(inst, attacker, owner)
     owner = owner or attacker
-    inst._ult_owner = owner
 
-    if owner ~= nil and owner.components.inventory ~= nil then
+    if inst._ult_thrown then
+        return
+    end
+
+    inst._ult_owner = owner
+    inst._ult_thrown = true
+
+    if owner ~= nil and owner.components.inventory ~= nil and inst.components.inventoryitem ~= nil
+    and inst.components.inventoryitem.owner == owner then
         owner.components.inventory:DropItem(inst)
     end
 
@@ -187,6 +234,8 @@ local function OnUltThrown(inst, attacker, owner)
 
     inst.AnimState:PlayAnimation("spin_loop", true)
 
+    inst.SoundEmitter:PlaySound("dontstarve/wilson/boomerang_return")
+
     inst.ismoving = true
 end
 
@@ -199,19 +248,22 @@ local function OnUltMiss(inst)
 end
 
 local function OnCastUlt(inst, caster, targetpos)
-    if not OnCanCastUlt(inst, caster, targetpos) or caster == nil or inst.components.blowpipeprojectile == nil then
+    if not OnCanCastUlt(inst, caster, targetpos) or caster == nil then
         return false
     end
 
-    if inst.components.blowpipeprojectile ~= nil then
-        inst.components.blowpipeprojectile:Throw(inst, caster, targetpos)
+    inst._ult_owner = caster
+
+    OnUltThrown(inst, inst, caster)
+
+    if caster ~= nil then
+        local cooldown = inst.ult_cooldown + TUNING.OE_MISC.ULT_ANNOUNCEMENT_COOLDOWN
+        caster:PushEvent("oncastultimate", { cooldown = cooldown, item = inst })
     end
 
-    if inst.components.rechargeable ~= nil then
-        inst.components.rechargeable:Discharge(TUNING.OE_VAULT_DAGGER.COOLDOWN)
+    if inst.components.throwableprojectile ~= nil then
+        inst.components.throwableprojectile:Throw(inst, caster, targetpos)
     end
-
-    OnUpdateUltTargeting(inst)
 
     return true
 end
@@ -221,44 +273,59 @@ local function OnFinished(inst)
     inst:Remove()
 end
 
+local function OnResetCombo(inst)
+    if inst._combo_task ~= nil then
+        inst._combo_task:Cancel()
+        inst._combo_task = nil
+    end
+
+    inst._combo_target = nil
+    inst._combo_count = 0
+end
+
 local function OnAttack(inst, owner, target)
-    if inst._is_multithrust or owner == nil then
+    if inst._ult_thrown or owner == nil or owner.sg ~= nil and owner.sg:HasStateTag("thrusting") then
         return
     end
 
     if target == nil or not target:IsValid() then
-        inst._combo_target = nil
-        inst._combo_count = 0
+        OnResetCombo(inst)
 
         return
     end
 
     if inst._combo_target ~= target then
+        OnResetCombo(inst)
+
         inst._combo_target = target
-        inst._combo_count = 0
     end
 
     inst._combo_count = inst._combo_count + 1
 
+    if inst._combo_task ~= nil then
+        inst._combo_task:Cancel()
+        inst._combo_task = nil
+    end
+
     if inst._combo_count >= TUNING.OE_VAULT_DAGGER.COMBO_AMOUNT then
-        inst._combo_target = nil
-        inst._combo_count = 0
+        OnResetCombo(inst)
 
         if inst.components.multithruster ~= nil then
             inst.components.multithruster:SetReady(true)
 
-            if inst.components.multithruster:StartThrusting(owner) then
-                inst._is_multithrust = true
-
-                inst.components.multithruster:DoThrust(owner, target)
-
-                inst._is_multithrust = nil
-
-                inst.components.multithruster:StopThrusting(owner)
-            else
+            if not inst.components.multithruster:StartThrusting(owner, target) then
                 inst.components.multithruster:SetReady(false)
             end
         end
+    else
+        inst._combo_task = inst:DoTaskInTime(TUNING.OE_VAULT_DAGGER.COMBO_TIMEOUT, function(inst)
+            inst._combo_task = nil
+
+            if inst._combo_target == target then
+                inst._combo_target = nil
+                inst._combo_count = 0
+            end
+        end)
     end
 end
 
@@ -291,6 +358,19 @@ end
 
 local function OnEquip(inst, owner)
     if owner ~= nil then
+        if inst._ult_return_cooldown_pending then
+            inst._ult_return_cooldown_pending = nil
+
+            if inst._ult_return_cooldown_task ~= nil then
+                inst._ult_return_cooldown_task:Cancel()
+                inst._ult_return_cooldown_task = nil
+            end
+
+            if inst.components.rechargeable ~= nil then
+                inst.components.rechargeable:Discharge(TUNING.OE_VAULT_DAGGER.COOLDOWN)
+            end
+        end
+
         OEDebuffsDefs.CritDamage_AddBonus(owner, inst, TUNING.OE_VAULT_DAGGER.CRITDAMAGE.CHANCE)
 
         local skin_build = inst:GetSkinBuild()
@@ -330,6 +410,10 @@ local function OnUnequip(inst, owner)
     end
 end
 
+local function OnDropped(inst)
+    inst.AnimState:PlayAnimation("idle", true)
+end
+
 local function OnEnterLimbo(inst, owner)
     if inst.components.equippable ~= nil and not inst.components.equippable:IsEquipped() then
         OnHideFX(inst)
@@ -350,19 +434,26 @@ local function fn()
     inst.entity:AddSoundEmitter()
     inst.entity:AddNetwork()
 
+    inst.Transform:SetSixFaced()
+
     MakeInventoryPhysics(inst)
     MakeInventoryFloatable(inst, "med", 0.05, { 1.1, 0.5, 1.1 }, true, -9)
 
     inst.AnimState:SetBank("vault_dagger")
     inst.AnimState:SetBuild("vault_dagger")
-    inst.AnimState:PlayAnimation("idle")
+    inst.AnimState:PlayAnimation("idle", true)
 
     inst:AddTag("sharp")
     inst:AddTag("weapon")
     inst:AddTag("throw_line")
     inst:AddTag("shadowlevel")
     inst:AddTag("rechargeable")
+    inst:AddTag("weaponultimate")
+    inst:AddTag("weaponthrowable")
     inst:AddTag("weaponreticulespawner")
+
+    inst.catchfx = net_bool(inst.GUID, "vault_dagger.catchfxpending", "catchfxpendingdirty")
+    inst.catchfx:set(false)
 
     inst:AddComponent("aoetargeting")
     inst.components.aoetargeting:SetAllowWater(true)
@@ -385,9 +476,12 @@ local function fn()
 
     inst.ult_cooldown = TUNING.OE_VAULT_DAGGER.COOLDOWN
     inst.ult_reticule_prefab = "reticulelong"
+    inst.ult_return_fx = "vault_dagger_fx"
 
     inst:AddComponent("inspectable")
+
     inst:AddComponent("inventoryitem")
+    inst.components.inventoryitem:SetOnDroppedFn(OnDropped)
 
     inst:AddComponent("shadowlevel")
     inst.components.shadowlevel:SetDefaultLevel(TUNING.OE_VAULT_DAGGER.SHADOWLEVEL)
@@ -399,6 +493,7 @@ local function fn()
     inst:AddComponent("weapon")
     inst.components.weapon:SetDamage(TUNING.OE_VAULT_DAGGER.DAMAGE)
     inst.components.weapon:SetOnAttack(OnAttack)
+    inst.components.weapon:SetUltAttack(TUNING.OE_VAULT_DAGGER.DAMAGE, 2, TUNING.OE_VAULT_DAGGER.ULT.RANGE, nil, nil, OnCanUseUlt)
 
     inst:AddComponent("aoespell")
     inst.components.aoespell:SetSpellFn(OnCastUlt)
@@ -407,6 +502,8 @@ local function fn()
     inst:AddComponent("equippable")
     inst.components.equippable:SetOnEquip(OnEquip)
     inst.components.equippable:SetOnUnequip(OnUnequip)
+    inst.components.equippable.dapperness = TUNING.CRAZINESS_MED
+    inst.components.equippable.is_magic_dapperness = true
 
     inst:AddComponent("finiteuses")
     inst.components.finiteuses:SetMaxUses(TUNING.OE_VAULT_DAGGER.USES)
@@ -419,13 +516,13 @@ local function fn()
     inst.components.rechargeable:SetOnChargedFn(OnCharged)
     inst.components.rechargeable:Discharge(0)
 
-    inst:AddComponent("blowpipeprojectile")
-    inst.components.blowpipeprojectile:SetHitDist(1.5)
-    inst.components.blowpipeprojectile:SetSpeed(30)
-    inst.components.blowpipeprojectile:SetStimuli("strong")
-    inst.components.blowpipeprojectile:SetOnThrownFn(OnUltThrown)
-    inst.components.blowpipeprojectile:SetOnHitFn(OnUltHit)
-    inst.components.blowpipeprojectile:SetOnMissFn(OnUltMiss)
+    inst:AddComponent("throwableprojectile")
+    inst.components.throwableprojectile:SetHitDist(2)
+    inst.components.throwableprojectile:SetSpeed(25)
+    inst.components.throwableprojectile:SetRange(TUNING.OE_VAULT_DAGGER.ULT.RANGE)
+    inst.components.throwableprojectile:SetStimuli("strong")
+    inst.components.throwableprojectile:SetOnHitFn(OnUltHit)
+    inst.components.throwableprojectile:SetOnMissFn(OnUltMiss)
 
     inst:ListenForEvent("enterlimbo", OnEnterLimbo)
     inst:ListenForEvent("exitlimbo", OnExitLimbo)
@@ -446,4 +543,33 @@ local function fn()
     return inst
 end
 
-return Prefab("vault_dagger", fn, assets, prefabs)
+local function fxfn()
+    local inst = CreateEntity()
+
+    inst.entity:AddTransform()
+    inst.entity:AddAnimState()
+    inst.entity:AddNetwork()
+
+    inst.AnimState:SetBank("shadow_transform_fx")
+    inst.AnimState:SetBuild("shadow_transform_fx")
+    inst.AnimState:PlayAnimation("transform")
+
+    inst:AddTag("FX")
+    inst:AddTag("NOCLICK")
+    inst:AddTag("NOBLOCK")
+
+    inst.entity:SetPristine()
+
+    if not TheWorld.ismastersim then
+        return inst
+    end
+
+    inst.persists = false
+
+    inst:ListenForEvent("animover", inst.Remove)
+
+    return inst
+end
+
+return Prefab("vault_dagger", fn, assets, prefabs),
+Prefab("vault_dagger_fx", fxfn, assets)

@@ -125,3 +125,10 @@ WILSON.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "I'm headed in the right direction.",
     WARMER = "Must be getting pretty close.",
 }
+
+WILSON.DESCRIBE.VAULT_DAGGER = "I don't think I'm the one controlling it..."
+WILSON.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Take this!",
+    "Off you go!",
+}

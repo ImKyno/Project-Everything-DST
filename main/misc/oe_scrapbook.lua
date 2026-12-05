@@ -530,6 +530,26 @@ local OE_SCRAPBOOK_ITEMS =
         specialinfo    = "ROCKYGAUNTLET",
     },
 
+    vault_dagger       =
+    {
+        name           = "vault_dagger",
+        prefab         = "vault_dagger",
+        tex            = "vault_dagger.tex",
+        type           = "item",
+        subcat         = "weapon",
+        weapondamage   = TUNING.OE_VAULT_DAGGER.DAMAGE,
+        finiteuses     = TUNING.OE_VAULT_DAGGER.USES,
+        dapperness     = TUNING.CRAZINESS_MED,
+        bank           = "vault_dagger",
+        build          = "vault_dagger",
+        anim           = "idle",
+        animoffsetx    = 10,
+        animoffsety    = 25,
+        animoffsetbgy  = -70,
+        deps           = { "thulecite", "nightmarefuel", "vault_orb_refined", "blackgem" },
+        specialinfo    = "VAULT_DAGGER",
+    },
+
     wagstaff_radio =
     {
         name           = "wagstaff_radio",

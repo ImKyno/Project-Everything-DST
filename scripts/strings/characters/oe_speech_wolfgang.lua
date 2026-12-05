@@ -125,3 +125,10 @@ WOLFGANG.DESCRIBE.WAGSTAFF_TRACKER =
     WARM = "Ha! That is good one, tiny radio!",
     WARMER = "Tiny radio is getting angry..."
 }
+
+WOLFGANG.DESCRIBE.VAULT_DAGGER = "Tiny knife has many, many stabs!"
+WOLFGANG.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
+{
+    "Fly, little knife!",
+    "Wolfgang sends you flying!",
+}
