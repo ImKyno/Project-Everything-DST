@@ -722,6 +722,25 @@ local OE_SCRAPBOOK_ACCESSORIES =
         specialinfo    = "ACCESSORY_CATCUBE",
     },
 
+    accessory_gloves_lifesteal =
+    {
+        name           = "accessory_gloves_lifesteal",
+        prefab         = "accessory_gloves_lifesteal",
+        tex            = "accessory_gloves_lifesteal.tex",
+        type           = "item",
+        subcat         = "playeraccessory",
+        fueledmax      = TUNING.OE_ACCESSORIES.GLOVES_LIFESTEAL.PERISHTIME,
+        fueledrate     = 1,
+        fueledtype1    = "USAGE",
+        dapperness     = TUNING.CRAZINESS_SMALL,
+        bank           = "accessory_gloves_lifesteal",
+        build          = "accessory_gloves_lifesteal",
+        anim           = "idle",
+        animoffsety    = -10,
+        deps           = { "bat", "bat_boss", "bat_boss_shadow" },
+        specialinfo    = "ACCESSORY_GLOVES_LIFESTEAL",
+    },
+
     accessory_greenring =
     {
         name           = "accessory_greenring",

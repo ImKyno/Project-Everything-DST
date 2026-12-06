@@ -56,6 +56,8 @@ WOODIE.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "That little gem sure knows when to
 
 WOODIE.DESCRIBE.ACCESSORY_WAGDRONEALLY = "That could be useful for air support."
 
+WOODIE.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "That's one way to get your strength back."
+
 WOODIE.DESCRIBE.BLOWPIPE_RUINS = "Made from a horn. That's one way to put it to good use."
 WOODIE.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

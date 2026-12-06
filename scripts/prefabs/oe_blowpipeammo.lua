@@ -328,7 +328,7 @@ local function OnHitDartsMalbatross(inst, attacker, target)
     if target ~= nil then
         local x, y, z = target.Transform:GetWorldPosition()
 
-        local feathers = SpawnPrefab("blowpipeammo_malbatross_fx")
+        local feathers = SpawnPrefab("debuff_malbatross_particles_fx")
         feathers.Transform:SetPosition(x, y, z)
     end
 end
@@ -624,7 +624,7 @@ local darts =
         range                = TUNING.OE_BLOWPIPEAMMO.MALBATROSS.RANGE,
         speed                = TUNING.OE_BLOWPIPEAMMO.MALBATROSS.SPEED,
 
-        prefabs              = { "blowpipeammo_malbatross_fx" },
+        prefabs              = { "debuff_malbatross_particles_fx" },
     },
     {
         name                 = "bee",

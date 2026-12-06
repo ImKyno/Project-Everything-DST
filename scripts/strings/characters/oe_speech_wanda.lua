@@ -56,6 +56,8 @@ WANDA.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A timely reprieve from an otherwise
 
 WANDA.DESCRIBE.ACCESSORY_WAGDRONEALLY = "I don't have time to read the guide, let's skip to the fun part instead!"
 
+WANDA.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "Stealing a little life to buy more time."
+
 WANDA.DESCRIBE.BLOWPIPE_RUINS = "An ancient weapon with a surprisingly simple mechanism."
 WANDA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

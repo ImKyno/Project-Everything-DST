@@ -3,7 +3,6 @@ local brain = require("brains/tornadobrain")
 local assets =
 {
     Asset("ANIM", "anim/tornado.zip"),
-    Asset("ANIM", "anim/malbatross_feathers_fx.zip"),
 }
 
 local function OnDespawn(inst)
@@ -64,35 +63,4 @@ local function tornadofn()
     return inst
 end
 
-local function malbatrossfxfn()
-    local inst = CreateEntity()
-
-    inst.entity:AddTransform()
-    inst.entity:AddAnimState()
-    inst.entity:AddNetwork()
-
-    inst.AnimState:SetBank("malbatross_feathers_fx")
-    inst.AnimState:SetBuild("malbatross_feathers_fx")
-    inst.AnimState:PlayAnimation("trail"..tostring(math.random(2, 4)))
-
-    inst:AddTag("FX")
-    inst:AddTag("NOBLOCK")
-    inst:AddTag("NOCLICK")
-
-    inst.entity:SetPristine()
-
-    if not TheWorld.ismastersim then
-        return inst
-    end
-
-    inst.persists = false
-
-    inst:ListenForEvent("animover", inst.Remove)
-
-    inst.OnLoad = inst.Remove
-
-    return inst
-end
-
-return Prefab("blowpipeammo_moose_tornado", tornadofn, assets),
-Prefab("blowpipeammo_malbatross_fx", malbatrossfxfn, assets)
+return Prefab("blowpipeammo_moose_tornado", tornadofn, assets)

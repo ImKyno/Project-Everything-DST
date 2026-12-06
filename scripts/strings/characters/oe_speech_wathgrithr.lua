@@ -56,6 +56,8 @@ WATHGRITHR.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "The moon's grace shall shield 
 
 WATHGRITHR.DESCRIBE.ACCESSORY_WAGDRONEALLY = "A device for commanding one's mechanical allies!"
 
+WATHGRITHR.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "The blood of my foes shall sustain me!"
+
 WATHGRITHR.DESCRIBE.BLOWPIPE_RUINS = "A weapon forged from the horn of an ancient foe!"
 WATHGRITHR.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

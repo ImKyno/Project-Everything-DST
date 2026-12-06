@@ -20,7 +20,89 @@ local prefabs =
     "itemmimic_puff",
     "tophat_shadow_fx",
     "vault_dagger_fx",
+
+    "vault_dagger_classified",
 }
+
+local function OnAttachClassified(inst, classified)
+    inst.vault_dagger_classified = classified
+
+    inst.ondetachclassified = function()
+        inst:OnDetachClassified()
+    end
+
+    inst:ListenForEvent("onremove", inst.ondetachclassified, classified)
+end
+
+local function OnDetachClassified(inst)
+    inst.vault_dagger_classified = nil
+    inst.ondetachclassified = nil
+end
+
+local function OnRemoveEntity(inst)
+    if inst.vault_dagger_classified ~= nil then
+        if TheWorld.ismastersim then
+            inst.vault_dagger_classified:Remove()
+            inst.vault_dagger_classified = nil
+        else
+            inst.vault_dagger_classified._parent = nil
+
+            inst:RemoveEventCallback("onremove", inst.ondetachclassified, inst.vault_dagger_classified)
+            inst:OnDetachClassified()
+        end
+    end
+end
+
+local function OnStoreInContainer(inst, container)
+    if container ~= nil and container.components.container ~= nil then
+        inst:ListenForEvent("onputininventory", inst._oncontainerownerchanged, container)
+        inst:ListenForEvent("ondropped", inst._oncontainerownerchanged, container)
+        inst:ListenForEvent("onremove", inst._oncontainerremoved, container)
+
+        inst._container = container
+    end
+end
+
+local function OnUnstore(inst)
+    if inst._container ~= nil then
+        inst:RemoveEventCallback("onputininventory", inst._oncontainerownerchanged, inst._container)
+        inst:RemoveEventCallback("ondropped", inst._oncontainerownerchanged, inst._container)
+        inst:RemoveEventCallback("onremove", inst._oncontainerremoved, inst._container)
+
+        inst._container = nil
+    end
+end
+
+local function OnToPocket(inst, owner)
+    if inst._container ~= owner then
+        OnUnstore(inst)
+        OnStoreInContainer(inst, owner)
+    end
+
+    inst.vault_dagger_classified:OnSetTarget(owner.components.inventoryitem ~= nil
+    and owner.components.inventoryitem.owner or owner)
+end
+
+local function OnToGround(inst)
+    OnUnstore(inst)
+
+    inst.vault_dagger_classified:OnSetTarget(nil)
+end
+
+local function OnDoneTalking(inst)
+    inst.localsounds.SoundEmitter:KillSound("talk")
+end
+
+local function OnTalk(inst)
+    local sound = inst.vault_dagger_classified ~= nil and inst.vault_dagger_classified:OnGetTalkSound() or nil
+
+    if sound ~= nil then
+        inst.localsounds.SoundEmitter:KillSound("talk")
+        inst.localsounds.SoundEmitter:PlaySound(sound)
+    elseif not inst.localsounds.SoundEmitter:PlayingSound("talk") then
+        inst.localsounds.SoundEmitter:PlaySound("rifts4/nightmare_axe/lvl2_talk_LP", "talk")
+    end
+end
 
 local function OnUltTarget()
     return Vector3(ThePlayer.entity:LocalToWorldSpace(TUNING.OE_VAULT_DAGGER.ULT.RANGE, 0, 0))
@@ -151,7 +233,15 @@ local function OnReturnDagger(inst)
     if owner ~= nil and owner:IsValid() and inst.components.throwableprojectile ~= nil then
         inst.Physics:SetMotorVel(5, 0, 0)
 
-        inst.entity:Hide()
+        if inst.components.sentientdagger ~= nil then
+            inst.components.sentientdagger:OnReturning()
+        end
+
+        inst:DoTaskInTime(4 * FRAMES, function(inst)
+            if inst:IsValid() and inst._ult_returning then
+                inst.entity:Hide()
+            end
+        end)
     end
 
     local puff = SpawnPrefab(inst.ult_return_fx)
@@ -193,7 +283,11 @@ local function OnReturnDagger(inst)
                     inst._ult_return_cooldown_task = nil
                 end)
 
+                inst._returning_to_hand = true
+
                 owner.components.inventory:Equip(inst)
+
+                inst._returning_to_hand = nil
 
                 puff = SpawnPrefab("itemmimic_puff")
 
@@ -218,6 +312,10 @@ local function OnUltThrown(inst, attacker, owner)
 
     inst._ult_owner = owner
     inst._ult_thrown = true
+
+    if inst.components.sentientdagger ~= nil then
+        inst.components.sentientdagger:OnThrown(owner)
+    end
 
     if owner ~= nil and owner.components.inventory ~= nil and inst.components.inventoryitem ~= nil
     and inst.components.inventoryitem.owner == owner then
@@ -315,6 +413,8 @@ local function OnAttack(inst, owner, target)
 
             if not inst.components.multithruster:StartThrusting(owner, target) then
                 inst.components.multithruster:SetReady(false)
+            elseif inst.components.sentientdagger ~= nil then
+                inst.components.sentientdagger:OnMultiThrust(owner)
             end
         end
     else
@@ -358,6 +458,18 @@ end
 
 local function OnEquip(inst, owner)
     if owner ~= nil then
+        if inst._returning_to_hand then
+            inst._returning_to_hand = nil
+
+            if inst.components.sentientdagger ~= nil then
+                inst.components.sentientdagger:OnReturned(owner)
+            end
+        else
+            if inst.components.sentientdagger ~= nil then
+                inst.components.sentientdagger:OnEquipped(owner)
+            end
+        end
+
         if inst._ult_return_cooldown_pending then
             inst._ult_return_cooldown_pending = nil
 
@@ -391,6 +503,12 @@ end
 
 local function OnUnequip(inst, owner)
     if owner ~= nil then
+        if not inst._ult_thrown and not inst._returning_to_hand then
+            if inst.components.sentientdagger ~= nil then
+                inst.components.sentientdagger:OnUnequipped(owner)
+            end
+        end
+
         OEDebuffsDefs.CritDamage_RemoveBonus(owner, inst)
 
         local skin_build = inst:GetSkinBuild()
@@ -412,6 +530,10 @@ end
 
 local function OnDropped(inst)
     inst.AnimState:PlayAnimation("idle", true)
+
+    if not inst._ult_thrown and inst.components.sentientdagger ~= nil then
+        inst.components.sentientdagger:OnDropped()
+    end
 end
 
 local function OnEnterLimbo(inst, owner)
@@ -452,6 +574,35 @@ local function fn()
     inst:AddTag("weaponthrowable")
     inst:AddTag("weaponreticulespawner")
 
+    inst.OnAttachClassified = OnAttachClassified
+    inst.OnDetachClassified = OnDetachClassified
+    inst.OnRemoveEntity = OnRemoveEntity
+
+    inst:AddComponent("talker")
+    inst.components.talker.fontsize = 28
+    inst.components.talker.font = TALKINGFONT
+    inst.components.talker.colour = Vector3(1, 0.75, 0.25)
+    inst.components.talker.offset = Vector3(0, 0, 0)
+    inst.components.talker.symbol = "swap_object"
+
+    if not TheNet:IsDedicated() then
+        inst.localsounds = CreateEntity()
+
+        inst.localsounds.entity:AddTransform()
+        inst.localsounds.entity:AddSoundEmitter()
+
+        inst.localsounds.entity:SetParent(inst.entity)
+
+        inst.localsounds:AddTag("FX")
+
+        inst.localsounds:Hide()
+
+        inst.localsounds.persists = false
+
+        inst:ListenForEvent("ontalk", OnTalk)
+        inst:ListenForEvent("donetalking", OnDoneTalking)
+    end
+
     inst.catchfx = net_bool(inst.GUID, "vault_dagger.catchfxpending", "catchfxpendingdirty")
     inst.catchfx:set(false)
 
@@ -478,7 +629,15 @@ local function fn()
     inst.ult_reticule_prefab = "reticulelong"
     inst.ult_return_fx = "vault_dagger_fx"
 
+    inst.vault_dagger_classified = SpawnPrefab("vault_dagger_classified")
+    inst.vault_dagger_classified.entity:SetParent(inst.entity)
+    inst.vault_dagger_classified._parent = inst
+    inst.vault_dagger_classified:OnSetTarget(nil)
+
+    inst._container = nil
+
     inst:AddComponent("inspectable")
+    inst:AddComponent("sentientdagger")
 
     inst:AddComponent("inventoryitem")
     inst.components.inventoryitem:SetOnDroppedFn(OnDropped)
@@ -524,9 +683,6 @@ local function fn()
     inst.components.throwableprojectile:SetOnHitFn(OnUltHit)
     inst.components.throwableprojectile:SetOnMissFn(OnUltMiss)
 
-    inst:ListenForEvent("enterlimbo", OnEnterLimbo)
-    inst:ListenForEvent("exitlimbo", OnExitLimbo)
-
     local owner = inst.components.equippable ~= nil and inst.components.equippable:IsEquipped()
     and inst.components.inventoryitem ~= nil and inst.components.inventoryitem.owner or nil
 
@@ -535,6 +691,20 @@ local function fn()
     elseif not inst:IsInLimbo() then
         OnShowGroundFX(inst)
     end
+
+    inst._oncontainerownerchanged = function(container)
+        OnToPocket(inst, container)
+    end
+
+    inst._oncontainerremoved = function()
+        OnUnstore(inst)
+    end
+
+    inst:ListenForEvent("enterlimbo", OnEnterLimbo)
+    inst:ListenForEvent("exitlimbo", OnExitLimbo)
+
+    inst:ListenForEvent("onputininventory", OnToPocket)
+    inst:ListenForEvent("ondropped", OnToGround)
 
     OnUpdateUltTargeting(inst)
 

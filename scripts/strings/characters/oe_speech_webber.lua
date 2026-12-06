@@ -56,6 +56,8 @@ WEBBER.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "It glows all pretty when we're in 
 
 WEBBER.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Wonder if we can control the flying machine with this controller."
 
+WEBBER.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "Eww... it's all soaked up!"
+
 WEBBER.DESCRIBE.BLOWPIPE_RUINS = "A spooky old pipe that shoots darts!" 
 WEBBER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

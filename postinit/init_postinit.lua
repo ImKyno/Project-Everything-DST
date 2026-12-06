@@ -41,6 +41,7 @@ local INIT_POSTINIT_PREFABS =
     "alterguardian_phase3dead",
     "ancienttree_fruits",
     "balatro_machine",
+    "bat",
     "bishop",
     "blowdart",
     "boomerang",

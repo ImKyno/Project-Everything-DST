@@ -62,6 +62,8 @@ WICKERBOTTOM.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A lunar trinket that appears
 
 WICKERBOTTOM.DESCRIBE.ACCESSORY_WAGDRONEALLY = "An unauthorized control device. Its original function appears to have been commandeering machinery."
 
+WICKERBOTTOM.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "Converts the vitality of fallen creatures into restorative energy."
+
 WICKERBOTTOM.DESCRIBE.BLOWPIPE_RUINS = "An unusual blowpipe fashioned from an ancient beast's horn."
 WICKERBOTTOM.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

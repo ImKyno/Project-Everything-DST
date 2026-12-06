@@ -593,3 +593,60 @@ STRINGS.WAGSTAFF_RADIO =
         },
     },
 }
+
+STRINGS.VAULT_DAGGER =
+{
+    EQUIPPED =
+    {
+        "Point me at something worth stabbing!",
+        "Finally, I was getting bored.",
+        "Are we going to murder something?",
+        "Spare me the greetings, let's kill something!",
+        "Ah, so YOU are the one they talk about.",
+    },
+
+    UNEQUIPPED =
+    {
+        "Already done?",
+        "Put me back to work!",
+        "This ain't over yet, grinder!",
+        "YOU will come back. Eventually.",
+        "Put me back into my misery.",
+    },
+
+    MULTITHRUST =
+    {
+        "I AM RELENTLESS!",
+        "I WILL PIERCE YOU THROUGH!",
+        "HAVE AT THEM!",
+        "CUT THROUGH LIES!",
+        "IMPURE FOOLS!",
+    },
+
+    THROWN =
+    {
+        "MAKE WAY!",
+        "INCOMIIING!",
+        "THIS IS WHAT I LIVE FOR!",
+        "YOU OUTRUN ME!",
+        "TIME FOR RECKONING!",
+    },
+
+    RETURNED =
+    {
+        "Back to YOU. For now.",
+        "YOU caught me. Disappointing.",
+        "What happens if YOU miss?",
+        "I am bounded to YOU.",
+        "YOU can't run from me.",
+    },
+
+    DROPPED =
+    {
+        "Hey! Don't leave me down here!",
+        "What are you DOING? Come back!",
+        "Pick me up! NOW! I demand!",
+        "Fiiine, I will behave, probably.",
+        "WHAT?! That wasn't the plan!",
+    },
+}

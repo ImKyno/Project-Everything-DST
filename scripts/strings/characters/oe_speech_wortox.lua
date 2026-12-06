@@ -56,6 +56,8 @@ WORTOX.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "When death draws near, the moon ke
 
 WORTOX.DESCRIBE.ACCESSORY_WAGDRONEALLY = "The flying tin can follows this thing!"
 
+WORTOX.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "A little life for a little strife!"
+
 WORTOX.DESCRIBE.BLOWPIPE_RUINS = "A little toot, and then a rather nasty surprise!"
 WORTOX.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

@@ -249,11 +249,9 @@ TUNING.OE_ACCESSORIES =
     {
         PERISHTIME = 480 * 2,
 
-        AMOUNT =
-        {
-          MIN = 1,
-          MAX = 3,  
-        },
+        AMOUNT = 0.10,
+        DURATION = 5,
+        INTERVAL = 0.5,
     },
 
     HONEYBOTTLE =
@@ -1195,6 +1193,8 @@ TUNING.OE_VAULT_DAGGER =
 
     COMBO_AMOUNT = 5,
     COMBO_TIMEOUT = 3,
+
+    TALK_CHANCE = 0.35,
 
     CRITDAMAGE =
     {

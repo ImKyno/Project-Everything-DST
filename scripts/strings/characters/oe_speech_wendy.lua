@@ -56,6 +56,8 @@ WENDY.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Even when death draws near, the moo
 
 WENDY.DESCRIBE.ACCESSORY_WAGDRONEALLY = "To take control of something is to make it yours."
 
+WENDY.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "It feeds on the lives of others."
+
 WENDY.DESCRIBE.BLOWPIPE_RUINS = "It carries the breath of something long dead."
 WENDY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

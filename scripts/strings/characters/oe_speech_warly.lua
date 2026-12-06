@@ -56,6 +56,8 @@ WARLY.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A safeguard for life's most perilou
 
 WARLY.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Looks like a controller for machinery."
 
+WARLY.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "A rather bloody way to replenish one's reserves."
+
 WARLY.DESCRIBE.BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
 WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

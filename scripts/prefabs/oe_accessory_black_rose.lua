@@ -1,7 +1,6 @@
 local assets =
 {
     Asset("ANIM", "anim/black_rose.zip"),
-    Asset("ANIM", "anim/gems_upgraded.zip"),
     Asset("ANIM", "anim/accessory_black_rose.zip"),
 
     Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
@@ -12,7 +11,7 @@ local assets =
 local DAMAGE_REFLECT = TUNING.OE_ACCESSORIES.BLACK_ROSE.DAMAGE_REFLECT
 
 local function OnSpawnFX(attacker)
-    local fx = SpawnPrefab("accessory_black_rose_fx")
+    local fx = SpawnPrefab("debuff_black_rose_particles_fx")
 
     if fx ~= nil then
         fx.entity:SetParent(attacker.entity)
@@ -26,9 +25,9 @@ local function OnSpawnFX(attacker)
             scale = 0.8
         else
             scale = 1
-		end
+        end
 
-		fx.Transform:SetScale(scale, scale, scale)
+        fx.Transform:SetScale(scale, scale, scale)
     end
 end
 
@@ -122,35 +121,4 @@ local function fn()
     return inst
 end
 
-local function fxfn()
-    local inst = CreateEntity()
-
-    inst.entity:AddTransform()
-    inst.entity:AddAnimState()
-    inst.entity:AddNetwork()
-
-    inst.AnimState:SetBank("gems_upgraded")
-    inst.AnimState:SetBuild("gems_upgraded")
-    inst.AnimState:PlayAnimation("blackgem_shatter")
-
-    inst.AnimState:SetMultColour(0, 0, 0, 1)
-
-    inst:AddTag("FX")
-    inst:AddTag("NOCLICK")
-    inst:AddTag("NOBLOCK")
-
-    inst.entity:SetPristine()
-
-    if not TheWorld.ismastersim then
-        return inst
-    end
-
-    inst.persists = false
-
-    inst:ListenForEvent("animover", inst.Remove)
-
-    return inst
-end
-
-return Prefab("accessory_black_rose", fn, assets, prefabs),
-Prefab("accessory_black_rose_fx", fxfn, assets, prefabs)
+return Prefab("accessory_black_rose", fn, assets, prefabs)

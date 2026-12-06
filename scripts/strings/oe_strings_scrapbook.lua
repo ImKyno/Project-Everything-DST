@@ -413,3 +413,10 @@ Blitz: Summons a friendly Warbler that provides assistance.
 
 "A flying drone gathers no rust."
 ]]
+
+SPECIALINFO.ACCESSORY_GLOVES_LIFESTEAL =
+[[
+Bloodlust: Killing creatures restores health equal to 10% of the target's maximum health over 5 seconds.
+
+"Our thirst for blood satiates us, soothes our fears."
+]]

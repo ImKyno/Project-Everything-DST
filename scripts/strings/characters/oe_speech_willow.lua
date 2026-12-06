@@ -56,6 +56,8 @@ WILLOW.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Glittering, like a burning star!"
 
 WILLOW.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Don't worry! I'm a professional, kinda."
 
+WILLOW.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "A little blood keeps me going!"
+
 WILLOW.DESCRIBE.BLOWPIPE_RUINS = "A blowpipe that spits something much hotter than fire."
 WILLOW.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

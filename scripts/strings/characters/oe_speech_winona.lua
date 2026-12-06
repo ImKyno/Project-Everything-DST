@@ -56,6 +56,8 @@ WINONA.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "An impressive emergency protection
 
 WINONA.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Just some tinkering here and there, and it's ready to use."
 
+WINONA.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "Now that's what I call a self-sustaining tool!"
+
 WINONA.DESCRIBE.BLOWPIPE_RUINS = "Now that's what I call repurposing old parts."
 WINONA.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

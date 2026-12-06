@@ -56,6 +56,8 @@ WILSON.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A beautiful opal with a rather tim
 
 WILSON.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Good thing that guy won't be needing it anymore."
 
+WILSON.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "There will be blood!"
+
 WILSON.DESCRIBE.BLOWPIPE_RUINS = "Forged from the beast's horn!"
 WILSON.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

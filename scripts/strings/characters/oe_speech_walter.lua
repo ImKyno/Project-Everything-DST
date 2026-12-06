@@ -56,6 +56,8 @@ WALTER.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A lifesaver that only shines when 
 
 WALTER.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Impressive engineering!"
 
+WALTER.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "Those gauntlets are menacing!"
+
 WALTER.DESCRIBE.BLOWPIPE_RUINS = "Hey, my slingshot can do that too!"
 WALTER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

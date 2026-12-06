@@ -56,6 +56,8 @@ WOLFGANG.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "Shiny ring protects Wolfgang whe
 
 WOLFGANG.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Tiny box tells flying machine what to do."
 
+WOLFGANG.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "Gloves make Wolfgang stronger with every victory!"
+
 WOLFGANG.DESCRIBE.BLOWPIPE_RUINS = "A tiny pipe for throwing very big pain!"
 WOLFGANG.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

@@ -56,6 +56,8 @@ WAXWELL.DESCRIBE.ACCESSORY_OPALPRECIOUSRING = "A rather exquisite reprieve from 
 
 WAXWELL.DESCRIBE.ACCESSORY_WAGDRONEALLY = "They won't be needing this anytime soon. It's better with me."
 
+WAXWELL.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "A rather gruesome way to heal."
+
 WAXWELL.DESCRIBE.BLOWPIPE_RUINS = "A crude weapon made from an ancient creature's remains."
 WAXWELL.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
