@@ -134,3 +134,10 @@ WAXWELL.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Do try to make yourself useful.",
     "A most unpleasant surprise.",
 }
+
+WAXWELL.DESCRIBE.VAULT_SPEAR = "A magnificent relic of a civilization that clearly understood the art of warfare."
+WAXWELL.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "Bow before the power of the ancients!",
+    "Your end has been written!",
+}

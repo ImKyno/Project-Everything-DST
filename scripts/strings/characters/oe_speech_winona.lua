@@ -134,3 +134,10 @@ WINONA.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Fast and sharp!",
     "Let's get this show on the road!",
 }
+
+WINONA.DESCRIBE.VAULT_SPEAR = "Whoever forged this knew exactly what they were doing."
+WINONA.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "Surrender now!",
+    "Let's put a dent in you!",
+}

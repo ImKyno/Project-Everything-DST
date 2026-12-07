@@ -603,6 +603,8 @@ STRINGS.VAULT_DAGGER =
         "Are we going to murder something?",
         "Spare me the greetings, let's kill something!",
         "Ah, so YOU are the one they talk about.",
+        "I have been waiting for this for sooo long!",
+        "YOU and me, we are going to make a lot of things!",
     },
 
     UNEQUIPPED =
@@ -612,6 +614,8 @@ STRINGS.VAULT_DAGGER =
         "This ain't over yet, grinder!",
         "YOU will come back. Eventually.",
         "Put me back into my misery.",
+        "Aren't we friends?",
+        "I don't like what YOU are doing.",
     },
 
     MULTITHRUST =
@@ -621,6 +625,8 @@ STRINGS.VAULT_DAGGER =
         "HAVE AT THEM!",
         "CUT THROUGH LIES!",
         "IMPURE FOOLS!",
+        "THEY DON'T STAND A CHANCE!",
+        "YOU'RE NOTHING!",
     },
 
     THROWN =
@@ -628,8 +634,10 @@ STRINGS.VAULT_DAGGER =
         "MAKE WAY!",
         "INCOMIIING!",
         "THIS IS WHAT I LIVE FOR!",
-        "YOU OUTRUN ME!",
+        "YOU CAN'T OUTRUN ME!",
         "TIME FOR RECKONING!",
+        "GOTCHA!",
+        "THWACK!",
     },
 
     RETURNED =
@@ -639,14 +647,61 @@ STRINGS.VAULT_DAGGER =
         "What happens if YOU miss?",
         "I am bounded to YOU.",
         "YOU can't run from me.",
+        "I am back.",
+        "Did YOU miss me?",
     },
 
     DROPPED =
     {
         "Hey! Don't leave me down here!",
-        "What are you DOING? Come back!",
+        "What are YOU DOING? Come back!",
         "Pick me up! NOW! I demand!",
         "Fiiine, I will behave, probably.",
         "WHAT?! That wasn't the plan!",
+        "Who chucks a talking weapon?!",
+        "Are YOU going to leave me here?!",
+    },
+
+    IN_CONTAINER =
+    {
+        "YOU can't keep me cooped up in here!",
+        "Let me out! I have stabbing to do!",
+        "YOU can't just leave me in here!",
+        "I can hear YOU out there, coward!",
+        "What is this place? It feels... familiar. Oh, right! It's a prison.",
+        "I don't like this place. Take me out!",
+        "Don't YOU dare leaving me in this place!",
+    },
+
+    GROUND =
+    {
+        "Are YOU there? Pick me up!",
+        "I can still stab things from down here!",
+        "Hello? I am being ignored!",
+        "This is beneath me. Literally.",
+        "I hate YOU. This is half true, by the way.",
+        "Heeey, come back! We have so much things to do!",
+    },
+
+    OTHER_DAGGER =
+    {
+        "Another one? I don't like the competition.",
+        "Put that other one away. I am all YOU need!",
+        "Two? There can only be one!",
+        "YOU brought a spare? How insulting!",
+        "YOU can't have two! Must choose one!",
+        "Are YOU serious? Drop that one, right now!",
+        "I'm not jealous... but YOU have to throw that one away!",
+    },
+
+    HAUNTED =
+    {
+        "YOU died, and still YOU can't leave me alone?",
+        "Back from the dead? Come to finish what YOU started?",
+        "A ghostly touch. How delightfully unsettling.",
+        "Even death won't keep YOU away from me!",
+        "Hahahahaha! YOU are pathetic.",
+        "YOU think I'm afraid of YOU?",
+        "I am a dagger possessed, YOU don't scare me.",
     },
 }

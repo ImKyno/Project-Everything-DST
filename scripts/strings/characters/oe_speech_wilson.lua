@@ -134,3 +134,10 @@ WILSON.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Take this!",
     "Off you go!",
 }
+
+WILSON.DESCRIBE.VAULT_SPEAR = "This must have belonged to some important general."
+WILSON.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "Bear witness!",
+    "Taste the might of the ancients!",
+}

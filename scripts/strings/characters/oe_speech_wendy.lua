@@ -134,3 +134,10 @@ WENDY.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Go forth and bring despair.",
     "A little more death for the world.",
 }
+
+WENDY.DESCRIBE.VAULT_SPEAR = "A war relic from an age long buried."
+WENDY.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "Tremble!",
+    "Let death claim you!",
+}

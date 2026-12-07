@@ -196,7 +196,7 @@ local function Sunder_RemoveStack(target, data)
     end
 end
 
-local function Sunder_Apply(target, duration)
+local function Sunder_Apply(target, duration, extra_stacks)
     if target == nil or not target:IsValid() then
         return
     end
@@ -221,20 +221,25 @@ local function Sunder_Apply(target, duration)
         target:ListenForEvent("death", data.deathfn)
     end
 
-    if #data.tasks >= SUNDER_MAX_STACKS then
-        local oldest = table.remove(data.tasks, 1)
-
-        if oldest ~= nil and oldest.task ~= nil then
-            oldest.task:Cancel()
-        end
-    end
-
     duration = duration or SUNDER_DURATION
+    extra_stacks = extra_stacks or 0
 
-    local expires = GetTime() + duration
-    local task = target:DoTaskInTime(duration, Sunder_RemoveStack, data)
+    local stacks = math.min(1 + extra_stacks, SUNDER_MAX_STACKS)
 
-    table.insert(data.tasks, { task = task, expires = expires })
+    for i = 1, stacks do
+        if #data.tasks >= SUNDER_MAX_STACKS then
+            local oldest = table.remove(data.tasks, 1)
+
+            if oldest ~= nil and oldest.task ~= nil then
+                oldest.task:Cancel()
+            end
+        end
+
+        local expires = GetTime() + duration
+        local task = target:DoTaskInTime(duration, Sunder_RemoveStack, data)
+
+        table.insert(data.tasks, { task = task, expires = expires })
+    end
 
     Sunder_SetModifier(target, data)
     Sunder_UpdateFX(target, data)
@@ -847,6 +852,22 @@ local CRITDAMAGE_CHANCE_MIN = TUNING.OE_DEBUFFS.CRITDAMAGE.CHANCE.MIN
 local CRITDAMAGE_CHANCE_MAX = TUNING.OE_DEBUFFS.CRITDAMAGE.CHANCE.MAX
 local CRITDAMAGE_DAMAGE_MULT = TUNING.OE_DEBUFFS.CRITDAMAGE.MODIFIER
 
+local function CritDamage_GetBonusChance(target, data)
+    local chance = 0
+
+    for _, bonus in pairs(data.bonuses or {}) do
+        local bonus_chance = bonus.chance
+
+        if type(bonus_chance) == "function" then
+            bonus_chance = bonus_chance(target)
+        end
+
+        chance = chance + (bonus_chance or 0)
+    end
+
+    return chance
+end
+
 local function CritDamage_GetChance(target, data)
     if target == nil or data == nil then
         return CRITDAMAGE_CHANCE_MIN
@@ -863,17 +884,7 @@ local function CritDamage_GetChance(target, data)
         chance = minchance + (maxchance - minchance) * (data.chance or 0)
     end
 
-    for _, bonus in pairs(data.bonuses or {}) do
-        local bonus_chance = bonus.chance
-
-        if type(bonus_chance) == "function" then
-            bonus_chance = bonus_chance(target)
-        end
-
-        chance = chance + (bonus_chance or 0)
-    end
-
-    return chance
+    return chance + CritDamage_GetBonusChance(target, data)
 end
 
 local function CritDamage_GetSanityChance(target, data)
@@ -943,7 +954,7 @@ local function CritDamage_SpawnPlayerFX(player)
     end
 end
 
-local function CritDamage_ApplyDamageMult(target, victim, weapon, multiplier, mount)
+local function CritDamage_ApplyDamageMultInternal(target, victim, weapon, multiplier, mount, critchance, critdamage, skipcustom)
     local data = target._critdamage_data
 
     if data == nil then
@@ -952,11 +963,11 @@ local function CritDamage_ApplyDamageMult(target, victim, weapon, multiplier, mo
 
     local mult = 1
 
-    if data.customdamagemultfn ~= nil then
+    if not skipcustom and data.customdamagemultfn ~= nil then
         mult = data.customdamagemultfn(target, victim, weapon, multiplier, mount) or 1
     end
 
-    local chance = CritDamage_GetChance(target, data)
+    local chance = critchance ~= nil and critchance + CritDamage_GetBonusChance(target, data) or CritDamage_GetChance(target, data)
 
     if not TryLuckRoll(target, chance, OELuckFormulas.CritDamage) then
         return mult
@@ -990,9 +1001,23 @@ local function CritDamage_ApplyDamageMult(target, victim, weapon, multiplier, mo
         CritDamage_SpawnPlayerFX(target)
     end
 
-    local damage_mult = (data.damage_mult or CRITDAMAGE_DAMAGE_MULT) + bonus_damage_mult
+    local damage_mult = (critdamage ~= nil and critdamage or data.damage_mult or CRITDAMAGE_DAMAGE_MULT) + bonus_damage_mult
 
     return mult * (1 + damage_mult / 100)
+end
+
+local function CritDamage_ApplyDamageMult(target, victim, weapon, multiplier, mount)
+    local weaponcomponent = weapon ~= nil and weapon.components ~= nil and weapon.components.weapon or nil
+
+    if weaponcomponent ~= nil and weaponcomponent.isultattacking then
+        return CritDamage_ApplyDamageMultInternal(target, victim, weapon, multiplier, mount, weaponcomponent.ultcritchance, weaponcomponent.ultcritdamage)
+    end
+
+    return CritDamage_ApplyDamageMultInternal(target, victim, weapon, multiplier, mount)
+end
+
+local function CritDamage_ApplyUltDamageMult(target, victim, weapon, multiplier, critchance, critdamage)
+    return CritDamage_ApplyDamageMultInternal(target, victim, weapon, multiplier, nil, critchance, critdamage, true)
 end
 
 local function CritDamage_Remove(target)
@@ -1396,87 +1421,200 @@ local function GodMode_SetSaveData(inst)
     end)
 end
 
+--------------------------------------------------------------------------
+-- Lifesteal Debuff
+--------------------------------------------------------------------------
+local LIFESTEAL_DEBUFF_KEY = "debuff_lifesteal"
+
+local function Lifesteal_RemoveFX(owner)
+    local fx = owner.lifestealing
+
+    if fx ~= nil and fx:IsValid() then
+        fx.AnimState:PlayAnimation("level1_pst")
+    end
+end
+
+local function Lifesteal_CreateFX(owner)
+    if owner.lifestealing ~= nil and owner.lifestealing:IsValid() then
+        return
+    end
+
+    local fx = SpawnPrefab("debuff_lifesteal_particles_fx")
+
+    if fx ~= nil then
+        owner.lifestealing = fx
+
+        fx.entity:SetParent(owner.entity)
+        fx.Transform:SetPosition(0, 0, 0)
+
+        fx:ListenForEvent("onremove", function()
+            if owner:IsValid() then
+                owner.lifestealing = nil
+            end
+        end)
+
+        fx:ListenForEvent("animover", function()
+            if fx.AnimState:IsCurrentAnimation("level1_pst") then
+                fx:Remove()
+            end
+        end)
+    end
+end
+
+local function Lifesteal_Apply(owner, data, debuff_duration, debuff_interval, debuff_amount, instant)
+    local victim = data ~= nil and data.victim or nil
+
+    local LIFESTEAL_DURATION = debuff_duration
+    local LIFESTEAL_INTERVAL = debuff_interval
+    local LIFESTEAL_AMOUNT   = debuff_amount
+
+    if victim ~= nil and (not victim:HasAnyTag(NON_LIFEFORM_TARGET_TAGS) or victim:HasTag("lifedrainable")) then
+        if owner ~= nil and owner.components.health ~= nil and victim.components.health ~= nil then
+            local health = owner.components.health
+
+            -- Min 1 health because low HP creatures like butterflies glitches the UI.
+            local amount = math.max(1, victim.components.health.maxhealth * LIFESTEAL_AMOUNT)
+
+            if amount <= 0 or health:IsDead() or health:IsInvincible() or not health:IsHurt() then
+                return
+            end
+
+            if not instant then
+                local ticks = math.min(math.ceil(LIFESTEAL_DURATION / LIFESTEAL_INTERVAL), math.max(1, math.floor(amount)))
+                local heal = amount / ticks
+                local remaining = amount
+
+                Lifesteal_CreateFX(owner)
+
+                for i = 1, ticks do
+                    owner:DoTaskInTime(i * LIFESTEAL_INTERVAL, function()
+                        if not owner:IsValid() or owner.components.health == nil or owner.components.health:IsDead() then
+                            Lifesteal_RemoveFX(owner)
+
+                            return
+                        end
+
+                        local health = owner.components.health
+
+                        if remaining <= 0 or not health:IsHurt() then
+                            Lifesteal_RemoveFX(owner)
+
+                            return
+                        end
+
+                        local actualheal = math.min(heal, remaining, health.maxhealth - health.currenthealth)
+
+                        if actualheal > 0 then
+                            health:DoDelta(actualheal, nil, LIFESTEAL_DEBUFF_KEY)
+                            remaining = remaining - actualheal
+                        end
+
+                        if remaining <= 0 or not health:IsHurt() or i == ticks then
+                            Lifesteal_RemoveFX(owner)
+                        end
+                    end)
+                end
+            else
+                Lifesteal_CreateFX(owner)
+
+                health:DoDelta(amount, nil, LIFESTEAL_DEBUFF_KEY)
+
+                owner:DoTaskInTime(LIFESTEAL_DURATION, function()
+                    if owner:IsValid() then
+                        Lifesteal_RemoveFX(owner)
+                    end
+                end)
+            end
+        end
+    end
+end
+
 return
 {
     -- Common Helpers.
-    GetTargetBBSize            = GetTargetBBSize,
+    GetTargetBBSize               = GetTargetBBSize,
 
     -- Sundered Debuff.
-    SUNDER_BIG_TAGS            = SUNDER_BIG_TAGS,
-    SUNDER_DEBUFF_KEY          = SUNDER_DEBUFF_KEY,
-    SUNDER_MODIFIER            = SUNDER_MODIFIER,
-    SUNDER_DURATION            = SUNDER_DURATION,
-    SUNDER_MAX_STACKS          = SUNDER_MAX_STACKS,
-    Sunder_IsBigTarget         = Sunder_IsBigTarget,
-    Sunder_Remove              = Sunder_Remove,
-    Sunder_RemoveStack         = Sunder_RemoveStack,
-    Sunder_Apply               = Sunder_Apply,
-    Sunder_GetStacks           = Sunder_GetStacks,
-    Sunder_IsSundered          = Sunder_IsSundered,
-    Sunder_GetModifier         = Sunder_GetModifier,
-    Sunder_GetMaxStacks        = Sunder_GetMaxStacks,
-    Sunder_GetDuration         = Sunder_GetDuration,
-    Sunder_GetSaveData         = Sunder_GetSaveData,
-    Sunder_SetSaveData         = Sunder_SetSaveData,
+    SUNDER_BIG_TAGS               = SUNDER_BIG_TAGS,
+    SUNDER_DEBUFF_KEY             = SUNDER_DEBUFF_KEY,
+    SUNDER_MODIFIER               = SUNDER_MODIFIER,
+    SUNDER_DURATION               = SUNDER_DURATION,
+    SUNDER_MAX_STACKS             = SUNDER_MAX_STACKS,
+    Sunder_IsBigTarget            = Sunder_IsBigTarget,
+    Sunder_Remove                 = Sunder_Remove,
+    Sunder_RemoveStack            = Sunder_RemoveStack,
+    Sunder_Apply                  = Sunder_Apply,
+    Sunder_GetStacks              = Sunder_GetStacks,
+    Sunder_IsSundered             = Sunder_IsSundered,
+    Sunder_GetModifier            = Sunder_GetModifier,
+    Sunder_GetMaxStacks           = Sunder_GetMaxStacks,
+    Sunder_GetDuration            = Sunder_GetDuration,
+    Sunder_GetSaveData            = Sunder_GetSaveData,
+    Sunder_SetSaveData            = Sunder_SetSaveData,
 
     -- Chilled Debuff.
-    CHILLED_DEBUFF_KEY         = CHILLED_DEBUFF_KEY,
-    CHILLED_SPEED_MODIFIER     = CHILLED_SPEED_MODIFIER,
-    CHILLED_DAMAGE_MODIFIER    = CHILLED_DAMAGE_MODIFIER,
-    CHILLED_DURATION           = CHILLED_DURATION,
-    CHILLED_MAX_STACKS         = CHILLED_MAX_STACKS,
-    Chilled_Remove             = Chilled_Remove,
-    Chilled_RemoveStack        = Chilled_RemoveStack,
-    Chilled_Apply              = Chilled_Apply,
-    Chilled_GetStacks          = Chilled_GetStacks,
-    Chilled_IsChilled          = Chilled_IsChilled,
-    Chilled_GetModifier        = Chilled_GetModifier,
-    Chilled_GetMaxStacks       = Chilled_GetMaxStacks,
-    Chilled_GetDuration        = Chilled_GetDuration,
-    Chilled_GetDamage          = Chilled_GetDamage,
-    Chilled_GetSaveData        = Chilled_GetSaveData,
-    Chilled_SetSaveData        = Chilled_SetSaveData,
+    CHILLED_DEBUFF_KEY            = CHILLED_DEBUFF_KEY,
+    CHILLED_SPEED_MODIFIER        = CHILLED_SPEED_MODIFIER,
+    CHILLED_DAMAGE_MODIFIER       = CHILLED_DAMAGE_MODIFIER,
+    CHILLED_DURATION              = CHILLED_DURATION,
+    CHILLED_MAX_STACKS            = CHILLED_MAX_STACKS,
+    Chilled_Remove                = Chilled_Remove,
+    Chilled_RemoveStack           = Chilled_RemoveStack,
+    Chilled_Apply                 = Chilled_Apply,
+    Chilled_GetStacks             = Chilled_GetStacks,
+    Chilled_IsChilled             = Chilled_IsChilled,
+    Chilled_GetModifier           = Chilled_GetModifier,
+    Chilled_GetMaxStacks          = Chilled_GetMaxStacks,
+    Chilled_GetDuration           = Chilled_GetDuration,
+    Chilled_GetDamage             = Chilled_GetDamage,
+    Chilled_GetSaveData           = Chilled_GetSaveData,
+    Chilled_SetSaveData           = Chilled_SetSaveData,
 
     -- Looting Debuff.
-    LOOTING_DEBUFF_KEY         = LOOTING_DEBUFF_KEY,
-    LOOTING_MODIFIER           = LOOTING_MODIFIER,
-    LOOTING_DURATION           = LOOTING_DURATION,
-    LOOTING_MAX_STACKS         = LOOTING_MAX_STACKS,
-    LOOTING_RADIUS             = LOOTING_RADIUS,
-    Looting_Remove             = Looting_Remove,
-    Looting_RemoveStack        = Looting_RemoveStack,
-    Looting_Apply              = Looting_Apply,
-    Looting_ApplyToArea        = Looting_ApplyToArea,
-    Looting_GetStacks          = Looting_GetStacks,
-    Looting_GetModifier        = Looting_GetModifier,
-    Looting_IsLooted           = Looting_IsLooted,
-    Looting_GetSaveData        = Looting_GetSaveData,
-    Looting_SetSaveData        = Looting_SetSaveData,
+    LOOTING_DEBUFF_KEY            = LOOTING_DEBUFF_KEY,
+    LOOTING_MODIFIER              = LOOTING_MODIFIER,
+    LOOTING_DURATION              = LOOTING_DURATION,
+    LOOTING_MAX_STACKS            = LOOTING_MAX_STACKS,
+    LOOTING_RADIUS                = LOOTING_RADIUS,
+    Looting_Remove                = Looting_Remove,
+    Looting_RemoveStack           = Looting_RemoveStack,
+    Looting_Apply                 = Looting_Apply,
+    Looting_ApplyToArea           = Looting_ApplyToArea,
+    Looting_GetStacks             = Looting_GetStacks,
+    Looting_GetModifier           = Looting_GetModifier,
+    Looting_IsLooted              = Looting_IsLooted,
+    Looting_GetSaveData           = Looting_GetSaveData,
+    Looting_SetSaveData           = Looting_SetSaveData,
 
     -- Crit Damage Debuff.
-    CRITDAMAGE_DEBUFF_KEY      = CRITDAMAGE_DEBUFF_KEY,
-    CRITDAMAGE_CHANCE_MIN      = CRITDAMAGE_CHANCE_MIN,
-    CRITDAMAGE_CHANCE_MAX      = CRITDAMAGE_CHANCE_MAX,
-    CRITDAMAGE_DAMAGE_MULT     = CRITDAMAGE_DAMAGE_MULT,
-    CritDamage_Apply           = CritDamage_Apply,
-    CritDamage_Remove          = CritDamage_Remove,
-    CritDamage_IsCritDamage    = CritDamage_IsCritDamage,
-    CritDamage_GetData         = CritDamage_GetData,
-    CritDamage_GetChance       = CritDamage_GetChance,
-    CritDamage_GetSanityChance = CritDamage_GetSanityChance,
-    CritDamage_AddBonus        = CritDamage_AddBonus,
-    CritDamage_RemoveBonus     = CritDamage_RemoveBonus,
-    CritDamage_GetSaveData     = CritDamage_GetSaveData,
-    CritDamage_SetSaveData     = CritDamage_SetSaveData,
+    CRITDAMAGE_DEBUFF_KEY         = CRITDAMAGE_DEBUFF_KEY,
+    CRITDAMAGE_CHANCE_MIN         = CRITDAMAGE_CHANCE_MIN,
+    CRITDAMAGE_CHANCE_MAX         = CRITDAMAGE_CHANCE_MAX,
+    CRITDAMAGE_DAMAGE_MULT        = CRITDAMAGE_DAMAGE_MULT,
+    CritDamage_Apply              = CritDamage_Apply,
+    CritDamage_Remove             = CritDamage_Remove,
+    CritDamage_IsCritDamage       = CritDamage_IsCritDamage,
+    CritDamage_GetData            = CritDamage_GetData,
+    CritDamage_GetChance          = CritDamage_GetChance,
+    CritDamage_GetSanityChance    = CritDamage_GetSanityChance,
+    CritDamage_AddBonus           = CritDamage_AddBonus,
+    CritDamage_RemoveBonus        = CritDamage_RemoveBonus,
+    CritDamage_ApplyUltDamageMult = CritDamage_ApplyUltDamageMult,
+    CritDamage_GetSaveData        = CritDamage_GetSaveData,
+    CritDamage_SetSaveData        = CritDamage_SetSaveData,
 
     -- God Mode Debuff.
-    GODMODE_DEBUFF_KEY         = GODMODE_DEBUFF_KEY,
-    GODMODE_THRESHOLD          = GODMODE_THRESHOLD,
-    GODMODE_DURATION           = GODMODE_DURATION,
-    GodMode_Remove             = GodMode_Remove,
-    GodMode_Apply              = GodMode_Apply,
-    GodMode_IsActive           = GodMode_IsActive,
-    GodMode_GetDuration        = GodMode_GetDuration,
-    GodMode_GetSaveData        = GodMode_GetSaveData,
-    GodMode_SetSaveData        = GodMode_SetSaveData,
+    GODMODE_DEBUFF_KEY            = GODMODE_DEBUFF_KEY,
+    GODMODE_THRESHOLD             = GODMODE_THRESHOLD,
+    GODMODE_DURATION              = GODMODE_DURATION,
+    GodMode_Remove                = GodMode_Remove,
+    GodMode_Apply                 = GodMode_Apply,
+    GodMode_IsActive              = GodMode_IsActive,
+    GodMode_GetDuration           = GodMode_GetDuration,
+    GodMode_GetSaveData           = GodMode_GetSaveData,
+    GodMode_SetSaveData           = GodMode_SetSaveData,
+
+    -- Lifesteal Debuff.
+    LIFESTEAL_DEBUFF_KEY          = LIFESTEAL_DEBUFF_KEY,
+    Lifesteal_Apply               = Lifesteal_Apply,
 }

@@ -197,6 +197,17 @@ AddRecipe2("vault_dagger",
     TECH.VAULT_REFINE_ONE, { nounlock = true }, { "CRAFTING_STATION" }
 )
 
+AddRecipe2("vault_spear",
+    {
+        Ingredient("vault_orb_refined", 1),
+        Ingredient("nightmarefuel", 4),
+        Ingredient("thulecite", 4),
+        Ingredient("blackgem", 3),
+    },
+
+    TECH.VAULT_REFINE_ONE, { nounlock = true }, { "CRAFTING_STATION" }
+)
+
 AddRecipe2("accessory_magic_candle",
     {
         Ingredient("livinglog", 2),

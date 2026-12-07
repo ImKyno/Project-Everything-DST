@@ -1,3 +1,5 @@
+local OEDebuffsDefs = require("prefabs/oe_debuffs_defs")
+
 local assets =
 {
     Asset("ANIM", "anim/antlion_sinkhole.zip"),
@@ -574,7 +576,12 @@ local function OnImpact(inst)
             end
 
             if ent.components.combat ~= nil and CanDamageTarget(inst, ent) then
-                ent.components.combat:GetAttacked(inst, DAMAGE, nil)
+                local attacker = inst.caster ~= nil and inst.caster:IsValid() and inst.caster or inst
+                local critweapon = inst.staff ~= nil and inst.staff:IsValid() and inst.staff or inst
+                local critmult = attacker.components ~= nil and attacker.components.combat ~= nil
+                and OEDebuffsDefs.CritDamage_ApplyUltDamageMult(attacker, ent, critweapon, 1, nil, nil) or 1
+
+                ent.components.combat:GetAttacked(attacker, DAMAGE * critmult, inst)
 
                 local hitfx = SpawnPrefab("firestaff_projectile_meteor_splash")
 
@@ -626,6 +633,7 @@ local function meteorfn()
 
     inst.caster = nil
     inst.staff = nil
+    inst.ignoreplanardefense = true
 
     inst.meteorwarning = SpawnPrefab("meteorwarning")
     inst.meteorwarning.entity:SetParent(inst.entity)

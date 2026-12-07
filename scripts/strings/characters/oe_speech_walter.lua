@@ -134,3 +134,10 @@ WALTER.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Bullseye!",
     "Coming through!",
 }
+
+WALTER.DESCRIBE.VAULT_SPEAR = "Imagine the battles this thing must have witnessed throughout the ages!"
+WALTER.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "I won't back off!",
+    "This one's gonna hurt!",
+}

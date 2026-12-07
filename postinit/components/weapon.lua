@@ -19,6 +19,9 @@ AddComponentPostInit("weapon", function(self)
     self.ultdamagecalc = nil
     self.ultcondition = nil
     self.ultprojectile = nil
+    self.ultcritchance = nil
+    self.ultcritdamage = nil
+    self.ignoreplanardefense = false
 
     self._projectile = nil
 
@@ -33,7 +36,7 @@ AddComponentPostInit("weapon", function(self)
         end
     end
 
-    function self:SetUltAttack(damage, damagemult, range, projectile, damagecalc, condition)
+    function self:SetUltAttack(damage, damagemult, range, projectile, damagecalc, condition, critchance, critdamage)
         self.hasultattack = true
         self.ultdamage = damage ~= nil and damage or self.damage
         self.ultdamagemult = damagemult ~= nil and damagemult or 1
@@ -54,6 +57,8 @@ AddComponentPostInit("weapon", function(self)
         self.ultprojectile = projectile
         self.ultdamagecalc = damagecalc
         self.ultcondition = condition
+        self.ultcritchance = critchance
+        self.ultcritdamage = critdamage
 
         if self.ultdamagecalc ~= nil then
             local originalcalc = self.ultdamagecalc
@@ -86,6 +91,14 @@ AddComponentPostInit("weapon", function(self)
 
     function self:HasUltAttack()
         return self.hasultattack
+    end
+
+    function self:SetIgnorePlanarDefense(enabled)
+        self.ignoreplanardefense = enabled == true
+    end
+
+    function self:ShouldIgnorePlanarDefense()
+        return self.ignoreplanardefense
     end
 
     function self:CanUltAttack()

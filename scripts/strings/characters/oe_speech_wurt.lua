@@ -142,3 +142,10 @@ WURT.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Take this, florp!",
     "Will not miss!",
 }
+
+WURT.DESCRIBE.VAULT_SPEAR = "Ooo! Mermfolk warriors would like it!"
+WURT.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "Get smashed!!",
+    "Sorry!!",
+}

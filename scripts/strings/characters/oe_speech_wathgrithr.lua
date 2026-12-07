@@ -134,3 +134,10 @@ WATHGRITHR.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Fly, blade of battle!",
     "Pierce them with fury!",
 }
+
+WATHGRITHR.DESCRIBE.VAULT_SPEAR = "A weapon worthy of the greatest warriors!"
+WATHGRITHR.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "I am the spear that pierces the heavens!",
+    "Harness conviction!",
+}

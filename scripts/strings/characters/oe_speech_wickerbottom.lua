@@ -140,3 +140,10 @@ WICKERBOTTOM.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Let's test its aerodynamic properties!",
     "A rather forceful delivery method.",
 }
+
+WICKERBOTTOM.DESCRIBE.VAULT_SPEAR = "Its design suggests a weapon of considerable ceremonial and military significance."
+WICKERBOTTOM.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "Behold the pinnacle of weapon craftsmanship!",
+    "Allow me to demonstrate its destructive potential!",
+}

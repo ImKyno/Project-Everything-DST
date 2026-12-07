@@ -379,7 +379,7 @@ TUNING.OE_ACCESSORIES =
 
             CRITDAMAGE =
             {
-                MODIFIER = 40, -- +40% Damage.
+                MODIFIER = 10, -- +10% Damage.
 
                 CHANCE =
                 {
@@ -1187,9 +1187,9 @@ TUNING.OE_VAULT_DAGGER =
 {
     USES = 250,
 
-    DAMAGE = 59.5,
+    DAMAGE = 51,
     COOLDOWN = 2,
-    SHADOWLEVEL = 1,
+    SHADOWLEVEL = 2,
 
     COMBO_AMOUNT = 5,
     COMBO_TIMEOUT = 3,
@@ -1205,5 +1205,34 @@ TUNING.OE_VAULT_DAGGER =
     {
         CAN_ULT = true,
         RANGE = 10,
+    },
+}
+
+TUNING.OE_VAULT_SPEAR =
+{
+    USES = 200,
+
+    DAMAGE = 68,
+    COOLDOWN = 30,
+    SHADOWLEVEL = 2,
+
+    CRITDAMAGE =
+    {
+        MODIFIER = 20,
+    },
+
+    LIFESTEAL =
+    {
+        AMOUNT = 0.01, -- I tried 0.05, 0.10 and they were waaaay to high.
+        DURATION = 1.5,
+    },
+
+    ULT =
+    {
+        CAN_ULT = true,
+        USES = 3, -- Per target hit.
+        RANGE = 20,
+        RADIUS = 6.5, -- Radius is the AOE, not cast range.
+        CRIT_RADIUS = 3,
     },
 }

@@ -5,8 +5,6 @@ local assets =
     Asset("ANIM", "anim/vault_dagger.zip"),
     Asset("ANIM", "anim/swap_vault_dagger.zip"),
 
-    Asset("ANIM", "anim/shadow_transform_fx.zip"),
-
     Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
     Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
     Asset("ATLAS_BUILD", "images/inventoryimages/oe_inventoryimages.xml", 256),
@@ -19,7 +17,7 @@ local prefabs =
 
     "itemmimic_puff",
     "tophat_shadow_fx",
-    "vault_dagger_fx",
+    "debuff_vault_dagger_particles_fx",
 
     "vault_dagger_classified",
 }
@@ -81,12 +79,36 @@ local function OnToPocket(inst, owner)
 
     inst.vault_dagger_classified:OnSetTarget(owner.components.inventoryitem ~= nil
     and owner.components.inventoryitem.owner or owner)
+
+    if inst.components.sentientdagger ~= nil then
+        inst.components.sentientdagger:CancelGroundTalkTask()
+    end
+
+    if owner.components.container ~= nil and inst.components.sentientdagger ~= nil then
+        inst.components.sentientdagger:OnStoredInContainer()
+    end
 end
 
 local function OnToGround(inst)
     OnUnstore(inst)
 
     inst.vault_dagger_classified:OnSetTarget(nil)
+
+    if inst.components.sentientdagger ~= nil then
+        inst.components.sentientdagger:OnGrounded()
+    end
+end
+
+local function OnHaunt(inst, haunter)
+    if haunter ~= nil and haunter:HasTag("playerghost") then
+        if inst.components.sentientdagger ~= nil then
+            inst.components.sentientdagger:Say("HAUNTED", nil, 1)
+        end
+
+        return true
+    end
+
+    return false
 end
 
 local function OnDoneTalking(inst)
@@ -545,6 +567,10 @@ end
 local function OnExitLimbo(inst)
     if inst.components.equippable ~= nil and not inst.components.equippable:IsEquipped() then
         OnShowGroundFX(inst)
+
+        if inst.components.sentientdagger ~= nil then
+            inst.components.sentientdagger:OnGrounded()
+        end
     end
 end
 
@@ -625,9 +651,11 @@ local function fn()
         return inst
     end
 
+    inst.components.floater:SetBankSwapOnFloat(true, -9, { sym_build = "swap_vault_dagger", sym_name = "swap_vault_dagger" })
+
     inst.ult_cooldown = TUNING.OE_VAULT_DAGGER.COOLDOWN
     inst.ult_reticule_prefab = "reticulelong"
-    inst.ult_return_fx = "vault_dagger_fx"
+    inst.ult_return_fx = "debuff_vault_dagger_particles_fx"
 
     inst.vault_dagger_classified = SpawnPrefab("vault_dagger_classified")
     inst.vault_dagger_classified.entity:SetParent(inst.entity)
@@ -652,7 +680,7 @@ local function fn()
     inst:AddComponent("weapon")
     inst.components.weapon:SetDamage(TUNING.OE_VAULT_DAGGER.DAMAGE)
     inst.components.weapon:SetOnAttack(OnAttack)
-    inst.components.weapon:SetUltAttack(TUNING.OE_VAULT_DAGGER.DAMAGE, 2, TUNING.OE_VAULT_DAGGER.ULT.RANGE, nil, nil, OnCanUseUlt)
+    inst.components.weapon:SetUltAttack(TUNING.OE_VAULT_DAGGER.DAMAGE * 2, 1, TUNING.OE_VAULT_DAGGER.ULT.RANGE, nil, nil, OnCanUseUlt)
 
     inst:AddComponent("aoespell")
     inst.components.aoespell:SetSpellFn(OnCastUlt)
@@ -690,6 +718,10 @@ local function fn()
         OnShowEquippedFX(inst, owner)
     elseif not inst:IsInLimbo() then
         OnShowGroundFX(inst)
+
+        if inst.components.sentientdagger ~= nil then
+            inst.components.sentientdagger:OnGrounded()
+        end
     end
 
     inst._oncontainerownerchanged = function(container)
@@ -709,37 +741,9 @@ local function fn()
     OnUpdateUltTargeting(inst)
 
     MakeHauntableLaunch(inst)
+    AddHauntableCustomReaction(inst, OnHaunt, true, false, true)
 
     return inst
 end
 
-local function fxfn()
-    local inst = CreateEntity()
-
-    inst.entity:AddTransform()
-    inst.entity:AddAnimState()
-    inst.entity:AddNetwork()
-
-    inst.AnimState:SetBank("shadow_transform_fx")
-    inst.AnimState:SetBuild("shadow_transform_fx")
-    inst.AnimState:PlayAnimation("transform")
-
-    inst:AddTag("FX")
-    inst:AddTag("NOCLICK")
-    inst:AddTag("NOBLOCK")
-
-    inst.entity:SetPristine()
-
-    if not TheWorld.ismastersim then
-        return inst
-    end
-
-    inst.persists = false
-
-    inst:ListenForEvent("animover", inst.Remove)
-
-    return inst
-end
-
-return Prefab("vault_dagger", fn, assets, prefabs),
-Prefab("vault_dagger_fx", fxfn, assets)
+return Prefab("vault_dagger", fn, assets, prefabs)

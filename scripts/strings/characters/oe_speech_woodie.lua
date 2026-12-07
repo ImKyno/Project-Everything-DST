@@ -134,3 +134,10 @@ WOODIE.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Heads up!",
     "Take a little poke!",
 }
+
+WOODIE.DESCRIBE.VAULT_SPEAR = "There's a lot of history behind this thing."
+WOODIE.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "Take this, you lumbering brute!",
+    "I'll put you six feet under!",
+}

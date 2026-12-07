@@ -20,6 +20,8 @@ local INIT_POSTINIT_COMPONENTS =
     "health",
     "inventoryitem_replica",
     "lootdropper",
+    "planardefense",
+    "planarentity",
     "playercontroller",
     "projectile",
     "quaker",

@@ -245,7 +245,7 @@ Beta Circuits Tinkering II boosts this circuit to provide 50% waterproofness.
 
 SPECIALINFO.VAULT_DAGGER =
 [[
-Intent: Increases Critical Strike Chance by 20%
+Intent: Increases Critical Strike Chance by 20%.
 
 Thousand Blades: Every 5 consecutive hits against the same target within 3 seconds strikes them multiple times.
 
@@ -256,6 +256,21 @@ Special Ability - Shadow Hurl: Throws the Possessed Dagger and stops at the firs
 Shadow Hurl has a 2 seconds Cooldown.
 
 "The only thing I know for real."
+]]
+
+SPECIALINFO.VAULT_SPEAR =
+[[
+Resolve: Increases Critical Strike Damage by 20%.
+
+When fully charged, press right-click to use its Special Ability.
+
+Special Ability - Grim Deliverance: Leaps into the air to the target location and slams the ground unleashing a shockwave that deals twice the damage to all targets and heals the survivor for 1% of every target's maximum health.
+
+Targets at the center always receive Critical Damage and are inflicted with Sundered Debuff.
+
+Grim Deliverance has a 30 seconds Cooldown.
+
+"SALVATION IN BLOODSHED!"
 ]]
 
 SPECIALINFO.ACCESSORY_BISHOPHEAD =

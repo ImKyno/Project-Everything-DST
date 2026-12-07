@@ -550,6 +550,27 @@ local OE_SCRAPBOOK_ITEMS =
         specialinfo    = "VAULT_DAGGER",
     },
 
+    vault_spear        =
+    {
+        name           = "vault_spear",
+        prefab         = "vault_spear",
+        tex            = "vault_spear.tex",
+        type           = "item",
+        subcat         = "weapon",
+        weapondamage   = TUNING.OE_VAULT_SPEAR.DAMAGE,
+        finiteuses     = TUNING.OE_VAULT_SPEAR.USES,
+        dapperness     = TUNING.CRAZINESS_MED,
+        bank           = "vault_spear",
+        build          = "vault_spear",
+        anim           = "idle",
+        animoffsetx    = 10,
+        animoffsety    = 20,
+        animoffsetbgx  = 15,
+        animoffsetbgy  = -35,
+        deps           = { "thulecite", "nightmarefuel", "vault_orb_refined", "blackgem" },
+        specialinfo    = "VAULT_SPEAR",
+    },
+
     wagstaff_radio =
     {
         name           = "wagstaff_radio",

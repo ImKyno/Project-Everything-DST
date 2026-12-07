@@ -134,3 +134,10 @@ WARLY.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "A little taste of doom!",
     "Bon appétit!",
 }
+
+WARLY.DESCRIBE.VAULT_SPEAR = "It carries the legacy of a lost civilization."
+WARLY.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "A most exquisite execution!",
+    "Time for the final course!",
+}

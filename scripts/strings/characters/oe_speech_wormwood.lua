@@ -134,3 +134,10 @@ WORMWOOD.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Fly!",
     "Go! Go!",
 }
+
+WORMWOOD.DESCRIBE.VAULT_SPEAR = "Strong stick! Like roots!"
+WORMWOOD.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "Back to the ground!",
+    "Huff!",
+}

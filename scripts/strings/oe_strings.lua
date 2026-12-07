@@ -18,6 +18,7 @@ STRINGS.NAMES.HOUNDSTOOTH_BLOWPIPE_ULTIMATE = "Lunar Strike"
 STRINGS.NAMES.FIRESTAFF_UPGRADED_ULTIMATE = "Ignis Ardere"
 STRINGS.NAMES.ICESTAFF_UPGRADED_ULTIMATE = "Glacies Claudere"
 STRINGS.NAMES.VAULT_DAGGER_ULTIMATE = "Shadow Hurl"
+STRINGS.NAMES.VAULT_SPEAR_ULTIMATE = "Grim Deliverance"
 
 STRINGS.NAMES.WX78MODULE_MAXSTATS = "Juggernaut Circuit"
 STRINGS.RECIPE_DESC.WX78MODULE_MAXSTATS = "Unmatched chassis performance to reign over the weak."
@@ -166,3 +167,6 @@ STRINGS.RECIPE_DESC.WAGSTAFF_TRACKER = "It must be somewhere around here..."
 
 STRINGS.NAMES.VAULT_DAGGER = "Possessed Dagger"
 STRINGS.RECIPE_DESC.VAULT_DAGGER = "A blade that strikes with a will of its own."
+
+STRINGS.NAMES.VAULT_SPEAR = "Thulecite Impaler"
+STRINGS.RECIPE_DESC.VAULT_SPEAR = "Wield the might of a long forgotten army."

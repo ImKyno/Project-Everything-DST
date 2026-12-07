@@ -134,3 +134,10 @@ WEBBER.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Incoming!",
     "Let's see you dodge this!",
 }
+
+WEBBER.DESCRIBE.VAULT_SPEAR = "It must have belonged to a very powerful warrior a long, long time ago."
+WEBBER.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "This one's for all of us!",
+    "Get ready for a world of hurt!"
+}

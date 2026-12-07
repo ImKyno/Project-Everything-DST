@@ -2,6 +2,7 @@ local assets =
 {
     Asset("ANIM", "anim/gems_upgraded.zip"),
     Asset("ANIM", "anim/malbatross_feathers_fx.zip"),
+    Asset("ANIM", "anim/shadow_transform_fx.zip"),
 }
 
 local function blackrosefxfn()
@@ -64,5 +65,34 @@ local function malbatrossfxfn()
     return inst
 end
 
+local function vaultdaggerfxfn()
+    local inst = CreateEntity()
+
+    inst.entity:AddTransform()
+    inst.entity:AddAnimState()
+    inst.entity:AddNetwork()
+
+    inst.AnimState:SetBank("shadow_transform_fx")
+    inst.AnimState:SetBuild("shadow_transform_fx")
+    inst.AnimState:PlayAnimation("transform")
+
+    inst:AddTag("FX")
+    inst:AddTag("NOCLICK")
+    inst:AddTag("NOBLOCK")
+
+    inst.entity:SetPristine()
+
+    if not TheWorld.ismastersim then
+        return inst
+    end
+
+    inst.persists = false
+
+    inst:ListenForEvent("animover", inst.Remove)
+
+    return inst
+end
+
 return Prefab("debuff_black_rose_particles_fx", blackrosefxfn, assets),
-Prefab("debuff_malbatross_particles_fx", malbatrossfxfn, assets)
+Prefab("debuff_malbatross_particles_fx", malbatrossfxfn, assets),
+Prefab("debuff_vault_dagger_particles_fx", vaultdaggerfxfn, assets)

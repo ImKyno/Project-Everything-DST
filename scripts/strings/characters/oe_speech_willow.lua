@@ -134,3 +134,10 @@ WILLOW.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Catch this!",
     "Time to get stabbed!",
 }
+
+WILLOW.DESCRIBE.VAULT_SPEAR = "This glaive is tremendous!"
+WILLOW.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "Burn in my wrath!",
+    "I'll drive you into the ground!",
+}

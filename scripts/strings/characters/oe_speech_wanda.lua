@@ -134,3 +134,10 @@ WANDA.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "Time to make a point.",
     "Let's not waste a second.",
 }
+
+WANDA.DESCRIBE.VAULT_SPEAR = "What were they fighting against to need one of those?"
+WANDA.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "Atone for your sins!",
+    "Repent!",
+}

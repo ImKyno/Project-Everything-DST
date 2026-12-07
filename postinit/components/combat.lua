@@ -1,7 +1,22 @@
 -- Edited from Forge Items Pack: https://steamcommunity.com/sharedfiles/filedetails/?id=3721006565
-local _G           = GLOBAL
-local require      = _G.require
-local SpDamageUtil = require("components/spdamageutil")
+local _G            = GLOBAL
+local require       = _G.require
+local SpDamageUtil  = require("components/spdamageutil")
+local OEDebuffsDefs = require("prefabs/oe_debuffs_defs")
+
+local function PackTypeShii(...)
+    return { n = _G.select("#", ...), ... }
+end
+
+local function ShouldIgnorePlanarDefense(attacker, weapon)
+    local attackercombat = attacker ~= nil and attacker.components ~= nil and attacker.components.combat or nil
+    local weaponcomponent = weapon ~= nil and weapon.components ~= nil and weapon.components.weapon or nil
+
+    return (attackercombat ~= nil and attackercombat.ignoreplanardefense == true)
+    or (weaponcomponent ~= nil and weaponcomponent.ignoreplanardefense == true)
+    or (attacker ~= nil and attacker.ignoreplanardefense == true)
+    or (weapon ~= nil and weapon.ignoreplanardefense == true)
+end
 
 AddComponentPostInit("combat", function(self)
     if self._ultattack_combat then
@@ -9,6 +24,37 @@ AddComponentPostInit("combat", function(self)
     end
 
     self._ultattack_combat = true
+    self.ignoreplanardefense = false
+
+    function self:SetIgnorePlanarDefense(enabled)
+        self.ignoreplanardefense = enabled == true
+    end
+
+    function self:ShouldIgnorePlanarDefense()
+        return self.ignoreplanardefense
+    end
+
+    local _GetAttacked_Internal = self.GetAttacked_Internal
+
+    function self:GetAttacked_Internal(attacker, damage, weapon, stimuli, spdamage, from_doattack, ...)
+        if not ShouldIgnorePlanarDefense(attacker, weapon) then
+            return _GetAttacked_Internal(self, attacker, damage, weapon, stimuli, spdamage, from_doattack, ...)
+        end
+
+        local previous = self._ignore_planar_defense
+        self._ignore_planar_defense = true
+
+        local result = PackTypeShii(_G.pcall(_GetAttacked_Internal, self, attacker, damage, weapon, stimuli,
+        spdamage, from_doattack, ...))
+
+        self._ignore_planar_defense = previous
+
+        if not result[1] then
+            _G.error(result[2], 0)
+        end
+
+        return _G.unpack(result, 2, result.n)
+    end
 
     local _GetAttackRange = self.GetAttackRange
 
@@ -116,7 +162,11 @@ AddComponentPostInit("combat", function(self)
                 end
 
                 if weaponcomponent.ultdamage ~= nil then
-                    local damage = weaponcomponent.ultdamage * (multiplier or 1) * (weaponcomponent.ultdamagemult or 1)
+                    local critmult = OEDebuffsDefs.CritDamage_ApplyUltDamageMult(self.inst, target,
+                    weapon, multiplier, weaponcomponent.ultcritchance, weaponcomponent.ultcritdamage)
+
+                    local damage = weaponcomponent.ultdamage * (multiplier or 1)
+                    * (weaponcomponent.ultdamagemult or 1) * critmult
 
                     return damage, nil
                 end

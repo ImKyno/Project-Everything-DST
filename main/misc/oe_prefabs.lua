@@ -47,6 +47,8 @@ PrefabFiles =
     "oe_staff_upgraded_fx",
     "oe_vault_dagger",
     "oe_vault_dagger_classified",
+    "oe_vault_spear",
+    "oe_vault_spear_fx",
     "oe_wagdroneally",
     "oe_wagdroneally_projectile",
     "oe_wagstaff_radio",

@@ -134,3 +134,10 @@ WORTOX.ANNOUNCE_VAULT_DAGGER_ULTIMATE =
     "A little stab from afar!",
     "Fly, sharp friend, fly!",
 }
+
+WORTOX.DESCRIBE.VAULT_SPEAR = "A relic of forgotten days!"
+WORTOX.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
+{
+    "Torment!",
+    "Dance upon my glaive, mortal!",
+}
