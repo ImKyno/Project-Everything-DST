@@ -1236,3 +1236,39 @@ TUNING.OE_VAULT_SPEAR =
         CRIT_RADIUS = 3,
     },
 }
+
+TUNING.OE_SLINGSHOTPARTS =
+{
+    BANDS =
+    {
+        BEARGER =
+        {
+            RANGE_MULT = 1.3,
+            SPEED_MULT = 1.3,
+
+            CRITDAMAGE =
+            {
+                MODIFIER = 30,
+            },
+        },
+    },
+
+    HANDLES =
+    {
+        DRAGONFLY =
+        {
+            SPEEDUP = 3,
+
+            TIMEOUT =
+            {
+                SHOOT = 7,
+                SPECIAL = 11,
+            },
+
+            CRITDAMAGE =
+            {
+                CHANCE = 0.30,
+            },
+        },
+    },
+}

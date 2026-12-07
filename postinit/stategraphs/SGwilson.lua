@@ -243,7 +243,83 @@ local function AttackSpeedStategraphPostInit(sg)
     end
 end
 
+-- wtffff slingshot perks are defined in the SG ??
+local function SlingshotStategraphPostInit(sg)
+    local _slingshot_shoot = sg.states["slingshot_shoot"]
+    local _slingshot_shoot_onenter = _slingshot_shoot.onenter
+
+    _slingshot_shoot.onenter = function(inst, ...)
+        local weapon = inst.components.inventory:GetEquippedItem(_G.EQUIPSLOTS.HANDS)
+
+        local dragonfly = weapon ~= nil and weapon.components.slingshotmods ~= nil
+        and weapon.components.slingshotmods:HasPartName("slingshot_handle_dragonfly")
+
+        local previouschain = inst.sg.mem.slingshotchain
+
+        _slingshot_shoot_onenter(inst, ...)
+
+        if dragonfly then
+            local timeout = TUNING.OE_SLINGSHOTPARTS.HANDLES.DRAGONFLY.TIMEOUT.SHOOT
+            local rampingspeed = true
+
+            if inst.sg.statemem.chained then
+                if (previouschain or 0) < 1 then
+                    inst.sg.statemem.chain = 1
+                    timeout = timeout - 1
+                elseif previouschain < 2 then
+                    inst.sg.statemem.chain = 2
+                    timeout = timeout - 2
+                elseif previouschain < 3 then
+                    inst.sg.statemem.chain = 3
+                    timeout = timeout - 3
+                    inst.sg.statemem.chainspeedfx = true
+                else
+                    inst.sg.statemem.chain = 3
+                    timeout = timeout - 6
+                end
+            else
+                inst.sg.mem.slingshotchain = rampingspeed and 0 or nil
+            end
+
+            inst.sg:SetTimeout(timeout * _G.FRAMES)
+        end
+    end
+
+    local _slingshot_special = sg.states["slingshot_special"]
+    local _slingshot_special_onenter = _slingshot_special.onenter
+
+    _slingshot_special.onenter = function(inst, ...)
+        _slingshot_special_onenter(inst, ...)
+
+        local weapon = inst.components.inventory:GetEquippedItem(_G.EQUIPSLOTS.HANDS)
+
+        local dragonfly = weapon ~= nil and weapon.components.slingshotmods ~= nil
+        and weapon.components.slingshotmods:HasPartName("slingshot_handle_dragonfly")
+
+        if dragonfly then
+            inst.sg:SetTimeout(TUNING.OE_SLINGSHOTPARTS.HANDLES.DRAGONFLY.TIMEOUT.SPECIAL * _G.FRAMES)
+        end
+    end
+
+    local _slingshot_charge = sg.states["slingshot_charge"]
+    local _slingshot_charge_onenter = _slingshot_charge.onenter
+
+    _slingshot_charge.onenter = function(inst, ...)
+        _slingshot_charge_onenter(inst, ...)
+
+        local weapon = inst.components.inventory:GetEquippedItem(_G.EQUIPSLOTS.HANDS)
+
+        local dragonfly = weapon ~= nil and weapon.components.slingshotmods ~= nil
+        and weapon.components.slingshotmods:HasPartName("slingshot_handle_dragonfly")
+
+        if dragonfly then
+            inst.sg.statemem.speedup = TUNING.OE_SLINGSHOTPARTS.HANDLES.DRAGONFLY.SPEEDUP
+        end
+    end
+end
+
 AddStategraphPostInit("wilson", UltimateStategraphPostInit)
 AddStategraphPostInit("wilson", AbacusStategraphPostInit)
 AddStategraphPostInit("wilson", OrangeRingStategraphPostInit)
 AddStategraphPostInit("wilson", AttackSpeedStategraphPostInit)
+AddStategraphPostInit("wilson", SlingshotStategraphPostInit)

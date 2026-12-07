@@ -170,3 +170,9 @@ STRINGS.RECIPE_DESC.VAULT_DAGGER = "A blade that strikes with a will of its own.
 
 STRINGS.NAMES.VAULT_SPEAR = "Thulecite Impaler"
 STRINGS.RECIPE_DESC.VAULT_SPEAR = "Wield the might of a long forgotten army."
+
+STRINGS.NAMES.SLINGSHOT_BAND_BEARGER = "Thick Fur Slingshot Band"
+STRINGS.RECIPE_DESC.SLINGSHOT_BAND_BEARGER = "Sling even farther and harder!"
+
+STRINGS.NAMES.SLINGSHOT_HANDLE_DRAGONFLY = "Slingshot Scaled Grip"
+STRINGS.RECIPE_DESC.SLINGSHOT_HANDLE_DRAGONFLY = "Sling critically!"

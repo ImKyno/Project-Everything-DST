@@ -72,6 +72,7 @@ local INIT_POSTINIT_PREFABS =
     "player",
     "rocky",
     "rubble",
+    "slingshot",
     "statueruins",
     "tentacle_pillar",
     "tree_rock_data",

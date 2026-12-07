@@ -530,6 +530,40 @@ local OE_SCRAPBOOK_ITEMS =
         specialinfo    = "ROCKYGAUNTLET",
     },
 
+    slingshot_band_bearger =
+    {
+        name           = "slingshot_band_bearger",
+        prefab         = "slingshot_band_bearger",
+        tex            = "slingshot_band_bearger.tex",
+        type           = "item",
+        subcat         = "slingshotpart",
+        craftingprefab = "walter",
+        bank           = "slingshot_bands_upgraded",
+        build          = "slingshot_bands_upgraded",
+        anim           = "idle_bearger",
+        animoffsety    = 10,
+        animoffsetbgy  = -25,
+        deps           = { "bearger_fur", "slingshotmodkit", "slingshot" },
+        specialinfo    = "SLINGSHOT_BAND_BEARGER",
+    },
+
+    slingshot_handle_dragonfly =
+    {
+        name           = "slingshot_handle_dragonfly",
+        prefab         = "slingshot_handle_dragonfly",
+        tex            = "slingshot_handle_dragonfly.tex",
+        type           = "item",
+        subcat         = "slingshotpart",
+        craftingprefab = "walter",
+        bank           = "slingshot_handles_upgraded",
+        build          = "slingshot_handles_upgraded",
+        anim           = "idle_dragonfly",
+        animoffsety    = 10,
+        animoffsetbgy  = -35,
+        deps           = { "dragon_scales", "slingshotmodkit", "slingshot" },
+        specialinfo    = "SLINGSHOT_HANDLE_DRAGONFLY",
+    },
+
     vault_dagger       =
     {
         name           = "vault_dagger",

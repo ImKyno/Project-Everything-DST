@@ -350,6 +350,22 @@ AddCharacterRecipe("book_lunarstrike",
     TECH.BOOKCRAFT_ONE, { builder_tag = "bookbuilder" }
 )
 
+AddCharacterRecipe("slingshot_band_bearger",
+    {
+        Ingredient("bearger_fur", 1),
+    },
+
+    TECH.NONE, { builder_skill = "walter_slingshot_bands", nounlock = true }, { "CHARACTER" }
+)
+
+AddCharacterRecipe("slingshot_handle_dragonfly",
+    {
+        Ingredient("dragon_scales", 1),
+    },
+
+    TECH.NONE, { builder_skill = "walter_slingshot_handles", nounlock = true }, { "CHARACTER" }
+)
+
 AddCharacterRecipe("wx78module_maxstats",
     {
         Ingredient("scandata",             20),
@@ -360,7 +376,6 @@ AddCharacterRecipe("wx78module_maxstats",
     TECH.ROBOTMODULECRAFT_ONE, { builder_tag = "upgrademoduleowner" }, { "CHARACTER", "RESTORATION" }
 )
 
--- Impervious Circuit.
 AddCharacterRecipe("wx78module_waterproof",
     {
         Ingredient("scandata",      6),

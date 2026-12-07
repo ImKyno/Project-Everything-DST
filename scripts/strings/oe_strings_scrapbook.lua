@@ -223,6 +223,22 @@ Tracks the item stored inside its container.
 The dial pulse grows stronger as the survivor gets closer to the nearest item or thing that can give a copy of it.
 ]]
 
+SPECIALINFO.SLINGSHOT_BAND_BEARGER =
+[[
+Resolve: Increases Critical Strike Damage by 30%.
+
+It greatly increases how far you can shoot and how fast your ammo travels.
+]]
+
+SPECIALINFO.SLINGSHOT_HANDLE_DRAGONFLY =
+[[
+Intent: Increases Critical Strike Chance by 30%.
+
+It moderately increases your firing rate, which will ramp up if you shoot continuously.
+
+Prevents your Slingshot from catching on fire.
+]]
+
 SPECIALINFO.WX78MODULE_MAXSTATS =
 [[
 Plugs into WX-78's Alpha circuit board. Crafting recipe is scanned from Enlightened W.A.R.B.O.T.

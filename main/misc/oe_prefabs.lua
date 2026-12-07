@@ -43,6 +43,7 @@ PrefabFiles =
     "oe_mooneye",
     "oe_rockyclaw",
     "oe_rockygauntlet",
+    "oe_slingshotparts",
     "oe_staff_upgraded",
     "oe_staff_upgraded_fx",
     "oe_vault_dagger",
