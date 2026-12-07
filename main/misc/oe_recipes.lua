@@ -8,6 +8,16 @@ local BOOMERANG_RECIPE  = _G.AllRecipes["boomerang"]
 local FIRESTAFF_RECIPE  = _G.AllRecipes["firestaff"]
 local OPALGEM_RECIPE    = _G.AllRecipes["transmute_opalpreciousgem"]
 
+local function SlingshotAmmoSGState(recipe, doer)
+    return doer.components.skilltreeupdater and doer.components.skilltreeupdater:IsActivated("walter_ammo_efficiency")
+    and "domediumaction" or nil
+end
+
+local function SlingshotAmmoNumToGive(recipe, doer)
+    return doer.components.skilltreeupdater and doer.components.skilltreeupdater:IsActivated("walter_ammo_efficiency")
+    and recipe.numtogive * 1.5 or nil
+end
+
 table.insert(OPALGEM_RECIPE.ingredients, Ingredient("blackgem", 1))
 
 if TUNING.OE_BOOMERANG.ENABLED and BOOMERANG_RECIPE then
@@ -348,6 +358,50 @@ AddCharacterRecipe("book_lunarstrike",
     },
 
     TECH.BOOKCRAFT_ONE, { builder_tag = "bookbuilder" }
+)
+
+AddCharacterRecipe("slingshotammo_execute",
+    {
+        Ingredient("horrorfuel", 1),
+        Ingredient("blackgem", 1),
+    },
+
+    TECH.ANCIENT_TWO,
+    
+    {
+        no_deconstruction     = true,
+        allowautopick         = true,
+        force_hint            = true,
+        station_tag           = "ancient_station",
+        builder_skill         = "walter_ammo_shadow",
+        sg_state              = SlingshotAmmoSGState,
+        numtogive             = 20,
+        override_numtogive_fn = SlingshotAmmoNumToGive,
+    },
+    
+    { "CHARACTER", "CRAFTING_STATION" }
+)
+
+AddCharacterRecipe("slingshotammo_opalprecious",
+    {
+        Ingredient("moonstorm_spark", 1),
+        Ingredient("opalpreciousgem", 1),
+    },
+
+    TECH.CELESTIAL_THREE,
+    
+    {
+        no_deconstruction     = true,
+        allowautopick         = true,
+        force_hint            = true,
+        station_tag           = "celestial_station",
+        builder_skill         = "walter_ammo_lunar",
+        sg_state              = SlingshotAmmoSGState,
+        numtogive             = 20,
+        override_numtogive_fn = SlingshotAmmoNumToGive,
+    },
+    
+    { "CHARACTER", "CRAFTING_STATION" }
 )
 
 AddCharacterRecipe("slingshot_band_bearger",

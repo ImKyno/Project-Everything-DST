@@ -8,6 +8,9 @@ local assets =
     Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
     Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
     Asset("ATLAS_BUILD", "images/inventoryimages/oe_inventoryimages.xml", 256),
+
+    Asset("SOUNDPACKAGE", "sound/oe_sounds.fev"),
+    Asset("SOUND", "sound/oe_sfx.fsb"),
 }
 
 local prefabs =
@@ -122,6 +125,9 @@ local function OnLeap(inst, caster, weapon, targetpos)
     end
 
     if caster ~= nil then
+        caster.SoundEmitter:KillSound("land")
+        caster.SoundEmitter:PlaySound("oe_sounds/common/vault_spear/land", "land", 0.4)
+
         local cooldown = inst.ult_cooldown + TUNING.OE_MISC.ULT_ANNOUNCEMENT_COOLDOWN
         caster:PushEvent("oncastultimate", { cooldown = cooldown, item = inst })
     end
@@ -153,6 +159,9 @@ local function OnCastUlt(inst, caster, targetpos)
     end
 
     if caster ~= nil then
+        caster.SoundEmitter:KillSound("leap")
+        caster.SoundEmitter:PlaySound("oe_sounds/common/vault_spear/leap", "leap", 0.4)
+
         caster:PushEvent("combat_superjump", { targetpos = targetpos, weapon = inst })
     end
 
@@ -275,6 +284,7 @@ local function fn()
     inst:AddTag("weapon")
     inst:AddTag("superjump")
     inst:AddTag("aoeweapon_leap")
+    inst:AddTag("shadow_item")
     inst:AddTag("shadowlevel")
     inst:AddTag("rechargeable")
     inst:AddTag("weaponultimate")

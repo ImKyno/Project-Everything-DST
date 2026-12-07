@@ -223,6 +223,18 @@ Tracks the item stored inside its container.
 The dial pulse grows stronger as the survivor gets closer to the nearest item or thing that can give a copy of it.
 ]]
 
+SPECIALINFO.SLINGSHOTAMMO_EXECUTE =
+[[
+Deathsworn: Critical Strikes have a chance to execute targets.
+
+Does not work against some creatures and Giants.
+]]
+
+SPECIALINFO.SLINGSHOTAMMO_OPALPRECIOUS =
+[[
+Divine Intervention: Critical Strikes grants Invincibility for 2 seconds stacking up indefinitely.
+]]
+
 SPECIALINFO.SLINGSHOT_BAND_BEARGER =
 [[
 Resolve: Increases Critical Strike Damage by 30%.

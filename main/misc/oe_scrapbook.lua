@@ -564,6 +564,50 @@ local OE_SCRAPBOOK_ITEMS =
         specialinfo    = "SLINGSHOT_HANDLE_DRAGONFLY",
     },
 
+    slingshotammo_execute =
+    {
+        name           = "slingshotammo_execute",
+        prefab         = "slingshotammo_execute",
+        tex            = "slingshotammo_execute.tex",
+        type           = "item",
+        subcat         = "slingshotammo",
+        craftingprefab = "walter",
+        healthvalue    = 10,
+        hungervalue    = 1,
+        sanityvalue    = 0,
+        foodtype       = "ELEMENTAL",
+        weapondamage   = 51,
+        dapperness     = TUNING.CRAZINESS_SMALL,
+        bank           = "slingshotammo_upgraded",
+        build          = "slingshotammo_upgraded",
+        overridesymbol = { "rock", "slingshotammo_upgraded", "execute" },
+        anim           = "idle",
+        deps           = { "blackgem", "horrorfuel" },
+        specialinfo    = "SLINGSHOTAMMO_EXECUTE",
+    },
+
+    slingshotammo_opalprecious =
+    {
+        name           = "slingshotammo_opalprecious",
+        prefab         = "slingshotammo_opalprecious",
+        tex            = "slingshotammo_opalprecious.tex",
+        type           = "item",
+        subcat         = "slingshotammo",
+        craftingprefab = "walter",
+        healthvalue    = 10,
+        hungervalue    = 1,
+        sanityvalue    = 0,
+        foodtype       = "ELEMENTAL",
+        weapondamage   = 51,
+        dapperness     = TUNING.DAPPERNESS_MED_LARGE,
+        bank           = "slingshotammo_upgraded",
+        build          = "slingshotammo_upgraded",
+        overridesymbol = { "rock", "slingshotammo_upgraded", "opalprecious" },
+        anim           = "idle",
+        deps           = { "opalpreciousgem", "moonstorm_spark" },
+        specialinfo    = "SLINGSHOTAMMO_OPALPRECIOUS",
+    },
+
     vault_dagger       =
     {
         name           = "vault_dagger",

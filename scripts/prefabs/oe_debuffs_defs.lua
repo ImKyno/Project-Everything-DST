@@ -993,12 +993,20 @@ local function CritDamage_ApplyDamageMultInternal(target, victim, weapon, multip
         end
     end
 
-    if victim ~= nil and victim.entity:IsVisible() then
-        CritDamage_SpawnTargetFX(victim)
+    if victim ~= nil then
+        if victim.entity:IsVisible() then
+            CritDamage_SpawnTargetFX(victim)
+        end
+
+        victim:PushEvent("oncritreceived")
     end
 
-    if target.entity:IsVisible() then
-        CritDamage_SpawnPlayerFX(target)
+    if target ~= nil then
+        if target.entity:IsVisible() then
+            CritDamage_SpawnPlayerFX(target)
+        end
+
+        target:PushEvent("oncritlanded")
     end
 
     local damage_mult = (critdamage ~= nil and critdamage or data.damage_mult or CRITDAMAGE_DAMAGE_MULT) + bonus_damage_mult
@@ -1348,6 +1356,8 @@ local function GodMode_Apply(target, duration)
         return
     end
 
+    duration = duration or GODMODE_DURATION
+
     local data = target._godmode_data
 
     if data == nil then
@@ -1356,6 +1366,7 @@ local function GodMode_Apply(target, duration)
         target._godmode_data = data
 
         GodMode_CreateFX(target, data)
+        GodMode_SetModifier(target)
 
         data.deathfn = function()
             GodMode_Remove(target)
@@ -1364,15 +1375,10 @@ local function GodMode_Apply(target, duration)
         target:ListenForEvent("death", data.deathfn)
     elseif data.task ~= nil then
         data.task:Cancel()
-        data.task = nil
     end
-
-    duration = duration or GODMODE_DURATION
 
     data.expires = GetTime() + duration
     data.task = target:DoTaskInTime(duration, GodMode_Remove)
-
-    GodMode_SetModifier(target, data)
 end
 
 local function GodMode_IsActive(target)

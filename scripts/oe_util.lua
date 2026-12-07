@@ -215,4 +215,5 @@ OELuckFormulas =
     BlowpipeAmmoTornadoSpawn = CommonChanceLuckAdditive(0.2),
     CritDamage               = CommonChanceLuckAdditive(0.1),
     GreenRingDuplicateItem   = CommonChanceLuckAdditiveCapped(0.1, 0.4), -- Caps at 40%.
+    SlingshotAmmoExecute     = CommonChanceLuckAdditiveCapped(0.1, 0.5),
 }

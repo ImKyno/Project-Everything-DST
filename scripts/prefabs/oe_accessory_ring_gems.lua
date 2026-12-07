@@ -807,7 +807,7 @@ local function green()
 end
 
 local function black()
-    local inst = fn("blackring", { "blackring" }, false, true)
+    local inst = fn("blackring", { "blackring", "shadow_item" }, false, true)
 
     if not TheWorld.ismastersim then
         return inst

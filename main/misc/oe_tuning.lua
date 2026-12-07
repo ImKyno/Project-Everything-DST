@@ -176,8 +176,8 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
 
         CHANCE =
         {
-            MIN = 0,
-            MAX = 0,
+            MIN = 0.05,
+            MAX = 1.00,
         },
 
         CHARACTERS =
@@ -1243,7 +1243,7 @@ TUNING.OE_SLINGSHOTPARTS =
     {
         BEARGER =
         {
-            RANGE_MULT = 1.3,
+            RANGE_MULT = 3,
             SPEED_MULT = 1.3,
 
             CRITDAMAGE =
@@ -1270,5 +1270,30 @@ TUNING.OE_SLINGSHOTPARTS =
                 CHANCE = 0.30,
             },
         },
+    },
+}
+
+TUNING.OE_SLINGSHOTAMMO =
+{
+    EXECUTE =
+    {
+        DAMAGE = 51,
+        KILL_CHANCE = 0.10,
+
+        TAGS_BLACKLIST =
+        {
+            "player", -- Imagine getting oneshot in PVP lololol.
+            "epic",
+            "smallepic",
+            "domesticated",
+        },
+
+        PREFABS_BLACKLIST = {},
+    },
+
+    OPALPRECIOUS =
+    {
+        DAMAGE = 51,
+        DURATION = 2,
     },
 }

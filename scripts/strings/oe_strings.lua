@@ -171,6 +171,12 @@ STRINGS.RECIPE_DESC.VAULT_DAGGER = "A blade that strikes with a will of its own.
 STRINGS.NAMES.VAULT_SPEAR = "Thulecite Impaler"
 STRINGS.RECIPE_DESC.VAULT_SPEAR = "Wield the might of a long forgotten army."
 
+STRINGS.NAMES.SLINGSHOTAMMO_EXECUTE = "Lethality Rounds"
+STRINGS.RECIPE_DESC.SLINGSHOTAMMO_EXECUTE = "Every shot could be your last."
+
+STRINGS.NAMES.SLINGSHOTAMMO_OPALPRECIOUS = "Iridescent Rounds"
+STRINGS.RECIPE_DESC.SLINGSHOTAMMO_OPALPRECIOUS = "Let danger pass through you."
+
 STRINGS.NAMES.SLINGSHOT_BAND_BEARGER = "Thick Fur Slingshot Band"
 STRINGS.RECIPE_DESC.SLINGSHOT_BAND_BEARGER = "Sling even farther and harder!"
 

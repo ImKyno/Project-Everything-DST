@@ -217,7 +217,7 @@ local function fn(anim, tags, should_sink, can_refuel)
 end
 
 local function black()
-    local inst = fn("blackamulet", { "blackamulet", "damageamplifier", "healthdrain" }, nil, true)
+    local inst = fn("blackamulet", { "blackamulet", "damageamplifier", "healthdrain", "shadow_item" }, nil, true)
 
     if not TheWorld.ismastersim then
         return inst

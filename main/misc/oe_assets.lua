@@ -87,6 +87,8 @@ local OE_ICONS =
     "slingshot_band_bearger_front",
     "slingshot_handle_dragonfly",
     "slingshot_handle_dragonfly_ol",
+    "slingshotammo_execute",
+    "slingshotammo_opalprecious",
     "vault_dagger",
     "vault_spear",
     "wagstaff_radio",

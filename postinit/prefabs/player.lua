@@ -3,13 +3,13 @@ local require       = require
 local OEDebuffsDefs = _G.require("prefabs/oe_debuffs_defs")
 
 -- Critical Strike for players.
--- Everyone starts with 0% crit chance and 50% crit damage bonus.
+-- Everyone starts with 5% crit chance and 50% crit damage bonus.
 -- This can be modified by effects, items, weapons etc.
 local function AddCharacterCritDamageBonuses(inst)
     OEDebuffsDefs.CritDamage_Apply(inst, nil,
     {
-        chance_min    = 0,
-        chance_max    = 0,
+        chance_min    = TUNING.OE_DEBUFFS.CRITDAMAGE.CHANCE.MIN,
+        chance_max    = TUNING.OE_DEBUFFS.CRITDAMAGE.CHANCE.MAX,
         damage_mult   = TUNING.OE_DEBUFFS.CRITDAMAGE.MODIFIER,
         removeondeath = false,
     })
