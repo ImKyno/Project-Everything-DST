@@ -194,6 +194,17 @@ Ohmwrecker: Upon drowning, Prevents the survivor from losing items, taking damag
 "TOWER DIVE THIS GUY, NOW!"
 ]]
 
+SPECIALINFO.MONKEYQUEENCROWNHAT =
+[[
+Moon Quay's Blessing: Prevents Accursed Trinkets from affecting the survivor.
+
+Powder Gang: Powder Monkeys will not steal from the survivor and they can be recruited as followers.
+
+Friendly Powder Monkeys will follow the survivor around and help them while on a boat, rowing in the same direction and attacking enemies with Cannons.
+
+"Yes, that was a banana. *giggles* No one expects the banana."
+]]
+
 SPECIALINFO.ROCKYGAUNTLET =
 [[
 Increased Hammer Efficiency.

@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WOLFGANG = "Tiny monkey friend! Do not get under Wolfgang's feet!",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WOLFGANG.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Wolfgang brings the moon down!",
@@ -153,3 +160,5 @@ WOLFGANG.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "FEEL THE MIGHT OF WOLFGANG!",
     "THE GROUND SHALL TREMBLE!",
 }
+
+WOLFGANG.DESCRIBE.MONKEYQUEENCROWNHAT = "Wolfgang prefer other hats."

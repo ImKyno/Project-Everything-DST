@@ -8,6 +8,11 @@ local INIT_POSTINIT_MISC =
     "wx78moduledefs",
 }
 
+local INIT_POSTINIT_BRAINS =
+{
+    "powdermonkey",
+}
+
 local INIT_POSTINIT_COMPONENTS =
 {
     "aoespell",
@@ -15,11 +20,13 @@ local INIT_POSTINIT_COMPONENTS =
     "caveweather",
     "clock",
     "combat",
+    "cursable",
     "drownable",
     "finiteuses",
     "health",
     "inventoryitem_replica",
     "lootdropper",
+    "piratespawner",
     "planardefense",
     "planarentity",
     "playercontroller",
@@ -67,9 +74,12 @@ local INIT_POSTINIT_PREFABS =
     "klaus_sack",
     "minotaur",
     "minotaurchestspawner",
+    "monkeyqueen",
     "moonbase",
     "moose",
     "player",
+    "powder_monkey",
+    "prime_mate",
     "rocky",
     "rubble",
     "slingshot",
@@ -94,6 +104,7 @@ local INIT_POSTINIT_SCENARIOS =
 local INIT_POSTINIT_STATEGRAPHS =
 {
     "wilson",
+    "monkeyqueen",
 }
 
 local INIT_POSTINIT_SCREENS =
@@ -113,6 +124,10 @@ local INIT_POSTINIT_WIDGETS =
 
 for _, v in pairs(INIT_POSTINIT_MISC) do
     modimport("postinit/oe_"..v)
+end
+
+for _, v in pairs(INIT_POSTINIT_BRAINS) do
+    modimport("postinit/brains/"..v.."brain")
 end
 
 for _, v in pairs(INIT_POSTINIT_COMPONENTS) do

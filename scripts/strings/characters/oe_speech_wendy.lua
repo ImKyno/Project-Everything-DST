@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WENDY = "Don't expect me to keep you safe.",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WENDY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Your fate is sealed!",
@@ -153,3 +160,5 @@ WENDY.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Tremble!",
     "Let death claim you!",
 }
+
+WENDY.DESCRIBE.MONKEYQUEENCROWNHAT = "Royal attire."

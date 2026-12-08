@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WATHGRITHR = "A worthy companion! Just do not hinder my deeds!",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WATHGRITHR.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Valhalla shines eternal!",
@@ -153,3 +160,5 @@ WATHGRITHR.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "I am the spear that pierces the heavens!",
     "Harness conviction!",
 }
+
+WATHGRITHR.DESCRIBE.MONKEYQUEENCROWNHAT = "A crown for a beastly queen."

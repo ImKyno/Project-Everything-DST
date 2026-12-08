@@ -425,8 +425,8 @@ local OE_SCRAPBOOK_ITEMS =
         tex            = "divinghat.tex",
         type           = "item",
         subcat         = "armor",
-        armor          = TUNING.OE_DIVINGHAT.CONDITION,
-        absorb_percent = TUNING.OE_DIVINGHAT.ABSORPTION,
+        armor          = TUNING.OE_HATS.DIVING.CONDITION,
+        absorb_percent = TUNING.OE_HATS.DIVING.ABSORPTION,
         waterproofer   = TUNING.WATERPROOFNESS_ABSOLUTE,
         snowmandecor   = true,
         bank           = "divinghat",
@@ -499,6 +499,26 @@ local OE_SCRAPBOOK_ITEMS =
         animoffsetbgy  = -80,
         deps           = { "klaus", "bluegem", "nightmarefuel", "livinglog" },
         specialinfo    = "ICESTAFF_UPGRADED",
+    },
+
+    monkeyqueencrownhat =
+    {
+        name           = "monkeyqueencrownhat",
+        prefab         = "monkeyqueencrownhat",
+        tex            = "monkeyqueencrownhat.tex",
+        type           = "item",
+        subcat         = "clothing",
+        waterproofer   = TUNING.WATERPROOFNESS_SMALL,
+        snowmandecor   = true,
+        bank           = "monkeyqueencrownhat",
+        build          = "hat_monkeyqueencrown",
+        anim           = "anim",
+        animoffsetx    = 5,
+        animoffsety    = 10,
+        animoffsetbgx  = -10,
+        animoffsetbgy  = -15,
+        deps           = { "monkeyqueen" },
+        specialinfo    = "MONKEYQUEENCROWNHAT",
     },
 
     rockyclaw =

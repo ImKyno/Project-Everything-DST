@@ -13,6 +13,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WICKERBOTTOM = "An agreeable companion, provided it does not disturb my work.",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WICKERBOTTOM.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's see how you fare against this.",
@@ -159,3 +166,5 @@ WICKERBOTTOM.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Behold the pinnacle of weapon craftsmanship!",
     "Allow me to demonstrate its destructive potential!",
 }
+
+WICKERBOTTOM.DESCRIBE.MONKEYQUEENCROWNHAT = "A rather extravagant symbol of simian royalty."

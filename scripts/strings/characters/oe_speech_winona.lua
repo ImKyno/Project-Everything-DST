@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WINONA = "Glad to have another pair of hands.",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WINONA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's end this!",
@@ -153,3 +160,5 @@ WINONA.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Surrender now!",
     "Let's put a dent in you!",
 }
+
+WINONA.DESCRIBE.MONKEYQUEENCROWNHAT = "Not my type of headwear."

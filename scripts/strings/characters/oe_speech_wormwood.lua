@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WORMWOOD = "Cheeky friend!",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WORMWOOD.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Boom!",
@@ -153,3 +160,5 @@ WORMWOOD.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Back to the ground!",
     "Huff!",
 }
+
+WORMWOOD.DESCRIBE.MONKEYQUEENCROWNHAT = "Shiny head thing!"

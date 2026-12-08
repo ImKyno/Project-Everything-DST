@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WORTOX = "A little friend to follow along!",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WORTOX.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "A little mischief! Hyuyu!",
@@ -153,3 +160,5 @@ WORTOX.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Torment!",
     "Dance upon my glaive, mortals!",
 }
+
+WORTOX.DESCRIBE.MONKEYQUEENCROWNHAT = "A crown for a queen with quite the peculiar reign!"

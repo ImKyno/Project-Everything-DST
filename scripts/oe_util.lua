@@ -1,3 +1,5 @@
+local UpvalueHacker = require("tools/oe_upvaluehacker")
+
 function OESetItemsAnnounceStrings(item, strings)
     for character, str in pairs(strings) do
         STRINGS.CHARACTERS[string.upper(character)][string.upper(item)] = str
@@ -188,6 +190,27 @@ function OEGetWX78BodyTransferKey(wx, inst)
     end
 
     return tostring(wx.GUID)
+end
+
+function OEIsMonkeyRoyalty(player)
+    if player ~= nil and player.components.inventory ~= nil then
+        if player.components.inventory:EquipHasTag("monkeyregal") then
+            return true
+        end
+    end
+
+    return false
+end
+
+-- UpavalueHacker Stuff.
+function OEAddTagToUpvalues(prefab, fn, upvalues, tag)
+    for _, upvalue in ipairs(upvalues) do
+        local list = UpvalueHacker.GetUpvalue(Prefabs[prefab].fn, fn, upvalue)
+
+        if list ~= nil and not table.contains(list, tag) then
+            table.insert(list, tag)
+        end
+    end
 end
 
 -- Luck Stuff.

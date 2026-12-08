@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WILLOW = "You can tag along, just don't touch my fire!",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WILLOW.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's light things up!",
@@ -153,3 +160,5 @@ WILLOW.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Burn in my wrath!",
     "I'll drive you into the ground!",
 }
+
+WILLOW.DESCRIBE.MONKEYQUEENCROWNHAT = "Great! This will teach those stupid creatures how to behave!"

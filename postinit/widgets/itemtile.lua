@@ -147,4 +147,18 @@ AddClassPostConstruct("widgets/itemtile", function(self)
     for id, data in pairs(inventory_fx) do
         ToggleFX(self, id, data)
     end
+
+    local _SetPercent = self.SetPercent
+
+    function self:SetPercent(percent, ...)
+        _SetPercent(self, percent, ...)
+
+        if self.item ~= nil and self.item:HasTag("hide_percentage") then
+            if self.percent ~= nil then
+                self.percent:Hide()
+            end
+        elseif self.percent ~= nil then
+            self.percent:Show()
+        end
+    end
 end)

@@ -239,7 +239,7 @@ local function MakeHat(name)
 
     local function DivingWashedAshore(inst, data)
         if inst.components.armor ~= nil then
-            inst.components.armor:TakeDamage(TUNING.OE_DIVINGHAT.DROWNING.DAMAGE)
+            inst.components.armor:TakeDamage(TUNING.OE_HATS.DIVING.DROWNING.DAMAGE)
         end
     end
 
@@ -256,7 +256,6 @@ local function MakeHat(name)
         inst:AddTag("diving_gear")
         inst:AddTag("fullhelm_hat")
         inst:AddTag("waterproofer")
-        inst:AddTag("allow_action_on_impassable")
     end
 
     hat_fns.diving = function()
@@ -272,10 +271,10 @@ local function MakeHat(name)
 
         inst.components.equippable:SetOnEquip(hat_fns.diving_onequip)
         inst.components.equippable:SetOnUnequip(hat_fns.diving_onunequip)
-        inst.components.equippable.walkspeedmult = TUNING.OE_DIVINGHAT.SLOW
+        inst.components.equippable.walkspeedmult = TUNING.OE_HATS.DIVING.SLOW
 
         inst:AddComponent("armor")
-        inst.components.armor:InitCondition(TUNING.OE_DIVINGHAT.CONDITION, TUNING.OE_DIVINGHAT.ABSORPTION)
+        inst.components.armor:InitCondition(TUNING.OE_HATS.DIVING.CONDITION, TUNING.OE_HATS.DIVING.ABSORPTION)
 
         inst:AddComponent("waterproofer")
         inst.components.waterproofer:SetEffectiveness(TUNING.WATERPROOFNESS_ABSOLUTE)
@@ -284,6 +283,47 @@ local function MakeHat(name)
         inst.components.flotationdevice.onpreventdrowningdamagefn = DivingPreventDrowning
 
         inst:ListenForEvent("diving_washed_ashore", DivingWashedAshore)
+
+        MakeHauntableLaunch(inst)
+
+        return inst
+    end
+
+    hat_fns.monkeyqueencrown_onequip = function(inst, owner)
+        hat_fns.simple_onequip(inst, owner)
+    end
+
+    hat_fns.monkeyqueencrown_onunequip = function(inst, owner)
+        hat_fns.simple_onunequip(inst, owner)
+    end
+
+    hat_fns.monkeyqueencrown_custom_init = function(inst)
+        inst:AddTag("regal")
+        inst:AddTag("monkeyregal")
+        inst:AddTag("waterproofer")
+    end
+
+    hat_fns.monkeyqueencrown = function()
+        local inst = simple(hat_fns.monkeyqueencrown_custom_init)
+
+        inst.components.floater:SetSize("med")
+        inst.components.floater:SetVerticalOffset(0.1)
+        inst.components.floater:SetScale(.75)
+
+        inst.pickupsound = "gem"
+
+        if not TheWorld.ismastersim then
+            return inst
+        end
+
+        inst.components.tradable.goldvalue = TUNING.OE_HATS.MONKEYQUEENCROWN.GOLDVALUE
+
+        inst.components.equippable:SetOnEquip(hat_fns.monkeyqueencrown_onequip)
+        inst.components.equippable:SetOnUnequip(hat_fns.monkeyqueencrown_onunequip)
+        inst.components.equippable.dapperness = TUNING.DAPPERNESS_MED_LARGE
+
+        inst:AddComponent("waterproofer")
+        inst.components.waterproofer:SetEffectiveness(TUNING.WATERPROOFNESS_SMALL)
 
         MakeHauntableLaunch(inst)
 
@@ -305,6 +345,8 @@ local function MakeHat(name)
 
     if name == "diving" then
         hat_fn = hat_fns.diving
+    elseif name == "monkeyqueencrown" then
+        hat_fn = hat_fns.monkeyqueencrown
     end
 
     table.insert(ALL_HAT_PREFAB_NAMES, prefabname)
@@ -312,4 +354,5 @@ local function MakeHat(name)
     return Prefab(prefabname, hat_fn or default, assets, prefabs)
 end
 
-return MakeHat("diving")
+return MakeHat("diving"),
+MakeHat("monkeyqueencrown")

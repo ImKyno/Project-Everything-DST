@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WAXWELL = "You may accompany me, but do try to remain useful.",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WAXWELL.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Witness the wrath of The Moon!",
@@ -153,3 +160,5 @@ WAXWELL.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Bow before the power of the ancients!",
     "Your end has been written!",
 }
+
+WAXWELL.DESCRIBE.MONKEYQUEENCROWNHAT = "A crown befitting a rather peculiar monarch."

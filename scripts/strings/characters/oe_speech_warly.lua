@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WARLY = "Ah, a charming little companion! Just don't meddle in my kitchen.",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WARLY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Bon appétit!",
@@ -153,3 +160,5 @@ WARLY.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "A most exquisite execution!",
     "Your final course!",
 }
+
+WARLY.DESCRIBE.MONKEYQUEENCROWNHAT = "A royal accessory with an exotic flair!"

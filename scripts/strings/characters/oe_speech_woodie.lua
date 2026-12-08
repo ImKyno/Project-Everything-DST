@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WOODIE = "Welcome aboard, bud. Just stay outta trouble.",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WOODIE.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Bring 'em down!",
@@ -153,3 +160,5 @@ WOODIE.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Take this, you lumbering brute!",
     "I'll put you six feet under!",
 }
+
+WOODIE.DESCRIBE.MONKEYQUEENCROWNHAT = "Well, ain't that a fancy bit of headwear."

@@ -33,6 +33,22 @@ local CRIT_DAMAGE = TUNING.OE_VAULT_SPEAR.CRITDAMAGE.MODIFIER
 local LIFESTEAL_AMOUNT = TUNING.OE_VAULT_SPEAR.LIFESTEAL.AMOUNT
 local LIFESTEAL_DURATION = TUNING.OE_VAULT_SPEAR.LIFESTEAL.DURATION
 
+local COLLAPSIBLE_WORK_ACTIONS =
+{
+    CHOP   = true,
+    DIG    = true,
+    HAMMER = true,
+    MINE   = true,
+}
+
+local COLLAPSIBLE_TAGS = { "_combat", "NPC_workable", "frozen", "oceanfish" }
+
+for k, v in pairs(COLLAPSIBLE_WORK_ACTIONS) do
+    table.insert(COLLAPSIBLE_TAGS, k.."_workable")
+end
+
+local NON_COLLAPSIBLE_TAGS = { "epic", "boat", "flying", "shadow", "ghost", "playerghost", "player", "FX", "INLIMBO" }
+
 local function OnFinished(inst)
     inst.SoundEmitter:PlaySound("dontstarve/common/gem_shatter")
     inst:Remove()
@@ -92,6 +108,41 @@ local function OnUpdateUltTargeting(inst)
     end
 end
 
+local function OnCanWork(inst, x, z)
+    local ents = TheSim:FindEntities(x, 0, z, 3, nil, NON_COLLAPSIBLE_TAGS, COLLAPSIBLE_TAGS)
+
+    for _, ent in ipairs(ents) do
+        if ent:IsValid() and ent.components.workable ~= nil then
+            local workable = ent.components.workable
+            local work_action = workable:GetWorkAction()
+
+            local isworkable = (work_action == nil and ent:HasTag("NPC_workable"))
+            or (work_action ~= nil and workable:CanBeWorked() and COLLAPSIBLE_WORK_ACTIONS[work_action.id])
+
+            if isworkable then
+                workable:Destroy(inst)
+            end
+        end
+    end
+end
+
+local function OnSpawnBoatLeak(inst, x, z)
+    inst:DoTaskInTime(0, function()
+        local leaks = TheSim:FindEntities(x, 0, z, 3, { "boatleak" })
+
+        -- Only create new leaks if the structure we just destroyed didn't cause one.
+        if #leaks > 0 then
+            return
+        end
+
+        local boat = TheWorld.Map:GetPlatformAtPoint(x, z)
+
+        if boat ~= nil and boat:IsValid() then
+            boat:PushEvent("spawnnewboatleak", { pt = Vector3(x, 0, z), leak_size = "med_leak", playsoundfx = true })
+        end
+    end)
+end
+
 local function OnLeap(inst, caster, weapon, targetpos)
     local leapfx = SpawnPrefab("vault_spear_fx")
 
@@ -107,11 +158,22 @@ local function OnLeap(inst, caster, weapon, targetpos)
         x, y, z = targetpos:Get()
     end
 
-    local crater = SpawnPrefab("firestaff_projectile_meteor_crater")
+    local boat = TheWorld.Map:GetPlatformAtPoint(x, z)
 
-    if crater ~= nil then
-        crater.Transform:SetPosition(x, 0, z)
-        crater.Transform:SetScale(0.7, 0.7, 0.7)
+    if boat ~= nil then
+        if boat:IsValid() and boat.components.hullhealth ~= nil and boat.components.health ~= nil then
+            boat.components.health:DoDelta(-TUNING.OE_VAULT_SPEAR.HULL_DAMAGE)
+        end
+
+        OnCanWork(inst, x, z)
+        OnSpawnBoatLeak(inst, x, z)
+    else
+        local crater = SpawnPrefab("firestaff_projectile_meteor_crater")
+
+        if crater ~= nil then
+            crater.Transform:SetPosition(x, 0, z)
+            crater.Transform:SetScale(0.7, 0.7, 0.7)
+        end
     end
 
     local ringfx = SpawnPrefab("groundpoundring_fx")
@@ -131,6 +193,8 @@ local function OnLeap(inst, caster, weapon, targetpos)
         local cooldown = inst.ult_cooldown + TUNING.OE_MISC.ULT_ANNOUNCEMENT_COOLDOWN
         caster:PushEvent("oncastultimate", { cooldown = cooldown, item = inst })
     end
+
+    ShakeAllCameras(CAMERASHAKE.FULL, .25, .03, .5, inst, 6)
 end
 
 local function OnLeapHit(caster, target, inner_targets)

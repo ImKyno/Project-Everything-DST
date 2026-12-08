@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    GENERIC = "A helping hand! Just try not to blow anything up.",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WILSON.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Witness my great undertaking!",
@@ -153,3 +160,5 @@ WILSON.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Bear witness!",
     "Taste the might of the ancients!",
 }
+
+WILSON.DESCRIBE.MONKEYQUEENCROWNHAT = "A crown fit for a queen. Or a very ambitious monkey."

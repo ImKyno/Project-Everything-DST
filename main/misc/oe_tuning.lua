@@ -248,7 +248,7 @@ TUNING.OE_ACCESSORIES =
     CRIT_STONE =
     {
         MAX_STACKS = 15,
-        STACK = 0.02, -- 30% on total.
+        STACK = 0.25 / 15, -- 25% on total.
 
         CRITDAMAGE =
         {
@@ -1074,15 +1074,54 @@ TUNING.OE_ROCKYGAUNTLET =
     },
 }
 
-TUNING.OE_DIVINGHAT =
+TUNING.OE_HATS =
 {
-    CONDITION = 850,
-    ABSORPTION = 0.90,
-    SLOW = 0.85,
-
-    DROWNING =
+    DIVING =
     {
-        DAMAGE = 100,
+        CONDITION = 850,
+        ABSORPTION = 0.90,
+        SLOW = 0.85,
+
+        DROWNING =
+        {
+            DAMAGE = 100,
+        },
+    },
+
+    MONKEYQUEENCROWN =
+    {
+        GOLDVALUE = 20,
+        
+        -- Stuff you need to give to Monkey Queen.
+        BANANA_REQUIREMENTS =
+        {
+            cave_banana = 5,
+            cave_banana_cooked = 5,
+            bananapop = 5,
+            bananajuice = 5,
+            frozenbananadaiquiri = 5,
+        },
+    },
+}
+
+TUNING.OE_POWDERMONKEYALLY =
+{
+    ALLY_FOOD_PREFABS =
+    {
+        "cave_banana",
+        "cave_banana_cooked",
+        "bananapop",
+        "bananajuice",
+        "frozenbananadaiquiri",
+    },
+
+    ALLY_FOOD_TAGS = {},
+
+    LOYALTY =
+    {
+        PER_HUNGER = 480 / 25,
+        MAX_TIME = 2.5 * 480,
+        MAX_TIME_POLITENESS = 0.50 * 480,
     },
 }
 
@@ -1232,6 +1271,8 @@ TUNING.OE_VAULT_SPEAR =
     USES = 200,
 
     DAMAGE = 68,
+    HULL_DAMAGE = 75,
+
     COOLDOWN = 30,
     SHADOWLEVEL = 2,
 

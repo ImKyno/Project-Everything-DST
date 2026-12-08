@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WANDA = "Fine, you can come along. Just don't waste my time.",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WANDA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Time for reckoning!",
@@ -153,3 +160,5 @@ WANDA.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Atone for your sins!",
     "Repent!",
 }
+
+WANDA.DESCRIBE.MONKEYQUEENCROWNHAT = "Royalty is just a matter of timing."

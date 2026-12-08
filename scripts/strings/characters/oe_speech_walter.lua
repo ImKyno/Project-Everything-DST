@@ -7,6 +7,13 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 
 OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
+local POWDER_MONKEY_FRIENDLY =
+{
+    WALTER = "A new scout! Just remember to follow orders, got it?",
+}
+
+OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+
 WALTER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's make this one count!",
@@ -153,3 +160,5 @@ WALTER.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "I won't back off!",
     "This one's gonna hurt!",
 }
+
+WALTER.DESCRIBE.MONKEYQUEENCROWNHAT = "I wonder if there's a royal monkey scout troop."
