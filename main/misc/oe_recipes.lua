@@ -321,6 +321,26 @@ AddRecipe2("accessory_wagdroneally",
     TECH.WAGPUNK_WORKSTATION_TWO, { nounlock = true }, { "CRAFTING_STATION" }
 )
 
+AddRecipe2("wanderingtradershop_accessory_crit_stone",
+    {
+        Ingredient("boneshard", 3),
+    },
+
+    TECH.LOST,
+
+    {
+        nounlock      = true,
+        limitedamount = true,
+        description   = "accessory_crit_stone_wt",
+        hint_msg      = "NEEDSWANDERINGTRADERSHOP",
+        actionstr     = "WANDERINGTRADERSHOP",
+        sg_state      = "give",
+        product       = "accessory_crit_stone",
+    },
+
+    { "CRAFTING_STATION" }
+)
+
 -- Character Recipes.
 AddCharacterRecipe("transmute_blackgem",
     {

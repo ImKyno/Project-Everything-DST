@@ -30,7 +30,20 @@ local function OnWX78StartRain(inst, data)
     end
 end
 
+local function OnGainStack(inst, data)
+    local prefab = data ~= nil and data.item.prefab or nil
+
+    if prefab ~= nil then
+        local string = _G.GetString(inst, "ANNOUNCE_"..string.upper(prefab).."_STACK")
+
+        if inst.components.talker ~= nil then
+            inst.components.talker:Say(string)
+        end
+    end
+end
+
 AddComponentPostInit("wisecracker", function(self)
     self.inst:ListenForEvent("oncastultimate",  OnCastUltimate)
     self.inst:ListenForEvent("onwx78startrain", OnWX78StartRain)
+    self.inst:ListenForEvent("ongainstack",     OnGainStack)
 end)

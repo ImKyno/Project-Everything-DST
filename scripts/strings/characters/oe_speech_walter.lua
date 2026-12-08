@@ -62,6 +62,14 @@ WALTER.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Impressive engineering!"
 
 WALTER.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "Those gauntlets are menacing!"
 
+WALTER.DESCRIBE.ACCESSORY_CRIT_STONE =
+{
+    DULL = "Needs a little more sharpening!",
+    HALF = "Looking good! Almost ready for action!",
+    SHARPENED = "Now that's a real survival tool!",
+}
+WALTER.ANNOUNCE_ACCESSORY_CRIT_STONE_STACK = "A good edge can make all the difference out here!"
+
 WALTER.DESCRIBE.BLOWPIPE_RUINS = "Hey, my slingshot can do that too!"
 WALTER.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {

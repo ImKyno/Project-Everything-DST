@@ -13,8 +13,8 @@ WARLY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Revenge is a dish best served cold.",
 }
 
-WARLY.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WARLY.DESCRIBE.SLINGSHOTAMMO_ROCK
-WARLY.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WARLY.DESCRIBE.SLINGSHOTAMMO_ROCK
+WARLY.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WARLY.DESCRIBE.SLINGSHOTAMMO_GOLD
+WARLY.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WARLY.DESCRIBE.SLINGSHOTAMMO_GOLD
 WARLY.DESCRIBE.SLINGSHOT_BAND_BEARGER = WARLY.DESCRIBE.SLINGSHOT_BAND_PIGSKIN
 WARLY.DESCRIBE.SLINGSHOT_HANDLE_DRAGONFLY = WARLY.DESCRIBE.SLINGSHOT_HANDLE_SILK
 WARLY.DESCRIBE.WX78MODULE_MAXSTATS = WARLY.DESCRIBE.WX78MODULE_MAXHEALTH
@@ -62,12 +62,20 @@ WARLY.DESCRIBE.ACCESSORY_WAGDRONEALLY = "Looks like a controller for machinery."
 
 WARLY.DESCRIBE.ACCESSORY_GLOVES_LIFESTEAL = "A rather bloody way to replenish one's reserves."
 
+WARLY.DESCRIBE.ACCESSORY_CRIT_STONE =
+{
+    DULL = "A dull blade is a chef's worst nightmare.",
+    HALF = "Ah! Much better. Très bien!",
+    SHARPENED = "Magnifique! A truly exquisite edge!",
+}
+
 WARLY.DESCRIBE.BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
 WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
 {
     "Allow me to serve you something special!",
     "A deadly course, coming right up!",
 }
+WARLY.ANNOUNCE_ACCESSORY_CRIT_STONE_STACK = "Ahh, the sound of a blade being properly honed!"
 
 WARLY.DESCRIBE.BLOWPIPEAMMO_COMMON = "Plain darts, ready to be fired."
 WARLY.DESCRIBE.BLOWPIPEAMMO_HEAVY = "They certainly won't know what hit them."
@@ -143,5 +151,5 @@ WARLY.DESCRIBE.VAULT_SPEAR = "It carries the legacy of a lost civilization."
 WARLY.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
 {
     "A most exquisite execution!",
-    "Time for the final course!",
+    "Your final course!",
 }

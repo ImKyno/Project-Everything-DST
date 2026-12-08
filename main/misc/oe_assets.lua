@@ -41,6 +41,7 @@ local OE_ICONS =
     "accessory_bluering",
     "accessory_boots_moose",
     "accessory_catcube",
+    "accessory_crit_stone",
     "accessory_greenring",
     "accessory_gloves_lifesteal",
     "accessory_honeybottle",

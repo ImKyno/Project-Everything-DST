@@ -79,6 +79,7 @@ local INIT_POSTINIT_PREFABS =
     "tumbleweed",
     "wagpunk_bits",
     "walrus",
+    "wanderingtrader",
     "winona_battery_high",
     "winter_tree",
     "worm_boss_segment",

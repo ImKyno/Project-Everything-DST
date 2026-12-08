@@ -245,6 +245,25 @@ TUNING.OE_ACCESSORIES =
         },
     },
 
+    CRIT_STONE =
+    {
+        MAX_STACKS = 15,
+        STACK = 0.02, -- 30% on total.
+
+        CRITDAMAGE =
+        {
+            MODIFIER = 10,
+        },
+
+        VALID_TARGET_TAGS = {},
+
+        INVALID_TARGET_PREFABS =
+        {
+            alterguardian_phase1 = true,
+            alterguardian_phase2 = true,
+        },
+    },
+
     GLOVES_LIFESTEAL =
     {
         PERISHTIME = 480 * 2,

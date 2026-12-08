@@ -294,7 +294,7 @@ When fully charged, press right-click to use its Special Ability.
 
 Special Ability - Grim Deliverance: Leaps into the air to the target location and slams the ground unleashing a shockwave that deals twice the damage to all targets and heals the survivor for 1% of every target's maximum health.
 
-Targets at the center always receive Critical Damage and are inflicted with Sundered Debuff.
+Targets near the center always receive Critical Damage and are inflicted with Sundered Debuff.
 
 Grim Deliverance has a 30 seconds Cooldown.
 
@@ -462,4 +462,13 @@ SPECIALINFO.ACCESSORY_GLOVES_LIFESTEAL =
 Bloodlust: Killing creatures restores health equal to 10% of the target's maximum health over 5 seconds.
 
 "Our thirst for blood satiates us, soothes our fears."
+]]
+
+SPECIALINFO.ACCESSORY_CRIT_STONE =
+[[
+Practice Makes Lethal: Permanently increases Critical Strike Chance by 2% each time the survivor defeats a Giant up to 30%.
+
+Sharpness: On max stacks, permanently increases Critical Strike Damage by 10%.
+
+"Passed from Huntress to Huntress, to fell foe after foe."
 ]]

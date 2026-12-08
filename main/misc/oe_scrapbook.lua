@@ -821,6 +821,21 @@ local OE_SCRAPBOOK_ACCESSORIES =
         specialinfo    = "ACCESSORY_CATCUBE",
     },
 
+    accessory_crit_stone =
+    {
+        name           = "accessory_crit_stone",
+        speechstatus   = "SHARPENED",
+        prefab         = "accessory_crit_stone",
+        tex            = "accessory_crit_stone.tex",
+        type           = "item",
+        subcat         = "playeraccessory",
+        bank           = "accessory_crit_stone",
+        build          = "accessory_crit_stone",
+        anim           = "idle",
+        deps           = { "wanderingtrader" },
+        specialinfo    = "ACCESSORY_CRIT_STONE",
+    },
+
     accessory_gloves_lifesteal =
     {
         name           = "accessory_gloves_lifesteal",

@@ -7,6 +7,7 @@ PrefabFiles =
     "oe_accessory_black_rose",
     "oe_accessory_boots_moose",
     "oe_accessory_catcube",
+    "oe_accessory_crit_stone",
     "oe_accessory_honeybottle",
     "oe_accessory_gloves_lifesteal",
     "oe_accessory_luck_dice",
