@@ -75,6 +75,7 @@ WARLY.DESCRIBE.ACCESSORY_CRIT_STONE =
     HALF = "Ah! Much better. Très bien!",
     SHARPENED = "Magnifique! A truly exquisite edge!",
 }
+WARLY.ANNOUNCE_ACCESSORY_CRIT_STONE_STACK = "Ahh, the sound of a blade being properly honed!"
 
 WARLY.DESCRIBE.BLOWPIPE_RUINS = "An ancient horn, thulecite, and a pinch of ingenuity."
 WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
@@ -82,7 +83,6 @@ WARLY.ANNOUNCE_BLOWPIPE_RUINS_ULTIMATE =
     "Allow me to serve you something special!",
     "A deadly course, coming right up!",
 }
-WARLY.ANNOUNCE_ACCESSORY_CRIT_STONE_STACK = "Ahh, the sound of a blade being properly honed!"
 
 WARLY.DESCRIBE.BLOWPIPEAMMO_COMMON = "Plain darts, ready to be fired."
 WARLY.DESCRIBE.BLOWPIPEAMMO_HEAVY = "They certainly won't know what hit them."

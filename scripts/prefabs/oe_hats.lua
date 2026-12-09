@@ -320,7 +320,7 @@ local function MakeHat(name)
 
         inst.components.equippable:SetOnEquip(hat_fns.monkeyqueencrown_onequip)
         inst.components.equippable:SetOnUnequip(hat_fns.monkeyqueencrown_onunequip)
-        inst.components.equippable.dapperness = TUNING.DAPPERNESS_MED_LARGE
+        inst.components.equippable.dapperness = TUNING.DAPPERNESS_SMALL
 
         inst:AddComponent("waterproofer")
         inst.components.waterproofer:SetEffectiveness(TUNING.WATERPROOFNESS_SMALL)

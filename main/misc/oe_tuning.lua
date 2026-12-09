@@ -1095,8 +1095,10 @@ TUNING.OE_HATS =
         -- Stuff you need to give to Monkey Queen.
         BANANA_REQUIREMENTS =
         {
-            cave_banana = 5,
-            cave_banana_cooked = 5,
+            stash_map = 1,
+            blackflag = 1,
+            cave_banana = 3,
+            cave_banana_cooked = 3,
             bananapop = 5,
             bananajuice = 5,
             frozenbananadaiquiri = 5,

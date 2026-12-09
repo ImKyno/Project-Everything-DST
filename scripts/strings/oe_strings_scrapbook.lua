@@ -477,7 +477,7 @@ Bloodlust: Killing creatures restores health equal to 10% of the target's maximu
 
 SPECIALINFO.ACCESSORY_CRIT_STONE =
 [[
-Practice Makes Lethal: Permanently increases Critical Strike Chance by 2% each time the survivor defeats a Giant up to 30%.
+Practice Makes Lethal: Permanently increases Critical Strike Chance by 1.66% each time the survivor defeats a Giant up to 25%.
 
 Sharpness: On max stacks, permanently increases Critical Strike Damage by 10%.
 

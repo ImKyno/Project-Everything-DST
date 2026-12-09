@@ -2,6 +2,8 @@ local _G = GLOBAL
 
 local BANANA_ITEMS =
 {
+    "stash_map",
+    "blackflag",
     "bananapop",
     "bananajuice",
     "frozenbananadaiquiri",

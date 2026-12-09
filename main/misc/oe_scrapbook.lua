@@ -509,6 +509,7 @@ local OE_SCRAPBOOK_ITEMS =
         type           = "item",
         subcat         = "clothing",
         waterproofer   = TUNING.WATERPROOFNESS_SMALL,
+        dapperness     = TUNING.DAPPERNESS_SMALL,
         snowmandecor   = true,
         bank           = "monkeyqueencrownhat",
         build          = "hat_monkeyqueencrown",

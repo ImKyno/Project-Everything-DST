@@ -6,8 +6,8 @@ local STRINGS =
 {
     NAME =
     {
-        "Odds and Ends (Alpha)",
-        pt  = "Tudo um Pouco (Odds and Ends) (Alpha)",
+        "Odds and Ends",
+        pt  = "Tudo um Pouco (Odds and Ends)",
     },
 
     DESCRIPTION =
@@ -15,29 +15,31 @@ local STRINGS =
 [[
 󰀂 Odds and Ends also known as Project E aims to add tons of new content, such as unique items, structures, mechanics and other things to the game. It's really about everything!
 
-󰀏 Featuring the Public Alpha:
-Everything is subject to change and many things are placeholders and will be added later. Some stuff may not be finished yet.
+󰀏 Featuring the Critical Tendencies Update:
+Critical Strikes are now a fully fledged mechanic. It affects the player basic attacks, items, special abilities and much more!
 
-Always make sure to do backups of your world when playing an unstable version of the mod!
+This update also includes some new items and the completion of the Mod's wiki! Everything you need to know about the changes and new features can be found there.
 
 󰀔 Found a bug? Got a suggestion? Head to our Discord!
+󰀓 Wiki: dontstarvetogethermods.wiki.gg/wiki/Odds_and_Ends
 
-󰀌 Mod Version: 1.2-A (Alpha)
-󰀧 Update: Public Alpha
+󰀌 Mod Version: 1.0-A
+󰀧 Update: Critical Tendencies
 ]],
         pt  =
 [[
 󰀂 Tudo um Pouco também conhecido como Projeto E visa adicionar um monte de conteúdos, items unicos novos, estruturas, mecânicas e outras coisas para o jogo. É realmente sobre tudo!
 
-󰀏 Aprensentando o Alpha Público:
-Tudo é sujeito a mudança e algumas coisas são placeholders que serão adicionados mais tarde. Algumas coisas podem estar incompletas.
+󰀏 Aprensentando a Atualização Tendências Críticas:
+Acertos Críticos agora são uma mecânica totalmente desenvolvida. Eles afetam o ataque básico do jogador, itens, habilidades especiais e muito mais!
 
-Sempre faça Backups do seu mundo ao jogar uma versão instável do mod!
+Essa atualização inclui alguns itens novos e a conclusão da Wiki do Mod! Tudo que você precisa saber sobre as mudanças e novos recursos estão lá.
 
 󰀔 Encontrou um Bug? Tem uma sugestão? Entre em nosso Discord!
+󰀓 Wiki: dontstarvetogethermods.wiki.gg/wiki/Odds_and_Ends
 
-󰀌 Versão do Mod: 1.2-A (Alpha)
-󰀧 Update: Alpha Público
+󰀌 Versão do Mod: 1.0-A
+󰀧 Update: Tendências Críticas
 ]],
     },
 
@@ -309,8 +311,8 @@ client_only_mod              = false
 
 server_filter_tags           = { "Odds and Ends", "OE", "Entertainment", "Kyno" }
 
-icon                         = "ModiconOEA.tex"
-icon_atlas                   = "ModiconOEA.xml"
+icon                         = "ModiconOE.tex"
+icon_atlas                   = "ModiconOE.xml"
 
 -- What the fuck ipairs is not available in here (?)
 local function AddConfigurationOptions(target, options)
@@ -523,26 +525,7 @@ local function GetVanillaOptions()
     }
 end
 
-local function GetWikiOptions()
-    local NONE_OPTIONS          = GetNoneOptions()
-
-    local WIKI_LABEL            = "Mod Wiki coming soon!"
-    local WIKI_HOVER            = "The mod's wiki is under construction, come back later!"
-
-    return
-    {
-        {
-            name                = "WIKI",
-            label               = WIKI_LABEL,
-            hover               = WIKI_HOVER,
-            options             = NONE_OPTIONS,
-            default             = false
-        },
-    }
-end
-
 configuration_options = {}
 
 AddConfigurationOptions(configuration_options, GetGeneralOptions())
 AddConfigurationOptions(configuration_options, GetVanillaOptions())
-AddConfigurationOptions(configuration_options, GetWikiOptions())
