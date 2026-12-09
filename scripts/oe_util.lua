@@ -192,6 +192,14 @@ function OEGetWX78BodyTransferKey(wx, inst)
     return tostring(wx.GUID)
 end
 
+function OEWX78IsLunarbot(wx)
+    return wx:HasTag("lunarbot")
+end
+
+function OEWX78IsShadowbot(wx)
+    return wx:HasTag("shadowbot")
+end
+
 function OEIsMonkeyRoyalty(player)
     if player ~= nil and player.components.inventory ~= nil then
         if player.components.inventory:EquipHasTag("monkeyregal") then

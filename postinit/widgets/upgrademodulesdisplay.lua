@@ -4,6 +4,7 @@ local require = _G.require
 local CUSTOM_MODULES =
 {
     maxstats   = true,
+    shadowbot  = true,
     waterproof = true,
 }
 

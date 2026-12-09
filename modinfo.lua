@@ -23,7 +23,7 @@ This update also includes some new items and the completion of the Mod's wiki! E
 󰀔 Found a bug? Got a suggestion? Head to our Discord!
 󰀓 Wiki: dontstarvetogethermods.wiki.gg/wiki/Odds_and_Ends
 
-󰀌 Mod Version: 1.0-A
+󰀌 Mod Version: 1.0-B
 󰀧 Update: Critical Tendencies
 ]],
         pt  =
@@ -38,7 +38,7 @@ Essa atualização inclui alguns itens novos e a conclusão da Wiki do Mod! Tudo
 󰀔 Encontrou um Bug? Tem uma sugestão? Entre em nosso Discord!
 󰀓 Wiki: dontstarvetogethermods.wiki.gg/wiki/Odds_and_Ends
 
-󰀌 Versão do Mod: 1.0-A
+󰀌 Versão do Mod: 1.0-B
 󰀧 Update: Tendências Críticas
 ]],
     },

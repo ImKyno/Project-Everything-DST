@@ -95,6 +95,7 @@ local OE_ICONS =
     "wagstaff_radio",
     "wagstaff_tracker",
     "wx78module_maxstats",
+    "wx78module_shadowbot",
     "wx78module_waterproof",
 
     -- Modded Skins.

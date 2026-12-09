@@ -1,12 +1,13 @@
-local _G                     = GLOBAL
-local require                = _G.require
-local SpawnPrefab            = _G.SpawnPrefab
-local CIRCUIT_BARS           = _G.CIRCUIT_BARS
-local WX78Common             = require("prefabs/wx78_common")
-local WX78_MODULES_DEF       = require("wx78_moduledefs")
-local module_definitions     = WX78_MODULES_DEF.module_definitions
+local _G                    = GLOBAL
+local require               = _G.require
+local SpawnPrefab           = _G.SpawnPrefab
+local CIRCUIT_BARS          = _G.CIRCUIT_BARS
+local OEDebuffsDefs         = require("prefabs/oe_debuffs_defs")
+local WX78Common            = require("prefabs/wx78_common")
+local WX78_MODULES_DEF      = require("wx78_moduledefs")
 
-local oe_module_definitions  = {}
+local module_definitions    = WX78_MODULES_DEF.module_definitions
+local oe_module_definitions = {}
 
 local function IsSkillActivated(wx, skill)
     return wx.components.skilltreeupdater ~= nil and wx.components.skilltreeupdater:IsActivated(skill)
@@ -381,6 +382,191 @@ local WATERPROOF_MODULE_DATA =
 
 table.insert(oe_module_definitions, WATERPROOF_MODULE_DATA)
 
+-- Shadow Harbinger Circuit
+-- Shadow Lunge after 3 consecutive hits against the same target.
+-- Shadow Creatures and Rift Monsters do not attack on sight.
+-- Using a Possessed Shadow Atrium provides Shadow Shield.
+-- Beta Circuits Tinkering I:
+--- Provides 5% Critical Strike Chance and Damage.
+--- Shadow Lunge Cooldown Reduced to 15 seconds cooldown.
+--- Shadow Lunge Damaged Increased by 10%.
+-- Beta Circuits Tinkering II:
+-- Provides 10% Critical Strike Chance and Damage.
+--- Shadow Lunge Cooldown Reduced to 10 seconds cooldown.
+--- Shadow Lunge Damaged Increased by 20%.
+--- Allows to perform Shadowstep a short dash by double tapping a direction.
+-- Recipe is scanned from Shrouded Queen.
+local SHADOWBOT_BUFF_SKILLS =
+{
+    ["wx78_circuitry_betabuffs_1"] = true,
+    ["wx78_circuitry_betabuffs_2"] = true,
+}
+
+local SHADOWBOT_CRIT_CHANCE_BETA_1              = TUNING.OE_WX78_MODULES.SHADOWBOT.CRITDAMAGE.CHANCE.BETA_CIRCUITS_1
+local SHADOWBOT_CRIT_DAMAGE_BETA_1              = TUNING.OE_WX78_MODULES.SHADOWBOT.CRITDAMAGE.MODIFIER.BETA_CIRCUITS_1
+local SHADOWBOT_CRIT_CHANCE_BETA_2              = TUNING.OE_WX78_MODULES.SHADOWBOT.CRITDAMAGE.CHANCE.BETA_CIRCUITS_2
+local SHADOWBOT_CRIT_DAMAGE_BETA_2              = TUNING.OE_WX78_MODULES.SHADOWBOT.CRITDAMAGE.MODIFIER.BETA_CIRCUITS_2
+
+local SHADOWBOT_SHADOWLUNGER_HITS               = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.HITS.NORMAL
+local SHADOWBOT_SHADOWLUNGER_HITS_BETA_1        = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.HITS.BETA_CIRCUITS_1
+local SHADOWBOT_SHADOWLUNGER_HITS_BETA_2        = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.HITS.BETA_CIRCUITS_2
+
+local SHADOWBOT_SHADOWLUNGER_COOLDOWN           = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.COOLDOWN.NORMAL
+local SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_1    = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.COOLDOWN.BETA_CIRCUITS_1
+local SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_2    = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.COOLDOWN.BETA_CIRCUITS_2
+
+local SHADOWBOT_SHADOWLUNGER_DAMAGE             = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.DAMAGE
+
+local SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT        = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.DAMAGE_MULT.NORMAL
+local SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_1 = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.DAMAGE_MULT.BETA_CIRCUITS_1
+local SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_2 = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.DAMAGE_MULT.BETA_CIRCUITS_2
+
+local function OnSummonShadows(wx)
+    local cooldown = SHADOWBOT_SHADOWLUNGER_COOLDOWN + TUNING.OE_MISC.ULT_ANNOUNCEMENT_COOLDOWN or 0
+
+    wx:PushEvent("onsummonshadows")
+    wx:PushEvent("onwx78summonshadows", { cooldown = cooldown })
+end
+
+local function ShadowbotOnUpdate(inst, wx, isloading)
+    local chips = wx._shadowbotchips or 0
+    local allegiance = wx:HasTag("player_shadow_aligned")
+
+    -- Should we check for allegiance or just let players use both lunar and shadow chips together?
+    if allegiance then
+        if chips > 0 then
+            wx:AddTag("shadowbot")
+            wx:AddTag("inherentshadowdominance")
+            wx:AddTag("shadowdominance")
+        else
+            wx:RemoveTag("shadowbot")
+            wx:RemoveTag("inherentshadowdominance")
+
+            local has_equipped_shadowdominance = false
+
+            -- A item with shadowdominance is equipped, don't remove the shadowdominance tag.
+            if wx.components.inventory ~= nil then
+                for k, v in pairs(wx.components.inventory.equipslots) do
+                    if v ~= nil and v.components.shadowdominance ~= nil then
+                        has_equipped_shadowdominance = true
+                        break
+                    end
+                end
+            end
+
+            if not has_equipped_shadowdominance then
+                wx:RemoveTag("shadowdominance")
+            end
+        end
+
+        -- Crit thingies.
+        local crit_chance = 0
+        local crit_damage = 0
+
+        if IsSkillActivated(wx, "wx78_circuitry_betabuffs_2") then
+            crit_chance = SHADOWBOT_CRIT_CHANCE_BETA_2
+            crit_damage = SHADOWBOT_CRIT_DAMAGE_BETA_2
+        elseif IsSkillActivated(wx, "wx78_circuitry_betabuffs_1") then
+            crit_chance = SHADOWBOT_CRIT_CHANCE_BETA_1
+            crit_damage = SHADOWBOT_CRIT_DAMAGE_BETA_1
+        end
+
+        if chips > 0 and (crit_chance and crit_damage) > 0 then
+            OEDebuffsDefs.CritDamage_AddBonus(wx, "shadowbotmoduleskill", crit_chance * chips, crit_damage * chips)
+        else
+            OEDebuffsDefs.CritDamage_RemoveBonus(wx, "shadowbotmoduleskill")
+        end
+
+        -- Shadow Lunge.
+        if chips > 0 then
+            local shadowlunger = wx.components.shadowlunger
+
+            if shadowlunger == nil then
+                wx:AddComponent("shadowlunger")
+                shadowlunger = wx.components.shadowlunger
+            end
+
+            local hits        = SHADOWBOT_SHADOWLUNGER_HITS
+            local cooldown    = SHADOWBOT_SHADOWLUNGER_COOLDOWN
+            local damage      = SHADOWBOT_SHADOWLUNGER_DAMAGE
+            local damage_mult = SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT
+
+            if IsSkillActivated(wx, "wx78_circuitry_betabuffs_2") then
+                hits        = SHADOWBOT_SHADOWLUNGER_HITS_BETA_2
+                cooldown    = SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_2
+                damage_mult = SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_2
+            elseif IsSkillActivated(wx, "wx78_circuitry_betabuffs_1") then
+                hits        = SHADOWBOT_SHADOWLUNGER_HITS_BETA_1
+                cooldown    = SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_1
+                damage_mult = SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_1
+            end
+
+            shadowlunger:SetHitCount(hits)
+            shadowlunger:SetCooldown(cooldown)
+            shadowlunger:SetDamage(damage, damage_mult)
+            shadowlunger:SetPlanarDamage(damage, false)
+            shadowlunger:SetOnSummon(OnSummonShadows)
+        else
+            if wx.components.shadowlunger ~= nil then
+                wx:RemoveComponent("shadowlunger")
+            end
+        end
+    end
+end
+
+local function ShadowbotSkillActivate(inst, wx)
+    ShadowbotOnUpdate(inst, wx)
+end
+
+local function ShadowbotSkillDeactivate(inst, wx)
+    ShadowbotOnUpdate(inst, wx)
+end
+
+local function ShadowbotActivate(inst, wx, isloading)
+    wx._shadowbotchips = (wx._shadowbotchips or 0) + 1
+
+    ShadowbotOnUpdate(inst, wx)
+
+    if wx._shadowbotchips == 1 then
+        Circuit_SetUpSkillCb(inst, wx, SHADOWBOT_BUFF_SKILLS, ShadowbotSkillActivate, ShadowbotSkillDeactivate, isloading)
+    end
+
+    if isloading then
+        wx:DoTaskInTime(5, function()
+            if wx:IsValid() and inst:IsValid() then
+                ShadowbotOnUpdate(inst, wx)
+            end
+        end)
+    end
+end
+
+local function ShadowbotDeactivate(inst, wx)
+    wx._shadowbotchips = math.max(0, (wx._shadowbotchips or 1) - 1)
+
+    if wx._shadowbotchips <= 0 then
+        Circuit_DestroySkillCb(inst, wx)
+    end
+
+    ShadowbotOnUpdate(inst, wx)
+end
+
+local SHADOWBOT_MODULE_DATA =
+{
+    name                = "shadowbot",
+    slots               = 2,
+    type                = CIRCUIT_BARS.BETA,
+
+    activatefn          = ShadowbotActivate,
+    deactivatefn        = ShadowbotDeactivate,
+
+    overridebank        = "wx78_chips_upgraded",
+    overridebuild       = "wx78_chips_upgraded",
+    overrideminiuibuild = "wx78_status_upgraded",
+    overrideuibuild     = "wx78_status_chest_upgraded",
+}
+
+table.insert(oe_module_definitions, SHADOWBOT_MODULE_DATA)
+
 -- New scannable creatures.
 local SCANNABLE_CREATURES =
 {
@@ -389,6 +575,8 @@ local SCANNABLE_CREATURES =
     tentacle            = { module = "waterproof", maxdata = 4  },
     tentacle_pillar     = { module = "waterproof", maxdata = 6  },
     tentacle_pillar_arm = { module = "waterproof", maxdata = 2  },
+
+    shrouden            = { module = "shadowbot",  maxdata = 10 },
 }
 
 -- Register the new circuits and scannable creatures.

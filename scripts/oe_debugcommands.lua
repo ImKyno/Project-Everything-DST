@@ -1,6 +1,4 @@
-if not TUNING.OE_DEBUG_MODE then
-    return
-end
+local OEDebuffsDefs = require("prefabs/oe_debuffs_defs")
 
 local RANGED_WEAPONS =
 {
@@ -93,5 +91,49 @@ function c_spawndummytargets(spacing)
 
         local offset = (i - 2) * spacing
         bag.Transform:SetPosition(x + offset, y, z)
+    end
+end
+
+function c_getcriticalstrikechance()
+    local player = ConsoleCommandPlayer()
+
+    if player ~= nil then
+        print("---------- Critical Strike Chance ----------")
+
+        local base_chance
+        local data = player._critdamage_data
+
+        if data.getchance ~= nil then
+            base_chance = data.getchance(player, data)
+        else
+            local minchance = data.chance_min or TUNING.OE_DEBUFFS.CRITDAMAGE.CHANCE.MIN
+            local maxchance = data.chance_max or TUNING.OE_DEBUFFS.CRITDAMAGE.CHANCE.MAX
+
+            base_chance = minchance + (maxchance - minchance) * (data.chance or 0)
+        end
+
+        print(string.format("Base Critical Strike Chance: %.2f%%", base_chance * 100))
+
+        local total_bonus = 0
+
+        for i, bonus in pairs(data.bonuses or {}) do
+            local bonus_chance = bonus.chance
+
+            if type(bonus_chance) == "function" then
+                bonus_chance = bonus_chance(player)
+            end
+
+            bonus_chance = bonus_chance or 0
+            total_bonus = total_bonus + bonus_chance
+
+            print(string.format("Bonus [%s]: %+.2f%%", tostring(i), bonus_chance * 100))
+        end
+
+        local total_chance = base_chance + total_bonus
+
+        print("--------------------------------------------")
+        print(string.format("Total Bonus: %+.2f%%", total_bonus * 100))
+        print(string.format("Total Critical Strike Chance: %.2f%%", total_chance * 100))
+        print("--------------------------------------------")
     end
 end

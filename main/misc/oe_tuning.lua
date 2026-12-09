@@ -592,6 +592,54 @@ TUNING.OE_WX78_MODULES =
         WATERPROOFNESS = 0.25,
         WATERPROOFNESS_MULT = 2,
     },
+
+    SHADOWBOT =
+    {
+        USES = 4,
+
+        RETALIATION_TIME = 4,
+
+        CRITDAMAGE =
+        {
+            MODIFIER =
+            {
+                BETA_CIRCUITS_1 = 5,
+                BETA_CIRCUITS_2 = 10,
+            },
+
+            CHANCE =
+            {
+                BETA_CIRCUITS_1 = 0.05,
+                BETA_CIRCUITS_2 = 0.10,
+            },
+        },
+
+        SHADOWLUNGER =
+        {
+            HITS =
+            {
+                NORMAL = 6,
+                BETA_CIRCUITS_1 = 5,
+                BETA_CIRCUITS_2 = 4,
+            },
+
+            COOLDOWN =
+            {
+                NORMAL = 20,
+                BETA_CIRCUITS_1 = 15,
+                BETA_CIRCUITS_2 = 10,
+            },
+
+            DAMAGE = 15,
+
+            DAMAGE_MULT =
+            {
+                NORMAL = 10,
+                BETA_CIRCUITS_1 = 1.10,
+                BETA_CIRCUITS_2 = 1.20,
+            },
+        },
+    },
 }
 
 TUNING.OE_BLOWPIPE =
@@ -1358,4 +1406,21 @@ TUNING.OE_SLINGSHOTAMMO =
         DAMAGE = 51,
         DURATION = 2,
     },
+}
+
+TUNING.OE_SHADOWLUNGER =
+{
+    MAX_ACTIVE = 6,
+    AGGRO_RADIUS = 24,
+
+    HITS = 3,
+    COOLDOWN = 20,
+    GRACE_PERIOD = 3,
+
+    COUNT = 6,
+    INTERVAL = 0.10,
+    SPAWN_DIST = 4,
+
+    DAMAGE = 10,
+    DAMAGE_MULT = 1,
 }
