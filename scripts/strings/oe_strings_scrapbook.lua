@@ -264,7 +264,7 @@ Prevents your Slingshot from catching on fire.
 
 SPECIALINFO.WX78MODULE_MAXSTATS =
 [[
-Plugs into WX-78's Alpha circuit board. Crafting recipe is scanned from Enlightened W.A.R.B.O.T.
+Plugs into WX-78's Alpha circuit board. Crafting recipe is scanned from Enlightened W.A.R.B.O.T or Shrouded Queen.
 
 Requires 2 sockets and increases Maximum Health, Hunger and Sanity by 100 points.
 
@@ -280,6 +280,20 @@ Plugs into WX-78's Beta circuit board. Crafting recipe is scanned from a Tentacl
 Requires 1 socket and provides 25% waterproofness.
 
 Beta Circuits Tinkering II boosts this circuit to provide 50% waterproofness.
+]]
+
+-- OMG what a bloated circuit.......
+SPECIALINFO.WX78MODULE_SHADOWBOT =
+[[
+Plugs into WX-78's Beta circuit board. Crafting recipe is scanned from Umbral Abomination. Its effects can only be activated if WX-78 is Shadow Aligned.
+
+Requires 2 sockets and Pacifies Shadow Creatures, after 6 consecutive attacks against the same target within 3 seconds, performs Shadow Lunge, an attack that summons 6 Shadow Clones of WX-78 to strike the target. Shadow Lunge can be used every 20 seconds.
+
+WX-78 can double tap or double click a direction to perform Shadowstep, a short distance dash that consumes 20 Hunger. Shadowstep can be used every 15 seconds.
+
+If a Possessed Shadow Atrium is implanted in the chassis, WX-78 will receive a Shadow Shield that blocks an instance of damage every 5 seconds.
+
+Beta Circuits Tinkering II boosts this circuit to provide 10% Critical Strike Chance and Critical Strike Damage, increases the damage of Shadow Lunge, and decreases the cooldown of both Shadow Lunge and Shadowstep.
 ]]
 
 SPECIALINFO.VAULT_DAGGER =

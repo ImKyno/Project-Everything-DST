@@ -4,6 +4,7 @@ local SpawnPrefab           = _G.SpawnPrefab
 local CIRCUIT_BARS          = _G.CIRCUIT_BARS
 local OEDebuffsDefs         = require("prefabs/oe_debuffs_defs")
 local WX78Common            = require("prefabs/wx78_common")
+local WX78ShadowbotShield   = require("prefabs/oe_wx78_shadowbot_shield")
 local WX78_MODULES_DEF      = require("wx78_moduledefs")
 
 local module_definitions    = WX78_MODULES_DEF.module_definitions
@@ -303,7 +304,12 @@ local function WaterproofOnUpdate(inst, wx)
     end
 
     if wx.components.moisture ~= nil then
-        wx.components.moisture.waterproofnessmodifiers:SetModifier(inst, waterproofness, "waterproofmoduleskill")
+        -- if chips > 0 and inst.components.upgrademodule ~= nil and inst.components.upgrademodule.activated then
+        if chips > 0 then
+            wx.components.moisture.waterproofnessmodifiers:SetModifier(inst, waterproofness, "waterproofmoduleskill")
+        else
+            wx.components.moisture.waterproofnessmodifiers:RemoveModifier(inst, "waterproofmoduleskill")
+        end
     end
 
     local total_waterproofness = waterproofness * chips
@@ -337,6 +343,7 @@ local function WaterproofActivate(inst, wx, isloading)
     WaterproofOnUpdate(inst, wx)
 
     if wx._waterproofchips == 1 then
+        wx._waterproofskillcbowner = inst
         Circuit_SetUpSkillCb(inst, wx, "wx78_circuitry_betabuffs_2", WaterproofSkillActivate, WaterproofSkillDeactivate)
     end
 
@@ -355,14 +362,15 @@ local function WaterproofDeactivate(inst, wx)
     wx._waterproofchips = math.max(0, (wx._waterproofchips or 1) - 1)
 
     if wx._waterproofchips <= 0 then
-        Circuit_DestroySkillCb(inst, wx)
+        Circuit_DestroySkillCb(wx._waterproofskillcbowner or inst, wx)
+        wx._waterproofskillcbowner = nil
     end
+
+    WaterproofOnUpdate(inst, wx)
 
     if wx.components.moisture ~= nil then
         wx.components.moisture.waterproofnessmodifiers:RemoveModifier(inst, "waterproofmoduleskill")
     end
-
-    WaterproofOnUpdate(inst, wx)
 end
 
 local WATERPROOF_MODULE_DATA =
@@ -421,11 +429,85 @@ local SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT        = TUNING.OE_WX78_MODULES.SHADOWB
 local SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_1 = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.DAMAGE_MULT.BETA_CIRCUITS_1
 local SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_2 = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.DAMAGE_MULT.BETA_CIRCUITS_2
 
+local function OnSpawnShadowFX(wx)
+    local fx = SpawnPrefab("ghostlyelixir_player_shadow_dripfx")
+
+    if fx ~= nil then
+        fx.entity:SetParent(wx.entity)
+    end
+end
+
+local function ShadowbotFXStop(wx)
+    if wx._shadowbot_fx_task ~= nil then
+        wx._shadowbot_fx_task:Cancel()
+        wx._shadowbot_fx_task = nil
+    end
+end
+
+local function ShadowbotFXStart(wx)
+    if wx._shadowbot_fx_task ~= nil then
+        return
+    end
+
+    wx._shadowbot_fx_task = wx:DoPeriodicTask(math.random(10, 20), function()
+        local chips = wx._shadowbotchips or 0
+        local hasenergy = wx.components.upgrademoduleowner ~= nil and wx.components.upgrademoduleowner:GetChargeLevel() > 0
+
+        if chips <= 0 then
+            ShadowbotFXStop(wx)
+
+            return
+        end
+
+        if not hasenergy then
+            return
+        end
+
+        OnSpawnShadowFX(wx)
+    end)
+
+    if wx.components.upgrademoduleowner ~= nil and wx.components.upgrademoduleowner:GetChargeLevel() > 0 then
+        OnSpawnShadowFX(wx)
+    end
+end
+
 local function OnSummonShadows(wx)
     local cooldown = SHADOWBOT_SHADOWLUNGER_COOLDOWN + TUNING.OE_MISC.ULT_ANNOUNCEMENT_COOLDOWN or 0
 
     wx:PushEvent("onsummonshadows")
     wx:PushEvent("onwx78summonshadows", { cooldown = cooldown })
+end
+
+local function OnShadowHeartImplanted(wx)
+    if wx.components.socketholder ~= nil then
+        local socketholder = wx.components.socketholder
+        local positions = socketholder:GetAllFullSocketPositions()
+
+        for _, position in ipairs(positions or {}) do
+            local quality = socketholder:GetQualityForPosition(position)
+
+            local metadata = socketholder.socketmetadata
+            local socketname = metadata and metadata[position] and metadata[position].socketname
+
+            if socketname == "socket_shadow" and quality == _G.SOCKETQUALITY.PERFECT then
+                return true
+            end
+        end
+    end
+
+    return false
+end
+
+local function ShadowbotOnUpdateShield(wx)
+    if wx ~= nil and wx:IsValid() then
+        local allegiance = wx:HasTag("player_shadow_aligned")
+        local chips = wx._shadowbotchips or 0
+
+        local heart = OnShadowHeartImplanted(wx)
+        local enabled = allegiance and chips > 0 and heart
+
+        WX78ShadowbotShield.OnUpdateShield(wx, enabled)
+    end
 end
 
 local function ShadowbotOnUpdate(inst, wx, isloading)
@@ -466,10 +548,14 @@ local function ShadowbotOnUpdate(inst, wx, isloading)
         if IsSkillActivated(wx, "wx78_circuitry_betabuffs_2") then
             crit_chance = SHADOWBOT_CRIT_CHANCE_BETA_2
             crit_damage = SHADOWBOT_CRIT_DAMAGE_BETA_2
+        end
+
+        --[[
         elseif IsSkillActivated(wx, "wx78_circuitry_betabuffs_1") then
             crit_chance = SHADOWBOT_CRIT_CHANCE_BETA_1
             crit_damage = SHADOWBOT_CRIT_DAMAGE_BETA_1
         end
+        ]]--
 
         if chips > 0 and (crit_chance and crit_damage) > 0 then
             OEDebuffsDefs.CritDamage_AddBonus(wx, "shadowbotmoduleskill", crit_chance * chips, crit_damage * chips)
@@ -495,11 +581,15 @@ local function ShadowbotOnUpdate(inst, wx, isloading)
                 hits        = SHADOWBOT_SHADOWLUNGER_HITS_BETA_2
                 cooldown    = SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_2
                 damage_mult = SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_2
+            end
+
+            --[[
             elseif IsSkillActivated(wx, "wx78_circuitry_betabuffs_1") then
                 hits        = SHADOWBOT_SHADOWLUNGER_HITS_BETA_1
                 cooldown    = SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_1
                 damage_mult = SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_1
             end
+            ]]--
 
             shadowlunger:SetHitCount(hits)
             shadowlunger:SetCooldown(cooldown)
@@ -511,6 +601,11 @@ local function ShadowbotOnUpdate(inst, wx, isloading)
                 wx:RemoveComponent("shadowlunger")
             end
         end
+
+        -- Free bone armor for us, muahah!
+        ShadowbotOnUpdateShield(wx)
+    else
+        ShadowbotOnUpdateShield(wx)
     end
 end
 
@@ -528,7 +623,18 @@ local function ShadowbotActivate(inst, wx, isloading)
     ShadowbotOnUpdate(inst, wx)
 
     if wx._shadowbotchips == 1 then
-        Circuit_SetUpSkillCb(inst, wx, SHADOWBOT_BUFF_SKILLS, ShadowbotSkillActivate, ShadowbotSkillDeactivate, isloading)
+        wx._shadowbotskillcbowner = inst
+
+        Circuit_SetUpSkillCb(inst, wx, "wx78_circuitry_betabuffs_2", ShadowbotSkillActivate, ShadowbotSkillDeactivate, isloading)
+
+        ShadowbotFXStart(wx)
+
+        wx._shadowbot_socket_fn = function()
+            ShadowbotOnUpdateShield(wx)
+        end
+
+        wx:ListenForEvent("onsocketeditem", wx._shadowbot_socket_fn)
+        wx:ListenForEvent("onunsocketeditem", wx._shadowbot_socket_fn)
     end
 
     if isloading then
@@ -544,7 +650,18 @@ local function ShadowbotDeactivate(inst, wx)
     wx._shadowbotchips = math.max(0, (wx._shadowbotchips or 1) - 1)
 
     if wx._shadowbotchips <= 0 then
-        Circuit_DestroySkillCb(inst, wx)
+        Circuit_DestroySkillCb(wx._shadowbotskillcbowner or inst, wx)
+
+        ShadowbotFXStop(wx)
+
+        wx._shadowbotskillcbowner = nil
+
+        if wx._shadowbot_socket_fn ~= nil then
+            wx:RemoveEventCallback("onsocketeditem", wx._shadowbot_socket_fn)
+            wx:RemoveEventCallback("onunsocketeditem", wx._shadowbot_socket_fn)
+
+            wx._shadowbot_socket_fn = nil
+        end
     end
 
     ShadowbotOnUpdate(inst, wx)
@@ -570,6 +687,7 @@ table.insert(oe_module_definitions, SHADOWBOT_MODULE_DATA)
 -- New scannable creatures.
 local SCANNABLE_CREATURES =
 {
+    charlie_boss        = { module = "maxstats",   maxdata = 10 },
     wagboss_robot       = { module = "maxstats",   maxdata = 10 },
 
     tentacle            = { module = "waterproof", maxdata = 4  },
@@ -577,6 +695,7 @@ local SCANNABLE_CREATURES =
     tentacle_pillar_arm = { module = "waterproof", maxdata = 2  },
 
     shrouden            = { module = "shadowbot",  maxdata = 10 },
+    -- alterguardian_phase4_lunarrift = { module = "lunarbot", maxdata = 10 },
 }
 
 -- Register the new circuits and scannable creatures.

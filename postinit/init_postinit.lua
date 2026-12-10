@@ -24,6 +24,7 @@ local INIT_POSTINIT_COMPONENTS =
     "drownable",
     "finiteuses",
     "health",
+    "inventory",
     "inventoryitem_replica",
     "lootdropper",
     "piratespawner",

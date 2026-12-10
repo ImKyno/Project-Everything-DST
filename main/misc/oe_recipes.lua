@@ -442,11 +442,12 @@ AddCharacterRecipe("slingshot_handle_dragonfly",
 
 AddCharacterRecipe("wx78module_maxstats",
     {
-        Ingredient("scandata",             20),
+        Ingredient("scandata", 20),
         Ingredient("wx78module_maxhealth2", 1),
-        Ingredient("wx78module_maxhunger",  1),
-        Ingredient("wx78module_maxsanity",  1),
+        Ingredient("wx78module_maxhunger", 1),
+        Ingredient("wx78module_maxsanity", 1),
     },
+
     TECH.ROBOTMODULECRAFT_ONE, { builder_tag = "upgrademoduleowner" }, { "CHARACTER", "RESTORATION" }
 )
 
@@ -455,7 +456,19 @@ AddCharacterRecipe("wx78module_waterproof",
         Ingredient("scandata",      6),
         Ingredient("tentaclespots", 1),
     },
+
     TECH.ROBOTMODULECRAFT_ONE, { builder_tag = "upgrademoduleowner" }, { "CHARACTER", "RAIN" }
+)
+
+AddCharacterRecipe("wx78module_shadowbot",
+    {
+        Ingredient("scandata", 20),
+        Ingredient("atrium_ritual_organ_bat", 1),
+        Ingredient("atrium_ritual_organ_rocky", 1),
+        Ingredient("atrium_ritual_organ_worm", 1),
+    },
+
+    TECH.ROBOTMODULECRAFT_ONE, { builder_skill = "wx78_allegiance_shadow" }, { "CHARACTER", "WEAPONS" }
 )
 
 -- Deconstruction Recipes.

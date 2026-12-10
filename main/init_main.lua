@@ -17,6 +17,7 @@ local INIT_MAIN_STATEGRAPHS =
 {
     "catcoon",
     "wilson",
+    "wilson_client",
 }
 
 for _, v in pairs(INIT_MAIN_MISC) do

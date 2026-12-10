@@ -200,6 +200,29 @@ function OEWX78IsShadowbot(wx)
     return wx:HasTag("shadowbot")
 end
 
+function OEWX78CanShadowbotDash(wx)
+    if not wx:HasTag("shadowbot") then
+        return false
+    end
+
+    if wx.shadowbot_dash ~= nil and wx.shadowbot_dash:value() then
+        return false
+    end
+
+    local hunger
+    local energy
+
+    if TheWorld.ismastersim then
+        hunger = wx.components.hunger ~= nil and wx.components.hunger.current or 0
+        energy = wx.components.upgrademoduleowner ~= nil and wx.components.upgrademoduleowner:GetChargeLevel() or 0
+    else
+        hunger = wx.replica.hunger ~= nil and wx.replica.hunger:GetCurrent() or 0
+        energy = wx.wx78_classified ~= nil and wx.wx78_classified.currentenergylevel:value() or 0
+    end
+
+    return hunger >= TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWDASH.HUNGER and energy >= 2 -- Energy for at least one chip.
+end
+
 function OEIsMonkeyRoyalty(player)
     if player ~= nil and player.components.inventory ~= nil then
         if player.components.inventory:EquipHasTag("monkeyregal") then

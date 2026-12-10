@@ -23,6 +23,54 @@ local function WolfgangPostInit(inst)
     OEDebuffsDefs.CritDamage_AddBonus(inst, "character", OnGetMightyBonusChance, OnGetMightyBonusDamage)
 end
 
+local function WX78PostInit(inst)
+    local function OnGetShadowBotDoubleClickActions(inst, pos, dir, target)
+        if not _G.OEWX78CanShadowbotDash(inst) then
+            return {}
+        end
+
+        local rider = inst.replica.rider
+        local mount = rider ~= nil and rider:GetMount() or nil
+
+        if mount ~= nil then
+            return {}
+        end
+
+        local dashpos
+
+        if dir ~= nil then
+            dashpos = inst:GetPosition()
+            dashpos.x = dashpos.x + dir.x * 10
+            dashpos.y = 0
+            dashpos.z = dashpos.z + dir.z * 10
+
+        elseif target ~= nil then
+            dashpos = target:GetPosition()
+            dashpos.y = 0
+
+        elseif pos ~= nil then
+            dashpos = pos
+            dashpos.y = 0
+        end
+
+        if dashpos ~= nil then
+            return { _G.ACTIONS.SHADOWBOTDASH }, dashpos
+        end
+
+        return {}
+    end
+
+    local function OnSetOwner(inst)
+        if inst.components.playeractionpicker ~= nil then
+            inst.components.playeractionpicker.doubleclickactionsfn = OnGetShadowBotDoubleClickActions
+        end
+    end
+
+    inst.shadowbot_dash = _G.net_bool(inst.GUID, "wx78.shadowbot_dash_cooldown", "shadowbot_dash_cooldowndirty")
+
+    inst:ListenForEvent("setowner", OnSetOwner)
+end
+
 local function WesPostInit(inst)
     local CRIT_CHANCE = TUNING.OE_DEBUFFS.CRITDAMAGE.CHARACTERS.WES.CHANCE
     local CRIT_DAMAGE = TUNING.OE_DEBUFFS.CRITDAMAGE.CHARACTERS.WES.MODIFIER
@@ -67,6 +115,7 @@ local function WandaPostInit(inst)
 end
 
 AddPrefabPostInit("wolfgang",   WolfgangPostInit)
+AddPrefabPostInit("wx78",       WX78PostInit)
 AddPrefabPostInit("wes",        WesPostInit)
 AddPrefabPostInit("wathgrithr", WathgrithrPostInit)
 AddPrefabPostInit("wanda",      WandaPostInit)

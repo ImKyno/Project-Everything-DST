@@ -714,6 +714,22 @@ local OE_SCRAPBOOK_ITEMS =
         specialinfo    = "WX78MODULE_MAXSTATS",
     },
 
+    wx78module_shadowbot =
+    {
+        name           = "wx78module_shadowbot",
+        prefab         = "wx78module_shadowbot",
+        tex            = "wx78module_shadowbot.tex",
+        type           = "item",
+        subcat         = "upgrademodule",
+        craftingprefab = "wx78",
+        finiteuses     = TUNING.OE_WX78_MODULES.SHADOWBOT.USES,
+        bank           = "wx78_chips_upgraded",
+        build          = "wx78_chips_upgraded",
+        anim           = "shadowbot",
+        deps           = { "scandata", "atrium_ritual_organ_bat", "atrium_ritual_organ_rocky", "atrium_ritual_organ_worm" },
+        specialinfo    = "WX78MODULE_SHADOWBOT",
+    },
+
     wx78module_waterproof =
     {
         name           = "wx78module_waterproof",

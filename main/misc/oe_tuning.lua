@@ -599,6 +599,24 @@ TUNING.OE_WX78_MODULES =
 
         RETALIATION_TIME = 4,
 
+        SHADOWDASH =
+        {
+            HUNGER = 15,
+
+            COOLDOWN =
+            {
+                NORMAL = 15,
+                BETA_CIRCUITS_1 = 10,
+                BETA_CIRCUITS_2 = 5,
+            },
+        },
+
+        SHADOWSHIELD =
+        {
+            SANITY = 15,
+            COOLDOWN = 5,
+        },
+
         CRITDAMAGE =
         {
             MODIFIER =

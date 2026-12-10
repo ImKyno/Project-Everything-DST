@@ -35,7 +35,34 @@ AddComponentAction("POINT", "aoespell", function(inst, doer, pos, actions, right
         end
     end
 end)
+-------------------------------------------------------------------------------------------------------------------------------
+AddAction("SHADOWBOTDASH", STRINGS.ACTIONS.SHADOWBOTDASH, function(act)
+    local pt = act:GetActionPoint()
+    local doer = act.doer
 
+    if pt then
+        if doer:HasTag("shadowbot") then
+            if doer.shadowbot_dash_cooldown ~= nil then
+                return false
+            end
+
+            if not _G.OEWX78CanShadowbotDash(doer) then
+                return false
+            end
+        end
+
+        doer:ForceFacePoint(pt)
+
+        return true
+    end
+
+    return false
+end)
+
+ACTIONS.SHADOWBOTDASH.distance = math.huge
+ACTIONS.SHADOWBOTDASH.mount_valid = true
+ACTIONS.SHADOWBOTDASH.invalid_hold_action = true
+-------------------------------------------------------------------------------------------------------------------------------
 local _CASTAOEfn = ACTIONS.CASTAOE.fn
 ACTIONS.CASTAOE.fn = function(act, ...)
     local act_pos = act:GetActionPoint()
