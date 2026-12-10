@@ -3,6 +3,7 @@ local _G = GLOBAL
 local INIT_POSTINIT_MISC =
 {
     -- "entityscript",
+    "sim",
     "modcompatibility",
     "messagebottletreasures",
     "wx78moduledefs",
@@ -23,6 +24,7 @@ local INIT_POSTINIT_COMPONENTS =
     "cursable",
     "drownable",
     "finiteuses",
+    "freezable",
     "health",
     "inventory",
     "inventoryitem_replica",
@@ -31,10 +33,12 @@ local INIT_POSTINIT_COMPONENTS =
     "planardefense",
     "planarentity",
     "playercontroller",
+    "playervision",
     "projectile",
     "quaker",
     "riftspawner",
     "skinner",
+    "slipperyfeet",
     "talker",
     "temperature",
     "wagpunk_arena_manager",
@@ -74,11 +78,13 @@ local INIT_POSTINIT_PREFABS =
     "inventoryitem_classified",
     "klaus",
     "klaus_sack",
+    "lunarthralls",
     "minotaur",
     "minotaurchestspawner",
     "monkeyqueen",
     "moonbase",
     "moose",
+    "panflute",
     "player",
     "player_classified",
     "powder_monkey",
@@ -107,8 +113,9 @@ local INIT_POSTINIT_SCENARIOS =
 
 local INIT_POSTINIT_STATEGRAPHS =
 {
-    "wilson",
+    "bearger",
     "monkeyqueen",
+    "wilson",
 }
 
 local INIT_POSTINIT_SCREENS =
@@ -123,6 +130,7 @@ local INIT_POSTINIT_WIDGETS =
     "healthbadge",
     "inventorybar",
     "itemtile",
+    "sandover",
     "upgrademodulesdisplay",
 }
 

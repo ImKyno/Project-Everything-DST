@@ -390,86 +390,29 @@ local WATERPROOF_MODULE_DATA =
 
 table.insert(oe_module_definitions, WATERPROOF_MODULE_DATA)
 
--- Shadow Harbinger Circuit
--- Shadow Lunge after 3 consecutive hits against the same target.
+-- Shadow-Harbinger Circuit
+-- Shadow Lunge after consecutive hits against the same target summon Shadow Clones.
 -- Shadow Creatures and Rift Monsters do not attack on sight.
 -- Using a Possessed Shadow Atrium provides Shadow Shield.
--- Beta Circuits Tinkering I:
---- Provides 5% Critical Strike Chance and Damage.
---- Shadow Lunge Cooldown Reduced to 15 seconds cooldown.
---- Shadow Lunge Damaged Increased by 10%.
+-- Allows to perform Shadowstep, a short dash by double tapping a direction.
 -- Beta Circuits Tinkering II:
--- Provides 10% Critical Strike Chance and Damage.
---- Shadow Lunge Cooldown Reduced to 10 seconds cooldown.
---- Shadow Lunge Damaged Increased by 20%.
---- Allows to perform Shadowstep a short dash by double tapping a direction.
+--- Provides 10% Critical Strike Chance and Damage.
+--- Shadow Lunge Cooldown Reduced.
+--- Shadow Lunge Damaged Increased.
+--- Shadowstep Cooldown Reduce.
 -- Recipe is scanned from Shrouded Queen.
-local SHADOWBOT_BUFF_SKILLS =
-{
-    ["wx78_circuitry_betabuffs_1"] = true,
-    ["wx78_circuitry_betabuffs_2"] = true,
-}
-
-local SHADOWBOT_CRIT_CHANCE_BETA_1              = TUNING.OE_WX78_MODULES.SHADOWBOT.CRITDAMAGE.CHANCE.BETA_CIRCUITS_1
-local SHADOWBOT_CRIT_DAMAGE_BETA_1              = TUNING.OE_WX78_MODULES.SHADOWBOT.CRITDAMAGE.MODIFIER.BETA_CIRCUITS_1
 local SHADOWBOT_CRIT_CHANCE_BETA_2              = TUNING.OE_WX78_MODULES.SHADOWBOT.CRITDAMAGE.CHANCE.BETA_CIRCUITS_2
 local SHADOWBOT_CRIT_DAMAGE_BETA_2              = TUNING.OE_WX78_MODULES.SHADOWBOT.CRITDAMAGE.MODIFIER.BETA_CIRCUITS_2
 
 local SHADOWBOT_SHADOWLUNGER_HITS               = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.HITS.NORMAL
-local SHADOWBOT_SHADOWLUNGER_HITS_BETA_1        = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.HITS.BETA_CIRCUITS_1
 local SHADOWBOT_SHADOWLUNGER_HITS_BETA_2        = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.HITS.BETA_CIRCUITS_2
 
 local SHADOWBOT_SHADOWLUNGER_COOLDOWN           = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.COOLDOWN.NORMAL
-local SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_1    = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.COOLDOWN.BETA_CIRCUITS_1
 local SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_2    = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.COOLDOWN.BETA_CIRCUITS_2
 
 local SHADOWBOT_SHADOWLUNGER_DAMAGE             = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.DAMAGE
-
 local SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT        = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.DAMAGE_MULT.NORMAL
-local SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_1 = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.DAMAGE_MULT.BETA_CIRCUITS_1
 local SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_2 = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.DAMAGE_MULT.BETA_CIRCUITS_2
-
-local function OnSpawnShadowFX(wx)
-    local fx = SpawnPrefab("ghostlyelixir_player_shadow_dripfx")
-
-    if fx ~= nil then
-        fx.entity:SetParent(wx.entity)
-    end
-end
-
-local function ShadowbotFXStop(wx)
-    if wx._shadowbot_fx_task ~= nil then
-        wx._shadowbot_fx_task:Cancel()
-        wx._shadowbot_fx_task = nil
-    end
-end
-
-local function ShadowbotFXStart(wx)
-    if wx._shadowbot_fx_task ~= nil then
-        return
-    end
-
-    wx._shadowbot_fx_task = wx:DoPeriodicTask(math.random(10, 20), function()
-        local chips = wx._shadowbotchips or 0
-        local hasenergy = wx.components.upgrademoduleowner ~= nil and wx.components.upgrademoduleowner:GetChargeLevel() > 0
-
-        if chips <= 0 then
-            ShadowbotFXStop(wx)
-
-            return
-        end
-
-        if not hasenergy then
-            return
-        end
-
-        OnSpawnShadowFX(wx)
-    end)
-
-    if wx.components.upgrademoduleowner ~= nil and wx.components.upgrademoduleowner:GetChargeLevel() > 0 then
-        OnSpawnShadowFX(wx)
-    end
-end
 
 local function OnSummonShadows(wx)
     local cooldown = SHADOWBOT_SHADOWLUNGER_COOLDOWN + TUNING.OE_MISC.ULT_ANNOUNCEMENT_COOLDOWN or 0
@@ -550,13 +493,6 @@ local function ShadowbotOnUpdate(inst, wx, isloading)
             crit_damage = SHADOWBOT_CRIT_DAMAGE_BETA_2
         end
 
-        --[[
-        elseif IsSkillActivated(wx, "wx78_circuitry_betabuffs_1") then
-            crit_chance = SHADOWBOT_CRIT_CHANCE_BETA_1
-            crit_damage = SHADOWBOT_CRIT_DAMAGE_BETA_1
-        end
-        ]]--
-
         if chips > 0 and (crit_chance and crit_damage) > 0 then
             OEDebuffsDefs.CritDamage_AddBonus(wx, "shadowbotmoduleskill", crit_chance * chips, crit_damage * chips)
         else
@@ -582,14 +518,6 @@ local function ShadowbotOnUpdate(inst, wx, isloading)
                 cooldown    = SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_2
                 damage_mult = SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_2
             end
-
-            --[[
-            elseif IsSkillActivated(wx, "wx78_circuitry_betabuffs_1") then
-                hits        = SHADOWBOT_SHADOWLUNGER_HITS_BETA_1
-                cooldown    = SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_1
-                damage_mult = SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_1
-            end
-            ]]--
 
             shadowlunger:SetHitCount(hits)
             shadowlunger:SetCooldown(cooldown)
@@ -627,8 +555,6 @@ local function ShadowbotActivate(inst, wx, isloading)
 
         Circuit_SetUpSkillCb(inst, wx, "wx78_circuitry_betabuffs_2", ShadowbotSkillActivate, ShadowbotSkillDeactivate, isloading)
 
-        ShadowbotFXStart(wx)
-
         wx._shadowbot_socket_fn = function()
             ShadowbotOnUpdateShield(wx)
         end
@@ -651,8 +577,6 @@ local function ShadowbotDeactivate(inst, wx)
 
     if wx._shadowbotchips <= 0 then
         Circuit_DestroySkillCb(wx._shadowbotskillcbowner or inst, wx)
-
-        ShadowbotFXStop(wx)
 
         wx._shadowbotskillcbowner = nil
 
@@ -684,18 +608,278 @@ local SHADOWBOT_MODULE_DATA =
 
 table.insert(oe_module_definitions, SHADOWBOT_MODULE_DATA)
 
+-- Lunar-Revenant Circuit
+-- Provides Immunity for the majority of Crowd Control.
+-- Lunar Creatures and Rift Monsters do not attack on sight.
+-- Attacks deal 10% more Damage, are 10% faster and Ignore Planar Defense.
+-- Provides Permanent Enlightment and Nightvision.
+-- Beta Circuits Tinkering II:
+--- Provides 10% Critical Strike Chance and Damage.
+--- Additional Immunity for Sandstorm and Moonstorm, Goo, Mindcontrol, Dizziness.
+--- Critical Strikes applies Sundered Debuff.
+--- Nightvision and Enlightment Filter is Removed.
+-- Recipe is scanned from Celestial Scion.
+local LUNARBOT_CC_TABLE                   = TUNING.OE_MISC.LUNARBOTVISION.CC_TABLE
+
+local LUNARBOT_DAMAGE_MODIFIER            = TUNING.OE_WX78_MODULES.LUNARBOT.DAMAGE_MODIFIER
+local LUNARBOT_MIN_ATTACK_PERIOD_MULT     = TUNING.OE_WX78_MODULES.LUNARBOT.MIN_ATTACK_PERIOD_MULT
+
+local LUNARBOT_CRIT_CHANCE_BETA_2         = TUNING.OE_WX78_MODULES.LUNARBOT.CRITDAMAGE.CHANCE.BETA_CIRCUITS_2
+local LUNARBOT_CRIT_DAMAGE_BETA_2         = TUNING.OE_WX78_MODULES.LUNARBOT.CRITDAMAGE.MODIFIER.BETA_CIRCUITS_2
+
+local function OnCritLanded(wx, target)
+    if target ~= nil and target:IsValid() then
+        OEDebuffsDefs.Sunder_Apply(target)
+    end
+end
+
+local function LunarbotOnUpdate(inst, wx, isloading)
+    local chips = wx._lunarbotchips or 0
+    local allegiance = wx:HasTag("player_lunar_aligned")
+
+    if allegiance then
+        if chips > 0 then
+            wx:AddTag("lunarbot")
+            wx:AddTag("gestaltprotection")
+        else
+            wx:RemoveTag("lunarbot")
+            wx:RemoveTag("gestaltprotection")
+        end
+
+        local damage_modifier = 1 + ((LUNARBOT_DAMAGE_MODIFIER - 1) * chips)
+        local attack_speed_modifier = 1 - ((1 - LUNARBOT_MIN_ATTACK_PERIOD_MULT) * chips)
+
+        if wx.components.combat ~= nil then
+            if chips > 0 then
+                wx.components.combat:SetIgnorePlanarDefense(true)
+                wx.components.combat.externaldamagemultipliers:SetModifier(wx, damage_modifier, "lunarbotmoduleskill")
+
+                if inst._min_attack_period == nil then
+                    inst._min_attack_period = wx.components.combat.min_attack_period
+                end
+
+                wx.components.combat:SetAttackPeriod(inst._min_attack_period * attack_speed_modifier)
+            else
+                wx.components.combat:SetIgnorePlanarDefense(false)
+                wx.components.combat.externaldamagemultipliers:RemoveModifier(wx, "lunarbotmoduleskill")
+
+                if inst._min_attack_period ~= nil then
+                    wx.components.combat:SetAttackPeriod(inst._min_attack_period)
+                end
+
+                inst._min_attack_period = nil
+            end
+        end
+
+        local crit_chance = 0
+        local crit_damage = 0
+
+        if IsSkillActivated(wx, "wx78_circuitry_betabuffs_2") then
+            crit_chance = LUNARBOT_CRIT_CHANCE_BETA_2
+            crit_damage = LUNARBOT_CRIT_DAMAGE_BETA_2
+        end
+
+        if chips > 0 and (crit_chance and crit_damage) > 0 then
+            OEDebuffsDefs.CritDamage_AddBonus(wx, "lunarbotmoduleskill", crit_chance * chips, crit_damage * chips, OnCritLanded)
+        else
+            OEDebuffsDefs.CritDamage_RemoveBonus(wx, "lunarbotmoduleskill")
+        end
+
+        if wx.components.sanity ~= nil then
+            if chips > 0 then
+                wx.components.sanity:EnableLunacy(true, "lunarbotmoduleskill")
+            else
+                wx.components.sanity:EnableLunacy(false, "lunarbotmoduleskill")
+            end
+        end
+
+        -- Crowd Control shii
+        if wx.components.grogginess ~= nil then
+            if chips > 0 then
+                wx.components.grogginess:AddImmunitySource(inst)
+            else
+                wx.components.grogginess:RemoveImmunitySource(inst)
+            end
+        end
+
+        if wx.components.pinnable ~= nil then
+            if chips > 0 and IsSkillActivated(wx, "wx78_circuitry_betabuffs_2") then
+                if inst._lunarbot_canbepinned == nil then
+                    inst._lunarbot_canbepinned = wx.components.pinnable.canbepinned
+                end
+
+                wx.components.pinnable.canbepinned = false
+            else
+                if inst._lunarbot_canbepinned ~= nil then
+                    wx.components.pinnable.canbepinned = inst._lunarbot_canbepinned
+                    inst._lunarbot_canbepinned = nil
+                end
+            end
+        end
+
+        if wx.components.sleeper ~= nil then
+            if chips > 0 then
+                if inst._lunarbot_sleep_resistance == nil then
+                    inst._lunarbot_sleep_resistance = wx.components.sleeper.resistance
+                end
+
+                wx.components.sleeper:SetResistance(math.huge)
+                wx.components.sleeper.sleepiness = 0
+                wx.components.sleeper:WakeUp()
+            else
+                if inst._lunarbot_sleep_resistance ~= nil then
+                    wx.components.sleeper:SetResistance(inst._lunarbot_sleep_resistance)
+                    inst._lunarbot_sleep_resistance = nil
+                end
+            end
+        end
+
+        local forcegoggles = chips > 0 and IsSkillActivated(wx, "wx78_circuitry_betabuffs_2")
+
+        if wx.components.playervision ~= nil then
+            wx.components.playervision:ForceGoggleVision(forcegoggles)
+        end
+
+        if wx.stormblindness ~= nil then
+            wx.stormblindness:set(forcegoggles)
+        end
+    end
+end
+
+local function LunarbotNightvisionOnUpdate(inst)
+    if inst.components.playervision ~= nil then
+        local on = _G.TheWorld.state.isnight and not _G.TheWorld.state.isfullmoon
+
+        if on then
+            local nolunarbotcc = IsSkillActivated(inst, "wx78_circuitry_betabuffs_2")
+            inst.components.playervision:PushForcedNightVision("lunarbotmoduleskill", 0, LUNARBOT_CC_TABLE, 1, nil, nolunarbotcc)
+        else
+            inst.components.playervision:PopForcedNightVision("lunarbotmoduleskill")
+        end
+    end
+end
+
+local function LunarbotSkillActivate(inst, wx)
+    LunarbotOnUpdate(inst, wx)
+end
+
+local function LunarbotSkillDeactivate(inst, wx)
+    LunarbotOnUpdate(inst, wx)
+end
+
+-- inst is module inst on server, and wx78 classified on client.
+local function LunarbotClientActivate(inst, wx)
+    wx._lunarbotchips = (wx._lunarbotchips or 0) + 1
+
+    if wx._lunarbotchips == 1 then
+        wx:WatchWorldState("isnight", LunarbotNightvisionOnUpdate)
+        wx:WatchWorldState("isfullmoon", LunarbotNightvisionOnUpdate)
+
+        wx:ListenForEvent("onactivateskill_client", LunarbotNightvisionOnUpdate)
+        wx:ListenForEvent("ondeactivateskill_client", LunarbotNightvisionOnUpdate)
+
+        LunarbotNightvisionOnUpdate(wx)
+    end
+end
+
+local function LunarbotClientDeactivate(inst, wx)
+    wx._lunarbotchips = math.max(0, (wx._lunarbotchips or 0) - 1)
+
+    if wx._lunarbotchips == 0 then
+        wx:StopWatchingWorldState("isnight", LunarbotNightvisionOnUpdate)
+        wx:StopWatchingWorldState("isfullmoon", LunarbotNightvisionOnUpdate)
+
+        wx:RemoveEventCallback("onactivateskill_client", LunarbotNightvisionOnUpdate)
+        wx:RemoveEventCallback("ondeactivateskill_client", LunarbotNightvisionOnUpdate)
+
+        if wx.components.playervision ~= nil then
+            wx.components.playervision:PopForcedNightVision("lunarbotmoduleskill")
+        end
+    end
+end
+
+local function LunarbotActivate(inst, wx, isloading)
+    wx._lunarbotchips = (wx._lunarbotchips or 0) + 1
+
+    LunarbotOnUpdate(inst, wx)
+
+    if wx._lunarbotchips == 1 then
+        wx._lunarbotskillcbowner = inst
+
+        Circuit_SetUpSkillCb(inst, wx, "wx78_circuitry_betabuffs_2", LunarbotSkillActivate, LunarbotSkillDeactivate, isloading)
+
+        wx:WatchWorldState("isnight", LunarbotNightvisionOnUpdate)
+        wx:WatchWorldState("isfullmoon", LunarbotNightvisionOnUpdate)
+
+        wx:ListenForEvent("onactivateskill_client", LunarbotNightvisionOnUpdate)
+        wx:ListenForEvent("ondeactivateskill_client", LunarbotNightvisionOnUpdate)
+
+        LunarbotNightvisionOnUpdate(wx)
+    end
+
+    if isloading then
+        wx:DoTaskInTime(5, function()
+            if wx:IsValid() and inst:IsValid() then
+                LunarbotOnUpdate(inst, wx)
+            end
+        end)
+    end
+end
+
+local function LunarbotDeactivate(inst, wx)
+    wx._lunarbotchips = math.max(0, (wx._lunarbotchips or 1) - 1)
+
+    if wx._lunarbotchips <= 0 then
+        Circuit_DestroySkillCb(wx._lunarbotskillcbowner or inst, wx)
+
+        wx._lunarbotskillcbowner = nil
+
+        wx:StopWatchingWorldState("isnight", LunarbotNightvisionOnUpdate)
+        wx:StopWatchingWorldState("isfullmoon", LunarbotNightvisionOnUpdate)
+
+        wx:RemoveEventCallback("onactivateskill_client", LunarbotNightvisionOnUpdate)
+        wx:RemoveEventCallback("ondeactivateskill_client", LunarbotNightvisionOnUpdate)
+
+        if wx.components.playervision ~= nil then
+            wx.components.playervision:PopForcedNightVision("lunarbotmoduleskill")
+        end
+    end
+
+    LunarbotOnUpdate(inst, wx)
+end
+
+local LUNARBOT_MODULE_DATA =
+{
+    name                = "lunarbot",
+    slots               = 2,
+    type                = CIRCUIT_BARS.BETA,
+
+    activatefn          = LunarbotActivate,
+    deactivatefn        = LunarbotDeactivate,
+
+    client_activatefn   = LunarbotClientActivate,
+    client_deactivatefn = LunarbotClientDeactivate,
+
+    overridebank        = "wx78_chips_upgraded",
+    overridebuild       = "wx78_chips_upgraded",
+    overrideminiuibuild = "wx78_status_upgraded",
+    overrideuibuild     = "wx78_status_chest_upgraded",
+}
+
+table.insert(oe_module_definitions, LUNARBOT_MODULE_DATA)
+
 -- New scannable creatures.
 local SCANNABLE_CREATURES =
 {
-    charlie_boss        = { module = "maxstats",   maxdata = 10 },
-    wagboss_robot       = { module = "maxstats",   maxdata = 10 },
+    charlie_boss                   = { module = "maxstats",   maxdata = 10 },
+    wagboss_robot                  = { module = "maxstats",   maxdata = 10 },
 
-    tentacle            = { module = "waterproof", maxdata = 4  },
-    tentacle_pillar     = { module = "waterproof", maxdata = 6  },
-    tentacle_pillar_arm = { module = "waterproof", maxdata = 2  },
+    tentacle                       = { module = "waterproof", maxdata = 4  },
+    tentacle_pillar                = { module = "waterproof", maxdata = 6  },
+    tentacle_pillar_arm            = { module = "waterproof", maxdata = 2  },
 
-    shrouden            = { module = "shadowbot",  maxdata = 10 },
-    -- alterguardian_phase4_lunarrift = { module = "lunarbot", maxdata = 10 },
+    shrouden                       = { module = "shadowbot",  maxdata = 10 },
+    alterguardian_phase4_lunarrift = { module = "lunarbot",   maxdata = 10 },
 }
 
 -- Register the new circuits and scannable creatures.

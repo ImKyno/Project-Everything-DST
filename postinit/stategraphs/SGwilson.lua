@@ -224,11 +224,18 @@ local function AttackSpeedStategraphPostInit(sg)
                     end
                 end
 
-                if item == nil then
+                -- Need to make this generic if future modules also increase attack speed.
+                local chips = inst.components.upgrademoduleowner ~= nil
+                and inst.components.upgrademoduleowner:GetModuleTypeCount("lunarbot") or 0
+
+                local item_mult = item ~= nil and item.attackspeedsource_mult or 1
+                local chip_mult = 1 - ((1 - TUNING.OE_WX78_MODULES.LUNARBOT.MIN_ATTACK_PERIOD_MULT) * chips)
+
+                if item == nil and chips <= 0 then
                     return _onenter(inst, ...)
                 end
 
-                local mult = item.attackspeedsource_mult
+                local mult = item_mult * chip_mult
                 local _SetTimeout = inst.sg.SetTimeout
 
                 inst.sg.SetTimeout = function(sgself, timeout)
@@ -318,8 +325,72 @@ local function SlingshotStategraphPostInit(sg)
     end
 end
 
+local function WX78SpinDizzinessPostInit(sg)
+    local _wx_spin = sg.states["wx_spin"]
+    local _wx_spin_onupdate = _wx_spin.onupdate
+
+    _wx_spin.onupdate = function(inst, dt, ...)
+        _wx_spin_onupdate(inst, dt, ...)
+
+        if inst:HasTag("lunarbot") and _G.OEIsSkillActivated(inst, "wx78_circuitry_betabuffs_2") then
+            inst.sg.mem.wx_spin_buildup = 0
+        end
+    end
+
+    local _wx_spin_dizzy = sg.states["wx_spin_dizzy"]
+    local _wx_spin_dizzy_onenter = _wx_spin_dizzy.onenter
+
+    _wx_spin_dizzy.onenter = function(inst, ...)
+        if inst:HasTag("lunarbot") and _G.OEIsSkillActivated(inst, "wx78_circuitry_betabuffs_2") then
+            inst.sg.mem.wx_spin_buildup = 0
+            inst.sg:GoToState("idle")
+
+            return
+        end
+
+        return _wx_spin_dizzy_onenter(inst, ...)
+    end
+end
+
+local function YawnStategraphPostInit(sg)
+    local _yawn = sg.states["yawn"]
+    local _yawn_onenter = _yawn.onenter
+
+    _yawn.onenter = function(inst, ...)
+        if inst.components.health ~= nil and not inst.components.health:IsDead() then
+            if inst:HasTag("lunarbot") then
+                inst.sg:GoToState("idle")
+
+                return
+            end
+        end
+
+        return _yawn_onenter(inst, ...)
+    end
+end
+
+local function MindControlledStategraphPostInit(sg)
+    local _mindcontrolled = sg.events["mindcontrolled"]
+    local _mindcontrolled_fn = _mindcontrolled.fn
+
+    _mindcontrolled.fn = function(inst, data, ...)
+        if inst.components.health ~= nil and not inst.components.health:IsDead() then
+            if inst:HasTag("lunarbot") and _G.OEIsSkillActivated(inst, "wx78_circuitry_betabuffs_2") then
+                inst:RemoveDebuff("mindcontroller")
+
+                return
+            end
+        end
+
+        return _mindcontrolled_fn(inst, data, ...)
+    end
+end
+
 AddStategraphPostInit("wilson", UltimateStategraphPostInit)
 AddStategraphPostInit("wilson", AbacusStategraphPostInit)
 AddStategraphPostInit("wilson", OrangeRingStategraphPostInit)
 AddStategraphPostInit("wilson", AttackSpeedStategraphPostInit)
 AddStategraphPostInit("wilson", SlingshotStategraphPostInit)
+AddStategraphPostInit("wilson", WX78SpinDizzinessPostInit)
+AddStategraphPostInit("wilson", YawnStategraphPostInit)
+AddStategraphPostInit("wilson", MindControlledStategraphPostInit)

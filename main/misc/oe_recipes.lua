@@ -460,10 +460,21 @@ AddCharacterRecipe("wx78module_waterproof",
     TECH.ROBOTMODULECRAFT_ONE, { builder_tag = "upgrademoduleowner" }, { "CHARACTER", "RAIN" }
 )
 
+AddCharacterRecipe("wx78module_lunarbot",
+    {
+        Ingredient("scandata", 40),
+        Ingredient("wx78module_nightvision", 1),
+        Ingredient("alterguardianhatshard", 1),
+        Ingredient("lunar_seed", 1),
+    },
+
+    TECH.ROBOTMODULECRAFT_ONE, { builder_skill = "wx78_allegiance_lunar" }, { "CHARACTER", "WEAPONS" }
+)
+
 AddCharacterRecipe("wx78module_shadowbot",
     {
-        Ingredient("scandata", 20),
-        Ingredient("atrium_ritual_organ_bat", 1),
+        Ingredient("scandata", 40),
+        Ingredient("mask_charlie_bosshat", 1),
         Ingredient("atrium_ritual_organ_rocky", 1),
         Ingredient("atrium_ritual_organ_worm", 1),
     },

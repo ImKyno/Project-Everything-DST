@@ -27,11 +27,11 @@ STRINGS.RECIPE_DESC.WX78MODULE_MAXSTATS = "Unmatched chassis performance to reig
 STRINGS.NAMES.WX78MODULE_WATERPROOF = "Impervious Circuit"
 STRINGS.RECIPE_DESC.WX78MODULE_WATERPROOF = "Make your robotic body a little resistant against moisture."
 
-STRINGS.NAMES.WX78MODULE_SHADOWBOT = "Shadow Harbinger Circuit"
-STRINGS.RECIPE_DESC.WX78MODULE_SHADOWBOT = "Harness the shadows to transcend your mechanical limits."
+STRINGS.NAMES.WX78MODULE_SHADOWBOT = "Shadow-Harbinger Circuit"
+STRINGS.RECIPE_DESC.WX78MODULE_SHADOWBOT = "Harness the Shadows to transcend your mechanical limits."
 
-STRINGS.NAMES.WX78MODULE_LUNARBOT = "Lunar ??? Ciruit"
-STRINGS.RECIPE_DESC.WX78MODULE_LUNARBOT = "???"
+STRINGS.NAMES.WX78MODULE_LUNARBOT = "Lunar-Revenant Circuit"
+STRINGS.RECIPE_DESC.WX78MODULE_LUNARBOT = "Harness the power of the Moon to transcend your mechanical limits."
 
 STRINGS.NAMES.ACCESSORY_BOOTS_MOOSE = "Moose Waders"
 STRINGS.NAMES.ACCESSORY_BOOTS_MOOSE_RANDOM = { "Moose Waders", "Goose Waders", "Moose Goose Waders" }

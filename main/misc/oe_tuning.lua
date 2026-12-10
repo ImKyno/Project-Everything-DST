@@ -139,6 +139,17 @@ TUNING.OE_MISC =
             ["gorge_caramel_cube"] = "accessory_catcube",
         },
     },
+
+    LUNARBOTVISION =
+    {
+        CC_TABLE =
+        {
+            day       = _G.resolvefilepath("images/colour_cubes/oe_lunarbot_cc.tex"),
+            dusk      = _G.resolvefilepath("images/colour_cubes/oe_lunarbot_cc.tex"),
+            night     = _G.resolvefilepath("images/colour_cubes/oe_lunarbot_cc.tex"),
+            full_moon = _G.resolvefilepath("images/colour_cubes/oe_lunarbot_cc.tex"),
+        },
+    },
 }
 
 TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custom data...
@@ -606,8 +617,7 @@ TUNING.OE_WX78_MODULES =
             COOLDOWN =
             {
                 NORMAL = 15,
-                BETA_CIRCUITS_1 = 10,
-                BETA_CIRCUITS_2 = 5,
+                BETA_CIRCUITS_2 = 10,
             },
         },
 
@@ -621,13 +631,11 @@ TUNING.OE_WX78_MODULES =
         {
             MODIFIER =
             {
-                BETA_CIRCUITS_1 = 5,
                 BETA_CIRCUITS_2 = 10,
             },
 
             CHANCE =
             {
-                BETA_CIRCUITS_1 = 0.05,
                 BETA_CIRCUITS_2 = 0.10,
             },
         },
@@ -637,15 +645,13 @@ TUNING.OE_WX78_MODULES =
             HITS =
             {
                 NORMAL = 6,
-                BETA_CIRCUITS_1 = 5,
                 BETA_CIRCUITS_2 = 4,
             },
 
             COOLDOWN =
             {
                 NORMAL = 20,
-                BETA_CIRCUITS_1 = 15,
-                BETA_CIRCUITS_2 = 10,
+                BETA_CIRCUITS_2 = 15,
             },
 
             DAMAGE = 15,
@@ -653,8 +659,45 @@ TUNING.OE_WX78_MODULES =
             DAMAGE_MULT =
             {
                 NORMAL = 10,
-                BETA_CIRCUITS_1 = 1.10,
-                BETA_CIRCUITS_2 = 1.20,
+                BETA_CIRCUITS_2 = 1.10,
+            },
+        },
+    },
+
+    LUNARBOT =
+    {
+        USES = 4,
+
+        RETALIATION_TIME = 4,
+
+        DAMAGE_MODIFIER = 1.10,
+        MIN_ATTACK_PERIOD_MULT = 0.90,
+
+        CRITDAMAGE =
+        {
+            MODIFIER =
+            {
+                BETA_CIRCUITS_2 = 10,
+            },
+
+            CHANCE =
+            {
+                BETA_CIRCUITS_2 = 0.10,
+            },
+        },
+
+        GODMODE =
+        {
+            DURATION =
+            {
+                NORMAL = 1,
+                BETA_CIRCUITS_2 = 2,
+            },
+
+            COOLDOWN =
+            {
+                NORMAL = 3,
+                BETA_CIRCUITS_2 = 2,
             },
         },
     },

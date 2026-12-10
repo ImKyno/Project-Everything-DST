@@ -714,6 +714,22 @@ local OE_SCRAPBOOK_ITEMS =
         specialinfo    = "WX78MODULE_MAXSTATS",
     },
 
+    wx78module_lunarbot =
+    {
+        name           = "wx78module_lunarbot",
+        prefab         = "wx78module_lunarbot",
+        tex            = "wx78module_lunarbot.tex",
+        type           = "item",
+        subcat         = "upgrademodule",
+        craftingprefab = "wx78",
+        finiteuses     = TUNING.OE_WX78_MODULES.LUNARBOT.USES,
+        bank           = "wx78_chips_upgraded",
+        build          = "wx78_chips_upgraded",
+        anim           = "lunarbot",
+        deps           = { "scandata", "wx78module_nightvision", "alterguardianhatshard", "lunar_seed" },
+        specialinfo    = "WX78MODULE_LUNARBOT",
+    },
+
     wx78module_shadowbot =
     {
         name           = "wx78module_shadowbot",
@@ -726,7 +742,7 @@ local OE_SCRAPBOOK_ITEMS =
         bank           = "wx78_chips_upgraded",
         build          = "wx78_chips_upgraded",
         anim           = "shadowbot",
-        deps           = { "scandata", "atrium_ritual_organ_bat", "atrium_ritual_organ_rocky", "atrium_ritual_organ_worm" },
+        deps           = { "scandata", "mask_charlie_bosshat", "atrium_ritual_organ_rocky", "atrium_ritual_organ_worm" },
         specialinfo    = "WX78MODULE_SHADOWBOT",
     },
 

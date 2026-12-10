@@ -24,6 +24,8 @@ Assets =
     Asset("IMAGE", "images/hudimages/oe_npcchatflairimages.tex"),
     Asset("ATLAS", "images/hudimages/oe_npcchatflairimages.xml"),
 
+    Asset("IMAGE", "images/colour_cubes/oe_lunarbot_cc.tex"),
+
     Asset("SOUNDPACKAGE", "sound/oe_sounds.fev"),
     Asset("SOUND", "sound/oe_music.fsb"),
     Asset("SOUND", "sound/oe_sfx.fsb"),
@@ -94,6 +96,7 @@ local OE_ICONS =
     "vault_spear",
     "wagstaff_radio",
     "wagstaff_tracker",
+    "wx78module_lunarbot",
     "wx78module_maxstats",
     "wx78module_shadowbot",
     "wx78module_waterproof",

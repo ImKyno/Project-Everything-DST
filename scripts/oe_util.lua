@@ -161,6 +161,10 @@ function OEAbsorbTemperatureDamage(inst, damage, damage_per_use, tag)
     return damage
 end
 
+function OEIsSkillActivated(inst, skill)
+    return inst.components.skilltreeupdater ~= nil and inst.components.skilltreeupdater:IsActivated(skill)
+end
+
 function OEIsWX78PossessedBody(wx)
     return wx ~= nil and wx.prefab == "wx78_possessedbody"
 end

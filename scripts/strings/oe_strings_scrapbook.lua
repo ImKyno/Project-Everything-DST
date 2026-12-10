@@ -296,6 +296,17 @@ If a Possessed Shadow Atrium is implanted in the chassis, WX-78 will receive a S
 Beta Circuits Tinkering II boosts this circuit to provide 10% Critical Strike Chance and Critical Strike Damage, increases the damage of Shadow Lunge, and decreases the cooldown of both Shadow Lunge and Shadowstep.
 ]]
 
+SPECIALINFO.WX78MODULE_LUNARBOT =
+[[
+Plugs into WX-78's Beta circuit board. Crafting recipe is scanned from Celestial Scion. Its effects can only be activated if WX-78 is Lunar Aligned.
+
+Requires 2 sockets and Pacifies Lunar Creatures, provides immunity against major Crowd Control effects, Night vision and Enlightenment. Attacks deal 10% more damage, are 10% faster and ignore Planar Defense.
+
+Beta Circuits Tinkering II boosts this circuit to provide 10% Critical Strike Chance and Critical Strike Damage, critical strikes inflicts targets with Sundered Debuff.
+
+Additional immunity against being Pinned, Mind Control, Diziness and improves vision inside storms. Also removes Night vision and Enlightenment filters.
+]]
+
 SPECIALINFO.VAULT_DAGGER =
 [[
 Intent: Increases Critical Strike Chance by 20%.
