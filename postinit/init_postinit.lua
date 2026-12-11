@@ -104,6 +104,7 @@ local INIT_POSTINIT_PREFABS =
     "winona_battery_high",
     "winter_tree",
     "worm_boss_segment",
+    "wx78_modules",
     "wx78_scanner",
 }
 
