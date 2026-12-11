@@ -698,6 +698,22 @@ local OE_SCRAPBOOK_ITEMS =
         specialinfo    = "WAGSTAFF_TRACKER",
     },
 
+    wx78module_lunarbot =
+    {
+        name           = "wx78module_lunarbot",
+        prefab         = "wx78module_lunarbot",
+        tex            = "wx78module_lunarbot.tex",
+        type           = "item",
+        subcat         = "upgrademodule",
+        craftingprefab = "wx78",
+        finiteuses     = TUNING.OE_WX78_MODULES.LUNARBOT.USES,
+        bank           = "wx78_chips_upgraded",
+        build          = "wx78_chips_upgraded",
+        anim           = "lunarbot",
+        deps           = { "scandata", "lunar_seed", "wx78module_nightvision" },
+        specialinfo    = "WX78MODULE_LUNARBOT",
+    },
+
     wx78module_maxstats =
     {
         name           = "wx78module_maxstats",
@@ -714,22 +730,6 @@ local OE_SCRAPBOOK_ITEMS =
         specialinfo    = "WX78MODULE_MAXSTATS",
     },
 
-    wx78module_lunarbot =
-    {
-        name           = "wx78module_lunarbot",
-        prefab         = "wx78module_lunarbot",
-        tex            = "wx78module_lunarbot.tex",
-        type           = "item",
-        subcat         = "upgrademodule",
-        craftingprefab = "wx78",
-        finiteuses     = TUNING.OE_WX78_MODULES.LUNARBOT.USES,
-        bank           = "wx78_chips_upgraded",
-        build          = "wx78_chips_upgraded",
-        anim           = "lunarbot",
-        deps           = { "scandata", "wx78module_nightvision", "alterguardianhatshard", "lunar_seed" },
-        specialinfo    = "WX78MODULE_LUNARBOT",
-    },
-
     wx78module_shadowbot =
     {
         name           = "wx78module_shadowbot",
@@ -742,8 +742,25 @@ local OE_SCRAPBOOK_ITEMS =
         bank           = "wx78_chips_upgraded",
         build          = "wx78_chips_upgraded",
         anim           = "shadowbot",
-        deps           = { "scandata", "mask_charlie_bosshat", "atrium_ritual_organ_rocky", "atrium_ritual_organ_worm" },
+        deps           = { "scandata", "mask_charlie_bosshat", "blackgem" },
         specialinfo    = "WX78MODULE_SHADOWBOT",
+    },
+
+    wx78module_thief =
+    {
+        name           = "wx78module_thief",
+        prefab         = "wx78module_thief",
+        tex            = "wx78module_thief.tex",
+        type           = "item",
+        subcat         = "upgrademodule",
+        craftingprefab = "wx78",
+        finiteuses     = TUNING.OE_WX78_MODULES.THIEF.USES,
+        bank           = "wx78_chips_upgraded",
+        build          = "wx78_chips_upgraded",
+        anim           = "thief",
+        animoffsetx    = -5,
+        deps           = { "scandata", "goldnugget", "blackflag" },
+        specialinfo    = "WX78MODULE_THIEF",
     },
 
     wx78module_waterproof =

@@ -404,8 +404,7 @@ table.insert(oe_module_definitions, WATERPROOF_MODULE_DATA)
 local SHADOWBOT_CRIT_CHANCE_BETA_2              = TUNING.OE_WX78_MODULES.SHADOWBOT.CRITDAMAGE.CHANCE.BETA_CIRCUITS_2
 local SHADOWBOT_CRIT_DAMAGE_BETA_2              = TUNING.OE_WX78_MODULES.SHADOWBOT.CRITDAMAGE.MODIFIER.BETA_CIRCUITS_2
 
-local SHADOWBOT_SHADOWLUNGER_HITS               = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.HITS.NORMAL
-local SHADOWBOT_SHADOWLUNGER_HITS_BETA_2        = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.HITS.BETA_CIRCUITS_2
+local SHADOWBOT_SHADOWLUNGER_HITS               = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.HITS
 
 local SHADOWBOT_SHADOWLUNGER_COOLDOWN           = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.COOLDOWN.NORMAL
 local SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_2    = TUNING.OE_WX78_MODULES.SHADOWBOT.SHADOWLUNGER.COOLDOWN.BETA_CIRCUITS_2
@@ -514,7 +513,6 @@ local function ShadowbotOnUpdate(inst, wx, isloading)
             local damage_mult = SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT
 
             if IsSkillActivated(wx, "wx78_circuitry_betabuffs_2") then
-                hits        = SHADOWBOT_SHADOWLUNGER_HITS_BETA_2
                 cooldown    = SHADOWBOT_SHADOWLUNGER_COOLDOWN_BETA_2
                 damage_mult = SHADOWBOT_SHADOWLUNGER_DAMAGE_MULT_BETA_2
             end
@@ -868,6 +866,100 @@ local LUNARBOT_MODULE_DATA =
 
 table.insert(oe_module_definitions, LUNARBOT_MODULE_DATA)
 
+local THIEF_LOOT_CHANCE   = TUNING.OE_WX78_MODULES.THIEF.LOOT.CHANCE
+local THIEF_LOOT_MODIFIER = TUNING.OE_WX78_MODULES.THIEF.LOOT.MODIFIER
+
+local function OnIsThief(wx)
+    return (wx._thiefchips or 0) > 0
+end
+
+local function OnSetLootMultiple(wx)
+    return wx._thiefchips or 0, THIEF_LOOT_CHANCE
+end
+
+local function OnSetLootingModifier(wx)
+    if not IsSkillActivated(wx, "wx78_circuitry_betabuffs_2") then
+        return 0
+    end
+
+    return wx._thiefchips or 0, THIEF_LOOT_MODIFIER
+end
+
+local function ThiefOnUpdate(inst, wx, isloading)
+    local chips = wx._thiefchips or 0
+
+    if chips > 0 then
+        if wx.components.thieflootdropper == nil then
+            wx:AddComponent("thieflootdropper")
+        end
+
+        if wx.components.thieflootdropper ~= nil then
+            wx.components.thieflootdropper:SetIsThief(OnIsThief)
+            wx.components.thieflootdropper:SetLootMultiple(OnSetLootMultiple)
+            wx.components.thieflootdropper:SetLootingModifier(OnSetLootingModifier)
+        end
+    elseif wx.components.thieflootdropper ~= nil then
+        wx:RemoveComponent("thieflootdropper")
+    end
+
+    if wx.components.inventory ~= nil then
+        if chips > 0 then
+            wx.components.inventory.thiefproof = true
+        else
+            wx.components.inventory.thiefproof = false
+        end
+    end
+end
+
+local function ThiefSkillActivate(inst, wx)
+    ThiefOnUpdate(inst, wx)
+end
+
+local function ThiefSkillDeactivate(inst, wx)
+    ThiefOnUpdate(inst, wx)
+end
+
+local function ThiefActivate(inst, wx, isloading)
+    wx._thiefchips = (wx._thiefchips or 0) + 1
+
+    ThiefOnUpdate(inst, wx)
+
+    if wx._thiefchips == 1 then
+        wx._thiefskillcbowner = inst
+
+        Circuit_SetUpSkillCb(inst, wx, "wx78_circuitry_betabuffs_2", ThiefSkillActivate, ThiefSkillDeactivate, isloading)
+    end
+end
+
+local function ThiefDeactivate(inst, wx)
+    wx._thiefchips = math.max(0, (wx._thiefchips or 1) - 1)
+
+    if wx._thiefchips <= 0 then
+        Circuit_DestroySkillCb(wx._thiefskillcbowner or inst, wx)
+
+        wx._thiefskillcbowner = nil
+    end
+
+    ThiefOnUpdate(inst, wx)
+end
+
+local THIEF_MODULE_DATA =
+{
+    name                = "thief",
+    slots               = 3,
+    type                = CIRCUIT_BARS.BETA,
+
+    activatefn          = ThiefActivate,
+    deactivatefn        = ThiefDeactivate,
+
+    overridebank        = "wx78_chips_upgraded",
+    overridebuild       = "wx78_chips_upgraded",
+    overrideminiuibuild = "wx78_status_upgraded",
+    overrideuibuild     = "wx78_status_chest_upgraded",
+}
+
+table.insert(oe_module_definitions, THIEF_MODULE_DATA)
+
 -- New scannable creatures.
 local SCANNABLE_CREATURES =
 {
@@ -880,6 +972,9 @@ local SCANNABLE_CREATURES =
 
     shrouden                       = { module = "shadowbot",  maxdata = 10 },
     alterguardian_phase4_lunarrift = { module = "lunarbot",   maxdata = 10 },
+
+    monkey                         = { module = "thief",      maxdata = 4  },
+    powder_monkey                  = { module = "thief",      maxdata = 4  },
 }
 
 -- Register the new circuits and scannable creatures.

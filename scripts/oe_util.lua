@@ -161,6 +161,55 @@ function OEAbsorbTemperatureDamage(inst, damage, damage_per_use, tag)
     return damage
 end
 
+local function FindThiefLootdropper(components, owner)
+    if components == nil then
+        return nil
+    end
+
+    -- Player.
+    for _, component in pairs(components) do
+        if component.IsThief ~= nil and component.OnLootStart ~= nil and component:IsThief(owner) then
+            return component
+        end
+    end
+
+    -- WX-78 Modules.
+    local chips = owner.components.upgrademoduleowner ~= nil
+    and owner.components.upgrademoduleowner:GetModuleTypeCount("thief") or 0
+
+    if chips > 0 then
+        component = FindThiefLootdropper(owner.components.upgrademoduleowner.modules, owner)
+
+        if component ~= nil then
+            return component
+        end
+    end
+end
+
+function OEThiefLootdropperSource(owner)
+    if owner == nil then
+        return nil
+    end
+
+    local component = FindThiefLootdropper(owner.components, owner)
+
+    if component ~= nil then
+        return component
+    end
+
+    if owner.components.inventory ~= nil then
+        for _, item in pairs(owner.components.inventory.equipslots) do
+            if item:IsValid() then
+                component = FindThiefLootdropper(item.components, owner)
+
+                if component ~= nil then
+                    return component
+                end
+            end
+        end
+    end
+end
+
 function OEIsSkillActivated(inst, skill)
     return inst.components.skilltreeupdater ~= nil and inst.components.skilltreeupdater:IsActivated(skill)
 end

@@ -33,6 +33,9 @@ STRINGS.RECIPE_DESC.WX78MODULE_SHADOWBOT = "Harness the Shadows to transcend you
 STRINGS.NAMES.WX78MODULE_LUNARBOT = "Lunar-Revenant Circuit"
 STRINGS.RECIPE_DESC.WX78MODULE_LUNARBOT = "Harness the power of the Moon to transcend your mechanical limits."
 
+STRINGS.NAMES.WX78MODULE_THIEF = "Kleptomaniac Circuit"
+STRINGS.RECIPE_DESC.WX78MODULE_THIEF = "Wealth through superior robotic opportunism."
+
 STRINGS.NAMES.ACCESSORY_BOOTS_MOOSE = "Moose Waders"
 STRINGS.NAMES.ACCESSORY_BOOTS_MOOSE_RANDOM = { "Moose Waders", "Goose Waders", "Moose Goose Waders" }
 

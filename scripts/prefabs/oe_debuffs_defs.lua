@@ -800,6 +800,13 @@ local function Looting_ApplyToArea(doer)
     return #affected, affected
 end
 
+local function Looting_ApplyTemporary(stacks, modifier)
+    stacks = math.max(0, math.floor(stacks or 0))
+    modifier = modifier or LOOTING_MODIFIER
+
+    return modifier ^ stacks
+end
+
 local function Looting_GetSaveData(target)
     local data = target._looting_data
 
@@ -1586,6 +1593,7 @@ return
     Looting_RemoveStack           = Looting_RemoveStack,
     Looting_Apply                 = Looting_Apply,
     Looting_ApplyToArea           = Looting_ApplyToArea,
+    Looting_ApplyTemporary        = Looting_ApplyTemporary,
     Looting_GetStacks             = Looting_GetStacks,
     Looting_GetModifier           = Looting_GetModifier,
     Looting_IsLooted              = Looting_IsLooted,

@@ -37,6 +37,7 @@ local INIT_POSTINIT_COMPONENTS =
     "projectile",
     "quaker",
     "riftspawner",
+    "shadowparasitemanager",
     "skinner",
     "slipperyfeet",
     "talker",

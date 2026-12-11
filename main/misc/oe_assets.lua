@@ -99,6 +99,7 @@ local OE_ICONS =
     "wx78module_lunarbot",
     "wx78module_maxstats",
     "wx78module_shadowbot",
+    "wx78module_thief",
     "wx78module_waterproof",
 
     -- Modded Skins.

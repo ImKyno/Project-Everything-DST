@@ -453,7 +453,7 @@ AddCharacterRecipe("wx78module_maxstats",
 
 AddCharacterRecipe("wx78module_waterproof",
     {
-        Ingredient("scandata",      6),
+        Ingredient("scandata", 6),
         Ingredient("tentaclespots", 1),
     },
 
@@ -463,9 +463,8 @@ AddCharacterRecipe("wx78module_waterproof",
 AddCharacterRecipe("wx78module_lunarbot",
     {
         Ingredient("scandata", 40),
-        Ingredient("wx78module_nightvision", 1),
-        Ingredient("alterguardianhatshard", 1),
         Ingredient("lunar_seed", 1),
+        Ingredient("wx78module_nightvision", 1),
     },
 
     TECH.ROBOTMODULECRAFT_ONE, { builder_skill = "wx78_allegiance_lunar" }, { "CHARACTER", "WEAPONS" }
@@ -475,11 +474,20 @@ AddCharacterRecipe("wx78module_shadowbot",
     {
         Ingredient("scandata", 40),
         Ingredient("mask_charlie_bosshat", 1),
-        Ingredient("atrium_ritual_organ_rocky", 1),
-        Ingredient("atrium_ritual_organ_worm", 1),
+        Ingredient("blackgem", 1),
     },
 
     TECH.ROBOTMODULECRAFT_ONE, { builder_skill = "wx78_allegiance_shadow" }, { "CHARACTER", "WEAPONS" }
+)
+
+AddCharacterRecipe("wx78module_thief",
+    {
+        Ingredient("scandata", 6),
+        Ingredient("goldnugget", 1),
+        Ingredient("blackflag", 1),
+    },
+
+    TECH.ROBOTMODULECRAFT_ONE, { builder_tag = "upgrademoduleowner" }, { "CHARACTER" }
 )
 
 -- Deconstruction Recipes.

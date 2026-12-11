@@ -150,6 +150,23 @@ TUNING.OE_MISC =
             full_moon = _G.resolvefilepath("images/colour_cubes/oe_lunarbot_cc.tex"),
         },
     },
+
+    THIEFLOOTDROPPER =
+    {
+        TAGS_BLACKLIST =
+        {
+            "noextraloot",
+            "irreplaceable",
+            "sketch", -- Uh, I don't think people would want extra sketches...?
+        },
+
+        PREFABS_BLACKLIST =
+        {
+            "klaussackkey",
+            "security_pulse_cage",
+            "security_pulse_cage_full",
+        },
+    },
 }
 
 TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custom data...
@@ -642,11 +659,7 @@ TUNING.OE_WX78_MODULES =
 
         SHADOWLUNGER =
         {
-            HITS =
-            {
-                NORMAL = 6,
-                BETA_CIRCUITS_2 = 4,
-            },
+            HITS = 6,
 
             COOLDOWN =
             {
@@ -658,7 +671,7 @@ TUNING.OE_WX78_MODULES =
 
             DAMAGE_MULT =
             {
-                NORMAL = 10,
+                NORMAL = 1,
                 BETA_CIRCUITS_2 = 1.10,
             },
         },
@@ -699,6 +712,17 @@ TUNING.OE_WX78_MODULES =
                 NORMAL = 3,
                 BETA_CIRCUITS_2 = 2,
             },
+        },
+    },
+
+    THIEF =
+    {
+        USES = 4,
+
+        LOOT =
+        {
+            CHANCE = 0.10,
+            MODIFIER = 1.5,
         },
     },
 }

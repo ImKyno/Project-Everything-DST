@@ -287,7 +287,7 @@ SPECIALINFO.WX78MODULE_SHADOWBOT =
 [[
 Plugs into WX-78's Beta circuit board. Crafting recipe is scanned from Umbral Abomination. Its effects can only be activated if WX-78 is Shadow Aligned.
 
-Requires 2 sockets and Pacifies Shadow Creatures, after 6 consecutive attacks against the same target within 3 seconds, performs Shadow Lunge, an attack that summons 6 Shadow Clones of WX-78 to strike the target. Shadow Lunge can be used every 20 seconds.
+Requires 2 sockets and Pacifies Shadow Creatures, every 6 consecutive hits against the same target within 3 seconds, performs Shadow Lunge, an attack that summons 6 Shadow Clones of WX-78 to strike the target. Shadow Lunge can be used every 20 seconds.
 
 WX-78 can double tap or double click a direction to perform Shadowstep, a short distance dash that consumes 20 Hunger. Shadowstep can be used every 15 seconds.
 
@@ -305,6 +305,15 @@ Requires 2 sockets and Pacifies Lunar Creatures, provides immunity against major
 Beta Circuits Tinkering II boosts this circuit to provide 10% Critical Strike Chance and Critical Strike Damage, critical strikes inflicts targets with Sundered Debuff.
 
 Additional immunity against being Pinned, Mind Control, Diziness and improves vision inside storms. Also removes Night vision and Enlightenment filters.
+]]
+
+SPECIALINFO.WX78MODULE_THIEF =
+[[
+Plugs into WX-78's Beta circuit board. Crafting recipe is scanned from a Splumonkey or Powder Monkey.
+
+Requires 3 sockets and provides a 10% chance of dropping additional loot.
+
+Beta Circuits Tinkering II boosts this circuit to prevent creatures from stealing items from WX-78's inventory and increases loot chance by 1.5%.
 ]]
 
 SPECIALINFO.VAULT_DAGGER =
