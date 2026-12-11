@@ -1,18 +1,20 @@
-local WEBBER = STRINGS.CHARACTERS.WEBBER
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
+local WEBBER  = STRINGS.CHARACTERS.WEBBER
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WEBBER = "We can fit so many dog teeth in it now!",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WEBBER = "Just don't get us into trouble, okay?",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WEBBER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

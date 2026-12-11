@@ -1,18 +1,20 @@
-local WENDY = STRINGS.CHARACTERS.WENDY
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
+local WENDY   = STRINGS.CHARACTERS.WENDY
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WENDY = "It seems death has no shortage of teeth.",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WENDY = "Don't expect me to keep you safe.",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WENDY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

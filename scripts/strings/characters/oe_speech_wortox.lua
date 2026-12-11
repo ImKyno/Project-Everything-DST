@@ -1,18 +1,20 @@
-local WORTOX = STRINGS.CHARACTERS.WORTOX
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
+local WORTOX  = STRINGS.CHARACTERS.WORTOX
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WORTOX = "A toothsome little hoard! Hyuyu!",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WORTOX = "A little friend to follow along!",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WORTOX.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

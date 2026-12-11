@@ -1,4 +1,6 @@
-local WURT = STRINGS.CHARACTERS.WURT
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
+local WURT    = STRINGS.CHARACTERS.WURT
 
 -- Strings unique to this character.
 WURT.ANNOUNCE_READ_BOOK =
@@ -13,14 +15,14 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
     WURT = "So many teeth in there, florp!",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WURT = "You can come with, florp!",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WURT.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

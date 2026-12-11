@@ -1,3 +1,5 @@
+local _G       = GLOBAL
+local STRINGS  = _G.STRINGS
 local WORMWOOD = STRINGS.CHARACTERS.WORMWOOD
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
@@ -5,14 +7,14 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
     WORMWOOD = "Many many toothy ptooey!",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WORMWOOD = "Cheeky friend!",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WORMWOOD.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

@@ -1,18 +1,20 @@
-local WALTER = STRINGS.CHARACTERS.WALTER
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
+local WALTER  = STRINGS.CHARACTERS.WALTER
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WALTER = "That's enough teeth for ages!",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WALTER = "A new scout! Just remember to follow orders, got it?",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WALTER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

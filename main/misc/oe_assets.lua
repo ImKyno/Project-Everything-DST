@@ -24,6 +24,9 @@ Assets =
     Asset("IMAGE", "images/hudimages/oe_npcchatflairimages.tex"),
     Asset("ATLAS", "images/hudimages/oe_npcchatflairimages.xml"),
 
+    Asset("IMAGE", "images/hudimages/oe_loadingtips_icon.tex"),
+    Asset("ATLAS", "images/hudimages/oe_loadingtips_icon.xml"),
+
     Asset("IMAGE", "images/colour_cubes/oe_lunarbot_cc.tex"),
 
     Asset("SOUNDPACKAGE", "sound/oe_sounds.fev"),

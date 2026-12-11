@@ -1,18 +1,20 @@
-local WOODIE = STRINGS.CHARACTERS.WOODIE
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
+local WOODIE  = STRINGS.CHARACTERS.WOODIE
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WOODIE = "That's enough teeth to fill a whole hockey team.",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WOODIE = "Welcome aboard, bud. Just stay outta trouble.",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WOODIE.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

@@ -1,18 +1,20 @@
-local WINONA = STRINGS.CHARACTERS.WINONA
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
+local WINONA  = STRINGS.CHARACTERS.WINONA
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WINONA = "Now that's what I call an upgrade.",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WINONA = "Glad to have another pair of hands.",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WINONA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

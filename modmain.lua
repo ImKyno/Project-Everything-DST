@@ -4,15 +4,24 @@ local require = _G.require
 require("oe_util")
 require("oe_rpc")
 
+PreloadAssets =
+{
+    Asset("IMAGE", "images/hudimages/oe_loadingtips_icon.tex"),
+    Asset("ATLAS", "images/hudimages/oe_loadingtips_icon.xml"),
+}
+
+ReloadPreloadAssets()
+
 local INIT_STRINGS =
 {
     "strings",
+    "strings_loadingtips",
     "strings_scrapbook",
     "strings_skins",
 }
 
 for _, v in pairs(INIT_STRINGS) do
-    require("strings/oe_"..v)
+    modimport("scripts/strings/oe_"..v)
 end
 
 local INIT_STRINGS_CHARACTERS =
@@ -39,21 +48,21 @@ local INIT_STRINGS_CHARACTERS =
 }
 
 for _, v in pairs(INIT_STRINGS_CHARACTERS) do
-    require("strings/characters/oe_speech_"..v)
+    modimport("scripts/strings/characters/oe_speech_"..v)
 end
 
 local OE_LANGUAGE = GetModConfigData("LANGUAGE")
 
 if OE_LANGUAGE then
-    -- modimport("scripts/strings/localization_"..OE_LANGUAGE.."/oe_strings_loadingtips")
-
     for _, v in pairs(INIT_STRINGS) do
-        require("strings/localization_"..OE_LANGUAGE.."/oe_"..v)
+        modimport("scripts/strings/localization_"..OE_LANGUAGE.."/oe_"..v)
     end
 
     for _, v in pairs(INIT_STRINGS_CHARACTERS) do
-        require("strings/localization_"..OE_LANGUAGE.."/characters/oe_speech_"..v)
+        modimportrequire("scripts/strings/localization_"..OE_LANGUAGE.."/characters/oe_speech_"..v)
     end
+
+    -- modimport("scripts/strings/localization_"..OE_LANGUAGE.."/oe_strings_loadingtips")
 end
 
 modimport("main/init_main")

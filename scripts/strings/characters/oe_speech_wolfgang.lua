@@ -1,3 +1,5 @@
+local _G       = GLOBAL
+local STRINGS  = _G.STRINGS
 local WOLFGANG = STRINGS.CHARACTERS.WOLFGANG
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
@@ -5,14 +7,14 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
     WOLFGANG = "Is many, many doggy teeth!",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WOLFGANG = "Tiny monkey friend! Do not get under Wolfgang's feet!",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WOLFGANG.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

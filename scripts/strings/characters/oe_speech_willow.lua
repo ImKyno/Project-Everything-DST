@@ -1,18 +1,20 @@
-local WILLOW = STRINGS.CHARACTERS.WILLOW
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
+local WILLOW  = STRINGS.CHARACTERS.WILLOW
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WILLOW = "Now that's a lot of teeth to burn.",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WILLOW = "You can tag along, just don't touch my fire!",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WILLOW.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

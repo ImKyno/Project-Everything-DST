@@ -1,3 +1,6 @@
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
+
 STRINGS.WAGSTAFF_RADIO =
 {
     TIME =

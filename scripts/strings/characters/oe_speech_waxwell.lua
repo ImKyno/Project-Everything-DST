@@ -1,3 +1,5 @@
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
 local WAXWELL = STRINGS.CHARACTERS.WAXWELL
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
@@ -5,14 +7,14 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
     WAXWELL = "An excessive number of teeth. How delightfully practical.",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WAXWELL = "You may accompany me, but do try to remain useful.",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WAXWELL.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

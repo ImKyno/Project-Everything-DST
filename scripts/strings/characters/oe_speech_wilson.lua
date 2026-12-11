@@ -1,18 +1,20 @@
-local WILSON = STRINGS.CHARACTERS.GENERIC
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
+local WILSON  = STRINGS.CHARACTERS.GENERIC
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     GENERIC = "Still not hygienic, but certainly spacious.",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     GENERIC = "A helping hand! Just try not to blow anything up.",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WILSON.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

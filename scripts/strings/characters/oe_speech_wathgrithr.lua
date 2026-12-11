@@ -1,3 +1,5 @@
+local _G         = GLOBAL
+local STRINGS    = _G.STRINGS
 local WATHGRITHR = STRINGS.CHARACTERS.WATHGRITHR
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
@@ -5,14 +7,14 @@ local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
     WATHGRITHR = "A mighty hoard of teeth for a mighty weapon!",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WATHGRITHR = "A worthy companion! Just do not hinder my deeds!",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WATHGRITHR.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {

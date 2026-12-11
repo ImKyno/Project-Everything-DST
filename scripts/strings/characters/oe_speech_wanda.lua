@@ -1,18 +1,20 @@
-local WANDA = STRINGS.CHARACTERS.WANDA
+local _G      = GLOBAL
+local STRINGS = _G.STRINGS
+local WANDA   = STRINGS.CHARACTERS.WANDA
 
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WANDA = "Now it has room for a lifetime of ammunition.",
 }
 
-OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
+_G.OESetItemsDescribeMultiStrings("HOUNDSTOOTH_BLOWPIPE", { key = "UPGRADED", strings = HOUNDSTOOTH_BLOWPIPE_UPGRADED })
 
 local POWDER_MONKEY_FRIENDLY =
 {
     WANDA = "Fine, you can come along. Just don't waste my time.",
 }
 
-OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
+_G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
 WANDA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
