@@ -38,6 +38,16 @@ function OEClearTable(tbl)
     end
 end
 
+function OERecipeAlreadyExists(...)
+    for _, recipe in ipairs({...}) do
+        if AllRecipes[recipe] ~= nil then
+            return true
+        end
+    end
+
+    return false
+end
+
 function OEIsEntityAlly(target, attacker)
     if not (target and attacker and target:IsValid() and attacker:IsValid()) then
         return false

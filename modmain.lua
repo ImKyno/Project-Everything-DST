@@ -18,6 +18,7 @@ local INIT_STRINGS =
     "strings_loadingtips",
     "strings_scrapbook",
     "strings_skins",
+    "strings_modcompatibility",
 }
 
 for _, v in pairs(INIT_STRINGS) do

@@ -129,6 +129,7 @@ local INIT_POSTINIT_SCREENS =
 local INIT_POSTINIT_WIDGETS =
 {
     "chatline",
+    "gogglesover",
     "healthbadge",
     "inventorybar",
     "itemtile",

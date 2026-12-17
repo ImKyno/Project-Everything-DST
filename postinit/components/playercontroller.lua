@@ -1,4 +1,33 @@
-local _G = GLOBAL
+local _G               = GLOBAL
+local require          = _G.require
+local GetModuleByNetID = require("wx78_moduledefs").GetModuleDefinitionFromNetID
+
+local function OnHasActiveModule(classified, module_name)
+    local energy = classified.overridefullcharge:value() and classified.maxenergylevel:value()
+    or classified.currentenergylevel:value()
+
+    for _, modules in pairs(classified.upgrademodulebars) do
+        local remaining_charge = energy
+
+        for _, module_netvar in ipairs(modules) do
+            local definition = GetModuleByNetID(module_netvar:value())
+
+            if definition == nil then
+                break
+            end
+
+            remaining_charge = remaining_charge - definition.slots
+
+            if remaining_charge < 0 then
+                break
+            elseif definition.name == module_name then
+                return true
+            end
+        end
+    end
+
+    return false
+end
 
 AddComponentPostInit("playercontroller", function(self)
     local _OnRightClick = self.OnRightClick
@@ -40,11 +69,9 @@ AddComponentPostInit("playercontroller", function(self)
         if channel == 2 then
             if owner ~= nil then
                 local classified = owner.wx78_classified
-                local charge = classified ~= nil and classified:GetEnergyLevel() or 0
-                local chips = classified ~= nil and classified:GetModuleTypeCount("lunarbot") or 0
 
-                local condition = owner:HasTag("lunarbot")
-                and _G.OEIsSkillActivated(owner, "wx78_circuitry_betabuffs_2") and chips > 0 and charge > 0
+                local condition = classified ~= nil and owner:HasTag("lunarbot")
+                and _G.OEIsSkillActivated(owner, "wx78_circuitry_betabuffs_2") and OnHasActiveModule(classified, "lunarbot")
 
                 if condition then
                     blend_amount = 0

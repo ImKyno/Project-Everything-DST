@@ -1,4 +1,5 @@
 local _G           = GLOBAL
+local require      = _G.require
 local TECH         = _G.TECH
 local Ingredient   = _G.Ingredient
 local TechTree     = require("techtree")
@@ -491,6 +492,12 @@ AddCharacterRecipe("wx78module_thief",
 )
 
 -- Deconstruction Recipes.
+AddDeconstructRecipe("blackmooneye",
+{
+    Ingredient("moonrockcrater", 1),
+    Ingredient("blackgem", 1),
+})
+
 AddDeconstructRecipe("firestaff_upgraded",
 {
     Ingredient("livinglog", 4),

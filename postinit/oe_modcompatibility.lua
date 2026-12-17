@@ -5,6 +5,7 @@ local INIT_POSTINIT_MODS =
     "islandadventures",
     "abovetheclouds",
     "apparelsoverload",
+    "beneaththeworldbelow",
     "shinyloots",
     "heapoffoods",
 }

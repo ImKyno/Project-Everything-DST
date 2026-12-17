@@ -1,6 +1,8 @@
 local assets =
 {
     Asset("ANIM", "anim/mooneyes_upgraded.zip"),
+    Asset("ANIM", "anim/moonglassbeacon_gem_black.zip"),
+    Asset("ANIM", "anim/moonglasschest_gem_black.zip"),
 
     Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
     Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
