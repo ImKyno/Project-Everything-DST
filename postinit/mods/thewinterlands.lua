@@ -1,5 +1,3 @@
-local _G = GLOBAL
-
 if not TUNING.OE_IS_TWL_ENABLED then
     if TUNING.OE_DEBUG_MODE then
         print("Odds and Ends Mod - The Winterlands is not enabled!")
@@ -8,6 +6,8 @@ if not TUNING.OE_IS_TWL_ENABLED then
 
     return
 end
+
+local _G = GLOBAL
 
 if TUNING.OE_BLOWPIPE.ENABLED then
     local WALRUS_TRADE_ITEMS =
