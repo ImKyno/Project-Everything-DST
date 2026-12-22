@@ -9,13 +9,15 @@ AddComponentPostInit("weather", function(self, inst)
         return
     end
 
-    local _preciptype   = UpvalueHacker.GetUpvalue(OnUpdate, "_preciptype")
-    local _moisture     = UpvalueHacker.GetUpvalue(OnUpdate, "_moisture")
-    local _moistureceil = UpvalueHacker.GetUpvalue(OnUpdate, "_moistureceil")
-    local _moisturerate = UpvalueHacker.GetUpvalue(OnUpdate, "_moisturerate")
-    local PRECIP_TYPES  = UpvalueHacker.GetUpvalue(OnUpdate, "PRECIP_TYPES")
+    local _preciptype   = UpvalueHacker.GetUpvalue(OnUpdate, "_preciptype")   or UpvalueHacker.FindUpvalues(OnUpdate, "_preciptype")
+    local _moisture     = UpvalueHacker.GetUpvalue(OnUpdate, "_moisture")     or UpvalueHacker.FindUpvalues(OnUpdate, "_moisture")
+    local _moistureceil = UpvalueHacker.GetUpvalue(OnUpdate, "_moistureceil") or UpvalueHacker.FindUpvalues(OnUpdate, "_moistureceil")
+    local _moisturerate = UpvalueHacker.GetUpvalue(OnUpdate, "_moisturerate") or UpvalueHacker.FindUpvalues(OnUpdate, "_moisturerate")
+    local PRECIP_TYPES  = UpvalueHacker.GetUpvalue(OnUpdate, "PRECIP_TYPES")  or UpvalueHacker.FindUpvalues(OnUpdate, "PRECIP_TYPES")
 
     if _preciptype == nil or _moisture == nil or _moistureceil == nil or _moisturerate == nil or PRECIP_TYPES == nil then
+        print("Odds and Ends Mod - Weather component couldn't find upvalues!")
+
         return
     end
 

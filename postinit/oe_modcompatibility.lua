@@ -8,6 +8,7 @@ local INIT_POSTINIT_MODS =
     "beneaththeworldbelow",
     "shinyloots",
     "heapoffoods",
+    "thewinterlands",
 }
 
 for _, v in pairs(INIT_POSTINIT_MODS) do

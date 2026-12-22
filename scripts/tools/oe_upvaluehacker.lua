@@ -86,10 +86,12 @@ function UpvalueHacker.GetUpvalue(fn, ...)
 
     for j,var in ipairs({...}) do
         assert(type(fn) == "function", "We were looking for "..var..", but the value before it, "
-            ..prv_var..", wasn't a function (it was a "..type(fn)
-            .."). Here's the full chain: "..table.concat({"(the starting point)", ...}, ", "))
+        ..prv_var..", wasn't a function (it was a "..type(fn)
+        .."). Here's the full chain: "..table.concat({"(the starting point)", ...}, ", "))
+
         prv = fn
         prv_var = var
+
         fn, i = GetUpvalueHelper(fn, var)
     end
 
@@ -98,6 +100,7 @@ end
 
 function UpvalueHacker.SetUpvalue(start_fn, new_fn, ...)
     local _fn, _fn_i, scope_fn = UpvalueHacker.GetUpvalue(start_fn, ...)
+
     debug.setupvalue(scope_fn, _fn_i, new_fn)
 end
 
@@ -105,26 +108,73 @@ local hidden_fns = rawget(_G, "UpvalueHackerHiddenFns")
 
 if not hidden_fns then
     hidden_fns = {}
+
     UpvalueHackerHiddenFns = hidden_fns
 
     local _debug_getupvalue = debug.getupvalue
     local _debug_setupvalue = debug.setupvalue
-    local _debug_getfenv = debug.getfenv
-    local _debug_setfenv = debug.setfenv
+    local _debug_getfenv    = debug.getfenv
+    local _debug_setfenv    = debug.setfenv
 
     function debug.getupvalue(fn, ...) return _debug_getupvalue(hidden_fns[fn] or fn, ...) end
     function debug.setupvalue(fn, ...) return _debug_setupvalue(hidden_fns[fn] or fn, ...) end
-    function debug.getfenv(fn, ...) return _debug_getfenv(hidden_fns[fn] or fn, ...) end
-    function debug.setfenv(fn, ...) return _debug_setfenv(hidden_fns[fn] or fn, ...) end
+    function debug.getfenv(fn, ...)    return _debug_getfenv(hidden_fns[fn]    or fn, ...) end
+    function debug.setfenv(fn, ...)    return _debug_setfenv(hidden_fns[fn]    or fn, ...) end
 
     hidden_fns[debug.getupvalue] = _debug_getupvalue
     hidden_fns[debug.setupvalue] = _debug_setupvalue
-    hidden_fns[debug.getfenv] = _debug_getfenv
-    hidden_fns[debug.setfenv] = _debug_setfenv
+    hidden_fns[debug.getfenv]    = _debug_getfenv
+    hidden_fns[debug.setfenv]    = _debug_setfenv
 end
 
 function UpvalueHacker.HideFn(hidden_fn, real_fn)
     hidden_fns[hidden_fn] = real_fn
+end
+
+function UpvalueHacker.FindUpvalues(fn, name, depth)
+    depth = depth or 0
+
+    if type(fn) ~= "function" or depth > 3 then
+        return nil
+    end
+
+    local i = 1
+
+    while true do
+        local n, v = debug.getupvalue(fn, i)
+
+        if n == nil then
+            break
+        end
+
+        if n == name then
+            return v
+        end
+
+        i = i + 1
+    end
+
+    i = 1
+
+    while true do
+        local n, v = _G.debug.getupvalue(fn, i)
+
+        if n == nil then
+            break
+        end
+
+        if type(v) == "function" then
+            local found = UpvalueHacker.FindUpvalues(v, name, depth + 1)
+
+            if found ~= nil then
+                return found
+            end
+        end
+
+        i = i + 1
+    end
+
+    return nil
 end
 
 return UpvalueHacker

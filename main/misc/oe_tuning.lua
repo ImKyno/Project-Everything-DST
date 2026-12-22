@@ -13,8 +13,9 @@ TUNING.OE_IS_ABC_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3322803908
 TUNING.OE_IS_IAS_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-1467214795") or _G.KnownModIndex:IsModEnabledAny("workshop-3435352667") -- Island Adventures.
 TUNING.OE_IS_APO_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-2174681153") or _G.KnownModIndex:IsModEnabledAny("The-Apparels-Overload") -- Apparels Overload.
 TUNING.OE_IS_HOF_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-2334209327") or _G.KnownModIndex:IsModEnabledAny("Heap-of-Foods-Workshop-Main") -- Heap of Foods.
-TUNING.OE_IS_BWB_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3360553731") -- Beneath the World Below
-TUNING.OE_IS_CLT_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3360553731") -- Celestial Tools
+TUNING.OE_IS_BWB_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3360553731") -- Beneath the World Below.
+TUNING.OE_IS_CLT_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3360553731") -- Celestial Tools.
+TUNING.OE_IS_TWL_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3383047161") -- The Winterlands.
 
 TUNING.OE_EQUIPSLOTS_RESCALE = TUNING.OE_IS_ABC_ENABLED or TUNING.OE_IS_IAS_ENABLED and 0.02 or 0.07
 
