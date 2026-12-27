@@ -9,7 +9,7 @@ AddComponentPostInit("fertilizable", function(self)
         local success = _Fertilize(self, fertilizer, ...)
 
         if success and fertilizer ~= nil and table.contains(TUNING.OE_DEBUFFS.HEMORRHAGE.CURES, fertilizer.prefab) then
-            OEDebuffsDefs.Hemorrhage_Remove(self.inst)
+            OEDebuffsDefs.Bleeding_Cure(self.inst)
         end
 
         return success

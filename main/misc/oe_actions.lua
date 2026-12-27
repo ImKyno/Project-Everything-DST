@@ -106,8 +106,7 @@ AddAction("CAUTERIZE", STRINGS.ACTIONS.CAUTERIZE, function(act)
         return false
     end
 
-    OEDebuffsDefs.Bleeding_Remove(target)
-    OEDebuffsDefs.Hemorrhage_Remove(target)
+    OEDebuffsDefs.Bleeding_Cure(target)
 
     local fx = _G.SpawnPrefab("cauterize_fx")
 
@@ -123,9 +122,9 @@ AddAction("CAUTERIZE", STRINGS.ACTIONS.CAUTERIZE, function(act)
         health:DoDelta(-math.max(0, math.min(TUNING.OE_DEBUFFS.HEMORRHAGE.CAUTERIZE_DAMAGE, health.currenthealth - 1)), nil, "lighter")
     end
 
-    -- When curing someone else she talks at the start of the action. See main/stategraphs/SGwilson.lua.
     if target.components.talker ~= nil then
-        target.components.talker:Say(target == doer and _G.GetString(doer, "ANNOUNCE_CAUTERIZE", "SELF") or _G.GetString(target, "ANNOUNCE_CAUTERIZED"))
+        target.components.talker:Say(target == doer and _G.GetString(doer, "ANNOUNCE_CAUTERIZE", "SELF")
+        or _G.GetString(target, "ANNOUNCE_CAUTERIZED"))
     end
 
     return true

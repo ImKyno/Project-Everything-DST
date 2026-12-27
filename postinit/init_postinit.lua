@@ -132,6 +132,7 @@ local INIT_POSTINIT_SCREENS =
 
 local INIT_POSTINIT_WIDGETS =
 {
+    "bloodover",
     "chatline",
     "gogglesover",
     "healthbadge",

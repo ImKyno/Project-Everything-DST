@@ -14,10 +14,11 @@ TUNING.OE_IS_IAS_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-1467214795
 TUNING.OE_IS_APO_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-2174681153") or _G.KnownModIndex:IsModEnabledAny("The-Apparels-Overload") -- Apparels Overload.
 TUNING.OE_IS_HOF_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-2334209327") or _G.KnownModIndex:IsModEnabledAny("Heap-of-Foods-Workshop-Main") -- Heap of Foods.
 TUNING.OE_IS_BWB_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3360553731") -- Beneath the World Below.
-TUNING.OE_IS_CLT_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3360553731") -- Celestial Tools.
+TUNING.OE_IS_CLT_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-2456874720") -- Celestial Tools.
 TUNING.OE_IS_TWL_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3383047161") -- The Winterlands.
+TUNING.OE_IS_UCM_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-2039181790") -- Uncompromising Mode.
 
-TUNING.OE_EQUIPSLOTS_RESCALE = TUNING.OE_IS_ABC_ENABLED or TUNING.OE_IS_IAS_ENABLED and 0.02 or 0.07
+TUNING.OE_EQUIPSLOTS_RESCALE = (TUNING.OE_IS_ABC_ENABLED or TUNING.OE_IS_IAS_ENABLED) and 0.02 or 0.07
 
 TUNING.OE_RECIPES_TO_REMOVE =
 {
@@ -108,6 +109,13 @@ TUNING.OE_MISC =
         WORM_BOSS =
         {
             CHANCE = 1 / 84,
+        },
+
+        -- Same weight as the green gem in both of their loot tables.
+        WORM_MEGABOSS =
+        {
+            CHANCE_SEGMENT = 1.5 / 15.5,
+            CHANCE_DEATH = 1.5 / 7.5,
         },
     },
 
@@ -256,6 +264,7 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
         INTERVAL = 1,
         DURATION = 10,
         MAX_STACKS = 3,
+        HUD_INTERVAL = 5,
 
         CHANCE =
         {
@@ -264,10 +273,16 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
             TRAPS = 1,
         },
 
-        -- States     - Only these attacks cause Bleeding, otherwise all of their melee attacks do.
-        -- Devoured   - Only while chewing someone that was eaten.
-        -- Ranged     - Only their ranged attacks, without this flag ranged attacks never cause Bleeding.
-        -- Hemorrhage - Causes Hemorrhage instead of Bleeding, also works for weapons and traps.
+        -- Mobs, weapons, traps and cures from other mods are added in postinit/mods.
+        -- States          - Only these attacks cause Bleeding, otherwise all of their melee attacks do.
+        -- Devoured        - Only while chewing someone that was eaten.
+        -- Ranged          - Only their ranged attacks, without this flag ranged attacks never cause Bleeding.
+        -- Hemorrhage      - Causes Hemorrhage instead of Bleeding, also works for weapons and traps.
+        -- Onland          - Only while they are out of the water.
+        -- Aporkalypse     - Only during the Aporkalypse.
+        -- HemorrhageLevel - For weapons that level up, causes Hemorrhage from this level onwards.
+        -- Projectile      - For weapons that throw something else, use the prefab of what is thrown.
+        -- Mine            - For traps that blame their damage on someone else, applied when they snap.
         MOBS =
         {
             bat_boss            = {},
@@ -305,7 +320,7 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
         {
             glasscutter         = {},
             ruins_bat           = {},
-            shadow_battleaxe    = { hemorrhage = true },
+            shadow_battleaxe    = { hemorrhagelevel = 4 },
             shieldofterror      = {},
             tentaclespike       = {},
             whip                = {},
@@ -368,7 +383,7 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
         TALK_INTERVAL = 15,
         CAUTERIZE_DAMAGE = 10,
 
-        -- Only these items can stop Hemorrhage.
+        -- These items remove all stacks of Bleeding and Hemorrhage. Hemorrhage never ends without them.
         CURES =
         {
             "bandage",
@@ -383,7 +398,7 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
             "tillweedsalve",
         },
 
-        -- Same as above but only if who is using it has the skill.
+        -- Same as above if who is using it has the skill, otherwise they only remove Bleeding.
         SKILL_CURES =
         {
             bandage_butterflywings = "walter_camp_firstaid",

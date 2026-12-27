@@ -11,6 +11,8 @@ local _G            = GLOBAL
 local require       = _G.require
 local UpvalueHacker = require("tools/oe_upvaluehacker")
 
+local BLEEDING = TUNING.OE_DEBUFFS.BLEEDING
+
 AddComponentPostInit("plateauweather", function(self, inst)
     local OnUpdate = self.OnUpdate
 
@@ -82,3 +84,22 @@ if PIG_SHOP_DEFS then
     table.insert(PIG_SHOP_DEFS.pig_shop_antiquities, { "wagpunk_bits",             "oinc", 10 })
     table.insert(PIG_SHOP_DEFS.pig_shop_tinker,      { "wagstaff_radio_blueprint", "oinc", 50 })
 end
+
+local BLEEDPROTECTION =
+{
+    "armor_metalplate",
+}
+
+local function BleedProtectionPostInit(inst)
+    inst:AddTag("bleedprotection")
+end
+
+for _, prefab in ipairs(BLEEDPROTECTION) do
+    AddPrefabPostInit(prefab, BleedProtectionPostInit)
+end
+
+BLEEDING.MOBS["pog"]              = { aporkalypse = true }
+BLEEDING.MOBS["snake_amphibious"] = { states = { "attack" } }
+BLEEDING.MOBS["vampirebat"]       = {}
+
+BLEEDING.WEAPONS["halberd"]       = {}

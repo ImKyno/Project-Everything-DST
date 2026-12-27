@@ -141,3 +141,10 @@ if TUNING.OE_BLOWPIPE.ENABLED then
     AddSimPostInit(WalrusTradePostInit)
     AddPrefabPostInit("tumbleweed_polar", TumbleweedPolarPostInit)
 end
+
+TUNING.OE_DEBUFFS.BLEEDING = TUNING.OE_DEBUFFS.BLEEDING or {}
+
+TUNING.OE_DEBUFFS.BLEEDING.MOBS["polarwarg"]        = {}
+
+TUNING.OE_DEBUFFS.BLEEDING.TRAPS["trap_polarteeth"] = {}
+TUNING.OE_DEBUFFS.BLEEDING.TRAPS["walrus_beartrap"] = {}

@@ -1616,6 +1616,10 @@ local function Bleeding_UpdateNetVar(target)
     if target.isbleeding ~= nil then
         target.isbleeding:set(target._bleeding_data ~= nil or target._hemorrhage_data ~= nil)
     end
+
+    if target.ishemorrhaging ~= nil then
+        target.ishemorrhaging:set(target._hemorrhage_data ~= nil)
+    end
 end
 
 local function Bleeding_Remove(target)
@@ -1870,6 +1874,12 @@ local function Hemorrhage_Remove(target)
     target:PushEvent("onstophemorrhage")
 end
 
+-- Removes all stacks of both Bleeding and Hemorrhage.
+local function Bleeding_Cure(target)
+    Bleeding_Remove(target)
+    Hemorrhage_Remove(target)
+end
+
 local function Hemorrhage_OnTick(target, data)
     Bleeding_DealDamage(target, data, HEMORRHAGE_MODIFIER * data.stacks, HEMORRHAGE_DEBUFF_KEY)
 end
@@ -2052,6 +2062,7 @@ return
     BLEEDING_DURATION             = BLEEDING_DURATION,
     BLEEDING_MAX_STACKS           = BLEEDING_MAX_STACKS,
     Bleeding_Remove               = Bleeding_Remove,
+    Bleeding_Cure                 = Bleeding_Cure,
     Bleeding_RemoveStack          = Bleeding_RemoveStack,
     Bleeding_Apply                = Bleeding_Apply,
     Bleeding_CanBleed             = Bleeding_CanBleed,

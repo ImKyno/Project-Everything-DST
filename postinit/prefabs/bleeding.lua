@@ -27,6 +27,14 @@ local function IsBleedingAttack(inst, data, def)
         return data.target.sg ~= nil and data.target.sg:HasStateTag("devoured")
     end
 
+    if def.onland and inst:HasTag("swimming") then
+        return false
+    end
+
+    if def.aporkalypse and not _G.TheWorld.state.isaporkalypse then
+        return false
+    end
+
     -- Ignores damage that isn't from their attacks, like the Possessed Varg's flames.
     if not data.from_doattack or IsRangedAttack(data.weapon) ~= (def.ranged == true) then
         return false
@@ -35,9 +43,13 @@ local function IsBleedingAttack(inst, data, def)
     return def.states == nil or (inst.sg ~= nil and table.contains(def.states, inst.sg.currentstate.name))
 end
 
-local function OnApplyBleeding(target, attacker, chance, def)
+local function IsHemorrhageAttack(def, weapon)
+    return def.hemorrhage or (def.hemorrhagelevel ~= nil and weapon ~= nil and (weapon.level or 1) >= def.hemorrhagelevel)
+end
+
+local function OnApplyBleeding(target, attacker, chance, def, weapon)
     if target ~= nil and target:IsValid() and math.random() < chance then
-        if def.hemorrhage then
+        if IsHemorrhageAttack(def, weapon) then
             OEDebuffsDefs.Hemorrhage_Apply(target, attacker)
         else
             OEDebuffsDefs.Bleeding_Apply(target, attacker)
@@ -53,15 +65,65 @@ local function MobPostInit(inst, def)
     end)
 end
 
+local function ProjectilePostInit(inst, def)
+    if inst.components.complexprojectile == nil then
+        return
+    end
+
+    local _onlaunchfn = inst.components.complexprojectile.onlaunchfn
+
+    inst.components.complexprojectile.onlaunchfn = function(inst, attacker, ...)
+        if attacker ~= nil then
+            inst:ListenForEvent("onhitother", function(attacker, data)
+                if data ~= nil and data.weapon == inst then
+                    OnApplyBleeding(data.target, attacker, BLEEDING.CHANCE.WEAPONS, def)
+                end
+            end, attacker)
+        end
+
+        if _onlaunchfn ~= nil then
+            _onlaunchfn(inst, attacker, ...)
+        end
+    end
+end
+
 local function WeaponPostInit(inst, def)
+    if def.projectile then
+        ProjectilePostInit(inst, def)
+
+        return
+    end
+
     inst:ListenForEvent("weapononattack", function(inst, data)
         if data ~= nil then
-            OnApplyBleeding(data.target, data.attacker, BLEEDING.CHANCE.WEAPONS, def)
+            OnApplyBleeding(data.target, data.attacker, BLEEDING.CHANCE.WEAPONS, def, inst)
         end
     end)
 end
 
+local function MinePostInit(inst, def)
+    if inst.components.mine == nil then
+        return
+    end
+
+    local _onexplode = inst.components.mine.onexplode
+
+    inst.components.mine.onexplode = function(inst, target, ...)
+        if _onexplode ~= nil then
+            _onexplode(inst, target, ...)
+        end
+
+        OnApplyBleeding(target, inst, BLEEDING.CHANCE.TRAPS, def)
+    end
+end
+
 local function TrapPostInit(inst, def)
+    if def.mine then
+        MinePostInit(inst, def)
+
+        return
+    end
+
     inst:ListenForEvent("onhitother", function(inst, data)
         if data ~= nil then
             OnApplyBleeding(data.target, inst, BLEEDING.CHANCE.TRAPS, def)
@@ -76,9 +138,13 @@ local function CurePostInit(inst, skill)
         inst.components.healer.Heal = function(self, target, doer, ...)
             local success, reason = _Heal(self, target, doer, ...)
 
-            -- Skill is optional.
-            if success and (skill == nil or (doer ~= nil and _G.OEIsSkillActivated(doer, skill))) then
-                OEDebuffsDefs.Hemorrhage_Remove(target)
+            -- Skill is optional, without it the item only stops Bleeding.
+            if success then
+                if skill == nil or (doer ~= nil and _G.OEIsSkillActivated(doer, skill)) then
+                    OEDebuffsDefs.Bleeding_Cure(target)
+                else
+                    OEDebuffsDefs.Bleeding_Remove(target)
+                end
             end
 
             return success, reason
@@ -92,14 +158,14 @@ local function CurePostInit(inst, skill)
             local success, reason = _doapplyelixerfn(inst, doer, target, ...)
 
             if success then
-                OEDebuffsDefs.Hemorrhage_Remove(target)
+                OEDebuffsDefs.Bleeding_Cure(target)
             end
 
             return success, reason
         end
     end
 
-    -- Wanda can't use healing items, so her watch also stops Bleeding.
+    -- Wanda can't use healing items, so she uses her watch instead.
     if inst.components.pocketwatch ~= nil then
         local _DoCastSpell = inst.components.pocketwatch.DoCastSpell
 
@@ -107,8 +173,7 @@ local function CurePostInit(inst, skill)
             local success, reason = _DoCastSpell(inst, doer, ...)
 
             if success then
-                OEDebuffsDefs.Bleeding_Remove(doer)
-                OEDebuffsDefs.Hemorrhage_Remove(doer)
+                OEDebuffsDefs.Bleeding_Cure(doer)
             end
 
             return success, reason

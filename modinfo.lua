@@ -15,22 +15,22 @@ local STRINGS =
 [[
 󰀂 Odds and Ends also known as Project E aims to add tons of new content, such as unique items, structures, mechanics and other things to the game. It's really about everything!
 
-󰀏 Featuring the Critical Tendencies Update:
-Critical Strikes are now a fully fledged mechanic. It affects the player basic attacks, items, special abilities and much more!
+󰀏 Featuring the Blood and Cards Update:
+JIMBO is seeking a new deck of cards. The current deck has apparently lost its killing edge. There's a job for you.
 
-This update also includes some new items and the completion of the Mod's wiki! Everything you need to know about the changes and new features can be found there.
+Deliver a complete new deck, and perhaps a special reward will be yours. Are you up for a killing show? The house always wins.
 
 󰀔 Found a bug? Got a suggestion? Head to our Discord!
 󰀓 Wiki: dontstarvetogethermods.wiki.gg/wiki/Odds_and_Ends
 
-󰀌 Mod Version: 1.2-B
-󰀧 Update: Critical Tendencies
+󰀌 Mod Version: 1.3-B
+󰀧 Update: Blood and Cards
 ]],
         pt  =
 [[
 󰀂 Tudo um Pouco também conhecido como Projeto E visa adicionar um monte de conteúdos, items unicos novos, estruturas, mecânicas e outras coisas para o jogo. É realmente sobre tudo!
 
-󰀏 Aprensentando a Atualização Tendências Críticas:
+󰀏 Aprensentando a Atualização Sangue e Cartas:
 Acertos Críticos agora são uma mecânica totalmente desenvolvida. Eles afetam o ataque básico do jogador, itens, habilidades especiais e muito mais!
 
 Essa atualização inclui alguns itens novos e a conclusão da Wiki do Mod! Tudo que você precisa saber sobre as mudanças e novos recursos estão lá.
@@ -38,8 +38,8 @@ Essa atualização inclui alguns itens novos e a conclusão da Wiki do Mod! Tudo
 󰀔 Encontrou um Bug? Tem uma sugestão? Entre em nosso Discord!
 󰀓 Wiki: dontstarvetogethermods.wiki.gg/wiki/Odds_and_Ends
 
-󰀌 Versão do Mod: 1.2-B
-󰀧 Update: Tendências Críticas
+󰀌 Versão do Mod: 1.3-B
+󰀧 Update: Sangue e Cartas
 ]],
     },
 
@@ -297,7 +297,7 @@ Essa atualização inclui alguns itens novos e a conclusão da Wiki do Mod! Tudo
 }
 
 name                         = ChooseTranslationTable(STRINGS.NAME)
-version                      = "1.2-B"
+version                      = "1.3-B"
 
 description                  = ChooseTranslationTable(STRINGS.DESCRIPTION)
 
