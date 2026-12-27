@@ -61,3 +61,18 @@ BuriedTreasureChestLoot.AddItemToChest("chest_darkness", "accessory_magic_candle
 
 local PIRATEPACK_LOOT_ULTRA_RATE = TUNING.PIRATEPACK.LOOT.ULTRA_RARE or {}
 table.insert(PIRATEPACK_LOOT_ULTRA_RATE, "blackgem")
+
+local BLEEDPROTECTION =
+{
+    "armor_limestone",
+    "armor_metalplate",
+    "armor_obsidian",
+}
+
+local function BleedProtectionPostInit(inst)
+    inst:AddTag("bleedprotection")
+end
+
+for _, prefab in ipairs(BLEEDPROTECTION) do
+    AddPrefabPostInit(prefab, BleedProtectionPostInit)
+end

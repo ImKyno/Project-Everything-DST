@@ -3,14 +3,19 @@ local assets =
     Asset("ANIM", "anim/balatro_deck_fx.zip"),
 }
 
+local assets_cauterize =
+{
+    Asset("ANIM", "anim/halloween_embers.zip"),
+}
+
 local function GetScaleFromSize(target)
     if target:HasTag("smallcreature") then
-        return 0.7
+        return 1.4
     elseif target:HasTag("largecreature") then
-        return 1.5
+        return 3
     end
 
-    return 1
+    return 2
 end
 
 local function StartFX(inst, target)
@@ -35,17 +40,58 @@ local function KillFX(inst)
     inst:Remove()
 end
 
-local function fn()
+local function MakeBleedingFX(name, colour)
+    local function fn()
+        local inst = CreateEntity()
+
+        inst.entity:AddTransform()
+        inst.entity:AddAnimState()
+        inst.entity:AddNetwork()
+
+        inst.AnimState:SetBank("balatro_deck_fx")
+        inst.AnimState:SetBuild("balatro_deck_fx")
+        inst.AnimState:PlayAnimation("bleed_1", true)
+
+        inst.AnimState:SetMultColour(colour, colour, colour, 1)
+        inst.AnimState:SetFinalOffset(3)
+
+        inst:AddTag("FX")
+        inst:AddTag("NOCLICK")
+
+        inst.entity:SetPristine()
+
+        if not TheWorld.ismastersim then
+            return inst
+        end
+
+        inst._level = 1
+
+        inst.StartFX = StartFX
+        inst.SetFXLevel = SetFXLevel
+        inst.KillFX = KillFX
+
+        inst.persists = false
+
+        return inst
+    end
+
+    return Prefab(name, fn, assets)
+end
+
+local function cauterizefn()
     local inst = CreateEntity()
 
     inst.entity:AddTransform()
     inst.entity:AddAnimState()
+    inst.entity:AddSoundEmitter()
     inst.entity:AddNetwork()
 
-    inst.AnimState:SetBank("balatro_deck_fx")
-    inst.AnimState:SetBuild("balatro_deck_fx")
-    inst.AnimState:PlayAnimation("bleed_1", true)
+    inst.AnimState:SetBank("halloween_embers")
+    inst.AnimState:SetBuild("halloween_embers")
+    inst.AnimState:PlayAnimation("puff_1")
 
+    inst.AnimState:SetBloomEffectHandle("shaders/anim.ksh")
+    inst.AnimState:SetScale(0.7, 0.7, 0.7)
     inst.AnimState:SetFinalOffset(3)
 
     inst:AddTag("FX")
@@ -57,15 +103,15 @@ local function fn()
         return inst
     end
 
-    inst._level = 1
-
-    inst.StartFX = StartFX
-    inst.SetFXLevel = SetFXLevel
-    inst.KillFX = KillFX
+    inst.SoundEmitter:PlaySound("dontstarve/common/fireAddFuel")
 
     inst.persists = false
+
+    inst:ListenForEvent("animover", inst.Remove)
 
     return inst
 end
 
-return Prefab("debuff_bleeding_fx", fn, assets)
+return MakeBleedingFX("debuff_bleeding_fx", 1),
+MakeBleedingFX("debuff_hemorrhage_fx", 0.45),
+Prefab("cauterize_fx", cauterizefn, assets_cauterize)

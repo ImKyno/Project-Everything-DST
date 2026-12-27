@@ -60,9 +60,51 @@ local function OnGainStack(inst, data)
     end
 end
 
+local function OnAnnounce(inst, string)
+    if inst.components.talker ~= nil and inst.components.health ~= nil and not inst.components.health:IsDead() then
+        inst.components.talker:Say(_G.GetString(inst, string))
+    end
+end
+
+-- Hemorrhage has its own strings, so Bleeding stays quiet while both are active.
+local function OnStartBleeding(inst)
+    if inst._hemorrhage_data == nil then
+        OnAnnounce(inst, "ANNOUNCE_BLEEDING_START")
+    end
+end
+
+local function OnStopBleeding(inst)
+    if inst._hemorrhage_data == nil then
+        OnAnnounce(inst, "ANNOUNCE_BLEEDING_STOP")
+    end
+end
+
+local function OnStartHemorrhage(inst)
+    OnAnnounce(inst, "ANNOUNCE_HEMORRHAGE_START")
+
+    if inst._hemorrhage_talktask ~= nil then
+        inst._hemorrhage_talktask:Cancel()
+    end
+
+    inst._hemorrhage_talktask = inst:DoPeriodicTask(TUNING.OE_DEBUFFS.HEMORRHAGE.TALK_INTERVAL, OnAnnounce, nil, "ANNOUNCE_HEMORRHAGE_LOOP")
+end
+
+local function OnStopHemorrhage(inst)
+    if inst._hemorrhage_talktask ~= nil then
+        inst._hemorrhage_talktask:Cancel()
+        inst._hemorrhage_talktask = nil
+    end
+
+    OnAnnounce(inst, "ANNOUNCE_HEMORRHAGE_STOP")
+end
+
 AddComponentPostInit("wisecracker", function(self)
     self.inst:ListenForEvent("oncastultimate",      OnCastUltimate)
     self.inst:ListenForEvent("onwx78startrain",     OnWX78StartRain)
     self.inst:ListenForEvent("onwx78summonshadows", OnWX78SummonShadows)
     self.inst:ListenForEvent("ongainstack",         OnGainStack)
+    self.inst:ListenForEvent("onstartbleeding",     OnStartBleeding)
+    self.inst:ListenForEvent("onstopbleeding",      OnStopBleeding)
+    self.inst:ListenForEvent("onstarthemorrhage",   OnStartHemorrhage)
+    self.inst:ListenForEvent("onstophemorrhage",    OnStopHemorrhage)
 end)

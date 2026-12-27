@@ -29,6 +29,9 @@ local function PlayerPostInit(inst)
     inst.healthinvincible = _G.net_bool(inst.GUID, "healthinvincible")
     inst.healthinvincible:set(false)
 
+    inst.isbleeding = _G.net_bool(inst.GUID, "isbleeding")
+    inst.isbleeding:set(false)
+
     inst.stormblindness = _G.net_bool(inst.GUID, "stormblindness", "stormblindnessdirty")
 
     if not _G.TheWorld.ismastersim then

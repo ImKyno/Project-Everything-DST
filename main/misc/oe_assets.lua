@@ -30,6 +30,9 @@ Assets =
     Asset("IMAGE", "images/hudimages/oe_balatrodeck_cards.tex"),
     Asset("ATLAS", "images/hudimages/oe_balatrodeck_cards.xml"),
 
+    Asset("IMAGE", "images/hudimages/oe_balatrodeck_aura.tex"),
+    Asset("ATLAS", "images/hudimages/oe_balatrodeck_aura.xml"),
+
     Asset("IMAGE", "images/colour_cubes/oe_lunarbot_cc.tex"),
 
     Asset("SOUNDPACKAGE", "sound/oe_sounds.fev"),

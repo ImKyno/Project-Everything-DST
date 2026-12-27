@@ -5,6 +5,10 @@ local BalatroDeckDefs = require("prefabs/oe_balatro_deck_defs")
 local CARD_W, CARD_H  = 90, 118
 local TIME            = 0.18
 
+local AURA_ATLAS      = "images/hudimages/oe_balatrodeck_aura.xml"
+local AURA_W, AURA_H  = CARD_W * 512 / 230, CARD_H * 512 / 302
+local AURA_SPEED      = 3
+
 -- First one is the card about to be thrown, the others peek from behind.
 local LAYOUT          =
 {
@@ -46,7 +50,36 @@ function BalatroDeckHand:MakeCard(id, slot)
 
     card.cardid = id
 
+    if id == BalatroDeckDefs.JOKER_ID then
+        self:AddAura(card)
+    end
+
     return card
+end
+
+function BalatroDeckHand:AddAura(card)
+    card.auras = {}
+
+    for i = 1, 2 do
+        local aura = card:AddChild(Image(AURA_ATLAS, "aura"..i..".tex"))
+
+        aura:SetSize(AURA_W, AURA_H)
+        aura:SetTint(1, 1, 1, 0.55)
+        aura:SetClickable(false)
+
+        card.auras[i] = aura
+    end
+end
+
+function BalatroDeckHand:UpdateAuras()
+    local wave = math.sin(GetStaticTime() * AURA_SPEED) * 0.45
+
+    for _, card in pairs(self.cards) do
+        if card.auras ~= nil then
+            card.auras[1]:SetTint(1, 1, 1, 0.55 + wave)
+            card.auras[2]:SetTint(1, 1, 1, 0.55 - wave)
+        end
+    end
 end
 
 function BalatroDeckHand:SortCards()
@@ -86,6 +119,12 @@ function BalatroDeckHand:Advance(ids)
         thrown:SetTooltip(nil)
         thrown:MoveTo(pos, Vector3(pos.x - 30, pos.y + 110, 0), TIME, function() thrown:Kill() end)
         thrown:TintTo({ r = 1, g = 1, b = 1, a = 1 }, { r = 1, g = 1, b = 1, a = 0 }, TIME)
+
+        if thrown.auras ~= nil then
+            for _, aura in ipairs(thrown.auras) do
+                aura:TintTo({ r = 1, g = 1, b = 1, a = 0.55 }, { r = 1, g = 1, b = 1, a = 0 }, TIME)
+            end
+        end
     end
 
     for slot = 1, #LAYOUT - 1 do
@@ -111,8 +150,6 @@ function BalatroDeckHand:Advance(ids)
     self.cards[slot] = card
 
     self:SortCards()
-
-    TheFocalPoint.SoundEmitter:PlaySound("balatro/balatro_cabinet/cards_deal_HUD")
 end
 
 function BalatroDeckHand:CanAdvance(ids, throws)
@@ -136,6 +173,8 @@ function BalatroDeckHand:OnUpdate(dt)
 
         return
     end
+
+    self:UpdateAuras()
 
     local value = deck._hand:value()
 

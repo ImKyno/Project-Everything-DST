@@ -22,6 +22,20 @@ WOODIE.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "The moon is rising!",
 }
 
+WOODIE.ANNOUNCE_BLEEDING_START = "That's a nasty cut, eh?"
+WOODIE.ANNOUNCE_BLEEDING_STOP = "Bleeding's stopped. Just a scratch."
+
+WOODIE.ANNOUNCE_HEMORRHAGE_START = "That one's deep. It ain't gonna close by itself!"
+WOODIE.ANNOUNCE_HEMORRHAGE_LOOP =
+{
+    "I'm dripping like a maple in spring!",
+    "Lucy, I'm not feeling so good...",
+    "Gotta get this wrapped up, eh?",
+}
+WOODIE.ANNOUNCE_HEMORRHAGE_STOP = "Good as new! Sorry for the mess."
+
+WOODIE.ANNOUNCE_CAUTERIZED = "Yowch! Thanks, Willow. Just keep that away from my beard, eh?"
+
 WOODIE.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WOODIE.DESCRIBE.SLINGSHOTAMMO_GOLD
 WOODIE.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WOODIE.DESCRIBE.SLINGSHOTAMMO_GOLD
 WOODIE.DESCRIBE.SLINGSHOT_BAND_BEARGER = WOODIE.DESCRIBE.SLINGSHOT_BAND_PIGSKIN
@@ -166,6 +180,6 @@ WOODIE.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "I'll put you six feet under!",
 }
 
-WOODIE.DESCRIBE.BALATRO_DECK = "Never thought I'd see trees get even like this, eh?"
-
 WOODIE.DESCRIBE.MONKEYQUEENCROWNHAT = "Well, ain't that a fancy bit of headwear."
+
+WOODIE.DESCRIBE.BALATRO_DECK = "Never thought I'd see trees get even like this, eh?"

@@ -8,6 +8,21 @@ local assets_held =
     Asset("ANIM", "anim/balatro_deck.zip"),
 }
 
+local assets_box =
+{
+    Asset("ANIM", "anim/balatro_deck_box.zip"),
+}
+
+local assets_wanda =
+{
+    Asset("ANIM", "anim/pocketwatch_casting_fx.zip"),
+}
+
+local prefabs_lucy =
+{
+    "lucy_classified",
+}
+
 local assets_lucy =
 {
     Asset("ANIM", "anim/balatro_deck_fx.zip"),
@@ -39,6 +54,11 @@ local assets_battlecry =
 local assets_darkness =
 {
     Asset("ANIM", "anim/player_hit_darkness.zip"),
+}
+
+local assets_snap =
+{
+    Asset("ANIM", "anim/charliesnap.zip"),
 }
 
 local FEAST_DISHES =
@@ -144,8 +164,8 @@ local function MakeBoxFX(name, anim, offset)
         inst.entity:AddAnimState()
         inst.entity:AddNetwork()
 
-        inst.AnimState:SetBank("balatro_deck_fx")
-        inst.AnimState:SetBuild("balatro_deck_fx")
+        inst.AnimState:SetBank("balatro_deck_box")
+        inst.AnimState:SetBuild("balatro_deck_box")
         inst.AnimState:PlayAnimation(anim.."_pre")
         inst.AnimState:PushAnimation(anim.."_loop", true)
 
@@ -169,18 +189,7 @@ local function MakeBoxFX(name, anim, offset)
         return inst
     end
 
-    return Prefab(name, fn, assets)
-end
-
-local function KillBattlecryFX(inst)
-    if inst.killed then
-        return
-    end
-
-    inst.killed = true
-
-    inst.AnimState:PlayAnimation("out")
-    inst:DoTaskInTime(inst.AnimState:GetCurrentAnimationLength(), inst.Remove)
+    return Prefab(name, fn, assets_box)
 end
 
 local function battlecryfn()
@@ -194,7 +203,8 @@ local function battlecryfn()
     inst.AnimState:SetBank("lavaarena_attack_buff_effect")
     inst.AnimState:SetBuild("lavaarena_attack_buff_effect")
     inst.AnimState:PlayAnimation("in")
-    inst.AnimState:PushAnimation("idle", true)
+    inst.AnimState:PushAnimation("idle", false)
+    inst.AnimState:PushAnimation("out", false)
 
     inst.AnimState:SetFinalOffset(3)
 
@@ -207,9 +217,9 @@ local function battlecryfn()
         return inst
     end
 
-    inst.KillFX = KillBattlecryFX
-
     inst.persists = false
+
+    inst:ListenForEvent("animqueueover", inst.Remove)
 
     return inst
 end
@@ -236,6 +246,10 @@ local function MakeOneShotFX(name, data)
         inst:AddTag("FX")
         inst:AddTag("NOCLICK")
 
+        if data.common_postinit ~= nil then
+            data.common_postinit(inst)
+        end
+
         inst.entity:SetPristine()
 
         if not TheWorld.ismastersim then
@@ -248,12 +262,111 @@ local function MakeOneShotFX(name, data)
             data.master_postinit(inst)
         end
 
-        inst:ListenForEvent("animover", inst.Remove)
+        if data.duration ~= nil then
+            inst:DoTaskInTime(data.duration, inst.Remove)
+        else
+            inst:ListenForEvent("animover", inst.Remove)
+        end
 
         return inst
     end
 
-    return Prefab(name, fn, data.assets or assets)
+    return Prefab(name, fn, data.assets or assets, data.prefabs)
+end
+
+-- Lucy talks through the same classified of the real one.
+local function OnAttachClassified(inst, classified)
+    inst.lucy_classified = classified
+
+    inst.ondetachclassified = function()
+        inst:DetachClassified()
+    end
+
+    inst:ListenForEvent("onremove", inst.ondetachclassified, classified)
+end
+
+local function OnDetachClassified(inst)
+    inst.lucy_classified = nil
+    inst.ondetachclassified = nil
+end
+
+local function OnRemoveLucy(inst)
+    if inst.lucy_classified ~= nil then
+        if TheWorld.ismastersim then
+            inst.lucy_classified:Remove()
+            inst.lucy_classified = nil
+        else
+            inst.lucy_classified._parent = nil
+
+            inst:RemoveEventCallback("onremove", inst.ondetachclassified, inst.lucy_classified)
+            inst:DetachClassified()
+        end
+    end
+end
+
+local function OnLucyTalk(inst)
+    inst.localsounds.SoundEmitter:KillSound("talk")
+    inst.localsounds.SoundEmitter:PlaySound("dontstarve/characters/woodie/lucytalk_LP", "talk")
+end
+
+local function OnLucyDoneTalking(inst)
+    inst.localsounds.SoundEmitter:KillSound("talk")
+end
+
+local function OnLucySay(inst, strings)
+    if inst.lucy_classified ~= nil then
+        inst.lucy_classified:Say(strings, math.random(#strings))
+    end
+end
+
+local function LucyCommonPostInit(inst)
+    inst.AttachClassified = OnAttachClassified
+    inst.DetachClassified = OnDetachClassified
+    inst.OnRemoveEntity = OnRemoveLucy
+
+    inst:AddComponent("talker")
+    inst.components.talker.fontsize = 28
+    inst.components.talker.font = TALKINGFONT
+    inst.components.talker.colour = Vector3(0.9, 0.4, 0.4)
+    inst.components.talker.offset = Vector3(0, -350, 0)
+
+    if not TheNet:IsDedicated() then
+        inst.localsounds = CreateEntity()
+        inst.localsounds:AddTag("FX")
+
+        inst.localsounds.entity:AddTransform()
+        inst.localsounds.entity:AddSoundEmitter()
+        inst.localsounds.entity:SetParent(inst.entity)
+        inst.localsounds:Hide()
+
+        inst.localsounds.persists = false
+
+        inst:ListenForEvent("ontalk", OnLucyTalk)
+        inst:ListenForEvent("donetalking", OnLucyDoneTalking)
+    end
+end
+
+local function LucyMasterPostInit(inst)
+    inst.lucy_classified = SpawnPrefab("lucy_classified")
+
+    if inst.lucy_classified ~= nil then
+        inst.lucy_classified.entity:SetParent(inst.entity)
+        inst.lucy_classified._parent = inst
+        inst.lucy_classified:SetTarget(nil)
+    end
+
+    inst.OnSay = OnLucySay
+end
+
+local function WandaCommonPostInit(inst)
+    inst.AnimState:SetBloomEffectHandle("shaders/anim.ksh")
+    inst.AnimState:SetOrientation(ANIM_ORIENTATION.OnGround)
+    inst.AnimState:SetLayer(LAYER_BACKGROUND)
+    inst.AnimState:SetFinalOffset(0)
+end
+
+local function WandaMasterPostInit(inst)
+    inst.SoundEmitter:PlaySound("wanda2/characters/wanda/watch/heal")
 end
 
 local function OnSetBook(inst, book)
@@ -276,9 +389,24 @@ MakeBoxFX("balatro_deck_box_back_fx", "box_back", -3),
 
 MakeOneShotFX("balatro_deck_lucy_fx",
 {
-    anim     = "lucy",
-    assets   = assets_lucy,
-    override = { "swap_lucy_axe", "swap_lucy_axe", "swap_Lucy_axe" },
+    anim            = "lucy",
+    assets          = assets_lucy,
+    prefabs         = prefabs_lucy,
+    override        = { "swap_lucy_axe", "swap_lucy_axe", "swap_Lucy_axe" },
+    duration        = 2.5, -- Longer than the animation to finish talking.
+
+    common_postinit = LucyCommonPostInit,
+    master_postinit = LucyMasterPostInit,
+}),
+
+MakeOneShotFX("balatro_deck_wanda_fx",
+{
+    bank            = "pocketwatch_cast_fx",
+    build           = "pocketwatch_casting_fx",
+    anim            = "pocketwatch_ground",
+    assets          = assets_wanda,
+    common_postinit = WandaCommonPostInit,
+    master_postinit = WandaMasterPostInit,
 }),
 
 MakeOneShotFX("balatro_deck_book_fx",
@@ -313,4 +441,24 @@ MakeOneShotFX("balatro_deck_darkness_fx",
     build  = "player_hit_darkness",
     anim   = "hit_darkness",
     assets = assets_darkness,
+}),
+
+-- Same as "charlie_snap" but always in front of the target.
+MakeOneShotFX("balatro_deck_snap_fx",
+{
+    bank            = "charliesnap",
+    build           = "charliesnap",
+    anim            = "snap",
+    assets          = assets_snap,
+
+    common_postinit = function(inst)
+        inst.AnimState:SetMultColour(0, 0, 0, 0.7)
+        inst.AnimState:SetFinalOffset(7)
+    end,
+
+    master_postinit = function(inst)
+        inst:DoTaskInTime(21 * FRAMES, function(inst)
+            inst.SoundEmitter:PlaySound("meta4/shadow_snap/snap")
+        end)
+    end,
 })

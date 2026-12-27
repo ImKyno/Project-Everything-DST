@@ -115,6 +115,7 @@ local OE_SCRAPBOOK_ITEMS =
         tex            = "balatro_deck.tex",
         type           = "item",
         subcat         = "weapon",
+        repairitems    = { "playing_card", "deck_of_cards" },
         weapondamage   = string.format("%d-%d", TUNING.OE_BALATRO_DECK.DAMAGE.MIN, TUNING.OE_BALATRO_DECK.DAMAGE.MAX),
         weaponrange    = TUNING.OE_BALATRO_DECK.RANGE.MIN,
         finiteuses     = TUNING.OE_BALATRO_DECK.USES,

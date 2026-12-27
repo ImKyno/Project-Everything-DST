@@ -22,6 +22,20 @@ WANDA.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Your time has come!",
 }
 
+WANDA.ANNOUNCE_BLEEDING_START = "Oh, I don't have time to bleed!"
+WANDA.ANNOUNCE_BLEEDING_STOP = "Good, that's stopped. Now, where was I?"
+
+WANDA.ANNOUNCE_HEMORRHAGE_START = "It won't stop! I'm running out of time!"
+WANDA.ANNOUNCE_HEMORRHAGE_LOOP =
+{
+    "Tick, tock, drip, drop...",
+    "I've seen how this one ends. I must treat it!",
+    "Every drop is a second lost!",
+}
+WANDA.ANNOUNCE_HEMORRHAGE_STOP = "That was much too close. Moving on!"
+
+WANDA.ANNOUNCE_CAUTERIZED = "Ow! Quick and effective, just how I like it. Thank you!"
+
 WANDA.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WANDA.DESCRIBE.SLINGSHOTAMMO_GOLD
 WANDA.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WANDA.DESCRIBE.SLINGSHOTAMMO_GOLD
 WANDA.DESCRIBE.SLINGSHOT_BAND_BEARGER = WANDA.DESCRIBE.SLINGSHOT_BAND_PIGSKIN
@@ -166,6 +180,6 @@ WANDA.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Repent!",
 }
 
-WANDA.DESCRIBE.BALATRO_DECK = "I already know which card comes next. Mostly."
-
 WANDA.DESCRIBE.MONKEYQUEENCROWNHAT = "Royalty is just a matter of timing."
+
+WANDA.DESCRIBE.BALATRO_DECK = "I already know which card comes next. Mostly."

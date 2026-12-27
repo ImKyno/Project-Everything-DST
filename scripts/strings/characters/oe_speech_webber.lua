@@ -22,6 +22,20 @@ WEBBER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Moonlight strike!",
 }
 
+WEBBER.ANNOUNCE_BLEEDING_START = "Ouch! We're bleeding!"
+WEBBER.ANNOUNCE_BLEEDING_STOP = "It stopped! We were very brave."
+
+WEBBER.ANNOUNCE_HEMORRHAGE_START = "It won't stop! We don't like this!"
+WEBBER.ANNOUNCE_HEMORRHAGE_LOOP =
+{
+    "We feel all dizzy...",
+    "Our fur is getting all sticky...",
+    "Can somebody help us, please?",
+}
+WEBBER.ANNOUNCE_HEMORRHAGE_STOP = "All better! Thank you, medicine!"
+
+WEBBER.ANNOUNCE_CAUTERIZED = "Ouch, hot! But thank you for helping us, Willow!"
+
 WEBBER.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WEBBER.DESCRIBE.SLINGSHOTAMMO_GOLD
 WEBBER.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WEBBER.DESCRIBE.SLINGSHOTAMMO_GOLD
 WEBBER.DESCRIBE.SLINGSHOT_BAND_BEARGER = WEBBER.DESCRIBE.SLINGSHOT_BAND_PIGSKIN
@@ -166,6 +180,6 @@ WEBBER.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Get ready for a world of hurt!"
 }
 
-WEBBER.DESCRIBE.BALATRO_DECK = "Do we have any eights? Go fish! ...Ouch!"
-
 WEBBER.DESCRIBE.MONKEYQUEENCROWNHAT = "We think the queen would like us to wear this!"
+
+WEBBER.DESCRIBE.BALATRO_DECK = "Do we have any eights? Go fish! ...Ouch!"

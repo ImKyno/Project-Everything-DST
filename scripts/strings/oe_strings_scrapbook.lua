@@ -20,7 +20,12 @@ Chilled: Reduces target's Movement Speed and Damage by 10%. Stacking up to 30%.
 
 SPECIALINFO.DEBUFF_BLEEDING =
 [[
-Bleeding: Deals 3 damage per second to the target. Stacking up to 9.
+Bleeding: Deals 2 damage per second to the target. Stacking up to 6.
+]]
+
+SPECIALINFO.DEBUFF_HEMORRHAGE =
+[[
+Hemorrhage: Deals 3 damage every 5 seconds to the target until healed. Stacking up to 9.
 ]]
 
 SPECIALINFO.BOOMERANG_REWORK =
@@ -327,9 +332,9 @@ SPECIALINFO.BALATRO_DECK =
 [[
 Each attack throws the first card of the hand. The hand is always visible and the deck is shuffled again when it runs out of cards.
 
-Suits: Spades inflicts targets with Sundered Debuff, Diamonds inflicts targets with Chilled Debuff, Clubs Knockback and inflicts targets with Bleeding Debuff and Hearts applies Lifesteal.
+Suits: Inflicts different kinds of Debuffs. Including Sundered, Chilled, Bleeding and Lifesteal.
 
-Ranks: Each one from Two to King adds a different trick. Aces are the strongest and have their own effects.
+Ranks: Each one from Two to King adds a different tricks. Aces are the strongest and have their own effects.
 
 Joker: There are two in each deck. Their effect is unique for each survivor and cannot be used by other survivors.
 

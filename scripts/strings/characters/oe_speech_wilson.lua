@@ -22,6 +22,20 @@ WILSON.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Let the moonlight pass judgment!",
 }
 
+WILSON.ANNOUNCE_BLEEDING_START = "That's an awful lot of blood. Mine, specifically!"
+WILSON.ANNOUNCE_BLEEDING_STOP = "The bleeding stopped. Good work, platelets!"
+
+WILSON.ANNOUNCE_HEMORRHAGE_START = "This wound isn't closing on its own!"
+WILSON.ANNOUNCE_HEMORRHAGE_LOOP =
+{
+    "I'm losing blood faster than I can make it!",
+    "I need to treat this wound, scientifically or otherwise!",
+    "Feeling light-headed... need a salve!",
+}
+WILSON.ANNOUNCE_HEMORRHAGE_STOP = "All patched up! Medicine is a science, after all."
+
+WILSON.ANNOUNCE_CAUTERIZED = "Thank you, Willow! Crude, but scientifically sound!"
+
 WILSON.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WILSON.DESCRIBE.SLINGSHOTAMMO_GOLD
 WILSON.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WILSON.DESCRIBE.SLINGSHOTAMMO_GOLD
 WILSON.DESCRIBE.SLINGSHOT_BAND_BEARGER = WILSON.DESCRIBE.SLINGSHOT_BAND_PIGSKIN
@@ -166,6 +180,6 @@ WILSON.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Taste the might of the ancients!",
 }
 
-WILSON.DESCRIBE.BALATRO_DECK = "The odds are scientifically in my favor!"
-
 WILSON.DESCRIBE.MONKEYQUEENCROWNHAT = "A crown fit for a queen. Or a very ambitious monkey."
+
+WILSON.DESCRIBE.BALATRO_DECK = "The odds are scientifically in my favor!"

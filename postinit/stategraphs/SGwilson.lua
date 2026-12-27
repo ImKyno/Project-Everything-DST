@@ -386,6 +386,68 @@ local function MindControlledStategraphPostInit(sg)
     end
 end
 
+-- JIMBO's cutscene, same as "playingbalatro" but without the screen.
+-- Getting hit takes the player out of the state but doesn't stop the cutscene.
+local balatrotrade = _G.State
+{
+    name = "balatrotrade",
+    tags = { "busy", "nodangle", "pausepredict" },
+
+    onenter = function(inst, data)
+        inst.components.locomotor:Stop()
+        inst.components.locomotor:Clear()
+        inst:ClearBufferedAction()
+
+        inst.sg.statemem.target = data ~= nil and data.target or nil
+
+        inst.AnimState:PushAnimation("idle_wardrobe1_pre")
+        inst.AnimState:PushAnimation("idle_wardrobe1_loop", true)
+
+        if inst.components.playercontroller ~= nil then
+            inst.components.playercontroller:RemotePausePrediction()
+            inst.components.playercontroller:EnableMapControls(false)
+            inst.components.playercontroller:Enable(false)
+        end
+
+        inst.components.inventory:Hide()
+        inst:PushEvent("ms_closepopups")
+        inst:ShowActions(false)
+    end,
+
+    onupdate = function(inst)
+        local target = inst.sg.statemem.target
+
+        if target == nil or not target:IsValid() or not target._deck_trade or not inst:IsNear(target, 6) then
+            inst.AnimState:PlayAnimation("idle_wardrobe1_pst")
+            inst.sg:GoToState("idle", true)
+        end
+    end,
+
+    events =
+    {
+        _G.EventHandler("firedamage", function(inst)
+            inst.sg:GoToState("idle")
+        end),
+
+        _G.EventHandler("ms_endbalatrotrade", function(inst)
+            inst.AnimState:PlayAnimation("idle_wardrobe1_pst")
+            inst.sg:GoToState("idle", true)
+        end),
+    },
+
+    onexit = function(inst)
+        if inst.components.playercontroller ~= nil then
+            inst.components.playercontroller:EnableMapControls(true)
+            inst.components.playercontroller:Enable(true)
+        end
+
+        inst.components.inventory:Show()
+        inst:ShowActions(true)
+    end,
+}
+
+AddStategraphState("wilson", balatrotrade)
+
 AddStategraphPostInit("wilson", UltimateStategraphPostInit)
 AddStategraphPostInit("wilson", AbacusStategraphPostInit)
 AddStategraphPostInit("wilson", OrangeRingStategraphPostInit)

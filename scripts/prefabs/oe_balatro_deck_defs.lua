@@ -545,18 +545,21 @@ local SUITS =
 {
     -- Spades: Inflicts targets with Sundered Debuff.
     [SPADES] = function(ctx, target)
-        Sunder(target, ctx.power > 10 and 1 or 0)
+        Sunder(target, ctx.maxsuit and OEDebuffsDefs.SUNDER_MAX_STACKS - 1 or ctx.power > 10 and 1 or 0)
     end,
 
     -- Diamonds: Inflicts targets with Chilled Debuff.
     [DIAMONDS] = function(ctx, target)
-        OEDebuffsDefs.Chilled_Apply(target, nil, true)
+        for i = 1, ctx.maxsuit and OEDebuffsDefs.CHILLED_MAX_STACKS or 1 do
+            OEDebuffsDefs.Chilled_Apply(target, nil, true)
+        end
+
         Freeze(target, DECK.DIAMONDS.COLDNESS * ctx.power)
     end,
 
     -- Clubs: Knockback targets back and inflicts targets with Bleeding Debuff.
     [CLUBS] = function(ctx, target)
-        OEDebuffsDefs.Bleeding_Apply(target, ctx.attacker, nil, ctx.power > 10 and 1 or 0)
+        OEDebuffsDefs.Bleeding_Apply(target, ctx.attacker, nil, ctx.maxsuit and OEDebuffsDefs.BLEEDING_MAX_STACKS - 1 or ctx.power > 10 and 1 or 0)
         Knockback(ctx, target, DECK.KNOCKBACK.STRENGTH + DECK.KNOCKBACK.STRENGTH_PER_POWER * ctx.power, ctx.knocker)
     end,
 
@@ -565,7 +568,13 @@ local SUITS =
         if not ctx.healed and IsLifeDrainable(target) then
             ctx.healed = true
 
-            Lifesteal(ctx.attacker, target, DECK.HEARTS.HEAL + DECK.HEARTS.HEAL_PER_POWER * ctx.power, DECK.HEARTS.DURATION, DECK.HEARTS.INTERVAL)
+            local heal = DECK.HEARTS.HEAL + DECK.HEARTS.HEAL_PER_POWER * ctx.power
+
+            if ctx.maxsuit then
+                heal = heal * DECK.RANKS.DECREE_HEAL_MULT
+            end
+
+            Lifesteal(ctx.attacker, target, heal, DECK.HEARTS.DURATION, DECK.HEARTS.INTERVAL)
         end
     end,
 }
@@ -657,18 +666,8 @@ local RANKS =
         end
     end,
 
-    -- King's Decree: Slams the ground, knockbacks everyone.
-    [KING] = function(ctx)
-        SpawnFX("groundpoundring_fx", ctx.pos, 0.6)
-        SpawnFX("groundpound_fx", ctx.pos)
-
-        for _, ent in ipairs(FindEnemies(ctx, DECK.RANKS.SLAM_RADIUS, true)) do
-            DealDamage(ctx, ent, ctx.damage * DECK.RANKS.SLAM_MULT)
-            Knockback(ctx, ent, 1.25, ctx.target, true)
-        end
-
-        Knockback(ctx, ctx.target, 1.25)
-    end,
+    -- King's Decree: Applies the Suit effect at its maximum stacks. See PlayRegularCard.
+    [KING] = function(ctx) end,
 }
 
 -- Aces
@@ -725,7 +724,7 @@ local ACES =
 
     -- Wintertide: Freezes the target and nearby targets.
     [DIAMONDS] = function(ctx)
-        PlaySound(ctx.attacker, "dontstarve/common/freezecreature")
+        PlaySound(ctx.target, "dontstarve/characters/walter/slingshot/freeze")
 
         for _, ent in ipairs(FindEnemies(ctx, DECK.ACES.FREEZE_RADIUS)) do
             OEDebuffsDefs.Chilled_Apply(ent, nil, true)
@@ -795,7 +794,7 @@ AddJoker("willow",
     end,
 })
 
--- Groundpounder: Ground Slam that inflicts Sundered Debuff and knockback everyone. Hits harder the mightier you are.
+-- Groundpounder: Ground Slam that inflicts Sundered Debuff and knockback everyone. Hits harder the mightier Wolfgang is.
 AddJoker("wolfgang",
 {
     fn = function(ctx)
@@ -952,7 +951,7 @@ local WICKERBOTTOM_BOOKS =
     end,
 
     book_temperature = function(ctx)
-        PlaySound(ctx.attacker, "dontstarve/common/freezecreature")
+        PlaySound(ctx.target, "dontstarve/characters/walter/slingshot/freeze")
 
         for _, ent in ipairs(FindEnemies(ctx, JOKER_PREFAB.WICKERBOTTOM.RADIUS)) do
             OEDebuffsDefs.Chilled_Apply(ent, nil, true)
@@ -961,10 +960,18 @@ local WICKERBOTTOM_BOOKS =
     end,
 
     book_web = function(ctx)
-        SpawnFX("book_web_ground", ctx.pos)
+        local web = SpawnFX("book_web_ground", ctx.pos)
 
-        for _, ent in ipairs(FindEnemies(ctx, JOKER_PREFAB.WICKERBOTTOM.RADIUS)) do
-            DealDamage(ctx, ent, JOKER_PREFAB.WICKERBOTTOM.WEB_DAMAGE)
+        if web ~= nil then
+            web:DoTaskInTime(JOKER_PREFAB.WICKERBOTTOM.WEB_DURATION, function(web)
+                if web.task ~= nil then
+                    web.task:Cancel()
+                    web.task = nil
+                end
+
+                web.AnimState:PlayAnimation("despawn")
+                web:ListenForEvent("animover", web.Remove)
+            end)
         end
     end,
 }
@@ -1013,7 +1020,11 @@ AddJoker("woodie",
             return
         end
 
-        AttachFX("balatro_deck_lucy_fx", ctx.target, GetSizeScale(ctx.target))
+        local fx = AttachFX("balatro_deck_lucy_fx", ctx.target, GetSizeScale(ctx.target))
+
+        if fx ~= nil then
+            fx:OnSay(STRINGS.LUCY.balatro_deck)
+        end
 
         for i, slash in ipairs(WOODIE_SLASHES) do
             Delay(ctx, slash.time, function()
@@ -1036,7 +1047,19 @@ AddJoker("woodie",
     end,
 })
 
--- Unforeseen: Traps nearby targets inside an Invisible Box, preventing them from moving or attacking.
+-- Unforeseen: Traps nearby targets inside an Invisible Box, preventing them from moving or attacking. It may backfire.
+local WES_BOX_PST = 6 * FRAMES -- Length of the box_pst animation.
+
+local function OnCloseBox(ent)
+    if ent._balatro_deck_box ~= nil then
+        for _, fx in ipairs(ent._balatro_deck_box.fx) do
+            if fx:IsValid() then
+                fx:KillFX()
+            end
+        end
+    end
+end
+
 local function OnRemoveBox(ent)
     local box = ent._balatro_deck_box
 
@@ -1044,55 +1067,66 @@ local function OnRemoveBox(ent)
         return
     end
 
+    OnCloseBox(ent)
+
     ent._balatro_deck_box = nil
 
     box.task:Cancel()
-    box.holdtask:Cancel()
+    box.closetask:Cancel()
 
-    for _, fx in ipairs(box.fx) do
-        if fx:IsValid() then
-            fx:KillFX()
-        end
+    if ent.components.rooted ~= nil then
+        ent.components.rooted:RemoveSource(box.fx[1])
     end
 
-    if ent.components.locomotor ~= nil then
-        ent.components.locomotor:RemoveExternalSpeedMultiplier(ent, "balatro_deck_wes")
+    -- Moves right away instead of waiting for the next brain update.
+    if ent.brain ~= nil and IsAlive(ent) then
+        ent.brain:ForceUpdate()
     end
 
     ent:RemoveEventCallback("death", OnRemoveBox)
 end
 
--- Some creatures leap or charge without using their walk speed.
-local function OnHoldInsideBox(ent, pos)
-    if ent.Physics ~= nil and ent:GetCurrentPlatform() == nil and ent:GetDistanceSqToPoint(pos:Get()) > 0.04 then
-        ent.Physics:Teleport(pos:Get())
+local function OnApplyBox(ent)
+    OnRemoveBox(ent)
+
+    local scale = GetSizeScale(ent) * JOKER_PREFAB.WES.BOX_SCALE
+    local box = { fx = {} }
+
+    table.insert(box.fx, AttachFX("balatro_deck_box_back_fx", ent, scale))
+    table.insert(box.fx, AttachFX("balatro_deck_box_front_fx", ent, scale))
+
+    if ent.components.combat ~= nil then
+        ent.components.combat:BlankOutAttacks(JOKER_PREFAB.WES.DURATION)
     end
+
+    if ent.components.locomotor ~= nil then
+        ent.components.locomotor:Stop()
+    end
+
+    -- Can't be moved by anything, not even by leaps or charges.
+    if ent.components.rooted == nil then
+        ent:AddComponent("rooted")
+    end
+
+    ent.components.rooted:AddSource(box.fx[1])
+
+    box.closetask = ent:DoTaskInTime(JOKER_PREFAB.WES.DURATION - WES_BOX_PST, OnCloseBox)
+    box.task = ent:DoTaskInTime(JOKER_PREFAB.WES.DURATION, OnRemoveBox)
+
+    ent._balatro_deck_box = box
+
+    ent:ListenForEvent("death", OnRemoveBox)
 end
 
 AddJoker("wes",
 {
     fn = function(ctx)
-        for _, ent in ipairs(FindEnemies(ctx, JOKER_PREFAB.WES.RADIUS)) do
-            OnRemoveBox(ent)
-
-            ent.components.combat:BlankOutAttacks(JOKER_PREFAB.WES.DURATION)
-
-            if ent.components.locomotor ~= nil then
-                ent.components.locomotor:Stop()
-                ent.components.locomotor:SetExternalSpeedMultiplier(ent, "balatro_deck_wes", 0.05)
+        if math.random() < JOKER_PREFAB.WES.BACKFIRE_CHANCE then
+            OnApplyBox(ctx.attacker)
+        else
+            for _, ent in ipairs(FindEnemies(ctx, JOKER_PREFAB.WES.RADIUS)) do
+                OnApplyBox(ent)
             end
-
-            local scale = GetSizeScale(ent)
-            local box = { fx = {} }
-
-            table.insert(box.fx, AttachFX("balatro_deck_box_back_fx", ent, scale))
-            table.insert(box.fx, AttachFX("balatro_deck_box_front_fx", ent, scale))
-
-            box.task = ent:DoTaskInTime(JOKER_PREFAB.WES.DURATION, OnRemoveBox)
-            box.holdtask = ent:DoPeriodicTask(0, OnHoldInsideBox, nil, ent:GetPosition())
-
-            ent._balatro_deck_box = box
-            ent:ListenForEvent("death", OnRemoveBox)
         end
 
         PlaySound(ctx.attacker, "dontstarve/common/place_structure_wood")
@@ -1130,7 +1164,7 @@ AddJoker("waxwell",
     end,
 })
 
--- Winnehild's Battle Cry: Calls down a Lightning Strike. For a while, you and nearby survivors restore Health and Sanity by attacking.
+-- Winnehild's Battle Cry: Calls down a Lightning Strike. For a while, Wigfrid and nearby survivors restore Health and Sanity by attacking.
 local function OnRemoveBattlecry(player)
     local buff = player._balatro_deck_battlecry
 
@@ -1142,16 +1176,12 @@ local function OnRemoveBattlecry(player)
 
     buff.task:Cancel()
 
-    if buff.fx ~= nil and buff.fx:IsValid() then
-        buff.fx:KillFX()
-    end
-
     player:RemoveEventCallback("onhitother", buff.onhitother)
     player:RemoveEventCallback("death", OnRemoveBattlecry)
 end
 
 local function OnBattlecryHit(player, data)
-    if data == nil or data.target == nil or (data.damageresolved or data.damage or 0) <= 0 then
+    if data == nil or data.target == nil or not IsLifeDrainable(data.target) or (data.damageresolved or data.damage or 0) <= 0 then
         return
     end
 
@@ -1168,7 +1198,7 @@ local function OnApplyBattlecry(player)
     if buff ~= nil then
         buff.task:Cancel() -- Only renews it.
     else
-        buff = { onhitother = OnBattlecryHit, fx = AttachFX("balatro_deck_battlecry_fx", player) }
+        buff = { onhitother = OnBattlecryHit }
 
         player._balatro_deck_battlecry = buff
 
@@ -1178,6 +1208,7 @@ local function OnApplyBattlecry(player)
 
     buff.task = player:DoTaskInTime(JOKER_PREFAB.WATHGRITHR.BUFF_DURATION, OnRemoveBattlecry)
 
+    SpawnFX("balatro_deck_battlecry_fx", player)
     PlaySound(player, "dontstarve/common/lava_arena/spell/battle_cry")
 end
 
@@ -1242,11 +1273,31 @@ AddJoker("webber",
 })
 
 -- Call of the Night: Charlie snaps her fingers, calling upon the Darkness to strike the target.
+local function SnapFX(ctx)
+    local fx = SpawnPrefab("balatro_deck_snap_fx")
+
+    if fx == nil then
+        return
+    end
+
+    local height = JOKER_PREFAB.WINONA.SNAP_HEIGHT
+
+    if ctx.target:IsValid() then
+        local scale = ctx.target.Transform:GetScale()
+
+        fx.entity:SetParent(ctx.target.entity)
+
+        fx.Transform:SetPosition(0, height * GetSizeScale(ctx.target) / scale, 0)
+        fx.Transform:SetScale(1 / scale, 1 / scale, 1 / scale)
+    else
+        fx.Transform:SetPosition(ctx.pos.x, height, ctx.pos.z)
+    end
+end
+
 AddJoker("winona",
 {
     fn = function(ctx)
-        SpawnFX("charlie_snap", ctx.pos)
-        PlaySound(ctx.attacker, "dontstarve/charlie/warn")
+        SnapFX(ctx)
 
         -- The snap happens on this frame.
         Delay(ctx, 21 * FRAMES, function()
@@ -1254,7 +1305,7 @@ AddJoker("winona",
                 ctx.pos = ctx.target:GetPosition()
             end
 
-            PlaySound(ctx.attacker, "dontstarve/charlie/attack")
+            PlaySound(ctx.target, "dontstarve/charlie/attack")
             ShakeAllCameras(CAMERASHAKE.FULL, 0.3, 0.02, 0.4, ctx.attacker, 20)
 
             for _, ent in ipairs(FindEnemies(ctx, JOKER_PREFAB.WINONA.RADIUS)) do
@@ -1265,7 +1316,7 @@ AddJoker("winona",
     end,
 })
 
--- Culinary Delight: Restores half of the Hunger of you and nearby survivors. Warly forgets the food he ate.
+-- Culinary Delight: Restores half of the Hunger of Warly and nearby survivors. Warly forgets the food he ate.
 AddJoker("warly",
 {
     fn = function(ctx)
@@ -1275,7 +1326,14 @@ AddJoker("warly",
             end
 
             AttachFX("balatro_deck_feast_fx", player)
-            PlaySound(player, "dontstarve/wilson/eat")
+
+            if player.SoundEmitter ~= nil then
+                player.SoundEmitter:PlaySound("dontstarve/wilson/eat", "balatro_deck_eat")
+
+                player:DoTaskInTime(1, function(player)
+                    player.SoundEmitter:KillSound("balatro_deck_eat")
+                end)
+            end
         end
 
         local foodmemory = ctx.attacker.components.foodmemory
@@ -1317,7 +1375,7 @@ AddJoker("warly",
 })
 ]]--
 
--- Soul Snatcher: Steals half of the target's souls and deals Planar Damage.
+-- Soul Snatcher: Steals half of the target's souls and the next Soul Hop is free.
 local WortoxSoulCommon
 
 local function OnInitSouls()
@@ -1348,6 +1406,31 @@ local function OnInitSouls()
     end
 end
 
+-- Only the Soul Hop is free, other effects that spend Souls through this function still need to pay.
+local function OnFreeSoulHop(inst)
+    if inst.TryToPortalHop == nil then
+        return
+    end
+
+    inst._balatro_deck_freehop = true
+
+    if inst._balatro_deck_portalhop ~= nil then
+        return
+    end
+
+    inst._balatro_deck_portalhop = inst.TryToPortalHop
+
+    inst.TryToPortalHop = function(inst, ...)
+        if inst._balatro_deck_freehop and inst.sg ~= nil and inst.sg.currentstate.name == "portal_jumpin_pre" then
+            inst._balatro_deck_freehop = nil
+
+            return true
+        end
+
+        return inst._balatro_deck_portalhop(inst, ...)
+    end
+end
+
 AddJoker("wortox",
 {
     fn = function(ctx)
@@ -1364,31 +1447,56 @@ AddJoker("wortox",
             WortoxSoulCommon.SpawnSoulsAt(target, stolen)
         end
 
-        DealDamage(ctx, target, 0, nil, JOKER_PREFAB.WORTOX.PLANAR_DAMAGE)
+        OnFreeSoulHop(ctx.attacker)
     end,
 })
 
--- Death Blossom: Brambles Spikes erupt from the target three times. Restores Health.
+-- Death Blossom: Bramble Spikes erupt from the target and spread to nearby targets.
 AddJoker("wormwood",
 {
     fn = function(ctx)
-        for i = 0, JOKER_PREFAB.WORMWOOD.PULSES - 1 do
-            Delay(ctx, i * 0.5, function()
-                if ctx.target ~= nil and ctx.target:IsValid() then
-                    ctx.pos = ctx.target:GetPosition()
+        local current = ctx.target
+        local visited = {}
+        local damaged = {}
+
+        local function Bloom(num)
+            if current ~= nil and current:IsValid() then
+                ctx.pos = current:GetPosition()
+                visited[current] = true
+            end
+
+            local fx = SpawnPrefab("bramblefx_armor")
+
+            if fx ~= nil then
+                fx:SetFXOwner(ctx.attacker)
+                fx.damage = JOKER_PREFAB.WORMWOOD.DAMAGE
+                fx.ignore = damaged -- Shared, so each target is only damaged once.
+                fx.Transform:SetPosition(ctx.pos:Get())
+            end
+
+            if num >= JOKER_PREFAB.WORMWOOD.JUMPS then
+                return
+            end
+
+            Delay(ctx, JOKER_PREFAB.WORMWOOD.INTERVAL, function()
+                current = nil
+
+                for _, ent in ipairs(FindEnemies(ctx, JOKER_PREFAB.WORMWOOD.RADIUS)) do
+                    if not visited[ent] then
+                        current = ent
+                        break
+                    end
                 end
 
-                local fx = SpawnPrefab("bramblefx_armor")
-
-                if fx ~= nil then
-                    fx:SetFXOwner(ctx.attacker)
-                    fx.damage = JOKER_PREFAB.WORMWOOD.DAMAGE
-                    fx.Transform:SetPosition(ctx.pos:Get())
+                if current ~= nil then
+                    Bloom(num + 1)
                 end
             end)
         end
 
-        Heal(ctx.attacker, JOKER_PREFAB.WORMWOOD.HEAL)
+        damaged[ctx.attacker] = true
+
+        Bloom(1)
     end,
 })
 
@@ -1409,30 +1517,47 @@ AddJoker("wurt",
     end,
 })
 
--- Pinetree Volley: Five quick shots, each one with a random Ammo effect.
-local WALTER_AMMO =
-{
-    function(ctx, target) Sunder(target) end,
-    function(ctx, target) OEDebuffsDefs.Chilled_Apply(target, nil, true) end,
-    function(ctx, target) Freeze(target, 2) end,
-    function(ctx, target) Shock(ctx, target, 10) end,
-    function(ctx, target) DealDamage(ctx, target, 0, nil, 15) end,
-}
+-- Pinetree Resolve: Walter and nearby survivors deal more damage and take less damage. Woby can't buck Walter off.
+local function OnRemoveGoodGirl(player)
+    if player._balatro_deck_goodgirl == nil then
+        return
+    end
+
+    player._balatro_deck_goodgirl:Cancel()
+    player._balatro_deck_goodgirl = nil
+
+    player:RemoveEventCallback("death", OnRemoveGoodGirl)
+
+    player.components.combat.externaldamagemultipliers:RemoveModifier("balatro_deck", "walter")
+    player.components.combat.externaldamagetakenmultipliers:RemoveModifier("balatro_deck", "walter")
+end
+
+local function OnApplyGoodGirl(player)
+    if player._balatro_deck_goodgirl ~= nil then
+        player._balatro_deck_goodgirl:Cancel() -- Only renews it.
+    else
+        player:ListenForEvent("death", OnRemoveGoodGirl)
+
+        player.components.combat.externaldamagemultipliers:SetModifier("balatro_deck", JOKER_PREFAB.WALTER.DAMAGE_MULT, "walter")
+        player.components.combat.externaldamagetakenmultipliers:SetModifier("balatro_deck", JOKER_PREFAB.WALTER.DAMAGE_TAKEN_MULT, "walter")
+    end
+
+    player._balatro_deck_goodgirl = player:DoTaskInTime(JOKER_PREFAB.WALTER.DURATION, OnRemoveGoodGirl)
+
+    SpawnFX("wolfgang_mighty_fx", player)
+end
 
 AddJoker("walter",
 {
     fn = function(ctx)
-        for i = 1, JOKER_PREFAB.WALTER.SHOTS do
-            Delay(ctx, i * 0.15, function()
-                if DealDamage(ctx, ctx.target, JOKER_PREFAB.WALTER.DAMAGE) then
-                    SpawnFX("impact", ctx.target)
-                    PlaySound(ctx.attacker, "dontstarve/characters/walter/slingshot/shoot")
+        PlaySound(ctx.attacker, "dontstarve/characters/walter/woby/big/bark")
 
-                    if IsAlive(ctx.target) then
-                        WALTER_AMMO[math.random(#WALTER_AMMO)](ctx, ctx.target)
-                    end
-                end
-            end)
+        Delay(ctx, 28 * FRAMES, function()
+            PlaySound(ctx.attacker, "dontstarve/characters/walter/woby/big/bark")
+        end)
+
+        for _, player in ipairs(FindAllyPlayers(ctx.attacker, JOKER_PREFAB.WALTER.RADIUS)) do
+            OnApplyGoodGirl(player)
         end
     end,
 })
@@ -1455,7 +1580,7 @@ AddJoker("wanda",
             ctx.deck:OnGuaranteeAce()
         end
 
-        SpawnFX("pocketwatch_ground_fx", ctx.attacker)
+        AttachFX("balatro_deck_wanda_fx", ctx.attacker)
     end,
 })
 
@@ -1482,10 +1607,11 @@ PlayRegularCard = function(source, id, replay)
     local ctx = CreateContext(source.attacker, target, target ~= nil and target:IsValid() and target:GetPosition() or source.pos)
     local suit, pip = GetSuitAndPip(id)
 
-    ctx.suit   = suit
-    ctx.power  = GetPower(pip)
-    ctx.damage = GetCardDamage(id, source.attacker)
-    ctx.mult   = replay and DECK.JOKERS.WANDA.MULT or 1
+    ctx.suit    = suit
+    ctx.power   = GetPower(pip)
+    ctx.maxsuit = pip == KING
+    ctx.damage  = GetCardDamage(id, source.attacker)
+    ctx.mult    = replay and DECK.JOKERS.WANDA.MULT or 1
 
     if replay then
         DealDamage(ctx, target, ctx.damage)

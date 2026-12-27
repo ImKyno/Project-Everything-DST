@@ -28,6 +28,20 @@ WICKERBOTTOM.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Observe the apex of my arsenal.",
 }
 
+WICKERBOTTOM.ANNOUNCE_BLEEDING_START = "Oh dear, I've been lacerated."
+WICKERBOTTOM.ANNOUNCE_BLEEDING_STOP = "The blood has clotted nicely."
+
+WICKERBOTTOM.ANNOUNCE_HEMORRHAGE_START = "This is a hemorrhage! It requires immediate treatment!"
+WICKERBOTTOM.ANNOUNCE_HEMORRHAGE_LOOP =
+{
+    "Blood loss leads to dizziness, and I am rather dizzy.",
+    "I must apply a salve or a poultice at once.",
+    "This wound will not clot by itself, dear.",
+}
+WICKERBOTTOM.ANNOUNCE_HEMORRHAGE_STOP = "There. Proper treatment makes all the difference."
+
+WICKERBOTTOM.ANNOUNCE_CAUTERIZED = "Cauterization! Thank you, dear."
+
 WICKERBOTTOM.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WICKERBOTTOM.DESCRIBE.SLINGSHOTAMMO_GOLD
 WICKERBOTTOM.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WICKERBOTTOM.DESCRIBE.SLINGSHOTAMMO_GOLD
 WICKERBOTTOM.DESCRIBE.SLINGSHOT_BAND_BEARGER = WICKERBOTTOM.DESCRIBE.SLINGSHOT_BAND_PIGSKIN
@@ -172,6 +186,6 @@ WICKERBOTTOM.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Allow me to demonstrate its destructive potential!",
 }
 
-WICKERBOTTOM.DESCRIBE.BALATRO_DECK = "A standard deck of fifty-two, albeit considerably more lethal."
-
 WICKERBOTTOM.DESCRIBE.MONKEYQUEENCROWNHAT = "A rather extravagant symbol of simian royalty."
+
+WICKERBOTTOM.DESCRIBE.BALATRO_DECK = "A standard deck of fifty-two, albeit considerably more lethal."

@@ -22,6 +22,20 @@ WARLY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Revenge is a dish best served cold.",
 }
 
+WARLY.ANNOUNCE_BLEEDING_START = "Sacrebleu! I've cut myself!"
+WARLY.ANNOUNCE_BLEEDING_STOP = "Ah, the bleeding has stopped."
+
+WARLY.ANNOUNCE_HEMORRHAGE_START = "Mon dieu! It simply will not stop!"
+WARLY.ANNOUNCE_HEMORRHAGE_LOOP =
+{
+    "I am reducing faster than a sauce...",
+    "I need a remedy, tout de suite!",
+    "My head is spinning like a whisk...",
+}
+WARLY.ANNOUNCE_HEMORRHAGE_STOP = "Magnifique! I am restored!"
+
+WARLY.ANNOUNCE_CAUTERIZED = "Ah! Seared to perfection! Merci, Willow!"
+
 WARLY.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WARLY.DESCRIBE.SLINGSHOTAMMO_GOLD
 WARLY.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WARLY.DESCRIBE.SLINGSHOTAMMO_GOLD
 WARLY.DESCRIBE.SLINGSHOT_BAND_BEARGER = WARLY.DESCRIBE.SLINGSHOT_BAND_PIGSKIN
@@ -166,6 +180,6 @@ WARLY.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Your final course!",
 }
 
-WARLY.DESCRIBE.BALATRO_DECK = "I do enjoy serving a full house."
-
 WARLY.DESCRIBE.MONKEYQUEENCROWNHAT = "A royal accessory with an exotic flair!"
+
+WARLY.DESCRIBE.BALATRO_DECK = "I do enjoy serving a full house."

@@ -10,8 +10,11 @@ AddClassPostConstruct("widgets/healthbadge", function(self)
         local hashealthdrain = self.owner ~= nil and self.owner.replica.inventory ~= nil
         and self.owner.replica.inventory:EquipHasTag("healthdrain")
 
-        if hashealthdrain and not healthinvincible then
-            local anim = "arrow_loop_decrease"
+        local isbleeding = self.owner ~= nil and self.owner.isbleeding ~= nil
+        and self.owner.isbleeding:value()
+
+        if (hashealthdrain or isbleeding) and not healthinvincible then
+            local anim = isbleeding and "arrow_loop_decrease_most" or "arrow_loop_decrease"
 
             if self.arrowdir ~= anim then
                 self.arrowdir = anim

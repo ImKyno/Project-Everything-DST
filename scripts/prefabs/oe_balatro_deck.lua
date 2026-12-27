@@ -8,6 +8,9 @@ local assets =
     Asset("IMAGE", "images/hudimages/oe_balatrodeck_cards.tex"),
     Asset("ATLAS", "images/hudimages/oe_balatrodeck_cards.xml"),
 
+    Asset("IMAGE", "images/hudimages/oe_balatrodeck_aura.tex"),
+    Asset("ATLAS", "images/hudimages/oe_balatrodeck_aura.xml"),
+
     Asset("IMAGE", "images/inventoryimages/oe_inventoryimages.tex"),
     Asset("ATLAS", "images/inventoryimages/oe_inventoryimages.xml"),
     Asset("ATLAS_BUILD", "images/inventoryimages/oe_inventoryimages.xml", 256),
@@ -38,11 +41,12 @@ local prefabs_card =
     "balatro_deck_fleetfootwork_buff",
     "balatro_deck_lucy_fx",
     "balatro_deck_puff_fx",
+    "balatro_deck_snap_fx",
+    "balatro_deck_wanda_fx",
     "bee_poof_big",
     "beeguard",
     "book_web_ground",
     "bramblefx_armor",
-    "charlie_snap",
     "debuff_bleeding_fx",
     "debuff_lifesteal_particles_fx",
     "debuff_slingshotammo_execute_particles_fx",
@@ -56,9 +60,9 @@ local prefabs_card =
     "groundpoundring_fx",
     "impact",
     "lightning",
+    "lucy_classified",
     "merm_spawn_fx",
     "mermguard",
-    "pocketwatch_ground_fx",
     "shadow_puff_large_front",
     "shadowprotector",
     "shadowtentacle",
@@ -72,6 +76,7 @@ local prefabs_card =
     "spider_warrior",
     "splash_green",
     "statue_transition_2",
+    "wolfgang_mighty_fx",
     "wortox_soul_spawn",
 }
 
@@ -253,6 +258,12 @@ local function OnProjectileLaunched(inst, attacker, target, card)
     end
 end
 
+local function OnSetMusic(owner, enable)
+    if owner.player_classified ~= nil and owner.player_classified.balatrodeckmusic ~= nil then
+        owner.player_classified.balatrodeckmusic:set(enable)
+    end
+end
+
 local function OnEquip(inst, owner)
     if owner ~= nil then
         owner.AnimState:ClearOverrideSymbol("swap_object") -- The cards are a different entity. See balatro_deck_held_fx.
@@ -262,6 +273,7 @@ local function OnEquip(inst, owner)
 
         OnCreateHeldFX(inst, owner)
         OnUpdateJokers(inst, owner)
+        OnSetMusic(owner, true)
     end
 end
 
@@ -271,6 +283,8 @@ local function OnUnequip(inst, owner)
     if owner ~= nil then
         owner.AnimState:Hide("ARM_carry")
         owner.AnimState:Show("ARM_normal")
+
+        OnSetMusic(owner, false)
     end
 end
 
@@ -288,11 +302,41 @@ end
 local function OnFinished(inst)
     local owner = inst.components.inventoryitem ~= nil and inst.components.inventoryitem.owner
 
-    if owner ~= nil and owner.SoundEmitter ~= nil then
-        owner.SoundEmitter:PlaySound("balatro/balatro_cabinet/discard")
-    end
-
     inst:Remove()
+end
+
+local function OnRepaired(inst, doer)
+    if doer ~= nil then
+        doer:PushEvent("repair")
+
+        if doer.SoundEmitter ~= nil then
+            doer.SoundEmitter:PlaySound("balatro/cards/pickup_UI")
+        end
+    end
+end
+
+-- Decks only lose the cards needed for the repair instead of being entirely consumed.
+local function OnRepairWithDeck(inst, doer, deckcontainer)
+    local finiteuses = inst.components.finiteuses
+
+    if finiteuses ~= nil then
+        local missing = finiteuses.total - finiteuses:GetUses()
+        local cards = math.min(math.ceil(missing / TUNING.OE_MISC.PLAYING_CARD.REPAIR_VALUE), deckcontainer:Count())
+
+        if cards <= 0 then
+            return false
+        end
+
+        finiteuses:Repair(cards * TUNING.OE_MISC.PLAYING_CARD.REPAIR_VALUE)
+
+        for i = 1, cards do
+            deckcontainer:RemoveCard()
+        end
+
+        OnRepaired(inst, doer)
+
+        return true
+    end
 end
 
 local function OnSave(inst, data)
@@ -382,6 +426,24 @@ local function fn()
     inst.components.finiteuses:SetMaxUses(TUNING.OE_BALATRO_DECK.USES)
     inst.components.finiteuses:SetUses(TUNING.OE_BALATRO_DECK.USES)
     inst.components.finiteuses:SetOnFinished(OnFinished)
+
+    if TUNING.OE_BALATRO_DECK.CAN_REPAIR then
+        inst:AddComponent("repairable")
+        inst.components.repairable.repairmaterial = MATERIALS.CARDS
+        inst.components.repairable.onrepaired = OnRepaired
+        inst.components.repairable.finiteusesrepairable = true
+        inst.components.repairable.noannounce = true
+
+        local _Repair = inst.components.repairable.Repair
+
+        inst.components.repairable.Repair = function(self, doer, repair_item, ...)
+            if repair_item ~= nil and repair_item.components.deckcontainer ~= nil then
+                return OnRepairWithDeck(inst, doer, repair_item.components.deckcontainer)
+            end
+
+            return _Repair(self, doer, repair_item, ...)
+        end
+    end
 
     inst:AddComponent("weapon")
     inst.components.weapon:SetDamage(TUNING.OE_BALATRO_DECK.DAMAGE.MIN)
@@ -481,7 +543,7 @@ local function OnCardThrown(inst, owner, target, attacker)
         end
 
         if attacker.SoundEmitter ~= nil then
-            attacker.SoundEmitter:PlaySound("balatro/balatro_cabinet/cards_deal")
+            attacker.SoundEmitter:PlaySound("dontstarve/wilson/attack_whoosh")
         end
     end
 end
@@ -554,9 +616,9 @@ local function cardfn()
     inst.components.weapon:SetRange(TUNING.OE_BALATRO_DECK.RANGE.MIN, TUNING.OE_BALATRO_DECK.RANGE.MAX)
 
     inst:AddComponent("projectile")
-    inst.components.projectile:SetSpeed(TUNING.OE_BALATRO_DECK.SPEED)
     inst.components.projectile:SetHoming(true)
     inst.components.projectile:SetHitDist(1)
+    inst.components.projectile:SetSpeed(TUNING.OE_BALATRO_DECK.SPEED)
     inst.components.projectile:SetRange(TUNING.OE_BALATRO_DECK.RANGE.MAX * 2)
     inst.components.projectile:SetOnThrownFn(OnCardThrown)
     inst.components.projectile:SetOnPreHitFn(OnCardPreHit)

@@ -7,13 +7,14 @@ STRINGS.OE_LOADINGTIPS =
     ACCESSORY             = "Accessories are new category of equippable items introduced by the mod. They provide the survivor with various benefits. They primarily grant passive effects, although some may also have active abilities that can be triggered under certain conditions or through survivor's interaction.",
     CRITICAL_STRIKES      = "Critical Strikes is a new mechanic introduced by the mod. Critical Strikes deal increased damage compared to regular attacks. They are determined by two main attributes: Critical Strike Chance and Critical Strike Damage. These attributes determine how frequently critical strikes can occur and how much additional damage they deal.",
     WORLDLUCK             = "Daily Luck also known as World Luck is a mechanic introduced by the mod. It affects the survivor's overall Luck. At the beginning of each day, the world receives a random Luck value based on the current day number. This value is shared among all survivors and can stack with other sources of luck.",
-    DEBUFF_BLEEDING       = "Bleeding also known as Hemorrhage is a Major Debuff introduced by the mod. Targets affected by it lose Health every second. Each stack increases the damage dealt over time. The effect can stack up to three times.",
+    DEBUFF_BLEEDING       = "Bleeding is a Major Debuff introduced by the mod. Targets affected by it lose Health every second. Each stack increases the damage dealt over time. The effect can stack up to three times.",
+    DEBUFF_HEMORRHAGE     = "Hemorrhage is a stronger variant of Bleeding introduced by the mod. It never ends on its own, targets affected by it lose Health every five seconds until they are healed. Only Healing Items such as Healing Salves, Honey Poultices, Compost Wraps, etc. can stop it.",
     DEBUFF_CHILLED        = "Chilled also known as Frosted is a Major Debuff introduced by the mod. It weakens affected targets by reducing their Movement Speed and the Damage they deal. Each stack reduces both attributes by an additional, with the effect stacking up to three times.",
     DEBUFF_RANSACKED      = "Ransacked also known as Pillaged or Looting is a Major Debuff introduced by the mod. Targets affected by it have increased chances of dropping loot when killed. Each stack multiplies the target's loot drop chances. The effect can stack up to three times.",
     DEBUFF_SUNDERED       = "Sundered also known as Armor Sunder or Broken Armor is a Major Debuff introduced by the mod. It weakens affected targets by reducing their defenses. Each stack reduces the target's defense, allowing it to take more damage from all incoming attacks (excluding damage over time). The effect can stack up to three times.",
 
     -- Tooltips.
-    CATCUBE               = "Carameow Cube can be obtained very early in the game by giving a Taffy to a Catcoon. This makes it a useful accessory to acquire before the first Hound waves.",
+    CATCUBE               = "Carameow Cube can be obtained very early in the game by giving a Taffy to a Catcoon. This makes it a useful accessory to acquire for the first Hound waves.",
     LUCK_DICE             = "Are you feeling lucky today? Why not give a try and play with JIMBO? You might get some interesting stuff there...",
     GLOVES_LIFESTEAL      = "Crimson Reaver is particularly useful for Wormwood, who cannot restore health by eating food.",
     CRIT_STONE            = "Sharpening Stone is one of the most powerful sources of Critical Strike Chance in the mod bestowing 25% at maximum stacks.",
@@ -47,6 +48,7 @@ STRINGS.OE_LOADINGTIPS =
     ROCKYGAUNTLET         = "Punches from the Rocky Gauntlet are heavy and inflicts targets with Sundered Debuff, reducing their defenses!",
     BALATRO_DECK          = "Killing Deck throws one card at a time and every card has its own effect: the suit decides the element and the rank decides the trick. The next three cards are always visible above the hand slot.",
     BALATRO_DECK2         = "Every survivor has a unique Joker inside the Killing Deck. Whose Joker shows up depends on who is holding it.",
+    BALATRO_DECK3         = "JIMBO collects cards, but nobody ever brings them a full deck. Put fifty-two of them together and they might have something special for you...",
     VAULT_DAGGER          = "Possessed Dagger can be used both as a Ranged or Melee Weapon, it can be thrown every two seconds and automatically returns to its wielder, or go close and perform a multithrust stabbing attack!",
     VAULT_SPEAR           = "Thulecite Impaler's Special Ability applies lifesteal to every target hit within its radius. The more targets hit, the more Health the survivor recovers.",
     WX78MODULE_MAXSTATS   = "Juggernaut Circuit is a combination of three circuits in one! Long live the Soulless Automation!",
@@ -70,14 +72,14 @@ STRINGS.OE_LOADINGTIPS =
     -- Trivia, quotes, etc.
     BLACK_ROSE            = "The Black Rose shall bloom once more.",
     CATCUBE2              = "Carameow Cube originated from an inside joke involving the \"obrigato\" emoji, depicting a cat holding a heart-shaped lollipop, and Kyno's favorite food, the Caramel Cube.",
-    CATCUBE3              = "Carameow Cube makes meowing sounds when equipped/unequipped, dropped and picked up.",
+    CATCUBE3              = "Carameow Cube makes meowing sounds. Meow, meow, meow!",
     CRIT_STONE2           = "Sharpening Stone was the first accessory to be added with a Stacking mechanic.",
-    BISHOPHEAD2           = "\"One of those Clockworks dropped a strange piece of metal when I was fighting it. Perhaps I should give it a more precise look when I get back home.\" -W.",
+    BISHOPHEAD2           = "\"One of those Clockworks dropped a strange piece of metal when I was fighting it. Perhaps I should give it a more precise look.\" -W.",
     WAGDRONEALLY2         = "\"Ah! These flying drones are so nice to have by! Who have tought they were trying to kill me some days ago...\" -W.",
     BOOTS_MOOSE2          = "Moose Waders makes a faint honk sound when equipped and when the survivor walks.",
     MAGIC_CANDLE          = "Nightmare Candle's name is Geist. He was once a Pig who feared no Darkness, but eventually met his demise. Now, his spirit haunts his favorite candle for eternity.",
     REDRING2              = "\"Brrr! It's so cold outside! I should wear that red ring... heard it can absorb my coldness...\" -W.",
-    BLUERING2             = "\"Blast this heat! Luckily I have this blue gem ring that takes the heat for me instead!\" -W.",
+    BLUERING2             = "\"Blast this heat! Luckily I have this blue gem ring that takes the heat for me instead! How nice and useful!\" -W.",
     PURPLERING2           = "\"I can sense my power growing stronger the closer I am to madness, thanks to this menacing purple ring!\" -W.",
     ORANGERING2           = "\"Little orange ring makes me do boring chores much faster!\" -W.",
     YELLOWRING2           = "\"Interesting. This yellow ring is making my attacks go way more fast than I've thought.\" -W.",
@@ -96,6 +98,7 @@ STRINGS.OE_LOADINGTIPS =
     WAGSTAFF_RADIO3       = "No one knows how the Voxola PR-76 ended up in the Constant. Not even Robert Wagstaff, its creator.",
 }
 
+STRINGS.ACTIONS.CAUTERIZE = "Cauterize"
 STRINGS.ACTIONS.COMPASS_SWITCH = "Switch Target"
 STRINGS.ACTIONS.SHADOWBOTDASH = "Shadowstep"
 STRINGS.ACTIONS.USESPELLBOOK.WAGSTAFF_RADIO = "Tune In"
@@ -104,6 +107,7 @@ STRINGS.ACTIONS.CLOSESPELLBOOK.WAGSTAFF_RADIO = "Tune Out"
 STRINGS.NAMES.DEBUFF_ARMOR_SUNDER = "Sundered"
 STRINGS.NAMES.DEBUFF_DAMAGE_SUNDER = "Weakness"
 STRINGS.NAMES.DEBUFF_BLEEDING = "Bleeding"
+STRINGS.NAMES.DEBUFF_HEMORRHAGE = "Hemorrhage"
 
 STRINGS.NAMES.MALBATROSS_SPAWNER = "Deep Bass Shoal"
 
@@ -311,7 +315,7 @@ STRINGS.BALATRO_DECK =
     {
         SPADES   = "Spades: Inflicts targets with Sundered Debuff.",
         DIAMONDS = "Diamonds: Inflicts targets with Chilled Debuff.",
-        CLUBS    = "Clubs: Knockback targets back and inflicts targets with Bleeding Debuff",
+        CLUBS    = "Clubs: Knockback and inflicts targets with Bleeding Debuff.",
         HEARTS   = "Hearts: Applies Lifesteal over time.",
     },
 
@@ -321,14 +325,14 @@ STRINGS.BALATRO_DECK =
         [3]  = "Three of a Kind: Jumps to two more targets.",
         [4]  = "Wires Don't Talk: Deals Electric Damage.",
         [5]  = "Reaper's Toll: Always a Critical Strike.",
-        [6]  = "Fleet Footwork: Increases movement speed for a while.",
+        [6]  = "Fleet Footwork: Increases Movement Speed for a while.",
         [7]  = "Lucky 38: 1% chance to hit the Jackpot for 777 damage.",
         [8]  = "Salt the Wound: Double damage against wounded targets.",
         [9]  = "Cloud Nine: Bursts dealing Area Damage and knockbacks nearby targets.",
         [10] = "Forbearance: The target can't perform any attacks for a while.",
         [11] = "Jack of All Trades: Inflicts the target with Ransacked Debuff.",
         [12] = "Queen's Court: Spreads the Suit effect to nearby targets.",
-        [13] = "King's Decree: Slams the ground, knockbacks targets.",
+        [13] = "King's Decree: Applies the Suit effect at its maximum stacks.",
     },
 
     ACES =
@@ -343,21 +347,21 @@ STRINGS.BALATRO_DECK =
     {
         WILSON       = { NAME = "Transmutagen",            DESC = "Transmute the target's essence into something useful." },
         WILLOW       = { NAME = "Backdraft",               DESC = "Sets the target and all nearby targets ablaze." },
-        WOLFGANG     = { NAME = "Groundpounder",           DESC = "Ground Slam that inflicts Sundered Debuff and knockback everyone. Hits harder the mightier you are." },
+        WOLFGANG     = { NAME = "Groundpounder",           DESC = "Ground Slam that inflicts Sundered Debuff and knockback everyone. Hits harder the mightier Wolfgang is." },
         WENDY        = { NAME = "Sisterhood of Vengeance", DESC = "Vexes nearby targets, making them take more damage from everyone. Heals Abigail." },
         WX78         = { NAME = "Stormfront",              DESC = "Chain lightning that electrocutes up to fifteen targets. Restores three charges." },
         WICKERBOTTOM = { NAME = "Lost Chapter",            DESC = "Two random books manifest above the target, casting their spells upon them." },
         WOODIE       = { NAME = "Silence the Voices",      DESC = "Lucy slashes the target three times inflicting different Debuffs. Increased damage against Treeguards." },
-        WES          = { NAME = "Unforeseen",              DESC = "Traps nearby targets inside an Invisible Box, preventing them from moving or attacking." },
+        WES          = { NAME = "Unforeseen",              DESC = "Traps nearby targets inside an Invisible Box, preventing them from moving or attacking. It may backfire." },
         WAXWELL      = { NAME = "Umbral Onslaught",        DESC = "Summons six Shadow Clones of Maxwell that lunges at the target." },
-        WATHGRITHR   = { NAME = "Winnehild's Battle Cry",  DESC = "Calls down a Lightning Strike. For a while, you and nearby survivors restore Health and Sanity by attacking." },
+        WATHGRITHR   = { NAME = "Winnehild's Battle Cry",  DESC = "Calls down a Lightning Strike. For a while, Wigfrid and nearby survivors restore Health and Sanity by attacking." },
         WEBBER       = { NAME = "Arachnid Alliance",       DESC = "Summons five random Spiders to fight by your side for a while." },
         WINONA       = { NAME = "Call of the Night",       DESC = "Charlie snaps her fingers, calling upon the Darkness to strike the target." },
-        WARLY        = { NAME = "Culinary Delight",        DESC = "Restores half of the Hunger of you and nearby survivors. Warly forgets the food he ate." },
-        WORTOX       = { NAME = "Soul Snatcher",           DESC = "Steals half of the target's souls and deals Planar Damage." },
-        WORMWOOD     = { NAME = "Death Blossom",           DESC = "Brambles Spikes erupt from the target three times. Restores Health." },
+        WARLY        = { NAME = "Culinary Delight",        DESC = "Restores half of the Hunger of Warly and nearby survivors. Warly forgets the food he ate." },
+        WORTOX       = { NAME = "Soul Snatcher",           DESC = "Steals half of the target's souls and the next Soul Hop is free." },
+        WORMWOOD     = { NAME = "Death Blossom",           DESC = "Bramble Spikes erupt from the target and spread to nearby targets." },
         WURT         = { NAME = "Tidecaller",              DESC = "Increases Wetness and Summons Merm Guards to fight by your side for a while." },
-        WALTER       = { NAME = "Pinetree Volley",         DESC = "Five quick shots, each one with a random Ammo effect." },
+        WALTER       = { NAME = "Pinetree Resolve",        DESC = "For a while, Walter and nearby survivors deal more damage and take less damage. Woby cannot buck Walter off." },
         WANDA        = { NAME = "Timewinder",              DESC = "Plays the last three cards again and the next card is always an Ace." },
     },
 }

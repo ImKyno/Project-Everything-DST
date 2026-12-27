@@ -116,6 +116,11 @@ TUNING.OE_MISC =
         REPAIR_VALUE = 10 / 2,
     },
 
+    PLAYING_CARD =
+    {
+        REPAIR_VALUE = 4, -- Per card, 27 cards for a full repair.
+    },
+
     WAGPUNK_BITS =
     {
         REPAIR_VALUE = 10 / 2,
@@ -247,10 +252,71 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
 
     BLEEDING =
     {
-        MODIFIER = 3, -- Damage per stack.
+        MODIFIER = 2, -- Damage per stack.
         INTERVAL = 1,
-        DURATION = 5,
+        DURATION = 10,
         MAX_STACKS = 3,
+
+        CHANCE =
+        {
+            MOBS = 1,
+            WEAPONS = 1,
+            TRAPS = 1,
+        },
+
+        -- States     - Only these attacks cause Bleeding, otherwise all of their melee attacks do.
+        -- Devoured   - Only while chewing someone that was eaten.
+        -- Ranged     - Only their ranged attacks, without this flag ranged attacks never cause Bleeding.
+        -- Hemorrhage - Causes Hemorrhage instead of Bleeding, also works for weapons and traps.
+        MOBS =
+        {
+            bat_boss            = {},
+            bat_boss_shadow     = { hemorrhage = true },
+            claywarg            = {},
+            gingerbreadwarg     = {},
+            klaus               = {},
+            minotaur            = { states = { "attack", "bite" } },
+            monkey              = {},
+            mutatedhound        = {},
+            mutatedwarg         = { hemorrhage = true },
+            rocky_boss          = { states = { "snip_attack" } },
+            rocky_boss_shadow   = { hemorrhage = true, states = { "snip_attack" } },
+            shadow_rook         = { hemorrhage = true },
+            shadowthrall_horns  = { hemorrhage = true, devoured = true },
+            shadowthrall_mouth  = { states = { "bite_loop", "bite_final", "shrouden_bite", "shrouden_bite_loop", "shrouden_bite_final", "stealth_bite" } },
+            shark               = {},
+            snurtle             = {},
+            spider_dropper      = {},
+            spider_hider        = {},
+            spider_spitter      = {},
+            spider_water        = {},
+            spiderqueen         = {},
+            tentacle            = {},
+            walrus              = { ranged = true },
+            warg                = {},
+            warglet             = {},
+            worm                = {},
+            worm_boss           = { hemorrhage = true, devoured = true },
+            worm_boss_shadow    = { hemorrhage = true, devoured = true },
+            yots_worm           = {},
+        },
+
+        WEAPONS =
+        {
+            glasscutter         = {},
+            ruins_bat           = {},
+            shadow_battleaxe    = { hemorrhage = true },
+            shieldofterror      = {},
+            tentaclespike       = {},
+            whip                = {},
+        },
+
+        TRAPS =
+        {
+            bramblefx_trap      = {}, -- The spikes from the Bramble Trap.
+            trap_teeth          = {},
+            trap_teeth_maxwell  = {}, -- This is unused but who knows.
+        },
 
         ALLOWED_PREFABS = {},
 
@@ -278,6 +344,9 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
 
         PREFABS_BLACKLIST =
         {
+            "wx78",
+            "wormwood",
+
             "crabking",
             "eyeturret",
             "alterguardian_phase1",
@@ -288,6 +357,36 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
             "wagboss_robot",
             "vault_pillar_guard",
             "vault_crawler",
+        },
+    },
+
+    HEMORRHAGE =
+    {
+        MODIFIER = 3, -- Damage per stack, never ends.
+        INTERVAL = 5,
+        MAX_STACKS = 3,
+        TALK_INTERVAL = 15,
+        CAUTERIZE_DAMAGE = 10,
+
+        -- Only these items can stop Hemorrhage.
+        CURES =
+        {
+            "bandage",
+            "compostwrap",
+            "ghostlyelixir_fastregen",
+            "healingsalve",
+            "healingsalve_acid",
+            "healingsalve_fumarole",
+            "mosquitomermsalve",
+            "pocketwatch_heal",
+            "spider_healer_item",
+            "tillweedsalve",
+        },
+
+        -- Same as above but only if who is using it has the skill.
+        SKILL_CURES =
+        {
+            bandage_butterflywings = "walter_camp_firstaid",
         },
     },
 }
@@ -1561,9 +1660,20 @@ TUNING.OE_SHADOWLUNGER =
 
 TUNING.OE_BALATRO_DECK =
 {
-    USES = 135, -- One per card, two and a half decks.
+    CAN_REPAIR = true,
+
+    USES = 108, -- One per card, two full decks with their jokers.
     SPEED = 25,
     JOKERS_PER_DECK = 2,
+
+    TRADE =
+    {
+        CARDS = 52, -- Size of the deck that JIMBO wants.
+        LINE_DURATION = 3,
+        CAMERA_DISTANCE = 18,
+        CAMERA_RANGE_MIN = 8,
+        CAMERA_RANGE_MAX = 15,
+    },
 
     RANGE =
     {
@@ -1625,8 +1735,7 @@ TUNING.OE_BALATRO_DECK =
 
         COURT_RADIUS = 4,
 
-        SLAM_RADIUS = 4.5,
-        SLAM_MULT = 0.75,
+        DECREE_HEAL_MULT = 2, -- Lifesteal doesn't have stacks.
     },
 
     ACES =
@@ -1653,16 +1762,21 @@ TUNING.OE_BALATRO_DECK =
         {
             RADIUS = 4,
             DAMAGE = 60,
-            CHANCE = 0.35,
+            CHANCE = 0.60,
 
             LOOT =
             {
-                goldnugget    = 5,
-                nightmarefuel = 3,
-                gears         = 1,
-                bluegem       = 1,
-                redgem        = 1,
-                purplegem     = 0.5,
+                goldnugget      = 3,
+                nightmarefuel   = 1,
+                gears           = 0.8,
+                bluegem         = 0.8,
+                redgem          = 0.8,
+                moonrocknugget  = 0.6,
+                honeycomb       = 0.6,
+                houndstooth     = 0.6,
+                purplegem       = 0.2,
+                livinglog       = 0.2,
+                tentaclespots   = 0.2,
             },
         },
 
@@ -1715,7 +1829,7 @@ TUNING.OE_BALATRO_DECK =
 
             COLDNESS = 10,
 
-            WEB_DAMAGE = 25,
+            WEB_DURATION = 12,
         },
 
         WOODIE =
@@ -1729,6 +1843,8 @@ TUNING.OE_BALATRO_DECK =
             RADIUS = 6,
             DURATION = 5,
             SANITY = 15,
+            BOX_SCALE = 1.6,
+            BACKFIRE_CHANCE = 0.25,
         },
 
         WAXWELL =
@@ -1768,6 +1884,7 @@ TUNING.OE_BALATRO_DECK =
 
         WINONA =
         {
+            SNAP_HEIGHT = 3, -- Lower for small creatures and higher for large ones.
             RADIUS = 4,
             DAMAGE = 51,
             DAMAGE_AREA = 34,
@@ -1787,14 +1904,14 @@ TUNING.OE_BALATRO_DECK =
         WORTOX =
         {
             SOULS_PERCENT = 0.50,
-            PLANAR_DAMAGE = 40,
         },
 
         WORMWOOD =
         {
-            DAMAGE = 35,
-            PULSES = 3,
-            HEAL = 15,
+            RADIUS = 7,
+            DAMAGE = 51, -- Only once for each target.
+            JUMPS = 4,
+            INTERVAL = 0.25,
         },
 
         WURT =
@@ -1806,8 +1923,10 @@ TUNING.OE_BALATRO_DECK =
 
         WALTER =
         {
-            DAMAGE = 25,
-            SHOTS = 5,
+            RADIUS = 12,
+            DURATION = 15,
+            DAMAGE_MULT = 1.15,
+            DAMAGE_TAKEN_MULT = 0.85,
         },
 
         WANDA =
