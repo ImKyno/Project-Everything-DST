@@ -166,4 +166,6 @@ WORTOX.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Dance upon my glaive, mortals!",
 }
 
+WORTOX.DESCRIBE.BALATRO_DECK = "Pick a card, any card! Oh, you won't like that one, hyuyu!"
+
 WORTOX.DESCRIBE.MONKEYQUEENCROWNHAT = "A crown for a queen with quite the peculiar reign!"

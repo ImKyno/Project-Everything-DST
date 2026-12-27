@@ -11,6 +11,7 @@ local function AnyDebuffsPostInit(inst)
     if inst.components.combat ~= nil or inst.components.health ~= nil then
         OEDebuffsDefs.Sunder_SetSaveData(inst)
         OEDebuffsDefs.Chilled_SetSaveData(inst)
+        OEDebuffsDefs.Bleeding_SetSaveData(inst)
         OEDebuffsDefs.Looting_SetSaveData(inst)
         OEDebuffsDefs.CritDamage_SetSaveData(inst)
         OEDebuffsDefs.GodMode_SetSaveData(inst)
@@ -37,7 +38,7 @@ local function IsValidDropSource(inst)
 end
 
 local function IsValidDropPrefab(inst)
-    return not table.contains(TUNING.OE_ACCESSORIES.MOON_PENDANT.PREFAB_BLACKLIST, inst.prefab)
+    return not table.contains(TUNING.OE_ACCESSORIES.MOON_PENDANT.PREFABS_BLACKLIST, inst.prefab)
 end
 
 local function AnyMoonPendantPostInit(inst)

@@ -174,4 +174,6 @@ WURT.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Sorry!!",
 }
 
+WURT.DESCRIBE.BALATRO_DECK = "Pointy picture papers, florp!"
+
 WURT.DESCRIBE.MONKEYQUEENCROWNHAT = "Ooo! Very shiny crown!"

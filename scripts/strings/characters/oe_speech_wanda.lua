@@ -166,4 +166,6 @@ WANDA.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Repent!",
 }
 
+WANDA.DESCRIBE.BALATRO_DECK = "I already know which card comes next. Mostly."
+
 WANDA.DESCRIBE.MONKEYQUEENCROWNHAT = "Royalty is just a matter of timing."

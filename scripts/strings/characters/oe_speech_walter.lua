@@ -166,4 +166,6 @@ WALTER.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "This one's gonna hurt!",
 }
 
+WALTER.DESCRIBE.BALATRO_DECK = "Woby always knows when I'm bluffing."
+
 WALTER.DESCRIBE.MONKEYQUEENCROWNHAT = "I wonder if there's a royal monkey scout troop."

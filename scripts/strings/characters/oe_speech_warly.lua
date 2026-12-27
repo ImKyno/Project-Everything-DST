@@ -166,4 +166,6 @@ WARLY.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Your final course!",
 }
 
+WARLY.DESCRIBE.BALATRO_DECK = "I do enjoy serving a full house."
+
 WARLY.DESCRIBE.MONKEYQUEENCROWNHAT = "A royal accessory with an exotic flair!"

@@ -7,6 +7,7 @@ STRINGS.OE_LOADINGTIPS =
     ACCESSORY             = "Accessories are new category of equippable items introduced by the mod. They provide the survivor with various benefits. They primarily grant passive effects, although some may also have active abilities that can be triggered under certain conditions or through survivor's interaction.",
     CRITICAL_STRIKES      = "Critical Strikes is a new mechanic introduced by the mod. Critical Strikes deal increased damage compared to regular attacks. They are determined by two main attributes: Critical Strike Chance and Critical Strike Damage. These attributes determine how frequently critical strikes can occur and how much additional damage they deal.",
     WORLDLUCK             = "Daily Luck also known as World Luck is a mechanic introduced by the mod. It affects the survivor's overall Luck. At the beginning of each day, the world receives a random Luck value based on the current day number. This value is shared among all survivors and can stack with other sources of luck.",
+    DEBUFF_BLEEDING       = "Bleeding also known as Hemorrhage is a Major Debuff introduced by the mod. Targets affected by it lose Health every second. Each stack increases the damage dealt over time. The effect can stack up to three times.",
     DEBUFF_CHILLED        = "Chilled also known as Frosted is a Major Debuff introduced by the mod. It weakens affected targets by reducing their Movement Speed and the Damage they deal. Each stack reduces both attributes by an additional, with the effect stacking up to three times.",
     DEBUFF_RANSACKED      = "Ransacked also known as Pillaged or Looting is a Major Debuff introduced by the mod. Targets affected by it have increased chances of dropping loot when killed. Each stack multiplies the target's loot drop chances. The effect can stack up to three times.",
     DEBUFF_SUNDERED       = "Sundered also known as Armor Sunder or Broken Armor is a Major Debuff introduced by the mod. It weakens affected targets by reducing their defenses. Each stack reduces the target's defense, allowing it to take more damage from all incoming attacks (excluding damage over time). The effect can stack up to three times.",
@@ -44,6 +45,8 @@ STRINGS.OE_LOADINGTIPS =
     FIRESTAFF_UPGRADED    = "Scorched Staff's Special Ability summons a Meteor from the sky that deals Area Damage and leaves a magma pool behind for a few seconds causing Fire Damage.",
     ICESTAFF_UPGRADED     = "Chilled Staff's Special Ability summons an Ice Geyser that freezes everything within its range and can covert regular boulders into mini glaciers, and even create ice sheets in the ocean!",
     ROCKYGAUNTLET         = "Punches from the Rocky Gauntlet are heavy and inflicts targets with Sundered Debuff, reducing their defenses!",
+    BALATRO_DECK          = "Killing Deck throws one card at a time and every card has its own effect: the suit decides the element and the rank decides the trick. The next three cards are always visible above the hand slot.",
+    BALATRO_DECK2         = "Every survivor has a unique Joker inside the Killing Deck. Whose Joker shows up depends on who is holding it.",
     VAULT_DAGGER          = "Possessed Dagger can be used both as a Ranged or Melee Weapon, it can be thrown every two seconds and automatically returns to its wielder, or go close and perform a multithrust stabbing attack!",
     VAULT_SPEAR           = "Thulecite Impaler's Special Ability applies lifesteal to every target hit within its radius. The more targets hit, the more Health the survivor recovers.",
     WX78MODULE_MAXSTATS   = "Juggernaut Circuit is a combination of three circuits in one! Long live the Soulless Automation!",
@@ -100,6 +103,7 @@ STRINGS.ACTIONS.CLOSESPELLBOOK.WAGSTAFF_RADIO = "Tune Out"
 
 STRINGS.NAMES.DEBUFF_ARMOR_SUNDER = "Sundered"
 STRINGS.NAMES.DEBUFF_DAMAGE_SUNDER = "Weakness"
+STRINGS.NAMES.DEBUFF_BLEEDING = "Bleeding"
 
 STRINGS.NAMES.MALBATROSS_SPAWNER = "Deep Bass Shoal"
 
@@ -295,3 +299,65 @@ STRINGS.NAMES.SLINGSHOT_HANDLE_DRAGONFLY = "Slingshot Scaled Grip"
 STRINGS.RECIPE_DESC.SLINGSHOT_HANDLE_DRAGONFLY = "Sling critically!"
 
 STRINGS.NAMES.MONKEYQUEENCROWNHAT = "Moon Quay Diadem"
+
+STRINGS.NAMES.BALATRO_DECK = "Killing Deck"
+STRINGS.NAMES.BALATRO_DECK_CARD = "Killing Deck"
+
+STRINGS.BALATRO_DECK =
+{
+    JOKER = "Joker",
+
+    SUITS =
+    {
+        SPADES   = "Spades: Inflicts targets with Sundered Debuff.",
+        DIAMONDS = "Diamonds: Inflicts targets with Chilled Debuff.",
+        CLUBS    = "Clubs: Knockback targets back and inflicts targets with Bleeding Debuff",
+        HEARTS   = "Hearts: Applies Lifesteal over time.",
+    },
+
+    RANKS =
+    {
+        [2]  = "Pair: Strikes again for half the damage.",
+        [3]  = "Three of a Kind: Jumps to two more targets.",
+        [4]  = "Wires Don't Talk: Deals Electric Damage.",
+        [5]  = "Reaper's Toll: Always a Critical Strike.",
+        [6]  = "Fleet Footwork: Increases movement speed for a while.",
+        [7]  = "Lucky 38: 1% chance to hit the Jackpot for 777 damage.",
+        [8]  = "Salt the Wound: Double damage against wounded targets.",
+        [9]  = "Cloud Nine: Bursts dealing Area Damage and knockbacks nearby targets.",
+        [10] = "Forbearance: The target can't perform any attacks for a while.",
+        [11] = "Jack of All Trades: Inflicts the target with Ransacked Debuff.",
+        [12] = "Queen's Court: Spreads the Suit effect to nearby targets.",
+        [13] = "King's Decree: Slams the ground, knockbacks targets.",
+    },
+
+    ACES =
+    {
+        SPADES   = "Death Mark: Executes wounded targets, Giants take extra damage instead.",
+        DIAMONDS = "Wintertide: Freezes the target and nearby targets.",
+        CLUBS    = "Thoughtlock: Puts the target and nearby targets to sleep.",
+        HEARTS   = "Bleeding Heart: Applies Lifesteal to you and nearby survivors.",
+    },
+
+    JOKERS =
+    {
+        WILSON       = { NAME = "Transmutagen",            DESC = "Transmute the target's essence into something useful." },
+        WILLOW       = { NAME = "Backdraft",               DESC = "Sets the target and all nearby targets ablaze." },
+        WOLFGANG     = { NAME = "Groundpounder",           DESC = "Ground Slam that inflicts Sundered Debuff and knockback everyone. Hits harder the mightier you are." },
+        WENDY        = { NAME = "Sisterhood of Vengeance", DESC = "Vexes nearby targets, making them take more damage from everyone. Heals Abigail." },
+        WX78         = { NAME = "Stormfront",              DESC = "Chain lightning that electrocutes up to fifteen targets. Restores three charges." },
+        WICKERBOTTOM = { NAME = "Lost Chapter",            DESC = "Two random books manifest above the target, casting their spells upon them." },
+        WOODIE       = { NAME = "Silence the Voices",      DESC = "Lucy slashes the target three times inflicting different Debuffs. Increased damage against Treeguards." },
+        WES          = { NAME = "Unforeseen",              DESC = "Traps nearby targets inside an Invisible Box, preventing them from moving or attacking." },
+        WAXWELL      = { NAME = "Umbral Onslaught",        DESC = "Summons six Shadow Clones of Maxwell that lunges at the target." },
+        WATHGRITHR   = { NAME = "Winnehild's Battle Cry",  DESC = "Calls down a Lightning Strike. For a while, you and nearby survivors restore Health and Sanity by attacking." },
+        WEBBER       = { NAME = "Arachnid Alliance",       DESC = "Summons five random Spiders to fight by your side for a while." },
+        WINONA       = { NAME = "Call of the Night",       DESC = "Charlie snaps her fingers, calling upon the Darkness to strike the target." },
+        WARLY        = { NAME = "Culinary Delight",        DESC = "Restores half of the Hunger of you and nearby survivors. Warly forgets the food he ate." },
+        WORTOX       = { NAME = "Soul Snatcher",           DESC = "Steals half of the target's souls and deals Planar Damage." },
+        WORMWOOD     = { NAME = "Death Blossom",           DESC = "Brambles Spikes erupt from the target three times. Restores Health." },
+        WURT         = { NAME = "Tidecaller",              DESC = "Increases Wetness and Summons Merm Guards to fight by your side for a while." },
+        WALTER       = { NAME = "Pinetree Volley",         DESC = "Five quick shots, each one with a random Ammo effect." },
+        WANDA        = { NAME = "Timewinder",              DESC = "Plays the last three cards again and the next card is always an Ace." },
+    },
+}

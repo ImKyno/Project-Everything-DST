@@ -166,4 +166,6 @@ WILSON.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Taste the might of the ancients!",
 }
 
+WILSON.DESCRIBE.BALATRO_DECK = "The odds are scientifically in my favor!"
+
 WILSON.DESCRIBE.MONKEYQUEENCROWNHAT = "A crown fit for a queen. Or a very ambitious monkey."

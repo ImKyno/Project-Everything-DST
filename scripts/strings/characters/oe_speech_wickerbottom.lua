@@ -172,4 +172,6 @@ WICKERBOTTOM.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Allow me to demonstrate its destructive potential!",
 }
 
+WICKERBOTTOM.DESCRIBE.BALATRO_DECK = "A standard deck of fifty-two, albeit considerably more lethal."
+
 WICKERBOTTOM.DESCRIBE.MONKEYQUEENCROWNHAT = "A rather extravagant symbol of simian royalty."

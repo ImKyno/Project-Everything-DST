@@ -166,4 +166,6 @@ WENDY.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Let death claim you!",
 }
 
+WENDY.DESCRIBE.BALATRO_DECK = "Every hand I'm dealt ends the same way."
+
 WENDY.DESCRIBE.MONKEYQUEENCROWNHAT = "Royal attire."

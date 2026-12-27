@@ -166,4 +166,6 @@ WILLOW.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "I'll drive you into the ground!",
 }
 
+WILLOW.DESCRIBE.BALATRO_DECK = "Paper burns real nice. Just saying."
+
 WILLOW.DESCRIBE.MONKEYQUEENCROWNHAT = "Great! This will teach those stupid creatures how to behave!"

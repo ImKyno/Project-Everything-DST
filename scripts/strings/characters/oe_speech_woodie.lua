@@ -166,4 +166,6 @@ WOODIE.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "I'll put you six feet under!",
 }
 
+WOODIE.DESCRIBE.BALATRO_DECK = "Never thought I'd see trees get even like this, eh?"
+
 WOODIE.DESCRIBE.MONKEYQUEENCROWNHAT = "Well, ain't that a fancy bit of headwear."

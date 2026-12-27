@@ -166,4 +166,6 @@ WINONA.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Let's put a dent in you!",
 }
 
+WINONA.DESCRIBE.BALATRO_DECK = "House always wins. Today, I'm the house."
+
 WINONA.DESCRIBE.MONKEYQUEENCROWNHAT = "Not my type of headwear."

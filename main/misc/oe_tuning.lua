@@ -244,6 +244,52 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
         THRESHOLD = 0.25,
         DURATION = 10,
     },
+
+    BLEEDING =
+    {
+        MODIFIER = 3, -- Damage per stack.
+        INTERVAL = 1,
+        DURATION = 5,
+        MAX_STACKS = 3,
+
+        ALLOWED_PREFABS = {},
+
+        TAGS_BLACKLIST =
+        {
+            "mech",
+            "leif",
+            "tree",
+            "chess",
+            "rocky",
+            "ghost",
+            "insect",
+            "shadow",
+            "shadowminion",
+            "shadowchesspiece",
+            "stalker",
+            "stalkerminion",
+            "shadowthrall",
+            "shadowboss",
+            "soulless",
+            "birchnutdrake",
+            "birchnutdrakeally",
+            "plantcreature",
+        },
+
+        PREFABS_BLACKLIST =
+        {
+            "crabking",
+            "eyeturret",
+            "alterguardian_phase1",
+            "alterguardian_phase2",
+            "alterguardian_phase3",
+            "alterguardian_phase1_lunarrift",
+            "alterguardian_phase4_lunarrift",
+            "wagboss_robot",
+            "vault_pillar_guard",
+            "vault_crawler",
+        },
+    },
 }
 
 TUNING.OE_ACCESSORIES =
@@ -385,7 +431,7 @@ TUNING.OE_ACCESSORIES =
             GLASSED = 1,
         },
 
-        PREFAB_BLACKLIST =
+        PREFABS_BLACKLIST =
         {
             "alterguardian_phase1",
             "alterguardian_phase2",
@@ -1511,4 +1557,262 @@ TUNING.OE_SHADOWLUNGER =
 
     DAMAGE = 10,
     DAMAGE_MULT = 1,
+}
+
+TUNING.OE_BALATRO_DECK =
+{
+    USES = 135, -- One per card, two and a half decks.
+    SPEED = 25,
+    JOKERS_PER_DECK = 2,
+
+    RANGE =
+    {
+        MIN = 10,
+        MAX = 12,
+    },
+
+    DAMAGE =
+    {
+        MIN = 34, -- Two.
+        MAX = 51, -- Aces and Jokers.
+    },
+
+    DIAMONDS =
+    {
+        COLDNESS = 0.15,
+    },
+
+    KNOCKBACK =
+    {
+        STRENGTH = 0.6,
+        STRENGTH_PER_POWER = 0.05,
+        SHOVE_SPEED = 12, -- Creatures without a knockback animation.
+        SHOVE_DURATION = 0.25,
+        COLLISION_RADIUS = 1.5,
+        COLLISION_DAMAGE = 17,
+    },
+
+    HEARTS =
+    {
+        HEAL = 1,
+        HEAL_PER_POWER = 0.5,
+        DURATION = 3,
+        INTERVAL = 0.5,
+    },
+
+    RANKS =
+    {
+        PAIR_MULT = 0.5,
+
+        JUMP_RADIUS = 6,
+        JUMP_MULT = 0.5,
+
+        SHOCK_DAMAGE = 20,
+
+        SPEED_MULT = 1.25,
+        SPEED_DURATION = 20,
+
+        JACKPOT_CHANCE = 0.01, -- Not affected by Luck.
+        JACKPOT_DAMAGE = 777, -- Not affected by damage multipliers.
+
+        WOUNDED_PERCENT = 0.35,
+        WOUNDED_MULT = 1,
+
+        BURST_RADIUS = 3,
+        BURST_MULT = 0.6,
+
+        SILENCE_DURATION = 5,
+
+        COURT_RADIUS = 4,
+
+        SLAM_RADIUS = 4.5,
+        SLAM_MULT = 0.75,
+    },
+
+    ACES =
+    {
+        EXECUTE_PERCENT = 0.40,
+        EXECUTE_DAMAGE = 75,
+
+        FREEZE_RADIUS = 4,
+        FREEZE_COLDNESS = 10,
+
+        SLEEP_RADIUS = 4,
+        SLEEPINESS = 10,
+        SLEEP_DURATION = 15,
+
+        HEAL = 40,
+        HEAL_RADIUS = 12,
+        HEAL_DURATION = 5,
+        HEAL_INTERVAL = 0.5,
+    },
+
+    JOKERS =
+    {
+        WILSON =
+        {
+            RADIUS = 4,
+            DAMAGE = 60,
+            CHANCE = 0.35,
+
+            LOOT =
+            {
+                goldnugget    = 5,
+                nightmarefuel = 3,
+                gears         = 1,
+                bluegem       = 1,
+                redgem        = 1,
+                purplegem     = 0.5,
+            },
+        },
+
+        WILLOW =
+        {
+            RADIUS = 4.5,
+            DAMAGE = 50,
+        },
+
+        WOLFGANG =
+        {
+            RADIUS = 4.5,
+            DAMAGE = 50,
+            DAMAGE_MIGHTY = 100, -- At 100% Mightiness.
+            MIGHTINESS = 10,
+        },
+
+        WENDY =
+        {
+            RADIUS = 6,
+            DAMAGE = 30,
+            DURATION = 12,
+            VEX_MULT = 1.30,
+            ABIGAIL_HEAL = 200,
+        },
+
+        WX78 =
+        {
+            RADIUS = 8,
+            DAMAGE = 35,
+            JUMPS = 15,
+            INTERVAL = 0.1,
+        },
+
+        WICKERBOTTOM =
+        {
+            BOOKS = 2,
+            RADIUS = 5,
+
+            LIGHTNINGS = 4,
+            LIGHTNING_DAMAGE = 60,
+
+            TENTACLES = 4,
+
+            SLEEPINESS = 10,
+            SLEEP_DURATION = 15,
+
+            BEES = 4,
+            BEES_DURATION = 20,
+
+            COLDNESS = 10,
+
+            WEB_DAMAGE = 25,
+        },
+
+        WOODIE =
+        {
+            DAMAGE = { 34, 34, 51 },
+            LEIF_MULT = 2,
+        },
+
+        WES =
+        {
+            RADIUS = 6,
+            DURATION = 5,
+            SANITY = 15,
+        },
+
+        WAXWELL =
+        {
+            SHADOWS = 6,
+            DAMAGE = 15,
+            RADIUS = 6, -- Looks for another target if the card already killed the first one.
+        },
+
+        WATHGRITHR =
+        {
+            RADIUS = 4,
+            DAMAGE = 51,
+            INSPIRATION = 25,
+            BUFF_RADIUS = 16,
+            BUFF_DURATION = 15,
+            BUFF_HEALTH = 1, -- Per hit.
+            BUFF_SANITY = 1,
+        },
+
+        WEBBER =
+        {
+            SPIDERS = 5,
+            DURATION = 40,
+
+            PREFABS =
+            {
+                "spider",
+                "spider_warrior",
+                "spider_hider",
+                "spider_spitter",
+                "spider_dropper",
+                "spider_moon",
+                "spider_healer",
+            },
+        },
+
+        WINONA =
+        {
+            RADIUS = 4,
+            DAMAGE = 51,
+            DAMAGE_AREA = 34,
+        },
+
+        WARLY =
+        {
+            RADIUS = 12,
+            HUNGER_PERCENT = 0.50,
+
+            -- DURATION = 25,
+            -- HEAL = 15,
+            -- DAMAGE_MULT = 1.25,
+            -- DAMAGE_TAKEN_MULT = 0.75,
+        },
+
+        WORTOX =
+        {
+            SOULS_PERCENT = 0.50,
+            PLANAR_DAMAGE = 40,
+        },
+
+        WORMWOOD =
+        {
+            DAMAGE = 35,
+            PULSES = 3,
+            HEAL = 15,
+        },
+
+        WURT =
+        {
+            MOISTURE_PERCENT = 0.50,
+            MERMS = 2,
+            DURATION = 40,
+        },
+
+        WALTER =
+        {
+            DAMAGE = 25,
+            SHOTS = 5,
+        },
+
+        WANDA =
+        {
+            MULT = 0.75,
+        },
+    },
 }

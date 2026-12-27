@@ -166,4 +166,6 @@ WAXWELL.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Your end has been written!",
 }
 
+WAXWELL.DESCRIBE.BALATRO_DECK = "At last, a deck stacked in my favor. As it should be."
+
 WAXWELL.DESCRIBE.MONKEYQUEENCROWNHAT = "A crown befitting a rather peculiar monarch."

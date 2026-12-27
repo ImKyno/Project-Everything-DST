@@ -1439,7 +1439,14 @@ end
 --------------------------------------------------------------------------
 local LIFESTEAL_DEBUFF_KEY = "debuff_lifesteal"
 
+-- The FX is shared, it only goes away when the last Lifesteal is over.
 local function Lifesteal_RemoveFX(owner)
+    owner._lifesteal_count = math.max(0, (owner._lifesteal_count or 0) - 1)
+
+    if owner._lifesteal_count > 0 then
+        return
+    end
+
     local fx = owner.lifestealing
 
     if fx ~= nil and fx:IsValid() then
@@ -1448,7 +1455,14 @@ local function Lifesteal_RemoveFX(owner)
 end
 
 local function Lifesteal_CreateFX(owner)
+    owner._lifesteal_count = (owner._lifesteal_count or 0) + 1
+
     if owner.lifestealing ~= nil and owner.lifestealing:IsValid() then
+        if owner.lifestealing.AnimState:IsCurrentAnimation("level1_pst") then
+            owner.lifestealing.AnimState:PlayAnimation("level1_pre")
+            owner.lifestealing.AnimState:PushAnimation("level1_loop", true)
+        end
+
         return
     end
 
@@ -1496,13 +1510,21 @@ local function Lifesteal_Apply(owner, data, debuff_duration, debuff_interval, de
                 local ticks = math.min(math.ceil(LIFESTEAL_DURATION / LIFESTEAL_INTERVAL), math.max(1, math.floor(amount)))
                 local heal = amount / ticks
                 local remaining = amount
+                local finished = false
+
+                local function OnFinished()
+                    if not finished then
+                        finished = true
+                        Lifesteal_RemoveFX(owner)
+                    end
+                end
 
                 Lifesteal_CreateFX(owner)
 
                 for i = 1, ticks do
                     owner:DoTaskInTime(i * LIFESTEAL_INTERVAL, function()
                         if not owner:IsValid() or owner.components.health == nil or owner.components.health:IsDead() then
-                            Lifesteal_RemoveFX(owner)
+                            OnFinished()
 
                             return
                         end
@@ -1510,7 +1532,7 @@ local function Lifesteal_Apply(owner, data, debuff_duration, debuff_interval, de
                         local health = owner.components.health
 
                         if remaining <= 0 or not health:IsHurt() then
-                            Lifesteal_RemoveFX(owner)
+                            OnFinished()
 
                             return
                         end
@@ -1523,7 +1545,7 @@ local function Lifesteal_Apply(owner, data, debuff_duration, debuff_interval, de
                         end
 
                         if remaining <= 0 or not health:IsHurt() or i == ticks then
-                            Lifesteal_RemoveFX(owner)
+                            OnFinished()
                         end
                     end)
                 end
@@ -1540,6 +1562,220 @@ local function Lifesteal_Apply(owner, data, debuff_duration, debuff_interval, de
             end
         end
     end
+end
+
+--------------------------------------------------------------------------
+-- Bleeding Debuff
+--------------------------------------------------------------------------
+local BLEEDING_DEBUFF_KEY = "debuff_bleeding"
+
+local BLEEDING_MODIFIER = TUNING.OE_DEBUFFS.BLEEDING.MODIFIER
+local BLEEDING_INTERVAL = TUNING.OE_DEBUFFS.BLEEDING.INTERVAL
+local BLEEDING_DURATION = TUNING.OE_DEBUFFS.BLEEDING.DURATION
+local BLEEDING_MAX_STACKS = TUNING.OE_DEBUFFS.BLEEDING.MAX_STACKS
+
+local function Bleeding_UpdateFX(target, data)
+    if data ~= nil and data.fx ~= nil and data.fx:IsValid() then
+        data.fx:SetFXLevel(#data.tasks)
+    end
+end
+
+local function Bleeding_CreateFX(target, data)
+    data.fx = SpawnPrefab("debuff_bleeding_fx")
+
+    if data.fx ~= nil then
+        data.fx:StartFX(target)
+    end
+end
+
+local function Bleeding_Remove(target)
+    if target == nil then
+        return
+    end
+
+    local data = target._bleeding_data
+
+    if data == nil then
+        return
+    end
+
+    for _, entry in ipairs(data.tasks) do
+        if entry.task ~= nil then
+            entry.task:Cancel()
+        end
+    end
+
+    if data.ticktask ~= nil then
+        data.ticktask:Cancel()
+    end
+
+    if data.fx ~= nil and data.fx:IsValid() then
+        data.fx:KillFX()
+    end
+
+    if data.deathfn ~= nil then
+        target:RemoveEventCallback("death", data.deathfn)
+    end
+
+    target._bleeding_data = nil
+end
+
+local function Bleeding_RemoveStack(target, data)
+    if target == nil or not target:IsValid() then
+        return
+    end
+
+    if target._bleeding_data ~= data then
+        return
+    end
+
+    if #data.tasks > 0 then
+        table.remove(data.tasks, 1)
+    end
+
+    if #data.tasks > 0 then
+        Bleeding_UpdateFX(target, data)
+    else
+        Bleeding_Remove(target)
+    end
+end
+
+-- Damage over time, it doesn't interrupt the target and does not counts as an attack.
+local function Bleeding_OnTick(target, data)
+    local health = target.components.health
+
+    if health == nil or health:IsDead() or health:IsInvincible() then
+        return
+    end
+
+    local attacker = data.attacker ~= nil and data.attacker:IsValid() and data.attacker or nil
+
+    health:DoDelta(-BLEEDING_MODIFIER * #data.tasks, true, BLEEDING_DEBUFF_KEY, nil, attacker)
+
+    if health:IsDead() and attacker ~= nil then
+        attacker:PushEvent("killed", { victim = target, attacker = attacker })
+    end
+end
+
+local function Bleeding_Apply(target, attacker, duration, extra_stacks)
+    if target == nil or not target:IsValid() then
+        return
+    end
+
+    if target.components.health == nil or target.components.health:IsDead() then
+        return
+    end
+
+    local data = target._bleeding_data
+
+    if data == nil then
+        data = { tasks = {}, fx = nil }
+
+        target._bleeding_data = data
+
+        Bleeding_CreateFX(target, data)
+
+        data.deathfn = function()
+            Bleeding_Remove(target)
+        end
+
+        data.ticktask = target:DoPeriodicTask(BLEEDING_INTERVAL, Bleeding_OnTick, nil, data)
+
+        target:ListenForEvent("death", data.deathfn)
+    end
+
+    data.attacker = attacker or data.attacker
+
+    duration = duration or BLEEDING_DURATION
+    extra_stacks = extra_stacks or 0
+
+    local stacks = math.min(1 + extra_stacks, BLEEDING_MAX_STACKS)
+
+    for i = 1, stacks do
+        if #data.tasks >= BLEEDING_MAX_STACKS then
+            local oldest = table.remove(data.tasks, 1)
+
+            if oldest ~= nil and oldest.task ~= nil then
+                oldest.task:Cancel()
+            end
+        end
+
+        local expires = GetTime() + duration
+        local task = target:DoTaskInTime(duration, Bleeding_RemoveStack, data)
+
+        table.insert(data.tasks, { task = task, expires = expires })
+    end
+
+    Bleeding_UpdateFX(target, data)
+end
+
+local function Bleeding_GetStacks(target)
+    if target == nil then
+        return 0
+    end
+
+    local data = target._bleeding_data
+
+    return data ~= nil and #data.tasks or 0
+end
+
+local function Bleeding_IsBleeding(target)
+    return Bleeding_GetStacks(target) > 0
+end
+
+local function Bleeding_GetModifier(target)
+    return BLEEDING_MODIFIER * Bleeding_GetStacks(target)
+end
+
+local function Bleeding_GetMaxStacks()
+    return BLEEDING_MAX_STACKS
+end
+
+local function Bleeding_GetDuration()
+    return BLEEDING_DURATION
+end
+
+local function Bleeding_GetSaveData(target)
+    local data = target._bleeding_data
+
+    if data == nil or #data.tasks <= 0 then
+        return nil
+    end
+
+    local stacks = {}
+    local now = GetTime()
+
+    for _, entry in ipairs(data.tasks) do
+        if entry ~= nil and entry.expires ~= nil then
+            local remaining = math.max(0, entry.expires - now)
+
+            if remaining > 0 then
+                table.insert(stacks, remaining)
+            end
+        end
+    end
+
+    if #stacks <= 0 then
+        return nil
+    end
+
+    return { stacks = stacks }
+end
+
+local function Bleeding_SetSaveData(inst)
+    AddDebuffPersistence(inst, "bleeding", function(target)
+        return Bleeding_GetSaveData(target)
+    end, function(target, saved)
+        if type(saved) ~= "table" or type(saved.stacks) ~= "table" then
+            return
+        end
+
+        for _, remaining in ipairs(saved.stacks) do
+            if type(remaining) == "number" and remaining > 0 then
+                Bleeding_Apply(target, nil, remaining)
+            end
+        end
+    end)
 end
 
 return
@@ -1631,4 +1867,21 @@ return
     -- Lifesteal Debuff.
     LIFESTEAL_DEBUFF_KEY          = LIFESTEAL_DEBUFF_KEY,
     Lifesteal_Apply               = Lifesteal_Apply,
+
+    -- Bleeding Debuff.
+    BLEEDING_DEBUFF_KEY           = BLEEDING_DEBUFF_KEY,
+    BLEEDING_MODIFIER             = BLEEDING_MODIFIER,
+    BLEEDING_INTERVAL             = BLEEDING_INTERVAL,
+    BLEEDING_DURATION             = BLEEDING_DURATION,
+    BLEEDING_MAX_STACKS           = BLEEDING_MAX_STACKS,
+    Bleeding_Remove               = Bleeding_Remove,
+    Bleeding_RemoveStack          = Bleeding_RemoveStack,
+    Bleeding_Apply                = Bleeding_Apply,
+    Bleeding_GetStacks            = Bleeding_GetStacks,
+    Bleeding_IsBleeding           = Bleeding_IsBleeding,
+    Bleeding_GetModifier          = Bleeding_GetModifier,
+    Bleeding_GetMaxStacks         = Bleeding_GetMaxStacks,
+    Bleeding_GetDuration          = Bleeding_GetDuration,
+    Bleeding_GetSaveData          = Bleeding_GetSaveData,
+    Bleeding_SetSaveData          = Bleeding_SetSaveData,
 }

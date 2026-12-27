@@ -84,17 +84,17 @@ local function OnStructureFallback(shadow, target)
     end
 end
 
-local function ApplyCharacterVisual(shadow, owner)
+local function ApplyCharacterVisual(shadow, owner, override_build)
     if shadow == nil or owner == nil then
         return
     end
 
-    local build = owner.AnimState:GetBuild()
+    local build = override_build or owner.AnimState:GetBuild()
 
     if build ~= nil then
         shadow.AnimState:SetBuild(build)
 
-        if shadow.components.skinner ~= nil then
+        if shadow.components.skinner ~= nil and (override_build == nil or override_build == owner.prefab) then
             shadow.components.skinner:CopySkinsFromPlayer(owner)
         end
     end
@@ -107,7 +107,7 @@ local function OnSpawnShadow(owner, target, angle, burst)
 
     local component = owner.components.shadowlunger
 
-    if component == nil or component.active >= MAX_ACTIVE then
+    if component == nil or component.active >= burst.max_active then
         return
     end
 
@@ -138,7 +138,7 @@ local function OnSpawnShadow(owner, target, angle, burst)
     shadow.components.combat:SetRetargetFunction(nil, nil)
     shadow.components.combat:SetKeepTargetFunction(KeepTargetFn)
 
-    ApplyCharacterVisual(shadow, owner)
+    ApplyCharacterVisual(shadow, owner, burst.build)
 
     if burst.planar_damage > 0 then
         local planardamage = shadow.components.planardamage or shadow:AddComponent("planardamage")
@@ -188,7 +188,7 @@ local function OnSpawnNextShadow(owner, burst)
     local component = burst.component
     local target = burst.target
 
-    if component == nil or component.active >= MAX_ACTIVE or not IsValidTarget(target) then
+    if component == nil or component.active >= burst.max_active or not IsValidTarget(target) then
         burst.task:Cancel()
 
         return
@@ -215,31 +215,45 @@ local function GetBurstData(self)
         count                 = self.count,
         interval              = self.interval,
         spawn_dist            = self.spawn_dist,
+
+        max_active            = MAX_ACTIVE,
+        build                 = nil,
     }
 end
 
-local function OnSummonShadows(self, target)
-    local available = MAX_ACTIVE - self.active
+local function OnStartBurst(self, target, overrides)
+    local burst = GetBurstData(self)
+
+    for k, v in pairs(overrides or {}) do
+        burst[k] = v
+    end
+
+    local available = burst.max_active - self.active
 
     if available <= 0 then
         return false
     end
-
-    local burst = GetBurstData(self)
 
     burst.component = self
     burst.target = target
 
     burst.n = 0
     burst.count = math.min(burst.count, available)
+    burst.task = self.inst:DoPeriodicTask(burst.interval, OnSpawnNextShadow, burst.interval, burst)
+
+    return true
+end
+
+local function OnSummonShadows(self, target)
+    if not OnStartBurst(self, target) then
+        return false
+    end
 
     if self.onsummon ~= nil then
         self.onsummon(self.inst)
     end
 
     self.next_activation = GetTime() + self.cooldown
-
-    burst.task = self.inst:DoPeriodicTask(burst.interval, OnSpawnNextShadow, burst.interval, burst)
 
     return true
 end
@@ -248,6 +262,7 @@ local ShadowLunger = Class(function(self, inst)
     self.inst = inst
 
     self.active = 0
+    self.auto_summon = true
 
     self.hits = TUNING.OE_SHADOWLUNGER.HITS
     self.cooldown = TUNING.OE_SHADOWLUNGER.COOLDOWN
@@ -315,6 +330,11 @@ function ShadowLunger:SetPlanarDamage(damage, ignore_defense)
     self.ignore_planar_defense = ignore_defense == true
 end
 
+-- Consecutive hits summon the shadows by themselves.
+function ShadowLunger:SetAutoSummon(enabled)
+    self.auto_summon = enabled ~= false
+end
+
 function ShadowLunger:SetOnSummon(fn)
     self.onsummon = fn
 end
@@ -324,8 +344,18 @@ function ShadowLunger:Reset()
     self.previous_progress = nil
 end
 
+-- Summons right away, doesn't use hits or cooldown.
+-- Overrides: damage, planar_damage, ignore_planar_defense, count, interval, spawn_dist, max_active, build.
+function ShadowLunger:Summon(target, overrides)
+    if not IsValidTarget(target) then
+        return false
+    end
+
+    return OnStartBurst(self, target, overrides)
+end
+
 function ShadowLunger:OnAttackOther(data)
-    if data == nil or data.projectile ~= nil then
+    if not self.auto_summon or data == nil or data.projectile ~= nil then
         return
     end
 

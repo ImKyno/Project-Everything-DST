@@ -166,4 +166,6 @@ WEBBER.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Get ready for a world of hurt!"
 }
 
+WEBBER.DESCRIBE.BALATRO_DECK = "Do we have any eights? Go fish! ...Ouch!"
+
 WEBBER.DESCRIBE.MONKEYQUEENCROWNHAT = "We think the queen would like us to wear this!"

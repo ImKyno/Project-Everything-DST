@@ -166,4 +166,6 @@ WATHGRITHR.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
     "Harness conviction!",
 }
 
+WATHGRITHR.DESCRIBE.BALATRO_DECK = "Fate itself is mine to hurl!"
+
 WATHGRITHR.DESCRIBE.MONKEYQUEENCROWNHAT = "A crown for a beastly queen."
