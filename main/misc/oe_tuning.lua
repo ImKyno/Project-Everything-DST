@@ -300,7 +300,7 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
             shadowthrall_horns  = { hemorrhage = true, devoured = true },
             shadowthrall_mouth  = { states = { "bite_loop", "bite_final", "shrouden_bite", "shrouden_bite_loop", "shrouden_bite_final", "stealth_bite" } },
             shark               = {},
-            snurtle             = {},
+            slurtle             = {},
             spider_dropper      = {},
             spider_hider        = {},
             spider_spitter      = {},
@@ -322,6 +322,7 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
             ruins_bat           = {},
             shadow_battleaxe    = { hemorrhagelevel = 4 },
             shieldofterror      = {},
+            sword_lunarplant    = {},
             tentaclespike       = {},
             whip                = {},
         },
@@ -382,6 +383,7 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
         MAX_STACKS = 3,
         TALK_INTERVAL = 15,
         CAUTERIZE_DAMAGE = 10,
+        CAUTERIZE_FUEL_COST = 0.20,
 
         -- These items remove all stacks of Bleeding and Hemorrhage. Hemorrhage never ends without them.
         CURES =
@@ -1776,7 +1778,7 @@ TUNING.OE_BALATRO_DECK =
         WILSON =
         {
             RADIUS = 4,
-            DAMAGE = 60,
+            DAMAGE = 51,
             CHANCE = 0.60,
 
             LOOT =
@@ -1798,22 +1800,22 @@ TUNING.OE_BALATRO_DECK =
         WILLOW =
         {
             RADIUS = 4.5,
-            DAMAGE = 50,
+            DAMAGE = 51,
         },
 
         WOLFGANG =
         {
             RADIUS = 4.5,
-            DAMAGE = 50,
-            DAMAGE_MIGHTY = 100, -- At 100% Mightiness.
-            MIGHTINESS = 10,
+            DAMAGE = 75,
+            DAMAGE_MIGHTY = 150, -- At 100% Mightiness.
+            MIGHTINESS = 30,
         },
 
         WENDY =
         {
             RADIUS = 6,
-            DAMAGE = 30,
-            DURATION = 12,
+            DAMAGE = 34,
+            DURATION = 15,
             VEX_MULT = 1.30,
             ABIGAIL_HEAL = 200,
         },
@@ -1821,7 +1823,7 @@ TUNING.OE_BALATRO_DECK =
         WX78 =
         {
             RADIUS = 8,
-            DAMAGE = 35,
+            DAMAGE = 30,
             JUMPS = 15,
             INTERVAL = 0.1,
         },
@@ -1832,7 +1834,7 @@ TUNING.OE_BALATRO_DECK =
             RADIUS = 5,
 
             LIGHTNINGS = 4,
-            LIGHTNING_DAMAGE = 60,
+            LIGHTNING_DAMAGE = 30,
 
             TENTACLES = 4,
 
@@ -1840,11 +1842,11 @@ TUNING.OE_BALATRO_DECK =
             SLEEP_DURATION = 15,
 
             BEES = 4,
-            BEES_DURATION = 20,
+            BEES_DURATION = 30,
 
             COLDNESS = 10,
 
-            WEB_DURATION = 12,
+            WEB_DURATION = 15,
         },
 
         WOODIE =
@@ -1857,7 +1859,7 @@ TUNING.OE_BALATRO_DECK =
         {
             RADIUS = 6,
             DURATION = 5,
-            SANITY = 15,
+            SANITY = -20,
             BOX_SCALE = 1.6,
             BACKFIRE_CHANCE = 0.25,
         },
@@ -1865,14 +1867,14 @@ TUNING.OE_BALATRO_DECK =
         WAXWELL =
         {
             SHADOWS = 6,
-            DAMAGE = 15,
+            DAMAGE = 20,
             RADIUS = 6, -- Looks for another target if the card already killed the first one.
         },
 
         WATHGRITHR =
         {
             RADIUS = 4,
-            DAMAGE = 51,
+            DAMAGE = 60,
             INSPIRATION = 25,
             BUFF_RADIUS = 16,
             BUFF_DURATION = 15,
@@ -1883,7 +1885,7 @@ TUNING.OE_BALATRO_DECK =
         WEBBER =
         {
             SPIDERS = 5,
-            DURATION = 40,
+            DURATION = 30,
 
             PREFABS =
             {
@@ -1901,7 +1903,7 @@ TUNING.OE_BALATRO_DECK =
         {
             SNAP_HEIGHT = 3, -- Lower for small creatures and higher for large ones.
             RADIUS = 4,
-            DAMAGE = 51,
+            DAMAGE = 68,
             DAMAGE_AREA = 34,
         },
 
@@ -1933,7 +1935,7 @@ TUNING.OE_BALATRO_DECK =
         {
             MOISTURE_PERCENT = 0.50,
             MERMS = 2,
-            DURATION = 40,
+            DURATION = 30,
         },
 
         WALTER =

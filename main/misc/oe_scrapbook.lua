@@ -119,6 +119,7 @@ local OE_SCRAPBOOK_ITEMS =
         weapondamage   = string.format("%d-%d", TUNING.OE_BALATRO_DECK.DAMAGE.MIN, TUNING.OE_BALATRO_DECK.DAMAGE.MAX),
         weaponrange    = TUNING.OE_BALATRO_DECK.RANGE.MIN,
         finiteuses     = TUNING.OE_BALATRO_DECK.USES,
+        dapperness     = TUNING.CRAZINESS_SMALL,
         bank           = "balatro_deck",
         build          = "balatro_deck",
         anim           = "idle",

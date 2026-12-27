@@ -122,6 +122,12 @@ AddAction("CAUTERIZE", STRINGS.ACTIONS.CAUTERIZE, function(act)
         health:DoDelta(-math.max(0, math.min(TUNING.OE_DEBUFFS.HEMORRHAGE.CAUTERIZE_DAMAGE, health.currenthealth - 1)), nil, "lighter")
     end
 
+    local lighter = act.invobject
+
+    if lighter ~= nil and lighter:IsValid() and lighter.components.fueled ~= nil then
+        lighter.components.fueled:DoDelta(-lighter.components.fueled.maxfuel * TUNING.OE_DEBUFFS.HEMORRHAGE.CAUTERIZE_FUEL_COST, doer)
+    end
+
     if target.components.talker ~= nil then
         target.components.talker:Say(target == doer and _G.GetString(doer, "ANNOUNCE_CAUTERIZE", "SELF")
         or _G.GetString(target, "ANNOUNCE_CAUTERIZED"))

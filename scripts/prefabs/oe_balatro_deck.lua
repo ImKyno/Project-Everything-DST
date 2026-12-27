@@ -373,100 +373,6 @@ local function OnDropped(inst)
     inst.AnimState:PushAnimation("idle", true)
 end
 
-local function fn()
-    local inst = CreateEntity()
-
-    inst.entity:AddTransform()
-    inst.entity:AddAnimState()
-    inst.entity:AddSoundEmitter()
-    inst.entity:AddNetwork()
-
-    MakeInventoryPhysics(inst)
-    MakeInventoryFloatable(inst, "med", 0.1, 0.8)
-
-    inst.AnimState:SetBank("balatro_deck")
-    inst.AnimState:SetBuild("balatro_deck")
-    inst.AnimState:PlayAnimation("idle", true)
-
-    inst:AddTag("weapon")
-    inst:AddTag("thrown")
-    inst:AddTag("rangedweapon")
-    inst:AddTag("balatro_deck")
-
-    inst._hand = net_uint(inst.GUID, "balatro_deck._hand", "balatrodeckhanddirty")
-
-    inst.OnGetHand = OnGetHand
-
-    inst.entity:SetPristine()
-
-    if not TheWorld.ismastersim then
-        return inst
-    end
-
-    inst._pile = {}
-    inst._history = {}
-
-    inst._throws = 0
-    inst._heldjokers = 0
-
-    inst._usejokers = true
-
-    OnRefillPile(inst)
-    OnUpdateHand(inst)
-
-    inst:AddComponent("inspectable")
-    inst:AddComponent("inventoryitem")
-
-    inst:AddComponent("equippable")
-    inst.components.equippable:SetOnEquip(OnEquip)
-    inst.components.equippable:SetOnUnequip(OnUnequip)
-    inst.components.equippable:SetOnEquipToModel(OnEquipToModel)
-
-    inst:AddComponent("finiteuses")
-    inst.components.finiteuses:SetMaxUses(TUNING.OE_BALATRO_DECK.USES)
-    inst.components.finiteuses:SetUses(TUNING.OE_BALATRO_DECK.USES)
-    inst.components.finiteuses:SetOnFinished(OnFinished)
-
-    if TUNING.OE_BALATRO_DECK.CAN_REPAIR then
-        inst:AddComponent("repairable")
-        inst.components.repairable.repairmaterial = MATERIALS.CARDS
-        inst.components.repairable.onrepaired = OnRepaired
-        inst.components.repairable.finiteusesrepairable = true
-        inst.components.repairable.noannounce = true
-
-        local _Repair = inst.components.repairable.Repair
-
-        inst.components.repairable.Repair = function(self, doer, repair_item, ...)
-            if repair_item ~= nil and repair_item.components.deckcontainer ~= nil then
-                return OnRepairWithDeck(inst, doer, repair_item.components.deckcontainer)
-            end
-
-            return _Repair(self, doer, repair_item, ...)
-        end
-    end
-
-    inst:AddComponent("weapon")
-    inst.components.weapon:SetDamage(TUNING.OE_BALATRO_DECK.DAMAGE.MIN)
-    inst.components.weapon:SetRange(TUNING.OE_BALATRO_DECK.RANGE.MIN, TUNING.OE_BALATRO_DECK.RANGE.MAX)
-    inst.components.weapon:SetProjectile("balatro_deck_card")
-    inst.components.weapon:SetOnProjectileLaunched(OnProjectileLaunched)
-
-    inst.OnGuaranteeAce = OnGuaranteeAce
-
-    inst:ListenForEvent("ondropped", OnDropped)
-    inst:ListenForEvent("onremove", OnRemoveHeldFX)
-
-    inst.OnSave = OnSave
-    inst.OnLoad = OnLoad
-
-    MakeSmallBurnable(inst, TUNING.SMALL_BURNTIME)
-    MakeSmallPropagator(inst)
-
-    MakeHauntableLaunch(inst)
-
-    return inst
-end
-
 local function OnCreateTail(thintail, colour)
     local inst = CreateEntity()
 
@@ -569,6 +475,102 @@ local function OnCardHit(inst, attacker, target)
     end
 
     inst:Remove()
+end
+
+local function fn()
+    local inst = CreateEntity()
+
+    inst.entity:AddTransform()
+    inst.entity:AddAnimState()
+    inst.entity:AddSoundEmitter()
+    inst.entity:AddNetwork()
+
+    MakeInventoryPhysics(inst)
+    MakeInventoryFloatable(inst, "med", 0.1, 0.8)
+
+    inst.AnimState:SetBank("balatro_deck")
+    inst.AnimState:SetBuild("balatro_deck")
+    inst.AnimState:PlayAnimation("idle", true)
+
+    inst:AddTag("weapon")
+    inst:AddTag("thrown")
+    inst:AddTag("rangedweapon")
+    inst:AddTag("balatro_deck")
+
+    inst._hand = net_uint(inst.GUID, "balatro_deck._hand", "balatrodeckhanddirty")
+
+    inst.OnGetHand = OnGetHand
+
+    inst.entity:SetPristine()
+
+    if not TheWorld.ismastersim then
+        return inst
+    end
+
+    inst._pile = {}
+    inst._history = {}
+
+    inst._throws = 0
+    inst._heldjokers = 0
+
+    inst._usejokers = true
+
+    OnRefillPile(inst)
+    OnUpdateHand(inst)
+
+    inst:AddComponent("inspectable")
+    inst:AddComponent("inventoryitem")
+
+    inst:AddComponent("equippable")
+    inst.components.equippable:SetOnEquip(OnEquip)
+    inst.components.equippable:SetOnUnequip(OnUnequip)
+    inst.components.equippable:SetOnEquipToModel(OnEquipToModel)
+    inst.components.equippable.dapperness = TUNING.CRAZINESS_SMALL
+    inst.components.equippable.is_magic_dapperness = true
+
+    inst:AddComponent("finiteuses")
+    inst.components.finiteuses:SetMaxUses(TUNING.OE_BALATRO_DECK.USES)
+    inst.components.finiteuses:SetUses(TUNING.OE_BALATRO_DECK.USES)
+    inst.components.finiteuses:SetOnFinished(OnFinished)
+
+    if TUNING.OE_BALATRO_DECK.CAN_REPAIR then
+        inst:AddComponent("repairable")
+        inst.components.repairable.repairmaterial = MATERIALS.CARDS
+        inst.components.repairable.onrepaired = OnRepaired
+        inst.components.repairable.finiteusesrepairable = true
+        inst.components.repairable.noannounce = true
+
+        local _Repair = inst.components.repairable.Repair
+
+        inst.components.repairable.Repair = function(self, doer, repair_item, ...)
+            if repair_item ~= nil and repair_item.components.deckcontainer ~= nil then
+                return OnRepairWithDeck(inst, doer, repair_item.components.deckcontainer)
+            end
+
+            return _Repair(self, doer, repair_item, ...)
+        end
+    end
+
+    inst:AddComponent("weapon")
+    inst.components.weapon:SetDamage(TUNING.OE_BALATRO_DECK.DAMAGE.MIN)
+    inst.components.weapon:SetRange(TUNING.OE_BALATRO_DECK.RANGE.MIN, TUNING.OE_BALATRO_DECK.RANGE.MAX)
+    inst.components.weapon:SetProjectile("balatro_deck_card")
+    inst.components.weapon:SetOnProjectileLaunched(OnProjectileLaunched)
+
+    inst.OnGuaranteeAce = OnGuaranteeAce
+
+    inst:ListenForEvent("ondropped", OnDropped)
+    inst:ListenForEvent("onremove", OnRemoveHeldFX)
+
+    inst.OnSave = OnSave
+    inst.OnLoad = OnLoad
+
+    MakeSmallBurnable(inst, TUNING.SMALL_BURNTIME)
+    MakeSmallPropagator(inst)
+
+    MakeHauntableLaunch(inst)
+
+    return inst
 end
 
 local function cardfn()

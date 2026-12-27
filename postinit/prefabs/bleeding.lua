@@ -9,6 +9,7 @@ local HEMORRHAGE    = TUNING.OE_DEBUFFS.HEMORRHAGE
 local BLEEDPROTECTION =
 {
     "armor_lunarplant",
+    "armor_lunarplant_husk",
     "armor_voidcloth",
     "armordragonfly",
     "armordreadstone",
