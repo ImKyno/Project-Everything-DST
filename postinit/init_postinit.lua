@@ -23,6 +23,7 @@ local INIT_POSTINIT_COMPONENTS =
     "combat",
     "cursable",
     "drownable",
+    "fertilizable",
     "finiteuses",
     "freezable",
     "health",
@@ -36,6 +37,7 @@ local INIT_POSTINIT_COMPONENTS =
     "playervision",
     "projectile",
     "quaker",
+    "rideable",
     "riftspawner",
     "shadowparasitemanager",
     "skinner",
@@ -58,6 +60,7 @@ local INIT_POSTINIT_PREFABS =
     "balatro_machine",
     "bat",
     "bishop",
+    "bleeding",
     "blowdart",
     "boomerang",
     "catcoon",
@@ -66,6 +69,7 @@ local INIT_POSTINIT_PREFABS =
     "chessjunk",
     "crabking",
     "daywalker2",
+    "deck_of_cards",
     "deerclops",
     "dragonfly",
     "firestaff",
@@ -128,6 +132,7 @@ local INIT_POSTINIT_SCREENS =
 
 local INIT_POSTINIT_WIDGETS =
 {
+    "bloodover",
     "chatline",
     "gogglesover",
     "healthbadge",

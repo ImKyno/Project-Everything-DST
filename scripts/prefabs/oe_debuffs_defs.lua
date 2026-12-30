@@ -1439,7 +1439,14 @@ end
 --------------------------------------------------------------------------
 local LIFESTEAL_DEBUFF_KEY = "debuff_lifesteal"
 
+-- The FX is shared, it only goes away when the last Lifesteal is over.
 local function Lifesteal_RemoveFX(owner)
+    owner._lifesteal_count = math.max(0, (owner._lifesteal_count or 0) - 1)
+
+    if owner._lifesteal_count > 0 then
+        return
+    end
+
     local fx = owner.lifestealing
 
     if fx ~= nil and fx:IsValid() then
@@ -1448,7 +1455,14 @@ local function Lifesteal_RemoveFX(owner)
 end
 
 local function Lifesteal_CreateFX(owner)
+    owner._lifesteal_count = (owner._lifesteal_count or 0) + 1
+
     if owner.lifestealing ~= nil and owner.lifestealing:IsValid() then
+        if owner.lifestealing.AnimState:IsCurrentAnimation("level1_pst") then
+            owner.lifestealing.AnimState:PlayAnimation("level1_pre")
+            owner.lifestealing.AnimState:PushAnimation("level1_loop", true)
+        end
+
         return
     end
 
@@ -1496,13 +1510,21 @@ local function Lifesteal_Apply(owner, data, debuff_duration, debuff_interval, de
                 local ticks = math.min(math.ceil(LIFESTEAL_DURATION / LIFESTEAL_INTERVAL), math.max(1, math.floor(amount)))
                 local heal = amount / ticks
                 local remaining = amount
+                local finished = false
+
+                local function OnFinished()
+                    if not finished then
+                        finished = true
+                        Lifesteal_RemoveFX(owner)
+                    end
+                end
 
                 Lifesteal_CreateFX(owner)
 
                 for i = 1, ticks do
                     owner:DoTaskInTime(i * LIFESTEAL_INTERVAL, function()
                         if not owner:IsValid() or owner.components.health == nil or owner.components.health:IsDead() then
-                            Lifesteal_RemoveFX(owner)
+                            OnFinished()
 
                             return
                         end
@@ -1510,7 +1532,7 @@ local function Lifesteal_Apply(owner, data, debuff_duration, debuff_interval, de
                         local health = owner.components.health
 
                         if remaining <= 0 or not health:IsHurt() then
-                            Lifesteal_RemoveFX(owner)
+                            OnFinished()
 
                             return
                         end
@@ -1523,7 +1545,7 @@ local function Lifesteal_Apply(owner, data, debuff_duration, debuff_interval, de
                         end
 
                         if remaining <= 0 or not health:IsHurt() or i == ticks then
-                            Lifesteal_RemoveFX(owner)
+                            OnFinished()
                         end
                     end)
                 end
@@ -1540,6 +1562,587 @@ local function Lifesteal_Apply(owner, data, debuff_duration, debuff_interval, de
             end
         end
     end
+end
+
+--------------------------------------------------------------------------
+-- Bleeding Debuff
+--------------------------------------------------------------------------
+local BLEEDING_DEBUFF_KEY = "debuff_bleeding"
+
+local BLEEDING_MODIFIER = TUNING.OE_DEBUFFS.BLEEDING.MODIFIER
+local BLEEDING_INTERVAL = TUNING.OE_DEBUFFS.BLEEDING.INTERVAL
+local BLEEDING_DURATION = TUNING.OE_DEBUFFS.BLEEDING.DURATION
+local BLEEDING_MAX_STACKS = TUNING.OE_DEBUFFS.BLEEDING.MAX_STACKS
+local BLEEDING_ALLOWED_PREFABS = TUNING.OE_DEBUFFS.BLEEDING.ALLOWED_PREFABS
+local BLEEDING_TAGS_BLACKLIST = TUNING.OE_DEBUFFS.BLEEDING.TAGS_BLACKLIST
+local BLEEDING_PREFABS_BLACKLIST = TUNING.OE_DEBUFFS.BLEEDING.PREFABS_BLACKLIST
+
+-- The bleedimmune flag and the nobleed tag blocks it no matter what, even for the allowed prefabs.
+-- Use bleedimmune whenever possible for players since the game has a tag limit, the nobleed tag is meant for creatures.
+local function Bleeding_CanBleed(target)
+    if target == nil or target.bleedimmune or target:HasTag("nobleed") then
+        return false
+    end
+
+    if table.contains(BLEEDING_ALLOWED_PREFABS, target.prefab) then
+        return true
+    end
+
+    return IsLifeDrainable(target)
+    and not target:HasAnyTag(BLEEDING_TAGS_BLACKLIST)
+    and not table.contains(BLEEDING_PREFABS_BLACKLIST, target.prefab)
+end
+
+-- Armors only prevent new stacks, they don't stop what is already active.
+local function Bleeding_IsProtected(target)
+    return target.components.inventory ~= nil and target.components.inventory:EquipHasTag("bleedprotection") == true
+end
+
+local function Bleeding_UpdateFX(target, data)
+    if data ~= nil and data.fx ~= nil and data.fx:IsValid() then
+        data.fx:SetFXLevel(#data.tasks)
+    end
+end
+
+-- Mounts are hidden while someone is riding them, so the rider shows the effect instead.
+local function Bleeding_GetFXParent(target)
+    local rider = target.components.rideable ~= nil and target.components.rideable:GetRider() or nil
+
+    return rider ~= nil and rider:IsValid() and rider or target
+end
+
+local function Bleeding_CreateFX(target, data)
+    if data.fx ~= nil and data.fx:IsValid() then
+        data.fx:KillFX()
+    end
+
+    data.fx = SpawnPrefab(data.fxprefab)
+
+    if data.fx ~= nil then
+        data.fx:StartFX(target, Bleeding_GetFXParent(target))
+    end
+
+    Bleeding_UpdateFX(target, data)
+end
+
+-- Shared by Bleeding and Hemorrhage.
+local function Bleeding_CreateData(target, fxprefab, onremove)
+    local data = { tasks = {}, fx = nil, fxprefab = fxprefab }
+
+    data.deathfn = function()
+        onremove(target)
+    end
+
+    data.riderchangedfn = function()
+        Bleeding_CreateFX(target, data)
+    end
+
+    target:ListenForEvent("death", data.deathfn)
+    target:ListenForEvent("riderchanged", data.riderchangedfn)
+
+    return data
+end
+
+local function Bleeding_GetAttacker(data)
+    return data.attacker ~= nil and data.attacker:IsValid() and data.attacker or nil
+end
+
+local function Bleeding_RunCustomFn(target, data, entry, name)
+    local custom_data = entry.custom_data
+
+    if custom_data ~= nil and custom_data[name] ~= nil and target:IsValid() then
+        custom_data[name](target, Bleeding_GetAttacker(data), custom_data)
+    end
+end
+
+local function Bleeding_ClearData(target, data)
+    for _, entry in ipairs(data.tasks) do
+        if entry.task ~= nil then
+            entry.task:Cancel()
+        end
+    end
+
+    if data.ticktask ~= nil then
+        data.ticktask:Cancel()
+    end
+
+    if data.fx ~= nil and data.fx:IsValid() then
+        data.fx:KillFX()
+    end
+
+    target:RemoveEventCallback("death", data.deathfn)
+    target:RemoveEventCallback("riderchanged", data.riderchangedfn)
+end
+
+-- Each stack can have its own damage.
+local function Bleeding_GetStacksDamage(data, default_damage)
+    local damage = 0
+
+    if data ~= nil then
+        for _, entry in ipairs(data.tasks) do
+            damage = damage + (entry.custom_data ~= nil and entry.custom_data.damage or default_damage)
+        end
+    end
+
+    return damage
+end
+
+-- Without a duration the stack never ends.
+local function Bleeding_AddStacks(target, data, stacks, max_stacks, duration, custom_data, onremovestack)
+    local added, removed = {}, {}
+
+    for i = 1, math.min(stacks, max_stacks) do
+        if #data.tasks >= max_stacks then
+            local oldest = table.remove(data.tasks, 1)
+
+            if oldest.task ~= nil then
+                oldest.task:Cancel()
+            end
+
+            table.insert(removed, oldest)
+        end
+
+        local entry = { custom_data = custom_data }
+
+        if duration ~= nil then
+            entry.expires = GetTime() + duration
+            entry.task = target:DoTaskInTime(duration, onremovestack, data, entry)
+        end
+
+        table.insert(data.tasks, entry)
+        table.insert(added, entry)
+    end
+
+    Bleeding_UpdateFX(target, data)
+
+    for _, entry in ipairs(removed) do
+        Bleeding_RunCustomFn(target, data, entry, "onremovefn")
+    end
+
+    for _, entry in ipairs(added) do
+        Bleeding_RunCustomFn(target, data, entry, "onapplyfn")
+    end
+end
+
+-- Without an entry it removes the oldest stack.
+local function Bleeding_RemoveEntry(target, data, entry)
+    for i, v in ipairs(data.tasks) do
+        if entry == nil or v == entry then
+            table.remove(data.tasks, i)
+
+            if v.task ~= nil then
+                v.task:Cancel()
+            end
+
+            Bleeding_UpdateFX(target, data)
+            Bleeding_RunCustomFn(target, data, v, "onremovefn")
+
+            return
+        end
+    end
+end
+
+-- Functions and tables from the custom data can't be saved.
+local function Bleeding_GetStacksSaveData(data)
+    if data == nil then
+        return nil
+    end
+
+    local stacks = {}
+
+    for _, entry in ipairs(data.tasks) do
+        local remaining = entry.expires ~= nil and entry.expires - GetTime() or nil
+
+        if remaining == nil or remaining > 0 then
+            local custom_data
+
+            for k, v in pairs(entry.custom_data or {}) do
+                if type(v) == "number" or type(v) == "string" or type(v) == "boolean" then
+                    custom_data = custom_data or {}
+                    custom_data[k] = v
+                end
+            end
+
+            table.insert(stacks, { remaining = remaining, custom_data = custom_data })
+        end
+    end
+
+    return #stacks > 0 and { stacks = stacks } or nil
+end
+
+-- Player only, used by the arrow in the healthbadge widget.
+local function Bleeding_UpdateNetVar(target)
+    if target.isbleeding ~= nil then
+        target.isbleeding:set(target._bleeding_data ~= nil or target._hemorrhage_data ~= nil)
+    end
+
+    if target.ishemorrhaging ~= nil then
+        target.ishemorrhaging:set(target._hemorrhage_data ~= nil)
+    end
+end
+
+local function Bleeding_Remove(target)
+    if target == nil then
+        return
+    end
+
+    local data = target._bleeding_data
+
+    if data == nil then
+        return
+    end
+
+    Bleeding_ClearData(target, data)
+
+    target._bleeding_data = nil
+
+    Bleeding_UpdateNetVar(target)
+
+    for _, entry in ipairs(data.tasks) do
+        Bleeding_RunCustomFn(target, data, entry, "onremovefn")
+    end
+
+    target:PushEvent("onstopbleeding")
+end
+
+local function Bleeding_RemoveStack(target, data, entry)
+    if target == nil or not target:IsValid() then
+        return
+    end
+
+    if data == nil or target._bleeding_data ~= data then
+        return
+    end
+
+    if #data.tasks > 1 then
+        Bleeding_RemoveEntry(target, data, entry)
+    else
+        Bleeding_Remove(target)
+    end
+end
+
+-- Damage over time, it doesn't interrupt the target and does not counts as an attack.
+local function Bleeding_DealDamage(target, data, damage, key)
+    local health = target.components.health
+
+    if health == nil or health:IsDead() or health:IsInvincible() then
+        return false
+    end
+
+    if damage > 0 then
+        local attacker = Bleeding_GetAttacker(data)
+
+        health:DoDelta(-damage, true, key, nil, attacker)
+
+        if health:IsDead() then
+            if attacker ~= nil then
+                attacker:PushEvent("killed", { victim = target, attacker = attacker })
+            end
+
+            return false
+        end
+    end
+
+    return true
+end
+
+local function Bleeding_RunTickFns(target, data)
+    local entries = {}
+
+    for _, entry in ipairs(data.tasks) do
+        table.insert(entries, entry)
+    end
+
+    for _, entry in ipairs(entries) do
+        -- The effect of a previous stack may have cured or killed the target.
+        if table.contains(data.tasks, entry) and (target._bleeding_data == data or target._hemorrhage_data == data) then
+            Bleeding_RunCustomFn(target, data, entry, "ontickfn")
+        end
+    end
+end
+
+local function Bleeding_OnTick(target, data)
+    if Bleeding_DealDamage(target, data, Bleeding_GetStacksDamage(data, BLEEDING_MODIFIER), BLEEDING_DEBUFF_KEY) then
+        Bleeding_RunTickFns(target, data)
+    end
+end
+
+-- custom_data is optional and can have anything, it's given to its own functions. These are the ones used here:
+-- duration   - Duration of the stack.
+-- damage     - Damage of the stack.
+-- onapplyfn  - function(target, attacker, custom_data) When the stack is applied.
+-- ontickfn   - function(target, attacker, custom_data) Each time the stack deals damage.
+-- onremovefn - function(target, attacker, custom_data) When the stack ends, is replaced or cured.
+local function Bleeding_Apply(target, attacker, duration, extra_stacks, ignoreprotection, custom_data)
+    if target == nil or not target:IsValid() then
+        return
+    end
+
+    if target.components.health == nil or target.components.health:IsDead() or not Bleeding_CanBleed(target) then
+        return
+    end
+
+    if not ignoreprotection and Bleeding_IsProtected(target) then
+        return
+    end
+
+    local data = target._bleeding_data
+
+    if data == nil then
+        data = Bleeding_CreateData(target, "debuff_bleeding_fx", Bleeding_Remove)
+
+        target._bleeding_data = data
+
+        Bleeding_UpdateNetVar(target)
+        Bleeding_CreateFX(target, data)
+
+        data.ticktask = target:DoPeriodicTask(BLEEDING_INTERVAL, Bleeding_OnTick, nil, data)
+
+        target:PushEvent("onstartbleeding")
+    end
+
+    data.attacker = attacker or data.attacker
+
+    duration = duration or (custom_data ~= nil and custom_data.duration) or BLEEDING_DURATION
+
+    Bleeding_AddStacks(target, data, 1 + (extra_stacks or 0), BLEEDING_MAX_STACKS, duration, custom_data, Bleeding_RemoveStack)
+end
+
+local function Bleeding_GetStacks(target)
+    if target == nil then
+        return 0
+    end
+
+    local data = target._bleeding_data
+
+    return data ~= nil and #data.tasks or 0
+end
+
+local function Bleeding_IsBleeding(target)
+    return Bleeding_GetStacks(target) > 0
+end
+
+local function Bleeding_GetModifier(target)
+    return Bleeding_GetStacksDamage(target ~= nil and target._bleeding_data or nil, BLEEDING_MODIFIER)
+end
+
+local function Bleeding_GetMaxStacks()
+    return BLEEDING_MAX_STACKS
+end
+
+local function Bleeding_GetDuration()
+    return BLEEDING_DURATION
+end
+
+local function Bleeding_GetSaveData(target)
+    return Bleeding_GetStacksSaveData(target._bleeding_data)
+end
+
+local function Bleeding_SetSaveData(inst)
+    AddDebuffPersistence(inst, "bleeding", function(target)
+        return Bleeding_GetSaveData(target)
+    end, function(target, saved)
+        if type(saved) ~= "table" or type(saved.stacks) ~= "table" then
+            return
+        end
+
+        for _, saved_stack in ipairs(saved.stacks) do
+            -- Older saves only have the remaining time.
+            if type(saved_stack) == "number" then
+                saved_stack = { remaining = saved_stack }
+            end
+
+            if type(saved_stack) == "table" and type(saved_stack.remaining) == "number" and saved_stack.remaining > 0 then
+                Bleeding_Apply(target, nil, saved_stack.remaining, nil, true, saved_stack.custom_data)
+            end
+        end
+    end)
+end
+
+--------------------------------------------------------------------------
+-- Hemorrhage Debuff
+-- Stronger variant of Bleeding, never ends unless the target uses one of the cures.
+--------------------------------------------------------------------------
+local HEMORRHAGE_DEBUFF_KEY = "debuff_hemorrhage"
+
+local HEMORRHAGE_MODIFIER = TUNING.OE_DEBUFFS.HEMORRHAGE.MODIFIER
+local HEMORRHAGE_INTERVAL = TUNING.OE_DEBUFFS.HEMORRHAGE.INTERVAL
+local HEMORRHAGE_MAX_STACKS = TUNING.OE_DEBUFFS.HEMORRHAGE.MAX_STACKS
+local HEMORRHAGE_PREFABS_BLACKLIST = TUNING.OE_DEBUFFS.HEMORRHAGE.PREFABS_BLACKLIST
+local HEMORRHAGE_ENRAGED_BLACKLIST = TUNING.OE_DEBUFFS.HEMORRHAGE.ENRAGED_BLACKLIST
+
+-- Whatever can't bleed can't have Hemorrhage either, but the opposite is possible.
+local function Hemorrhage_CanHemorrhage(target)
+    if not Bleeding_CanBleed(target) or target.hemorrhageimmune or target:HasTag("nohemorrhage") then
+        return false
+    end
+
+    if (target.enraged or target.rage or target.isenraged)
+    and table.contains(HEMORRHAGE_ENRAGED_BLACKLIST, target.prefab) then
+        return false
+    end
+
+    return not table.contains(HEMORRHAGE_PREFABS_BLACKLIST, target.prefab)
+end
+
+local function Hemorrhage_Remove(target)
+    if target == nil then
+        return
+    end
+
+    local data = target._hemorrhage_data
+
+    if data == nil then
+        return
+    end
+
+    Bleeding_ClearData(target, data)
+
+    target._hemorrhage_data = nil
+
+    Bleeding_UpdateNetVar(target)
+
+    for _, entry in ipairs(data.tasks) do
+        Bleeding_RunCustomFn(target, data, entry, "onremovefn")
+    end
+
+    target:PushEvent("onstophemorrhage")
+end
+
+-- Only used by stacks that have a custom duration.
+local function Hemorrhage_RemoveStack(target, data, entry)
+    if target == nil or not target:IsValid() then
+        return
+    end
+
+    if data == nil or target._hemorrhage_data ~= data then
+        return
+    end
+
+    if #data.tasks > 1 then
+        Bleeding_RemoveEntry(target, data, entry)
+    else
+        Hemorrhage_Remove(target)
+    end
+end
+
+-- Removes all stacks of both Bleeding and Hemorrhage.
+local function Bleeding_Cure(target)
+    Bleeding_Remove(target)
+    Hemorrhage_Remove(target)
+end
+
+-- They may become enraged while it's active.
+local function Hemorrhage_OnTick(target, data)
+    if not Hemorrhage_CanHemorrhage(target) then
+        Hemorrhage_Remove(target)
+
+        return
+    end
+
+    if Bleeding_DealDamage(target, data, Bleeding_GetStacksDamage(data, HEMORRHAGE_MODIFIER), HEMORRHAGE_DEBUFF_KEY) then
+        Bleeding_RunTickFns(target, data)
+    end
+end
+
+-- custom_data works like the one from Bleeding, but the stack only ends if it has a duration.
+local function Hemorrhage_Apply(target, attacker, extra_stacks, ignoreprotection, custom_data)
+    if target == nil or not target:IsValid() then
+        return
+    end
+
+    if target.components.health == nil or target.components.health:IsDead() or not Hemorrhage_CanHemorrhage(target) then
+        return
+    end
+
+    if not ignoreprotection and Bleeding_IsProtected(target) then
+        return
+    end
+
+    local data = target._hemorrhage_data
+
+    if data == nil then
+        data = Bleeding_CreateData(target, "debuff_hemorrhage_fx", Hemorrhage_Remove)
+
+        target._hemorrhage_data = data
+
+        Bleeding_UpdateNetVar(target)
+        Bleeding_CreateFX(target, data)
+
+        data.ticktask = target:DoPeriodicTask(HEMORRHAGE_INTERVAL, Hemorrhage_OnTick, nil, data)
+
+        target:PushEvent("onstarthemorrhage")
+    end
+
+    data.attacker = attacker or data.attacker
+
+    local duration = custom_data ~= nil and custom_data.duration or nil
+    local stacks = 1 + (extra_stacks or 0)
+
+    -- Default stacks never end, so they can't push out a stronger one.
+    if custom_data == nil then
+        stacks = math.min(stacks, HEMORRHAGE_MAX_STACKS - #data.tasks)
+    end
+
+    Bleeding_AddStacks(target, data, stacks, HEMORRHAGE_MAX_STACKS, duration, custom_data, Hemorrhage_RemoveStack)
+end
+
+local function Hemorrhage_GetStacks(target)
+    if target == nil then
+        return 0
+    end
+
+    local data = target._hemorrhage_data
+
+    return data ~= nil and #data.tasks or 0
+end
+
+local function Hemorrhage_IsHemorrhaging(target)
+    return Hemorrhage_GetStacks(target) > 0
+end
+
+local function Hemorrhage_GetModifier(target)
+    return Bleeding_GetStacksDamage(target ~= nil and target._hemorrhage_data or nil, HEMORRHAGE_MODIFIER)
+end
+
+local function Hemorrhage_GetMaxStacks()
+    return HEMORRHAGE_MAX_STACKS
+end
+
+local function Hemorrhage_GetSaveData(target)
+    return Bleeding_GetStacksSaveData(target._hemorrhage_data)
+end
+
+local function Hemorrhage_SetSaveData(inst)
+    AddDebuffPersistence(inst, "hemorrhage", function(target)
+        return Hemorrhage_GetSaveData(target)
+    end, function(target, saved)
+        if type(saved) ~= "table" then
+            return
+        end
+
+        -- Older saves only have the number of stacks.
+        if type(saved.stacks) == "number" and saved.stacks > 0 then
+            Hemorrhage_Apply(target, nil, saved.stacks - 1, true)
+
+            return
+        end
+
+        if type(saved.stacks) ~= "table" then
+            return
+        end
+
+        for _, saved_stack in ipairs(saved.stacks) do
+            local custom_data = saved_stack.custom_data
+
+            if saved_stack.remaining ~= nil then
+                custom_data = custom_data or {}
+                custom_data.duration = saved_stack.remaining
+            end
+
+            Hemorrhage_Apply(target, nil, nil, true, custom_data)
+        end
+    end)
 end
 
 return
@@ -1631,4 +2234,40 @@ return
     -- Lifesteal Debuff.
     LIFESTEAL_DEBUFF_KEY          = LIFESTEAL_DEBUFF_KEY,
     Lifesteal_Apply               = Lifesteal_Apply,
+
+    -- Bleeding Debuff.
+    BLEEDING_DEBUFF_KEY           = BLEEDING_DEBUFF_KEY,
+    BLEEDING_MODIFIER             = BLEEDING_MODIFIER,
+    BLEEDING_INTERVAL             = BLEEDING_INTERVAL,
+    BLEEDING_DURATION             = BLEEDING_DURATION,
+    BLEEDING_MAX_STACKS           = BLEEDING_MAX_STACKS,
+    Bleeding_Remove               = Bleeding_Remove,
+    Bleeding_Cure                 = Bleeding_Cure,
+    Bleeding_RemoveStack          = Bleeding_RemoveStack,
+    Bleeding_Apply                = Bleeding_Apply,
+    Bleeding_CanBleed             = Bleeding_CanBleed,
+    Bleeding_IsProtected          = Bleeding_IsProtected,
+    Bleeding_GetStacks            = Bleeding_GetStacks,
+    Bleeding_IsBleeding           = Bleeding_IsBleeding,
+    Bleeding_GetModifier          = Bleeding_GetModifier,
+    Bleeding_GetMaxStacks         = Bleeding_GetMaxStacks,
+    Bleeding_GetDuration          = Bleeding_GetDuration,
+    Bleeding_GetSaveData          = Bleeding_GetSaveData,
+    Bleeding_SetSaveData          = Bleeding_SetSaveData,
+
+    -- Hemorrhage Debuff.
+    HEMORRHAGE_DEBUFF_KEY         = HEMORRHAGE_DEBUFF_KEY,
+    HEMORRHAGE_MODIFIER           = HEMORRHAGE_MODIFIER,
+    HEMORRHAGE_INTERVAL           = HEMORRHAGE_INTERVAL,
+    HEMORRHAGE_MAX_STACKS         = HEMORRHAGE_MAX_STACKS,
+    Hemorrhage_Remove             = Hemorrhage_Remove,
+    Hemorrhage_RemoveStack        = Hemorrhage_RemoveStack,
+    Hemorrhage_Apply              = Hemorrhage_Apply,
+    Hemorrhage_CanHemorrhage      = Hemorrhage_CanHemorrhage,
+    Hemorrhage_GetStacks          = Hemorrhage_GetStacks,
+    Hemorrhage_IsHemorrhaging     = Hemorrhage_IsHemorrhaging,
+    Hemorrhage_GetModifier        = Hemorrhage_GetModifier,
+    Hemorrhage_GetMaxStacks       = Hemorrhage_GetMaxStacks,
+    Hemorrhage_GetSaveData        = Hemorrhage_GetSaveData,
+    Hemorrhage_SetSaveData        = Hemorrhage_SetSaveData,
 }

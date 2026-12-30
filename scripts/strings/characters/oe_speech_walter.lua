@@ -22,6 +22,20 @@ WALTER.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Let's see if you can dodge this!",
 }
 
+WALTER.ANNOUNCE_BLEEDING_START = "I'm bleeding! Don't panic, I know first aid!"
+WALTER.ANNOUNCE_BLEEDING_STOP = "The bleeding stopped, just like in the handbook!"
+
+WALTER.ANNOUNCE_HEMORRHAGE_START = "This is serious! I need a real treatment!"
+WALTER.ANNOUNCE_HEMORRHAGE_LOOP =
+{
+    "Don't worry, Woby... I'll be fine... I think.",
+    "Page twelve: apply a bandage. I need a bandage!",
+    "I'm starting to feel dizzy...",
+}
+WALTER.ANNOUNCE_HEMORRHAGE_STOP = "First aid badge, here I come!"
+
+WALTER.ANNOUNCE_CAUTERIZED = "Ow! That's not in the handbook, but thanks, Willow!"
+
 WALTER.DESCRIBE.SLINGSHOTAMMO_EXECUTE = "There's no coming back from this one."
 WALTER.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = "It's like having a guardian angel!"
 WALTER.DESCRIBE.SLINGSHOT_BAND_BEARGER = "Fluffy and comfortable!"
@@ -167,3 +181,5 @@ WALTER.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
 }
 
 WALTER.DESCRIBE.MONKEYQUEENCROWNHAT = "I wonder if there's a royal monkey scout troop."
+
+WALTER.DESCRIBE.BALATRO_DECK = "Woby always knows when I'm bluffing."

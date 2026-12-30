@@ -14,10 +14,11 @@ TUNING.OE_IS_IAS_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-1467214795
 TUNING.OE_IS_APO_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-2174681153") or _G.KnownModIndex:IsModEnabledAny("The-Apparels-Overload") -- Apparels Overload.
 TUNING.OE_IS_HOF_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-2334209327") or _G.KnownModIndex:IsModEnabledAny("Heap-of-Foods-Workshop-Main") -- Heap of Foods.
 TUNING.OE_IS_BWB_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3360553731") -- Beneath the World Below.
-TUNING.OE_IS_CLT_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3360553731") -- Celestial Tools.
+TUNING.OE_IS_CLT_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-2456874720") -- Celestial Tools.
 TUNING.OE_IS_TWL_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-3383047161") -- The Winterlands.
+TUNING.OE_IS_UCM_ENABLED = _G.KnownModIndex:IsModEnabledAny("workshop-2039181790") -- Uncompromising Mode.
 
-TUNING.OE_EQUIPSLOTS_RESCALE = TUNING.OE_IS_ABC_ENABLED or TUNING.OE_IS_IAS_ENABLED and 0.02 or 0.07
+TUNING.OE_EQUIPSLOTS_RESCALE = (TUNING.OE_IS_ABC_ENABLED or TUNING.OE_IS_IAS_ENABLED) and 0.02 or 0.07
 
 TUNING.OE_RECIPES_TO_REMOVE =
 {
@@ -109,11 +110,23 @@ TUNING.OE_MISC =
         {
             CHANCE = 1 / 84,
         },
+
+        -- Same weight as the green gem in both of their loot tables.
+        WORM_MEGABOSS =
+        {
+            CHANCE_SEGMENT = 1.5 / 15.5,
+            CHANCE_DEATH = 1.5 / 7.5,
+        },
     },
 
     GEARS =
     {
         REPAIR_VALUE = 10 / 2,
+    },
+
+    PLAYING_CARD =
+    {
+        REPAIR_VALUE = 4, -- Per card, 27 cards for a full repair.
     },
 
     WAGPUNK_BITS =
@@ -243,6 +256,174 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
     {
         THRESHOLD = 0.25,
         DURATION = 10,
+    },
+
+    BLEEDING =
+    {
+        MODIFIER = 2, -- Damage per stack.
+        INTERVAL = 1,
+        DURATION = 10,
+        MAX_STACKS = 3,
+        HUD_INTERVAL = 5,
+
+        CHANCE =
+        {
+            MOBS = 1,
+            WEAPONS = 1,
+            TRAPS = 1,
+        },
+
+        -- Mobs, weapons, traps and cures from other mods are added in postinit/mods.
+        -- states          - Only these attacks cause Bleeding, otherwise all of their melee attacks do.
+        -- devoured        - Only while chewing someone that was eaten.
+        -- ranged          - Only their ranged attacks, without this flag ranged attacks never cause Bleeding.
+        -- hemorrhage      - Causes Hemorrhage instead of Bleeding, also works for weapons and traps.
+        -- onland          - Only while they are out of the water.
+        -- aporkalypse     - Only during the Aporkalypse.
+        -- hemorrhagelevel - For weapons that level up, causes Hemorrhage from this level onwards.
+        -- projectile      - For weapons that throw something else, use the prefab of what is thrown.
+        -- mine            - For traps that blame their damage on someone else, applied when they snap.
+        -- data            - Custom data for the stacks, like { duration = 5, damage = 4 }.
+        MOBS =
+        {
+            bat_boss            = {},
+            bat_boss_shadow     = { hemorrhage = true },
+            claywarg            = {},
+            gingerbreadwarg     = {},
+            klaus               = {},
+            minotaur            = { states = { "attack", "bite" } },
+            monkey              = {},
+            mutatedhound        = {},
+            mutatedwarg         = { hemorrhage = true },
+            rocky_boss          = { states = { "snip_attack" } },
+            rocky_boss_shadow   = { hemorrhage = true, states = { "snip_attack" } },
+            shadow_rook         = { hemorrhage = true },
+            shadowthrall_horns  = { hemorrhage = true, devoured = true },
+            shadowthrall_mouth  = { states = { "bite_loop", "bite_final", "shrouden_bite", "shrouden_bite_loop", "shrouden_bite_final", "stealth_bite" } },
+            shark               = {},
+            slurtle             = {},
+            spider_dropper      = {},
+            spider_hider        = {},
+            spider_spitter      = {},
+            spider_water        = {},
+            spiderqueen         = {},
+            tentacle            = {},
+            walrus              = { ranged = true },
+            warg                = {},
+            warglet             = {},
+            worm                = {},
+            worm_boss           = { hemorrhage = true, devoured = true },
+            worm_boss_shadow    = { hemorrhage = true, devoured = true },
+            yots_worm           = {},
+        },
+
+        WEAPONS =
+        {
+            glasscutter         = {},
+            ruins_bat           = {},
+            shadow_battleaxe    = { hemorrhagelevel = 4 },
+            shieldofterror      = {},
+            sword_lunarplant    = {},
+            tentaclespike       = {},
+            whip                = {},
+        },
+
+        TRAPS =
+        {
+            bramblefx_trap      = {}, -- The spikes from the Bramble Trap.
+            trap_teeth          = {},
+            trap_teeth_maxwell  = {}, -- This is unused but who knows.
+        },
+
+        ALLOWED_PREFABS = {},
+
+        TAGS_BLACKLIST =
+        {
+            "mech",
+            "leif",
+            "tree",
+            "chess",
+            "rocky",
+            "ghost",
+            "insect",
+            "shadow",
+            "shadowminion",
+            "shadowchesspiece",
+            "stalker",
+            "stalkerminion",
+            "shadowthrall",
+            "shadowboss",
+            "soulless",
+            "birchnutdrake",
+            "birchnutdrakeally",
+            "plantcreature",
+        },
+
+        PREFABS_BLACKLIST =
+        {
+            "crabking",
+            "eyeturret",
+            "alterguardian_phase1",
+            "alterguardian_phase2",
+            "alterguardian_phase3",
+            "alterguardian_phase1_lunarrift",
+            "alterguardian_phase4_lunarrift",
+            "wagboss_robot",
+            "vault_pillar_guard",
+            "vault_crawler",
+            "worm_boss",
+            "worm_boss_dirt", -- This is what actually gets hit when attacking.
+        },
+    },
+
+    HEMORRHAGE =
+    {
+        MODIFIER = 3, -- Damage per stack, never ends.
+        INTERVAL = 5,
+        MAX_STACKS = 3,
+        TALK_INTERVAL = 15,
+        CAUTERIZE_DAMAGE = 10,
+        CAUTERIZE_FUEL_COST = 0.20,
+
+        -- These items remove all stacks of Bleeding and Hemorrhage. Hemorrhage never ends without them.
+        CURES =
+        {
+            "bandage",
+            "compostwrap",
+            "ghostlyelixir_fastregen",
+            "healingsalve",
+            "healingsalve_acid",
+            "healingsalve_fumarole",
+            "mosquitomermsalve",
+            "pocketwatch_heal",
+            "spider_healer_item",
+            "tillweedsalve",
+        },
+
+        -- Same as above if who is using it has the skill, otherwise they only remove Bleeding.
+        SKILL_CURES =
+        {
+            bandage_butterflywings = "walter_camp_firstaid",
+        },
+
+        -- Immune only to Hemorrhage, they can still have Bleeding if nothing else blocks it.
+        PREFABS_BLACKLIST =
+        {
+            "bat_boss_shadow",
+            "mutatedbearger",
+            "mutateddeerclops",
+            "sharkboi",
+            "toadstool_dark",
+            "worm_boss_shadow",
+            "worm_boss_shadow_dirt",
+        },
+
+        -- Same as above but only while they are enraged.
+        ENRAGED_BLACKLIST =
+        {
+            "klaus",
+            "dragonfly",
+        },
     },
 }
 
@@ -385,7 +566,7 @@ TUNING.OE_ACCESSORIES =
             GLASSED = 1,
         },
 
-        PREFAB_BLACKLIST =
+        PREFABS_BLACKLIST =
         {
             "alterguardian_phase1",
             "alterguardian_phase2",
@@ -725,7 +906,7 @@ TUNING.OE_WX78_MODULES =
         LOOT =
         {
             CHANCE = 0.10,
-            MODIFIER = 1.5,
+            MODIFIER = 2.5,
         },
     },
 }
@@ -1511,4 +1692,282 @@ TUNING.OE_SHADOWLUNGER =
 
     DAMAGE = 10,
     DAMAGE_MULT = 1,
+}
+
+TUNING.OE_BALATRO_DECK =
+{
+    CAN_REPAIR = true,
+
+    USES = 108, -- One per card, two full decks with their jokers.
+    SPEED = 25,
+    JOKERS_PER_DECK = 2,
+
+    TRADE =
+    {
+        CARDS = 52, -- Size of the deck that JIMBO wants.
+        LINE_DURATION = 3,
+        CAMERA_DISTANCE = 18,
+        CAMERA_RANGE_MIN = 8,
+        CAMERA_RANGE_MAX = 15,
+    },
+
+    RANGE =
+    {
+        MIN = 10,
+        MAX = 12,
+    },
+
+    DAMAGE =
+    {
+        MIN = 34, -- Two.
+        MAX = 51, -- Aces and Jokers.
+    },
+
+    DIAMONDS =
+    {
+        COLDNESS = 0.15,
+    },
+
+    KNOCKBACK =
+    {
+        STRENGTH = 0.6,
+        STRENGTH_PER_POWER = 0.05,
+        SHOVE_SPEED = 12, -- Creatures without a knockback animation.
+        SHOVE_DURATION = 0.25,
+        COLLISION_RADIUS = 1.5,
+        COLLISION_DAMAGE = 17,
+    },
+
+    HEARTS =
+    {
+        HEAL = 1,
+        HEAL_PER_POWER = 0.5,
+        DURATION = 3,
+        INTERVAL = 0.5,
+    },
+
+    RANKS =
+    {
+        PAIR_MULT = 0.5,
+
+        JUMP_RADIUS = 6,
+        JUMP_MULT = 0.5,
+
+        SHOCK_DAMAGE = 20,
+
+        SPEED_MULT = 1.25,
+        SPEED_DURATION = 20,
+
+        JACKPOT_CHANCE = 0.01, -- Not affected by Luck.
+        JACKPOT_DAMAGE = 777, -- Not affected by damage multipliers.
+
+        WOUNDED_PERCENT = 0.35,
+        WOUNDED_MULT = 1,
+
+        BURST_RADIUS = 3,
+        BURST_MULT = 0.6,
+
+        SILENCE_DURATION = 5,
+
+        COURT_RADIUS = 4,
+
+        DECREE_HEAL_MULT = 2, -- Lifesteal doesn't have stacks.
+    },
+
+    ACES =
+    {
+        EXECUTE_PERCENT = 0.40,
+        EXECUTE_DAMAGE = 75,
+
+        FREEZE_RADIUS = 4,
+        FREEZE_COLDNESS = 10,
+
+        SLEEP_RADIUS = 4,
+        SLEEPINESS = 10,
+        SLEEP_DURATION = 15,
+
+        HEAL = 40,
+        HEAL_RADIUS = 12,
+        HEAL_DURATION = 5,
+        HEAL_INTERVAL = 0.5,
+    },
+
+    JOKERS =
+    {
+        WILSON =
+        {
+            RADIUS = 4,
+            DAMAGE = 51,
+            CHANCE = 0.60,
+
+            LOOT =
+            {
+                goldnugget      = 3,
+                nightmarefuel   = 1,
+                gears           = 0.8,
+                bluegem         = 0.8,
+                redgem          = 0.8,
+                moonrocknugget  = 0.6,
+                honeycomb       = 0.6,
+                houndstooth     = 0.6,
+                purplegem       = 0.2,
+                livinglog       = 0.2,
+                tentaclespots   = 0.2,
+            },
+        },
+
+        WILLOW =
+        {
+            RADIUS = 4.5,
+            DAMAGE = 51,
+        },
+
+        WOLFGANG =
+        {
+            RADIUS = 4.5,
+            DAMAGE = 75,
+            DAMAGE_MIGHTY = 150, -- At 100% Mightiness.
+            MIGHTINESS = 30,
+        },
+
+        WENDY =
+        {
+            RADIUS = 6,
+            DAMAGE = 34,
+            DURATION = 15,
+            VEX_MULT = 1.30,
+            ABIGAIL_HEAL = 200,
+        },
+
+        WX78 =
+        {
+            RADIUS = 8,
+            DAMAGE = 30,
+            JUMPS = 15,
+            INTERVAL = 0.1,
+        },
+
+        WICKERBOTTOM =
+        {
+            BOOKS = 2,
+            RADIUS = 5,
+
+            LIGHTNINGS = 4,
+            LIGHTNING_DAMAGE = 30,
+
+            TENTACLES = 4,
+
+            SLEEPINESS = 10,
+            SLEEP_DURATION = 15,
+
+            BEES = 4,
+            BEES_DURATION = 30,
+
+            COLDNESS = 10,
+
+            WEB_DURATION = 15,
+        },
+
+        WOODIE =
+        {
+            DAMAGE = { 34, 34, 51 },
+            LEIF_MULT = 2,
+        },
+
+        WES =
+        {
+            RADIUS = 6,
+            DURATION = 5,
+            SANITY = -20,
+            BOX_SCALE = 1.6,
+            BACKFIRE_CHANCE = 0.25,
+        },
+
+        WAXWELL =
+        {
+            SHADOWS = 6,
+            DAMAGE = 20,
+            RADIUS = 6, -- Looks for another target if the card already killed the first one.
+        },
+
+        WATHGRITHR =
+        {
+            RADIUS = 4,
+            DAMAGE = 60,
+            INSPIRATION = 25,
+            BUFF_RADIUS = 16,
+            BUFF_DURATION = 15,
+            BUFF_HEALTH = 1, -- Per hit.
+            BUFF_SANITY = 1,
+        },
+
+        WEBBER =
+        {
+            SPIDERS = 5,
+            DURATION = 30,
+
+            PREFABS =
+            {
+                "spider",
+                "spider_warrior",
+                "spider_hider",
+                "spider_spitter",
+                "spider_dropper",
+                "spider_moon",
+                "spider_healer",
+            },
+        },
+
+        WINONA =
+        {
+            SNAP_HEIGHT = 3, -- Lower for small creatures and higher for large ones.
+            RADIUS = 4,
+            DAMAGE = 68,
+            DAMAGE_AREA = 34,
+        },
+
+        WARLY =
+        {
+            RADIUS = 12,
+            HUNGER_PERCENT = 0.50,
+
+            -- DURATION = 25,
+            -- HEAL = 15,
+            -- DAMAGE_MULT = 1.25,
+            -- DAMAGE_TAKEN_MULT = 0.75,
+        },
+
+        WORTOX =
+        {
+            SOULS_PERCENT = 0.50,
+        },
+
+        WORMWOOD =
+        {
+            RADIUS = 7,
+            DAMAGE = 51, -- Only once for each target.
+            JUMPS = 4,
+            INTERVAL = 0.25,
+        },
+
+        WURT =
+        {
+            MOISTURE_PERCENT = 0.50,
+            MERMS = 2,
+            DURATION = 30,
+        },
+
+        WALTER =
+        {
+            RADIUS = 12,
+            DURATION = 15,
+            DAMAGE_MULT = 1.15,
+            DAMAGE_TAKEN_MULT = 0.85,
+        },
+
+        WANDA =
+        {
+            MULT = 0.75,
+        },
+    },
 }

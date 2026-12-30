@@ -137,3 +137,56 @@ function c_getcriticalstrikechance()
         print("--------------------------------------------")
     end
 end
+
+function c_gotojimbo()
+    local player = ConsoleCommandPlayer()
+    local jimbo = c_findnext("balatro_machine")
+
+    if player == nil or jimbo == nil then
+        print("JIMBO does not exist in this world.")
+
+        return
+    end
+
+    local pos = jimbo:GetPosition()
+    local offset = FindWalkableOffset(pos, math.random() * TWOPI, 2.5, 12, true) or Vector3(0, 0, 0)
+
+    player.Physics:Teleport((pos + offset):Get())
+    player:SnapCamera()
+
+    if TheWorld.components.playingcardsmanager ~= nil then
+        local deck = TheWorld.components.playingcardsmanager:MakeDeck(TUNING.OE_BALATRO_DECK.TRADE.CARDS)
+
+        player.components.inventory:GiveItem(deck)
+    end
+end
+
+function c_startbleeding(hemorrhage)
+    local player = ConsoleCommandPlayer()
+
+    if player == nil then
+        return
+    end
+
+    if not OEDebuffsDefs.Bleeding_CanBleed(player) then
+        print("This character is immune to Bleeding and Hemorrhage.")
+
+        return
+    end
+
+    if OEDebuffsDefs.Bleeding_IsProtected(player) then
+        print("The equipped armor is preventing Bleeding and Hemorrhage.")
+
+        return
+    end
+
+    if hemorrhage then
+        OEDebuffsDefs.Hemorrhage_Apply(player)
+
+        print(string.format("Hemorrhage Stacks: %d", OEDebuffsDefs.Hemorrhage_GetStacks(player)))
+    else
+        OEDebuffsDefs.Bleeding_Apply(player)
+
+        print(string.format("Bleeding Stacks: %d", OEDebuffsDefs.Bleeding_GetStacks(player)))
+    end
+end

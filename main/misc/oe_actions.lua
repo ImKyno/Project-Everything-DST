@@ -3,6 +3,25 @@ local require       = _G.require
 local STRINGS       = _G.STRINGS
 local ACTIONS       = _G.ACTIONS
 local ActionHandler = _G.ActionHandler
+local OEDebuffsDefs = require("prefabs/oe_debuffs_defs")
+
+-- Willow can use her Lighter to stop Bleeding and Hemorrhage.
+local function OnCanCauterize(inst, doer, target)
+    return inst.prefab == "lighter" and doer.prefab == "willow"
+    and target.isbleeding ~= nil and target.isbleeding:value()
+end
+
+local function OnShowFireOver(target)
+    if target.components.health ~= nil then
+        target.components.health:DoFireDamage(0)
+
+        -- Willow is immune to fire, so her effect would be barely visible.
+        if target.components.health.takingfiredamagelow then
+            target.components.health.takingfiredamagelow = nil
+            target:PushEvent("changefiredamage", { low = false })
+        end
+    end
+end
 
 AddComponentAction("SCENE", "spellbook", function(inst, doer, actions, right)
     if right and inst:HasTag("wagstaff_radio") and not inst:HasTag("wagstaff_radio_talking") then
@@ -19,6 +38,18 @@ AddComponentAction("SCENE", "spellbook", function(inst, doer, actions, right)
                 table.insert(actions, ACTIONS.USESPELLBOOK)
             end
         end
+    end
+end)
+
+AddComponentAction("EQUIPPED", "lighter", function(inst, doer, target, actions, right)
+    if right and OnCanCauterize(inst, doer, target) then
+        table.insert(actions, ACTIONS.CAUTERIZE)
+    end
+end)
+
+AddComponentAction("USEITEM", "lighter", function(inst, doer, target, actions, right)
+    if OnCanCauterize(inst, doer, target) then
+        table.insert(actions, ACTIONS.CAUTERIZE)
     end
 end)
 
@@ -62,6 +93,51 @@ end)
 ACTIONS.SHADOWBOTDASH.distance = math.huge
 ACTIONS.SHADOWBOTDASH.mount_valid = true
 ACTIONS.SHADOWBOTDASH.invalid_hold_action = true
+-------------------------------------------------------------------------------------------------------------------------------
+AddAction("CAUTERIZE", STRINGS.ACTIONS.CAUTERIZE, function(act)
+    local doer = act.doer
+    local target = act.target or doer
+
+    if doer == nil or target == nil or not target:IsValid() or target.components.health == nil or target.components.health:IsDead() then
+        return false
+    end
+
+    if not OEDebuffsDefs.Bleeding_IsBleeding(target) and not OEDebuffsDefs.Hemorrhage_IsHemorrhaging(target) then
+        return false
+    end
+
+    OEDebuffsDefs.Bleeding_Cure(target)
+
+    local fx = _G.SpawnPrefab("cauterize_fx")
+
+    if fx ~= nil then
+        fx.entity:SetParent(target.entity)
+    end
+
+    OnShowFireOver(target)
+
+    local health = target.components.health
+
+    if health ~= nil and not health:IsDead() then
+        health:DoDelta(-math.max(0, math.min(TUNING.OE_DEBUFFS.HEMORRHAGE.CAUTERIZE_DAMAGE, health.currenthealth - 1)), nil, "lighter")
+    end
+
+    local lighter = act.invobject
+
+    if lighter ~= nil and lighter:IsValid() and lighter.components.fueled ~= nil then
+        lighter.components.fueled:DoDelta(-lighter.components.fueled.maxfuel * TUNING.OE_DEBUFFS.HEMORRHAGE.CAUTERIZE_FUEL_COST, doer)
+    end
+
+    if target.components.talker ~= nil then
+        target.components.talker:Say(target == doer and _G.GetString(doer, "ANNOUNCE_CAUTERIZE", "SELF")
+        or _G.GetString(target, "ANNOUNCE_CAUTERIZED"))
+    end
+
+    return true
+end)
+
+ACTIONS.CAUTERIZE.priority = 3
+ACTIONS.CAUTERIZE.mount_valid = true
 -------------------------------------------------------------------------------------------------------------------------------
 local _CASTAOEfn = ACTIONS.CASTAOE.fn
 ACTIONS.CASTAOE.fn = function(act, ...)

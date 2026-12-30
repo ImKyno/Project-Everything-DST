@@ -22,6 +22,20 @@ WAXWELL.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Kneel beneath the lunar light.",
 }
 
+WAXWELL.ANNOUNCE_BLEEDING_START = "My suit! Do you know how hard blood is to clean?"
+WAXWELL.ANNOUNCE_BLEEDING_STOP = "At last. The stain, however, remains."
+
+WAXWELL.ANNOUNCE_HEMORRHAGE_START = "This wound refuses to close. How troublesome."
+WAXWELL.ANNOUNCE_HEMORRHAGE_LOOP =
+{
+    "I refuse to perish from something so undignified.",
+    "My strength is ebbing away...",
+    "A remedy, quickly! I haven't got all day. Literally.",
+}
+WAXWELL.ANNOUNCE_HEMORRHAGE_STOP = "Hmph. I've survived far worse."
+
+WAXWELL.ANNOUNCE_CAUTERIZED = "You singed my suit! But I suppose I owe you my thanks."
+
 WAXWELL.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WAXWELL.DESCRIBE.SLINGSHOTAMMO_GOLD
 WAXWELL.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WAXWELL.DESCRIBE.SLINGSHOTAMMO_GOLD
 WAXWELL.DESCRIBE.SLINGSHOT_BAND_BEARGER = WAXWELL.DESCRIBE.SLINGSHOT_BAND_PIGSKIN
@@ -167,3 +181,5 @@ WAXWELL.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
 }
 
 WAXWELL.DESCRIBE.MONKEYQUEENCROWNHAT = "A crown befitting a rather peculiar monarch."
+
+WAXWELL.DESCRIBE.BALATRO_DECK = "At last, a deck stacked in my favor. As it should be."

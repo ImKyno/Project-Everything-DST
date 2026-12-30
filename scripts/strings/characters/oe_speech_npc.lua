@@ -708,3 +708,39 @@ STRINGS.VAULT_DAGGER =
         "I am a dagger possessed, YOU don't scare me.",
     },
 }
+
+STRINGS.LUCY.balatro_deck =
+{
+    "Timber!",
+    "Chop! Chop! Chop!",
+    "Let me at 'em!",
+    "Hands off my lumberjack!",
+    "Did somebody call for an axe?",
+    "Right through the grain!",
+    "Three swings is all I need!",
+    "I'm a cut above the rest!",
+    "This is my kind of card game!",
+    "I love doing this!",
+    "Me and Woodie make the best team!",
+}
+
+STRINGS.BALATRO.JIMBO_DECK_TRADE =
+{
+    "WELL, WELL, WELL... WHAT DO WE HAVE HERE?",
+    "FIFTY-TWO CARDS! A FULL DECK!",
+    "NOBODY EVER BRINGS ME A FULL DECK...",
+    "MOST FOLKS COME HERE TO PLAY THEIR CARDS.",
+    "BUT YOU LOOK LIKE SOMEONE WHO THROWS THEM!",
+    "SO HERE'S THE DEAL: I KEEP YOURS, YOU TAKE MINE.",
+    "NOW GO, SHOW THEM A KILLER HAND!",
+}
+
+STRINGS.BALATRO.JIMBO_DECK_NOT_CARDS = "WHAT AM I SUPPOSED TO DO WITH THAT? I ONLY TAKE CARDS!"
+
+STRINGS.BALATRO.JIMBO_DECK_TOO_MANY = "THAT'S TOO MANY CARDS! I ONLY WANT FIFTY-TWO."
+
+STRINGS.BALATRO.JIMBO_DECK_MISSING = { "SO CLOSE! YOU'RE ONLY ONE CARD SHORT!" }
+
+for i = 2, 51 do
+    STRINGS.BALATRO.JIMBO_DECK_MISSING[i] = "THAT'S NOT A FULL DECK, YOU'RE "..i.." CARDS SHORT!"
+end

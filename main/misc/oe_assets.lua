@@ -27,6 +27,18 @@ Assets =
     Asset("IMAGE", "images/hudimages/oe_loadingtips_icon.tex"),
     Asset("ATLAS", "images/hudimages/oe_loadingtips_icon.xml"),
 
+    Asset("IMAGE", "images/hudimages/oe_balatrodeck_cards.tex"),
+    Asset("ATLAS", "images/hudimages/oe_balatrodeck_cards.xml"),
+
+    Asset("IMAGE", "images/hudimages/oe_balatrodeck_aura.tex"),
+    Asset("ATLAS", "images/hudimages/oe_balatrodeck_aura.xml"),
+
+    Asset("IMAGE", "images/hudimages/oe_bleedicon.tex"),
+    Asset("ATLAS", "images/hudimages/oe_bleedicon.xml"),
+
+    Asset("IMAGE", "images/hudimages/oe_hemorrhageicon.tex"),
+    Asset("ATLAS", "images/hudimages/oe_hemorrhageicon.xml"),
+
     Asset("IMAGE", "images/colour_cubes/oe_lunarbot_cc.tex"),
 
     Asset("SOUNDPACKAGE", "sound/oe_sounds.fev"),
@@ -62,6 +74,7 @@ local OE_ICONS =
     "accessory_redring",
     "accessory_yellowring",
     "accessory_wagdroneally",
+    "balatro_deck",
     "bishophead_broken",
     "blackamulet",
     "blackgem",

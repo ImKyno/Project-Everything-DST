@@ -108,6 +108,25 @@ local OE_SCRAPBOOK_ITEMS =
         specialinfo    = "ABACUS",
     },
 
+    balatro_deck =
+    {
+        name           = "balatro_deck",
+        prefab         = "balatro_deck",
+        tex            = "balatro_deck.tex",
+        type           = "item",
+        subcat         = "weapon",
+        repairitems    = { "deckofcards3", "playingcardstandback" },
+        weapondamage   = string.format("%d-%d", TUNING.OE_BALATRO_DECK.DAMAGE.MIN, TUNING.OE_BALATRO_DECK.DAMAGE.MAX),
+        weaponrange    = TUNING.OE_BALATRO_DECK.RANGE.MIN,
+        finiteuses     = TUNING.OE_BALATRO_DECK.USES,
+        dapperness     = TUNING.CRAZINESS_SMALL,
+        bank           = "balatro_deck",
+        build          = "balatro_deck",
+        anim           = "idle",
+        deps           = { "balatro_machine", "deck_of_cards", "playing_card" },
+        specialinfo    = "BALATRO_DECK",
+    },
+
     bishophead_broken =
     {
         name           = "bishophead_broken",

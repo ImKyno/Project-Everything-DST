@@ -2,6 +2,7 @@ local _G      = GLOBAL
 local STRINGS = _G.STRINGS
 local WILLOW  = STRINGS.CHARACTERS.WILLOW
 
+-- Strings unique to this character.
 local HOUNDSTOOTH_BLOWPIPE_UPGRADED =
 {
     WILLOW = "Now that's a lot of teeth to burn.",
@@ -16,11 +17,42 @@ local POWDER_MONKEY_FRIENDLY =
 
 _G.OESetItemsDescribeMultiStrings("POWDER_MONKEY", { key = "FRIENDLY", strings = POWDER_MONKEY_FRIENDLY })
 
+WILLOW.ANNOUNCE_CAUTERIZE =
+{
+    SELF =
+    {
+        "Ow, ow, ow! Totally worth it!",
+        "See? Fire fixes everything!",
+        "This is gonna leave a really cool scar!",
+    },
+
+    OTHER =
+    {
+        "Hold still! This is the fun part!",
+        "It only stings for a second! Probably...",
+        "Don't be such a baby, it's just a little fire!",
+    },
+}
+
 WILLOW.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
 {
     "Let's light things up!",
     "Let the moon burn brighter!",
 }
+
+WILLOW.ANNOUNCE_BLEEDING_START = "Ow! I'm leaking!"
+WILLOW.ANNOUNCE_BLEEDING_STOP = "Finally, it stopped dripping."
+
+WILLOW.ANNOUNCE_HEMORRHAGE_START = "Ugh, it just won't stop bleeding!"
+WILLOW.ANNOUNCE_HEMORRHAGE_LOOP =
+{
+    "Maybe I should burn it shut...",
+    "I'm getting woozy here!",
+    "Somebody get me a bandage already!",
+}
+WILLOW.ANNOUNCE_HEMORRHAGE_STOP = "Phew! All better, no fire needed."
+
+WILLOW.ANNOUNCE_CAUTERIZED = "Thanks! Nobody burns it better than me. Well, me!"
 
 WILLOW.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WILLOW.DESCRIBE.SLINGSHOTAMMO_GOLD
 WILLOW.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WILLOW.DESCRIBE.SLINGSHOTAMMO_GOLD
@@ -167,3 +199,5 @@ WILLOW.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
 }
 
 WILLOW.DESCRIBE.MONKEYQUEENCROWNHAT = "Great! This will teach those stupid creatures how to behave!"
+
+WILLOW.DESCRIBE.BALATRO_DECK = "Paper burns real nice. Just saying."

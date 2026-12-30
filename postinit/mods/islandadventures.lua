@@ -175,3 +175,25 @@ TUNING.OE_WAGSTAFF_TRACKER.SPECIAL_PREFAB_LIST["iron"]               =
     ancient_robot_head      = true,
     ancient_robots_assembly = true,
 }
+
+local BLEEDPROTECTION =
+{
+    "armor_metalplate",
+    "armorlimestone",
+    "armorobsidian",
+}
+
+local function BleedProtectionPostInit(inst)
+    inst:AddTag("bleedprotection")
+end
+
+for _, prefab in ipairs(BLEEDPROTECTION) do
+    AddPrefabPostInit(prefab, BleedProtectionPostInit)
+end
+
+TUNING.OE_DEBUFFS.BLEEDING = TUNING.OE_DEBUFFS.BLEEDING or {}
+
+TUNING.OE_DEBUFFS.BLEEDING.MOBS["tigershark"]     = { states = { "attack" }, onland = true }
+
+TUNING.OE_DEBUFFS.BLEEDING.WEAPONS["ia_trident"]  = {}
+TUNING.OE_DEBUFFS.BLEEDING.WEAPONS["needlespear"] = {}

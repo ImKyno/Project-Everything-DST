@@ -351,3 +351,11 @@ AddStategraphActionHandler("wilson", ActionHandler(ACTIONS.SHADOWBOTDASH, functi
         return "shadowbot_dash_pre"
     end
 end))
+
+AddStategraphActionHandler("wilson", ActionHandler(ACTIONS.CAUTERIZE, function(inst, action)
+    if action.target ~= nil and action.target ~= inst and inst.components.talker ~= nil then
+        inst.components.talker:Say(_G.GetString(inst, "ANNOUNCE_CAUTERIZE", "OTHER"))
+    end
+
+    return "dolongaction"
+end))

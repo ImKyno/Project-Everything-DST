@@ -22,6 +22,20 @@ WORTOX.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Dance beneath the moon! Hyuyu!",
 }
 
+WORTOX.ANNOUNCE_BLEEDING_START = "My own red drips instead of theirs!"
+WORTOX.ANNOUNCE_BLEEDING_STOP = "No more drip, no more drop!"
+
+WORTOX.ANNOUNCE_HEMORRHAGE_START = "Oh my, oh me, it won't stop, you see!"
+WORTOX.ANNOUNCE_HEMORRHAGE_LOOP =
+{
+    "My own soul may slip out at this rate!",
+    "This jest has gone on far too long!",
+    "A drip, a drop, a dizzy imp!",
+}
+WORTOX.ANNOUNCE_HEMORRHAGE_STOP = "The imp lives to prank another day! Hyuyu!"
+
+WORTOX.ANNOUNCE_CAUTERIZED = "A toasty trick to stop the drip! Many thanks, fiery friend! Hyuyu!"
+
 WORTOX.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WORTOX.DESCRIBE.SLINGSHOTAMMO_GOLD
 WORTOX.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WORTOX.DESCRIBE.SLINGSHOTAMMO_GOLD
 WORTOX.DESCRIBE.SLINGSHOT_BAND_BEARGER = WORTOX.DESCRIBE.SLINGSHOT_BAND_PIGSKIN
@@ -167,3 +181,5 @@ WORTOX.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
 }
 
 WORTOX.DESCRIBE.MONKEYQUEENCROWNHAT = "A crown for a queen with quite the peculiar reign!"
+
+WORTOX.DESCRIBE.BALATRO_DECK = "Pick a card, any card! Oh, you won't like that one, hyuyu!"

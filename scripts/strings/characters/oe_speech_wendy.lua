@@ -22,6 +22,20 @@ WENDY.ANNOUNCE_HOUNDSTOOTH_BLOWPIPE_ULTIMATE =
     "Decided by destiny.",
 }
 
+WENDY.ANNOUNCE_BLEEDING_START = "How red it is against the grey."
+WENDY.ANNOUNCE_BLEEDING_STOP = "It stopped... for now."
+
+WENDY.ANNOUNCE_HEMORRHAGE_START = "My life trickles away, drop by drop."
+WENDY.ANNOUNCE_HEMORRHAGE_LOOP =
+{
+    "Soon I will be as pale as you, Abigail.",
+    "The cold is creeping in...",
+    "Is this how it felt for you, sister?",
+}
+WENDY.ANNOUNCE_HEMORRHAGE_STOP = "I suppose I'm to linger a little longer."
+
+WENDY.ANNOUNCE_CAUTERIZED = "The flame hurt less than the wound. Thank you, Willow."
+
 WENDY.DESCRIBE.SLINGSHOTAMMO_EXECUTE = WENDY.DESCRIBE.SLINGSHOTAMMO_GOLD
 WENDY.DESCRIBE.SLINGSHOTAMMO_OPALPRECIOUS = WENDY.DESCRIBE.SLINGSHOTAMMO_GOLD
 WENDY.DESCRIBE.SLINGSHOT_BAND_BEARGER = WENDY.DESCRIBE.SLINGSHOT_BAND_PIGSKIN
@@ -167,3 +181,5 @@ WENDY.ANNOUNCE_VAULT_SPEAR_ULTIMATE =
 }
 
 WENDY.DESCRIBE.MONKEYQUEENCROWNHAT = "Royal attire."
+
+WENDY.DESCRIBE.BALATRO_DECK = "Every hand I'm dealt ends the same way."

@@ -60,3 +60,5 @@ AddStategraphActionHandler("wilson_client", ActionHandler(ACTIONS.SHADOWBOTDASH,
         return "shadowbot_dash_pre"
     end
 end))
+
+AddStategraphActionHandler("wilson_client", ActionHandler(ACTIONS.CAUTERIZE, "dolongaction"))
