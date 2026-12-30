@@ -69,6 +69,20 @@ local function WX78PostInit(inst)
     inst.shadowbot_dash = _G.net_bool(inst.GUID, "wx78.shadowbot_dash_cooldown", "shadowbot_dash_cooldowndirty")
 
     inst:ListenForEvent("setowner", OnSetOwner)
+
+    if not _G.TheWorld.ismastersim then
+        return inst
+    end
+
+    inst.bleedimmune = true
+end
+
+local function WormwoodPostInit(inst)
+    if not _G.TheWorld.ismastersim then
+        return inst
+    end
+
+    inst.bleedimmune = true
 end
 
 local function WesPostInit(inst)
@@ -116,6 +130,7 @@ end
 
 AddPrefabPostInit("wolfgang",   WolfgangPostInit)
 AddPrefabPostInit("wx78",       WX78PostInit)
+AddPrefabPostInit("wormwood",   WormwoodPostInit)
 AddPrefabPostInit("wes",        WesPostInit)
 AddPrefabPostInit("wathgrithr", WathgrithrPostInit)
 AddPrefabPostInit("wanda",      WandaPostInit)

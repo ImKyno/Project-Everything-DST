@@ -23,7 +23,7 @@ Deliver a complete new deck, and perhaps a special reward will be yours. Are you
 󰀔 Found a bug? Got a suggestion? Head to our Discord!
 󰀓 Wiki: dontstarvetogethermods.wiki.gg/wiki/Odds_and_Ends
 
-󰀌 Mod Version: 1.3-B
+󰀌 Mod Version: 1.4-B
 󰀧 Update: Blood and Cards
 ]],
         pt  =
@@ -31,14 +31,14 @@ Deliver a complete new deck, and perhaps a special reward will be yours. Are you
 󰀂 Tudo um Pouco também conhecido como Projeto E visa adicionar um monte de conteúdos, items unicos novos, estruturas, mecânicas e outras coisas para o jogo. É realmente sobre tudo!
 
 󰀏 Aprensentando a Atualização Sangue e Cartas:
-Acertos Críticos agora são uma mecânica totalmente desenvolvida. Eles afetam o ataque básico do jogador, itens, habilidades especiais e muito mais!
+JIMBO está em busca de um novo baralho. O atual, pelo visto, perdeu seu poder letal. Eis uma tarefa para você.
 
-Essa atualização inclui alguns itens novos e a conclusão da Wiki do Mod! Tudo que você precisa saber sobre as mudanças e novos recursos estão lá.
+Entregue um baralho novo e completo, e talvez você receba uma recompensa especial. Topa um espetáculo mortal? A casa sempre vence.
 
 󰀔 Encontrou um Bug? Tem uma sugestão? Entre em nosso Discord!
 󰀓 Wiki: dontstarvetogethermods.wiki.gg/wiki/Odds_and_Ends
 
-󰀌 Versão do Mod: 1.3-B
+󰀌 Versão do Mod: 1.4-B
 󰀧 Update: Sangue e Cartas
 ]],
     },
@@ -297,7 +297,7 @@ Essa atualização inclui alguns itens novos e a conclusão da Wiki do Mod! Tudo
 }
 
 name                         = ChooseTranslationTable(STRINGS.NAME)
-version                      = "1.3-B"
+version                      = "1.4-B"
 
 description                  = ChooseTranslationTable(STRINGS.DESCRIPTION)
 

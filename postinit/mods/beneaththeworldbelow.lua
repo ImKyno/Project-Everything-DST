@@ -159,3 +159,6 @@ TUNING.OE_DEBUFFS.BLEEDING.WEAPONS["caveater"]       = {}
 TUNING.OE_DEBUFFS.BLEEDING.TRAPS["trap_worm"]        = {}
 TUNING.OE_DEBUFFS.BLEEDING.TRAPS["trap_worm_moon"]   = {}
 TUNING.OE_DEBUFFS.BLEEDING.TRAPS["trap_worm_shadow"] = {}
+
+table.insert(TUNING.OE_DEBUFFS.BLEEDING.PREFABS_BLACKLIST, "worm_megaboss")
+table.insert(TUNING.OE_DEBUFFS.BLEEDING.PREFABS_BLACKLIST, "worm_megaboss_dirt")

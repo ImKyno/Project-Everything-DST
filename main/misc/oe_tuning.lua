@@ -274,15 +274,16 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
         },
 
         -- Mobs, weapons, traps and cures from other mods are added in postinit/mods.
-        -- States          - Only these attacks cause Bleeding, otherwise all of their melee attacks do.
-        -- Devoured        - Only while chewing someone that was eaten.
-        -- Ranged          - Only their ranged attacks, without this flag ranged attacks never cause Bleeding.
-        -- Hemorrhage      - Causes Hemorrhage instead of Bleeding, also works for weapons and traps.
-        -- Onland          - Only while they are out of the water.
-        -- Aporkalypse     - Only during the Aporkalypse.
-        -- HemorrhageLevel - For weapons that level up, causes Hemorrhage from this level onwards.
-        -- Projectile      - For weapons that throw something else, use the prefab of what is thrown.
-        -- Mine            - For traps that blame their damage on someone else, applied when they snap.
+        -- states          - Only these attacks cause Bleeding, otherwise all of their melee attacks do.
+        -- devoured        - Only while chewing someone that was eaten.
+        -- ranged          - Only their ranged attacks, without this flag ranged attacks never cause Bleeding.
+        -- hemorrhage      - Causes Hemorrhage instead of Bleeding, also works for weapons and traps.
+        -- onland          - Only while they are out of the water.
+        -- aporkalypse     - Only during the Aporkalypse.
+        -- hemorrhagelevel - For weapons that level up, causes Hemorrhage from this level onwards.
+        -- projectile      - For weapons that throw something else, use the prefab of what is thrown.
+        -- mine            - For traps that blame their damage on someone else, applied when they snap.
+        -- data            - Custom data for the stacks, like { duration = 5, damage = 4 }.
         MOBS =
         {
             bat_boss            = {},
@@ -360,9 +361,6 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
 
         PREFABS_BLACKLIST =
         {
-            "wx78",
-            "wormwood",
-
             "crabking",
             "eyeturret",
             "alterguardian_phase1",
@@ -373,6 +371,8 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
             "wagboss_robot",
             "vault_pillar_guard",
             "vault_crawler",
+            "worm_boss",
+            "worm_boss_dirt", -- This is what actually gets hit when attacking.
         },
     },
 
@@ -404,6 +404,25 @@ TUNING.OE_DEBUFFS = -- There's other items that apply the same debuff with custo
         SKILL_CURES =
         {
             bandage_butterflywings = "walter_camp_firstaid",
+        },
+
+        -- Immune only to Hemorrhage, they can still have Bleeding if nothing else blocks it.
+        PREFABS_BLACKLIST =
+        {
+            "bat_boss_shadow",
+            "mutatedbearger",
+            "mutateddeerclops",
+            "sharkboi",
+            "toadstool_dark",
+            "worm_boss_shadow",
+            "worm_boss_shadow_dirt",
+        },
+
+        -- Same as above but only while they are enraged.
+        ENRAGED_BLACKLIST =
+        {
+            "klaus",
+            "dragonfly",
         },
     },
 }
@@ -887,7 +906,7 @@ TUNING.OE_WX78_MODULES =
         LOOT =
         {
             CHANCE = 0.10,
-            MODIFIER = 1.5,
+            MODIFIER = 2.5,
         },
     },
 }

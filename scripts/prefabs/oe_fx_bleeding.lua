@@ -18,10 +18,10 @@ local function GetScaleFromSize(target)
     return 2
 end
 
-local function StartFX(inst, target)
+local function StartFX(inst, target, parent)
     local scale = GetScaleFromSize(target)
 
-    inst.entity:SetParent(target.entity)
+    inst.entity:SetParent((parent or target).entity)
     inst.Transform:SetPosition(0, 0, 0)
 
     inst.AnimState:SetScale(scale, scale, scale)

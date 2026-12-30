@@ -325,14 +325,14 @@ Plugs into WX-78's Beta circuit board. Crafting recipe is scanned from a Splumon
 
 Requires 3 sockets and provides a 10% chance of dropping additional loot.
 
-Beta Circuits Tinkering II boosts this circuit to prevent creatures from stealing items from WX-78's inventory and increases loot chance by 1.5%.
+Beta Circuits Tinkering II boosts this circuit to prevent creatures from stealing items from WX-78's inventory and increases loot chance by 2.5%.
 ]]
 
 SPECIALINFO.BALATRO_DECK =
 [[
 Each attack throws the first card of the hand. The hand is always visible and the deck is shuffled again when it runs out of cards.
 
-Suits: Inflicts different kinds of Debuffs. Including Sundered, Chilled, Bleeding and Lifesteal.
+Suits: Inflicts different kinds of Debuffs. Including Sundered, Chilled, Bleed and Lifesteal.
 
 Ranks: Each one from Two to King adds a different tricks. Aces are the strongest and have their own effects.
 

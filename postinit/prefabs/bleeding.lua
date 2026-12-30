@@ -10,6 +10,7 @@ local BLEEDPROTECTION =
 {
     "armor_lunarplant",
     "armor_lunarplant_husk",
+    "armor_rocky",
     "armor_voidcloth",
     "armordragonfly",
     "armordreadstone",
@@ -51,9 +52,14 @@ end
 local function OnApplyBleeding(target, attacker, chance, def, weapon)
     if target ~= nil and target:IsValid() and math.random() < chance then
         if IsHemorrhageAttack(def, weapon) then
-            OEDebuffsDefs.Hemorrhage_Apply(target, attacker)
+            if OEDebuffsDefs.Hemorrhage_CanHemorrhage(target) then
+                OEDebuffsDefs.Hemorrhage_Apply(target, attacker, nil, nil, def.data)
+            else
+                -- Whoever is immune only to Hemorrhage has the default Bleeding instead.
+                OEDebuffsDefs.Bleeding_Apply(target, attacker)
+            end
         else
-            OEDebuffsDefs.Bleeding_Apply(target, attacker)
+            OEDebuffsDefs.Bleeding_Apply(target, attacker, nil, nil, nil, def.data)
         end
     end
 end
