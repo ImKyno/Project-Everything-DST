@@ -23,7 +23,7 @@ Deliver a complete new deck, and perhaps a special reward will be yours. Are you
 󰀔 Found a bug? Got a suggestion? Head to our Discord!
 󰀓 Wiki: dontstarvetogethermods.wiki.gg/wiki/Odds_and_Ends
 
-󰀌 Mod Version: 1.4-B
+󰀌 Mod Version: 1.5-B
 󰀧 Update: Blood and Cards
 ]],
         pt  =
@@ -38,7 +38,7 @@ Entregue um baralho novo e completo, e talvez você receba uma recompensa especi
 󰀔 Encontrou um Bug? Tem uma sugestão? Entre em nosso Discord!
 󰀓 Wiki: dontstarvetogethermods.wiki.gg/wiki/Odds_and_Ends
 
-󰀌 Versão do Mod: 1.4-B
+󰀌 Versão do Mod: 1.5-B
 󰀧 Update: Sangue e Cartas
 ]],
     },
@@ -297,7 +297,7 @@ Entregue um baralho novo e completo, e talvez você receba uma recompensa especi
 }
 
 name                         = ChooseTranslationTable(STRINGS.NAME)
-version                      = "1.4-B"
+version                      = "1.5-B"
 
 description                  = ChooseTranslationTable(STRINGS.DESCRIPTION)
 

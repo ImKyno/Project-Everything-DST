@@ -120,6 +120,14 @@ local function OnFormatMoonPhaseTime(days)
     return string.format("%d %s", days, days == 1 and strings.DAY or strings.DAYS)
 end
 
+local function OnGetComponentValue(component, name)
+    if component ~= nil and component[name] ~= nil then
+        return component[name](component)
+    end
+
+    return nil
+end
+
 -- Weather Command
 local function OnGetWorldWeather()
     local weathers =
@@ -183,10 +191,10 @@ local function OnBroadcastWeather(inst)
                         echotochatpriority = CHATPRIORITIES.HIGH,
                     })
                 else
-                    local time = weather:GetTimeToNextPrecipitation()
+                    local time = OnGetComponentValue(weather, "GetTimeToNextPrecipitation")
 
                     if time ~= nil and time > 0 then
-                        local preciptype = weather:GetNextPrecipitationType()
+                        local preciptype = OnGetComponentValue(weather, "GetNextPrecipitationType")
                         local quotes
                         local strtbl
 
@@ -243,7 +251,7 @@ local function OnBroadcastWeather(inst)
                         echotochatpriority = CHATPRIORITIES.HIGH,
                     })
                 else
-                    local time = weather:GetTimeToNextPrecipitation()
+                    local time = OnGetComponentValue(weather, "GetTimeToNextPrecipitation")
 
                     if time ~= nil and time > 0 then
                         local preciptype = iswinter and "snow" or "rain"
@@ -333,8 +341,8 @@ local function OnBroadcastMoonPhase(inst)
         })
 
         if clock ~= nil then
-            local fullmoon_days = clock:GetDaysToNextFullMoon()
-            local newmoon_days = clock:GetDaysToNextNewMoon()
+            local fullmoon_days = OnGetComponentValue(clock, "GetDaysToNextFullMoon")
+            local newmoon_days = OnGetComponentValue(clock, "GetDaysToNextNewMoon")
 
             if fullmoon_days ~= nil and newmoon_days ~= nil then
                 local fullmoon_quotes = STRINGS.WAGSTAFF_RADIO.MOONPHASE.QUOTES.STATUS.NEXT.FULL
@@ -447,7 +455,7 @@ local function OnBroadcastHounded(inst)
 
         if hounded ~= nil then
             if TUNING.OE_IS_ABC_ENABLED then
-                local time = hounded:GetTimeToAttack()
+                local time = OnGetComponentValue(hounded, "GetTimeToAttack")
 
                 if time ~= nil and time > 0 then
                     local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.NEXT
@@ -473,7 +481,7 @@ local function OnBroadcastHounded(inst)
                     })
                 end
             else
-                if hounded:GetAttacking() then
+                if OnGetComponentValue(hounded, "GetAttacking") then
                     local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.ATTACKING
                     table.insert(sequence,
                     {
@@ -483,7 +491,7 @@ local function OnBroadcastHounded(inst)
                         forcetext          = false,
                         echotochatpriority = CHATPRIORITIES.HIGH,
                     })
-                elseif hounded:GetWarning() then
+                elseif OnGetComponentValue(hounded, "GetWarning") then
                     local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.IMMINENT
                     table.insert(sequence,
                     {
@@ -494,7 +502,7 @@ local function OnBroadcastHounded(inst)
                         echotochatpriority = CHATPRIORITIES.HIGH,
                     })
                 else
-                    local time = hounded:GetTimeToAttack()
+                    local time = OnGetComponentValue(hounded, "GetTimeToAttack")
 
                     if time ~= nil and time > 0 then
                         local quotes = STRINGS.WAGSTAFF_RADIO.HOUNDED.QUOTES.STATUS.NEXT
@@ -580,7 +588,7 @@ local function OnBroadcastAntlion(inst)
             local quaker = TheWorld.net.components.quaker
 
             if quaker ~= nil then
-                local status = quaker:GetQuakeStatus()
+                local status = OnGetComponentValue(quaker, "GetQuakeStatus")
 
                 if status == "happening" then
                     local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.HAPPENING
@@ -603,7 +611,7 @@ local function OnBroadcastAntlion(inst)
                         echotochatpriority = CHATPRIORITIES.HIGH,
                     })
                 elseif status == "next" then
-                    local time = quaker:GetTimeToNextQuake()
+                    local time = OnGetComponentValue(quaker, "GetTimeToNextQuake")
 
                     if time ~= nil and time > 0 then
                         local quotes = STRINGS.WAGSTAFF_RADIO.ANTLION.QUOTES.STATUS.NEXT
@@ -1124,7 +1132,7 @@ local function OnBroadcastVolcano(inst)
         })
 
         if volcano ~= nil then
-            if volcano:IsErupting() then
+            if OnGetComponentValue(volcano, "IsErupting") then
                 local quotes = STRINGS.WAGSTAFF_RADIO.VOLCANO.QUOTES.STATUS.HAPPENING
 
                 table.insert(sequence,
@@ -1136,10 +1144,12 @@ local function OnBroadcastVolcano(inst)
                     echotochatpriority = CHATPRIORITIES.HIGH,
                 })
             else
-                local time = volcano:GetTimeToNextEruption()
+                local time = OnGetComponentValue(volcano, "GetTimeToNextEruption")
 
                 if time ~= nil and time > 0 then
-                    if time <= volcano:GetTimeUntilEruptionWarning() then
+                    local warningtime = OnGetComponentValue(volcano, "GetTimeUntilEruptionWarning")
+
+                    if warningtime ~= nil and time <= warningtime then
                         local quotes = STRINGS.WAGSTAFF_RADIO.VOLCANO.QUOTES.STATUS.IMMINENT
 
                         table.insert(sequence,
@@ -1231,7 +1241,7 @@ local function OnBroadcastAporkalypse(inst)
         })
 
         if aporkalypse ~= nil then
-            local active = aporkalypse:GetAporkalypseActive()
+            local active = OnGetComponentValue(aporkalypse, "GetAporkalypseActive")
 
             if active then
                 local quotes = STRINGS.WAGSTAFF_RADIO.APORKALYPSE.QUOTES.STATUS.HAPPENING
@@ -1245,7 +1255,7 @@ local function OnBroadcastAporkalypse(inst)
                     echotochatpriority = CHATPRIORITIES.HIGH,
                 })
             else
-                local time = aporkalypse:GetTimeToAporkalypse()
+                local time = OnGetComponentValue(aporkalypse, "GetTimeToAporkalypse")
 
                 if time ~= nil and time > 0 then
                     if time <= TUNING.APORKALYPSE_NEAR_TIME then

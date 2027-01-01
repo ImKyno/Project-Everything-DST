@@ -67,7 +67,7 @@ Example 3: Local variables in components
 Good luck and happy upvalue hacking!
 ]]--
 
-UpvalueHacker = {}
+local UpvalueHacker = {}
 
 local function GetUpvalueHelper(fn, name)
     local i = 1
@@ -84,7 +84,7 @@ end
 function UpvalueHacker.GetUpvalue(fn, ...)
     local prv, i, prv_var = nil, nil, "(the starting point)"
 
-    for j,var in ipairs({...}) do
+    for j, var in ipairs({...}) do
         assert(type(fn) == "function", "We were looking for "..var..", but the value before it, "
         ..prv_var..", wasn't a function (it was a "..type(fn)
         .."). Here's the full chain: "..table.concat({"(the starting point)", ...}, ", "))
